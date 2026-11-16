@@ -1617,23 +1617,199 @@
     display: none;
 }
 
+
+        /* ========================================================
+           粉笔风格选项与解析专区样式 (全局与移动端)
+           ======================================================== */
+        .opt-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13.5px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-row.selected .opt-badge {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .option-row.correct-ans-highlight .opt-badge {
+            background: var(--success) !important;
+            color: #ffffff !important;
+        }
+        .option-row.wrong-ans-highlight .opt-badge {
+            background: var(--danger) !important;
+            color: #ffffff !important;
+        }
+
+        /* 答题反馈卡片 */
+        .practice-feedback-banner {
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .practice-feedback-banner.wrong {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            color: #991b1b;
+        }
+        .practice-feedback-banner.correct {
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            color: #166534;
+        }
+        .fb-main-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .fb-status-label {
+            font-size: 14.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fb-ans-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .fb-pill {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .fb-pill-user {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .fb-pill-corr {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .fb-btn-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        .btn-retry-q, .btn-next-q {
+            flex: 1;
+            height: 38px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* 试题深度解析卡片 */
+        .analysis-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-top: 14px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .analysis-header-fenbi {
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 9px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .analysis-title-group {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .analysis-std-ans {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .analysis-std-ans strong {
+            font-size: 14px;
+            color: #15803d;
+        }
+        .explanation-body {
+            padding: 14px 16px;
+            font-size: 15px;
+            line-height: 1.72;
+            color: #334155;
+        }
+        .explanation-text p {
+            margin-bottom: 8px;
+        }
+        .analysis-img-wrap {
+            margin-top: 12px;
+            text-align: center;
+        }
+        .analysis-img-wrap .q-pic {
+            max-width: 100% !important;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
 @media (max-width: 768px) {
-    /* 页面基底优化 */
+    /* 页面基底优化：沉浸式全屏，消除多层边距包裹 */
+    html {
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior-y: none;
+    }
     body {
-        padding-bottom: 74px !important;
-        background-color: #f1f5f9 !important;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 16px)) !important;
+        background-color: #f8fafc !important;
         -webkit-tap-highlight-color: transparent;
     }
 
+    /* 主布局撑满，彻底消除桌面端双侧大空隙 */
     .main-layout {
         display: block !important;
-        margin: 8px auto !important;
-        padding: 0 8px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
+    /* 试卷容器无边框化，纸张贴合屏幕 */
     .paper-container {
-        padding: 12px 14px !important;
-        border-radius: 8px !important;
+        padding: 6px 10px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    .paper-header {
+        display: none !important; /* 手机端隐藏冗长顶部大标题 */
     }
 
     /* 顶栏收紧与自适应 */
@@ -1759,7 +1935,6 @@
     .sidebar-backdrop.active {
         display: block;
     }
-
     .sidebar {
         position: fixed !important;
         top: 0 !important;
@@ -1780,7 +1955,6 @@
     .sidebar.mobile-open {
         right: 0 !important;
     }
-
     .sidebar-header-mobile-close {
         display: flex !important;
         justify-content: space-between;
@@ -1803,65 +1977,86 @@
         padding: 4px 8px;
     }
 
-    /* 单题与选项：手指触控优化 */
+    /* 单题与选项：粉笔独立卡片化 */
     .question-item {
-        padding: 14px 12px !important;
+        background: #ffffff !important;
+        padding: 16px 14px !important;
         margin-bottom: 12px !important;
-        border-radius: 8px !important;
+        border-radius: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
-
     .q-header-bar {
-        margin-bottom: 8px !important;
+        margin-bottom: 10px !important;
     }
     .q-num-badge {
-        font-size: 12px !important;
+        font-size: 12.5px !important;
+        background: #eff6ff !important;
+        color: var(--primary) !important;
+        font-weight: 700 !important;
+        padding: 3px 8px !important;
+        border-radius: 6px !important;
     }
-
     .q-stem {
-        font-size: 15px !important;
-        line-height: 1.6 !important;
+        font-size: 16px !important;
+        line-height: 1.68 !important;
+        color: #0f172a !important;
+        font-weight: 500 !important;
+        margin: 8px 0 14px 0 !important;
     }
-
     .stem-point-text {
-        font-size: 14px !important;
+        font-size: 14.5px !important;
     }
 
-    /* 选项超大触控热区，防误触 */
+    /* 选项超大触控热区与圆角指示 */
     .option-row {
-        padding: 12px 14px !important;
+        padding: 10px 12px !important;
         font-size: 15px !important;
         margin-bottom: 8px !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
         min-height: 48px !important;
         display: flex !important;
         align-items: center !important;
         touch-action: manipulation !important;
+        border: 1px solid #e2e8f0 !important;
+        background: #ffffff !important;
     }
-
     .option-input {
-        width: 18px !important;
-        height: 18px !important;
+        display: none !important; /* 手机端隐藏原生 radio/checkbox，由 opt-badge 呈现 */
+    }
+    .opt-badge {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 14px !important;
         margin-right: 10px !important;
     }
+    .opt-text {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        color: #334155 !important;
+    }
 
-    /* 移动端常驻底部控制栏 */
+    /* 移动端常驻底部控制栏（针对 Edge/Safari 工具栏升降抗抖动优化） */
     .mobile-bottom-bar {
         display: flex !important;
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        height: 56px !important;
-        background: #ffffff !important;
+        height: 54px !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(16px) !important;
         border-top: 1px solid #e2e8f0 !important;
         box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08) !important;
-        z-index: 1500 !important;
+        z-index: 2000 !important;
         align-items: center !important;
         justify-content: space-around !important;
         padding: 0 4px !important;
-        padding-bottom: env(safe-area-inset-bottom) !important;
+        padding-bottom: max(6px, env(safe-area-inset-bottom, 6px)) !important;
+        transform: translateZ(0) !important; /* 开启 GPU 硬件加速，防止滚动时抖动 */
     }
-
     .mobile-bottom-bar .m-nav-btn {
         flex: 1;
         display: flex;
@@ -1876,12 +2071,10 @@
         cursor: pointer;
         touch-action: manipulation;
     }
-
     .mobile-bottom-bar .m-nav-btn.primary {
         color: #2563eb;
         font-weight: 700;
     }
-
     .mobile-bottom-bar .m-nav-btn .m-icon {
         font-size: 16px;
         line-height: 1;
@@ -1893,6 +2086,7 @@
         display: block !important;
         padding: 10px !important;
         margin-bottom: 14px !important;
+        border-radius: 12px !important;
     }
     .scenario-material-col {
         position: static !important;
@@ -2782,8 +2976,8 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         cardHtml += `<div class="${rowClass}" onclick="handleOptionClick(${s}, '${optChar}', ${q.is_multi})">
                         <input type="${inputType}" class="option-input" name="opt-${s}" value="${optChar}" 
                             ${isSelected ? 'checked' : ''} ${disabled}>
-                        <strong>${optChar}.</strong>
-                        <span style="flex:1;">${escapeHtml(optContent)}</span>
+                        <span class="opt-badge">${optChar}</span>
+                        <span class="opt-text" style="flex:1;">${escapeHtml(optContent)}</span>
                         ${checkBadge}
                      </div>`;
     });
@@ -2791,18 +2985,32 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
     // 刷题模式/消灭模式反馈条
     if ((currentMode === 'practice' || currentMode === 'wrong') && isEvaluated) {
+        const userAnsStr = mySelected.sort().join('') || '未作答';
         if (!isRight) {
             cardHtml += `<div class="practice-feedback-banner wrong">
-                            <span>❌ <strong>回答错误${q.is_multi ? '(漏选或错选)' : ''}！</strong> 建议仔细查看下方解析。消化后按 <strong>空格</strong> 或 <strong>➡</strong> 进入下一题</span>
-                            <div style="display:flex; gap:8px;">
-                                <button class="btn btn-sm" onclick="event.stopPropagation(); retryQuestion(${s})">重新作答 ↺</button>
-                                <button class="btn btn-sm btn-primary" onclick="nextQuestion()">懂了，下一题 ➡</button>
+                            <div class="fb-main-row">
+                                <span class="fb-status-label">❌ <strong>回答错误</strong>${q.is_multi ? ' (错选/漏选)' : ''}</span>
+                                <div class="fb-ans-pills">
+                                    <span class="fb-pill fb-pill-user">你的作答: <strong>${userAnsStr}</strong></span>
+                                    <span class="fb-pill fb-pill-corr">正确答案: <strong>${q.correctOptions}</strong></span>
+                                </div>
+                            </div>
+                            <div class="fb-btn-row">
+                                <button class="btn btn-sm btn-retry-q" onclick="event.stopPropagation(); retryQuestion(${s})">重做此题 ↺</button>
+                                <button class="btn btn-sm btn-primary btn-next-q" onclick="nextQuestion()">下一题 ➡</button>
                             </div>
                          </div>`;
         } else {
             cardHtml += `<div class="practice-feedback-banner correct">
-                            <span>✅ <strong>回答正确！</strong></span>
-                            <button class="btn btn-sm" onclick="nextQuestion()">下一题 ➡</button>
+                            <div class="fb-main-row">
+                                <span class="fb-status-label">✅ <strong>回答正确！</strong></span>
+                                <div class="fb-ans-pills">
+                                    <span class="fb-pill fb-pill-corr">正确答案: <strong>${q.correctOptions}</strong></span>
+                                </div>
+                            </div>
+                            <div class="fb-btn-row">
+                                <button class="btn btn-sm btn-primary btn-next-q" onclick="nextQuestion()">下一题 ➡</button>
+                            </div>
                          </div>`;
         }
     }
@@ -2811,30 +3019,31 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     if (q.is_multi && (currentMode === 'practice' || currentMode === 'wrong') && !isEvaluated) {
         const curSelectedStr = mySelected.sort().join('') || '未选择';
         cardHtml += `<div class="multi-action-bar">
-                        <span>💡 [多选题] 可复选多个选项 (当前已选: <strong>${curSelectedStr}</strong>)。选好后按 <strong>空格/Enter</strong> 或点击确认</span>
+                        <span>💡 [多选题] 可复选多个选项 (当前已选: <strong>${curSelectedStr}</strong>)。选好后点击确认：</span>
                         <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); submitMultiQuestion(${s})">✓ 确认作答并查看结果</button>
                      </div>`;
     } else if (q.is_multi && currentMode === 'exam' && !isSubmitted) {
         cardHtml += `<div class="multi-action-bar">
-                        <span>💡 [多选题] 可复选多个选项。选好后直接按 <strong>空格</strong> 或 <strong>➡</strong> 跳至下一题</span>
+                        <span>💡 [多选题] 可复选多个选项。选好后可直接跳至下一题：</span>
                         <button class="btn btn-sm btn-primary" onclick="nextQuestion()">选好下一题 ➡</button>
                      </div>`;
     }
 
-    // 答案与官方解析
+    // 答案与官方解析专区 (粉笔风格)
     if (isEvaluated) {
         cardHtml += `<div class="analysis-box">
-                        <div class="ans-line">
-                            <span class="badge-ans">★ 标准答案：${q.correctOptions}</span>`;
-        if (currentMode !== 'browse' && hasAnswered) {
-            const userAnsStr = mySelected.sort().join('');
-            cardHtml += `<span class="badge-user-ans ${isRight ? 'correct' : 'wrong'}">
-                            你的答案：${userAnsStr || '未作答'}（${isRight ? '正确' : '错误'}）
-                         </span>`;
-        }
-        cardHtml += `   </div>
+                        <div class="analysis-header-fenbi">
+                            <div class="analysis-title-group">
+                                <span class="bulb-icon">💡</span>
+                                <strong>试题深度解析</strong>
+                            </div>
+                            <div class="analysis-std-ans">
+                                <span>标准答案</span>
+                                <strong>${q.correctOptions}</strong>
+                            </div>
+                        </div>
                         <div class="explanation-body">
-                            <strong>【官方解析】</strong><br>${q.answerExplanation || '暂无文字解析'}` +
+                            ${q.answerExplanation ? `<div class="explanation-text">${q.answerExplanation}</div>` : '<div class="explanation-text text-muted">暂无文字解析</div>'}` +
                         (q.video_transcript ? `
                         <div class="video-transcript-box">
                             <div class="video-transcript-header">
@@ -2842,10 +3051,11 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                 <span class="video-transcript-title">名师原声精讲·常识推导与命题挖坑拆解</span>
                                 <span class="transcript-tag">去噪精讲·原汁原味</span>
                             </div>
-                            <div class="video-transcript-content">${q.video_transcript.split('\n').map(l => l.trim()).filter(Boolean).map(l => '<p>' + escapeHtml(l) + '</p>').join('')}</div>
+                            <div class="video-transcript-content">${q.video_transcript.split('
+').map(l => l.trim()).filter(Boolean).map(l => '<p>' + escapeHtml(l) + '</p>').join('')}</div>
                         </div>` : '') + ``;
         if (q.answerUrl) {
-            cardHtml += `<br><img src="${q.answerUrl}" class="q-pic" alt="解析配图">`;
+            cardHtml += `<div class="analysis-img-wrap"><img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图"></div>`;
         }
         cardHtml += `   </div>
                      </div>`;
