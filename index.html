@@ -3051,8 +3051,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                 <span class="video-transcript-title">名师原声精讲·常识推导与命题挖坑拆解</span>
                                 <span class="transcript-tag">去噪精讲·原汁原味</span>
                             </div>
-                            <div class="video-transcript-content">${q.video_transcript.split('
-').map(l => l.trim()).filter(Boolean).map(l => '<p>' + escapeHtml(l) + '</p>').join('')}</div>
+                            <div class="video-transcript-content">${q.video_transcript.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean).map(l => '<p>' + escapeHtml(l) + '</p>').join('')}</div>
                         </div>` : '') + ``;
         if (q.answerUrl) {
             cardHtml += `<div class="analysis-img-wrap"><img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图"></div>`;
