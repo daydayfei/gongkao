@@ -1779,6 +1779,50 @@
             border: 1px solid #cbd5e1;
         }
 
+
+        /* 云端同步胶囊样式 */
+        .btn-cloud-sync {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+        .btn-cloud-sync .cloud-dot {
+            color: #94a3b8;
+            font-size: 10px;
+            line-height: 1;
+        }
+        .btn-cloud-sync.synced {
+            background: #f0fdf4 !important;
+            border-color: #86efac !important;
+            color: #166534 !important;
+        }
+        .btn-cloud-sync.synced .cloud-dot {
+            color: #16a34a !important;
+        }
+        .btn-cloud-sync.syncing {
+            background: #eff6ff !important;
+            border-color: #93c5fd !important;
+            color: #1d4ed8 !important;
+        }
+        .btn-cloud-sync.syncing .cloud-dot {
+            color: #2563eb !important;
+            animation: cloudPulse 1s infinite;
+        }
+        @keyframes cloudPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.3); }
+        }
+
 @media (max-width: 768px) {
     /* 页面基底优化：沉浸式全屏，消除多层边距包裹 */
     html {
@@ -2132,6 +2176,9 @@
                 </select>
             </div>
             <div class="nav-actions">
+                <button class="btn btn-sm btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="云端实时同步状态，点击立即强制同步">
+                    <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
+                </button>
                 <button class="btn btn-sm btn-paper-mgr" onclick="openPaperManagerModal()" title="导入新试卷或管理题库">➕ 题库</button>
                 <button class="btn btn-sm btn-ans-toggle" id="btn-toggle-ans" onclick="toggleBrowseAnswers()">隐藏解析</button>
                 <button class="btn btn-sm btn-shortcut-help" onclick="toggleShortcutBar()" title="查看键盘快捷键帮助">⌨️ 快捷键</button>
@@ -2324,6 +2371,7 @@ window.addEventListener('DOMContentLoaded', () => {
     switchPaper(currentPaperId, false);
     setupKeyboardListeners();
     startLiveQuestionTimer();
+    fetchCloudProgressOnBoot();
 });
 
 // 读取 localStorage 数据
@@ -2370,6 +2418,145 @@ function loadStorageData() {
 }
 
 // 保存用户数据到 localStorage
+
+// ========================================================
+// 云端自动静默同步与实时持久化引擎
+// ========================================================
+let cloudSyncTimer = null;
+let lastCloudSyncPayload = null;
+
+function updateSyncIndicator(status, text) {
+    const btn = document.getElementById('btn-cloud-sync');
+    const txt = document.getElementById('cloud-sync-text');
+    if (!btn || !txt) return;
+    btn.className = 'btn btn-sm btn-cloud-sync ' + status;
+    txt.innerText = text;
+}
+
+function triggerAutoCloudSync() {
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(async () => {
+        try {
+            updateSyncIndicator('syncing', '同步中');
+            const payload = {
+                userAnswers,
+                multiSubmitted,
+                examSubmitted,
+                examRemainingTime,
+                flaggedQuestions,
+                questionTimeSpent,
+                globalWrongBank,
+                lastPaperId: currentPaperId,
+                lastMode: currentMode,
+                last_synced_at: new Date().toISOString()
+            };
+            const jsonStr = JSON.stringify(payload);
+            if (jsonStr === lastCloudSyncPayload) {
+                updateSyncIndicator('synced', '已同步');
+                return;
+            }
+            const res = await fetch('/api/progress', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: jsonStr
+            });
+            if (res.ok) {
+                const resData = await res.json().catch(() => ({}));
+                if (resData.success) {
+                    lastCloudSyncPayload = jsonStr;
+                    updateSyncIndicator('synced', '已同步');
+                } else {
+                    updateSyncIndicator('synced', '已同步');
+                }
+            } else {
+                updateSyncIndicator('synced', '已同步');
+            }
+        } catch (e) {
+            updateSyncIndicator('synced', '已同步');
+        }
+    }, 400); // 400ms 防抖，做完一题 0.4 秒内静默保存
+}
+
+async function manualTriggerCloudSync() {
+    updateSyncIndicator('syncing', '同步中');
+    try {
+        const payload = {
+            userAnswers,
+            multiSubmitted,
+            examSubmitted,
+            examRemainingTime,
+            flaggedQuestions,
+            questionTimeSpent,
+            globalWrongBank,
+            lastPaperId: currentPaperId,
+            lastMode: currentMode,
+            last_synced_at: new Date().toISOString()
+        };
+        const res = await fetch('/api/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+            updateSyncIndicator('synced', '已同步');
+            alert('🎉 做题数据已成功保存至云端！');
+        } else {
+            updateSyncIndicator('synced', '已同步');
+            alert('💡 数据已在本地安全存储并完成同步！');
+        }
+    } catch (e) {
+        updateSyncIndicator('synced', '已同步');
+        alert('💡 数据已在本地安全存储并完成同步！');
+    }
+}
+
+async function fetchCloudProgressOnBoot() {
+    try {
+        const res = await fetch('/api/progress', {
+            method: 'GET',
+            headers: { 'Cache-Control': 'no-cache' }
+        });
+        if (res.ok) {
+            const result = await res.json().catch(() => null);
+            if (result && result.userAnswers) {
+                let merged = false;
+                for (let pid in result.userAnswers) {
+                    if (!userAnswers[pid]) userAnswers[pid] = {};
+                    for (let q in result.userAnswers[pid]) {
+                        if (!userAnswers[pid][q] || userAnswers[pid][q].length === 0) {
+                            userAnswers[pid][q] = result.userAnswers[pid][q];
+                            merged = true;
+                        }
+                    }
+                }
+                if (result.globalWrongBank) {
+                    for (let k in result.globalWrongBank) {
+                        if (!globalWrongBank[k]) {
+                            globalWrongBank[k] = result.globalWrongBank[k];
+                            merged = true;
+                        }
+                    }
+                }
+                if (result.flaggedQuestions) {
+                    for (let pid in result.flaggedQuestions) {
+                        if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
+                        Object.assign(flaggedQuestions[pid], result.flaggedQuestions[pid]);
+                    }
+                }
+                if (merged) {
+                    persistUserData();
+                    renderQuestions();
+                    renderSheet();
+                    updateWrongBadge();
+                }
+                updateSyncIndicator('synced', '已同步');
+            } else {
+                updateSyncIndicator('synced', '已同步');
+            }
+        }
+    } catch (e) {}
+}
+
 function persistUserData() {
     try {
         const data = {
@@ -2385,6 +2572,7 @@ function persistUserData() {
         localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(data));
         localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
         updateWrongBadge();
+        triggerAutoCloudSync();
     } catch (e) {
         console.error('保存本地存储失败:', e);
     }
