@@ -15,10 +15,12 @@ export default {
         });
       }
 
+      const kv = env.PROGRESS_KV || env.MY_BINDING;
+
       if (request.method === 'GET') {
-        if (env.PROGRESS_KV) {
+        if (kv) {
           try {
-            const raw = await env.PROGRESS_KV.get('user_progress');
+            const raw = await kv.get('user_progress');
             if (raw) {
               return new Response(raw, {
                 headers: {
@@ -41,8 +43,8 @@ export default {
       if (request.method === 'POST') {
         try {
           const body = await request.text();
-          if (env.PROGRESS_KV) {
-            await env.PROGRESS_KV.put('user_progress', body);
+          if (kv) {
+            await kv.put('user_progress', body);
           }
           return new Response(JSON.stringify({ success: true, timestamp: Date.now() }), {
             headers: {
