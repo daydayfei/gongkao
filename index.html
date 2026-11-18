@@ -1876,20 +1876,6 @@
         .analysis-img-wrap .q-pic:hover {
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
         }
-        .img-zoom-tip {
-            font-size: 11.5px;
-            color: #64748b;
-            margin-top: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            user-select: none;
-            cursor: pointer;
-            transition: color 0.15s ease;
-        }
-        .img-zoom-tip:hover {
-            color: #2563eb;
-        }
 
         /* 高清板书图片灯箱全屏预览弹窗 */
         .image-lightbox-modal {
@@ -2446,19 +2432,19 @@
         <!-- 桌面端严格居中 / 移动端第2行：核心模式分段切换 (Segmented Control) -->
         <div class="navbar-center">
             <div class="mode-tabs">
-                <button class="mode-tab active" id="tab-browse" onclick="switchMode('browse')" title="全卷浏览、考点精读与背诵模式">
+                <button class="mode-tab active" id="tab-browse" onclick="switchMode('browse')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                     <span>背题</span>
                 </button>
-                <button class="mode-tab" id="tab-exam" onclick="switchMode('exam')" title="全真机考模拟、倒计时与节奏诊断">
+                <button class="mode-tab" id="tab-exam" onclick="switchMode('exam')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     <span>模考</span>
                 </button>
-                <button class="mode-tab" id="tab-practice" onclick="switchMode('practice')" title="即选即判、对即过错即解析">
+                <button class="mode-tab" id="tab-practice" onclick="switchMode('practice')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span>刷题</span>
                 </button>
-                <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')" title="全局错题集，连续答对2次彻底消灭">
+                <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                     <span>消灭错题</span>
                     <span class="tab-badge" id="wrong-count-badge">0</span>
@@ -2468,21 +2454,21 @@
 
         <!-- 移动端第1行右侧 / 桌面端右侧：全局操作工具栏 -->
         <div class="navbar-right">
-            <button class="btn btn-sm btn-nav-pill btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="云端实时自动同步，点击立即刷新">
+            <button class="btn btn-sm btn-nav-pill btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()">
                 <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
             </button>
-            <button class="btn btn-sm btn-nav-pill btn-ans-toggle" id="btn-toggle-ans" onclick="toggleBrowseAnswers()" title="一键显示/隐藏答案与解析">
+            <button class="btn btn-sm btn-nav-pill btn-ans-toggle" id="btn-toggle-ans" onclick="toggleBrowseAnswers()">
                 <span id="btn-ans-toggle-text">隐藏解析</span>
             </button>
-            <button class="btn btn-sm btn-nav-pill btn-paper-mgr" onclick="openPaperManagerModal()" title="导入新试卷或管理题库">
+            <button class="btn btn-sm btn-nav-pill btn-paper-mgr" onclick="openPaperManagerModal()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 <span>题库</span>
             </button>
-            <button class="btn btn-sm btn-nav-pill btn-shortcut-help" onclick="toggleShortcutBar()" title="查看键盘快捷键帮助">
+            <button class="btn btn-sm btn-nav-pill btn-shortcut-help" onclick="toggleShortcutBar()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
                 <span>快捷键</span>
             </button>
-            <button class="btn btn-sm btn-primary btn-export-pdf" onclick="openPdfExportModal()" title="导出 Word / PDF 纯自测卷或名师精讲版">
+            <button class="btn btn-sm btn-primary btn-export-pdf" onclick="openPdfExportModal()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>导出</span>
             </button>
@@ -2553,7 +2539,7 @@
     <span>选选项：<span class="shortcut-badge">A</span><span class="shortcut-badge">B</span><span class="shortcut-badge">C</span><span class="shortcut-badge">D</span></span>
     <span>存疑：<span class="shortcut-badge">F</span></span>
     <span>切题：<span class="shortcut-badge">⬅</span> / <span class="shortcut-badge">➡</span> 或 <span class="shortcut-badge">空格</span></span>
-    <span class="shortcut-close-btn" onclick="dismissShortcutBar()" title="不再显示">✕</span>
+    <span class="shortcut-close-btn" onclick="dismissShortcutBar()">✕</span>
 </div>
 
 <!-- 交卷成绩与节奏诊断弹窗 -->
@@ -2630,7 +2616,7 @@
 
 <!-- 高清板书图片灯箱全屏预览弹窗 -->
 <div id="image-lightbox-modal" class="image-lightbox-modal" onclick="closeImageLightbox()">
-    <button class="lightbox-close-btn" onclick="closeImageLightbox()" title="关闭预览">&times;</button>
+    <button class="lightbox-close-btn" onclick="closeImageLightbox()">&times;</button>
     <img id="lightbox-modal-img" src="" alt="大图预览" onclick="event.stopPropagation()">
     <div class="lightbox-hint">点击任意空白处关闭</div>
 </div>
@@ -3288,7 +3274,6 @@ function switchMode(mode) {
         modeText.innerText = '当前：全览/背题模式';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.title = '切换整卷答案与解析可见性';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
         timerEl.style.display = 'none';
         examControls.style.display = 'none';
@@ -3302,20 +3287,17 @@ function switchMode(mode) {
         if (!examSubmitted[currentPaperId]) {
             toggleBtn.disabled = true;
             toggleBtn.style.opacity = '0.6';
-            toggleBtn.title = '模拟考试进行中，答案已严格锁定！交卷后自动解锁查看';
             toggleBtn.innerText = '🔒 答案锁定';
             startTimer();
         } else {
             toggleBtn.disabled = false;
             toggleBtn.style.opacity = '1';
-            toggleBtn.title = '切换解析可见性';
             toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
         }
     } else if (mode === 'practice') {
         modeText.innerText = '当前：刷题即显模式（对即过，错即留）';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.title = '切换解析';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
@@ -3325,7 +3307,6 @@ function switchMode(mode) {
         modeText.innerText = '当前：🎯 错题消灭专练（连续对2次彻底斩除错题）';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.title = '切换解析';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
@@ -3473,7 +3454,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     cardHtml += `  <div class="q-header-bar">
                      <span class="q-num-badge">${displayIdx}. ${q.type_label}</span>
                      <div class="q-tools">
-                        <div class="q-timer-wrapper" title="单题计时（1圈=60秒，超1分钟全圈变红）">
+                        <div class="q-timer-wrapper">
                             <div class="q-circle-timer">
                                 <svg class="timer-svg" width="30" height="30" viewBox="0 0 36 36">
                                     <path class="circle-bg"
@@ -3491,14 +3472,14 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                     <text x="18" y="18" text-anchor="middle" dominant-baseline="central" font-size="${textSize}" class="circle-text ${isOverOneMin ? 'over-time' : ''}" id="circle-text-${displayIdx}">${timeCostSec}s</text>
                                 </svg>
                             </div>
-                            <button type="button" class="btn-reset-timer" title="重新开始对此题计时" onclick="resetCurrentQuestionTimer(event, ${displayIdx}, ${s})">
+                            <button type="button" class="btn-reset-timer" onclick="resetCurrentQuestionTimer(event, ${displayIdx}, ${s})">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                                     <path d="M3 3v5h5"/>
                                 </svg>
                             </button>
                         </div>
-                        <button class="btn-flag ${isFlagged ? 'flagged' : ''}" onclick="event.stopPropagation(); toggleFlagQuestion(${s})" title="${isFlagged ? '已标记存疑 (按F键取消)' : '标记为存疑题 (按F键)'}">
+                        <button class="btn-flag ${isFlagged ? 'flagged' : ''}" onclick="event.stopPropagation(); toggleFlagQuestion(${s})">
                             🚩
                         </button>
                      </div>
@@ -3651,9 +3632,8 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         }
 
         if (q.answerUrl) {
-            bodyHtml += `<div class="analysis-img-wrap" onclick="openImageLightbox('${q.answerUrl}')" title="点击全屏查看高清大图">
+            bodyHtml += `<div class="analysis-img-wrap" onclick="openImageLightbox('${q.answerUrl}')">
                 <img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图" loading="lazy">
-                <div class="img-zoom-tip">🔍 点击查看高清板书大图</div>
             </div>`;
         }
 
@@ -3727,9 +3707,9 @@ function renderQuestions() {
                                 <span>第三部分：情境分析题（共30题 · 粉笔式左右分屏对照模式）</span>
                                 <div class="split-ratio-controls">
                                     <span style="font-size:12px; font-weight:normal; color:#64748b;">分屏比例：</span>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '4:6' ? 'active' : ''}" data-ratio="4:6" onclick="setScenarioSplitRatio('4:6')" title="材料46% : 题目54%">4:6</button>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '5:5' ? 'active' : ''}" data-ratio="5:5" onclick="setScenarioSplitRatio('5:5')" title="材料50% : 题目50%">5:5</button>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '6:4' ? 'active' : ''}" data-ratio="6:4" onclick="setScenarioSplitRatio('6:4')" title="材料58% : 题目42%">6:4</button>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '4:6' ? 'active' : ''}" data-ratio="4:6" onclick="setScenarioSplitRatio('4:6')">4:6</button>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '5:5' ? 'active' : ''}" data-ratio="5:5" onclick="setScenarioSplitRatio('5:5')">5:5</button>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '6:4' ? 'active' : ''}" data-ratio="6:4" onclick="setScenarioSplitRatio('6:4')">6:4</button>
                                 </div>
                              </div>`;
                 }
@@ -3766,9 +3746,9 @@ function renderQuestions() {
                                     <span class="material-range-pill">对应第 ${startNum} - ${endNum} 题</span>
                                 </div>
                                 <div class="material-tools">
-                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(1)" title="放大材料字号">A+</button>
-                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(-1)" title="缩小材料字号">A-</button>
-                                    <button class="btn-tool-pill" onclick="copyMaterialById('${matId}')" title="复制材料">📋 复制</button>
+                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(1)">A+</button>
+                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(-1)">A-</button>
+                                    <button class="btn-tool-pill" onclick="copyMaterialById('${matId}')">📋 复制</button>
                                 </div>
                             </div>
                             <div class="material-col-body" id="${matId}" style="font-size:${materialFontSize}px;">
@@ -3856,7 +3836,7 @@ function renderSheet() {
         }
         }
 
-        html += `<a href="#q-${displayIdx}" class="${cls}" data-idx="${displayIdx}" title="第${displayIdx}题" onclick="updateFocusCard(${displayIdx}, true)">
+        html += `<a href="#q-${displayIdx}" class="${cls}" data-idx="${displayIdx}" onclick="updateFocusCard(${displayIdx}, true)">
                     <span>${displayIdx}</span>
                     <span class="sheet-sub-ans">${subText}</span>
                  </a>`;
@@ -4323,9 +4303,9 @@ function formatQuestionStem(qOrText, isEvaluated = false) {
                 let markHtml = '';
                 if (isEvaluated && judgments && judgments[it.marker] !== undefined) {
                     if (judgments[it.marker] === true) {
-                        markHtml = ' <strong class="judge-mark-correct" style="color:#16a34a; font-size:16px; margin-left:6px; vertical-align:middle;" title="表述正确">✔</strong>';
+                        markHtml = ' <strong class="judge-mark-correct" style="color:#16a34a; font-size:16px; margin-left:6px; vertical-align:middle;">✔</strong>';
                     } else if (judgments[it.marker] === false) {
-                        markHtml = ' <strong class="judge-mark-wrong" style="color:#dc2626; font-size:16px; margin-left:6px; vertical-align:middle;" title="表述设错/排除">✖</strong>';
+                        markHtml = ' <strong class="judge-mark-wrong" style="color:#dc2626; font-size:16px; margin-left:6px; vertical-align:middle;">✖</strong>';
                     }
                 }
 
@@ -4670,19 +4650,19 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
 
 <!-- 移动端常驻底部控制栏 -->
 <div class="mobile-bottom-bar" id="mobile-bottom-bar">
-    <button class="m-nav-btn" onclick="prevQuestion()" title="上一题">
+    <button class="m-nav-btn" onclick="prevQuestion()">
         <span class="m-icon">◀</span>
         <span>上一题</span>
     </button>
-    <button class="m-nav-btn primary" onclick="toggleMobileSidebar(true)" title="展开答题卡">
+    <button class="m-nav-btn primary" onclick="toggleMobileSidebar(true)">
         <span class="m-icon">📝</span>
         <span id="m-btn-sheet-text">答题卡</span>
     </button>
-    <button class="m-nav-btn" onclick="nextQuestion()" title="下一题">
+    <button class="m-nav-btn" onclick="nextQuestion()">
         <span class="m-icon">▶</span>
         <span>下一题</span>
     </button>
-    <button class="m-nav-btn" onclick="toggleFlagCurrentQuestion()" title="标记存疑">
+    <button class="m-nav-btn" onclick="toggleFlagCurrentQuestion()">
         <span class="m-icon">🚩</span>
         <span>存疑</span>
     </button>
