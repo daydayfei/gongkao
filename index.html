@@ -2407,6 +2407,400 @@
             font-weight: 700 !important;
         }
 
+    
+/* ========================================================
+   极速抽卡、做题复盘笔记、自动跳题与手势滑动样式
+   ======================================================== */
+.btn-card-draw {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+    font-weight: 600;
+}
+.btn-card-draw:hover {
+    filter: brightness(1.08);
+}
+.btn-autojump-toggle {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+.btn-autojump-toggle.active-jump {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #93c5fd;
+    font-weight: 600;
+}
+
+/* 抽卡配置弹窗 */
+.card-draw-modal-card {
+    background: #fff;
+    border-radius: 16px;
+    width: 92%;
+    max-width: 540px;
+    padding: 24px 28px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+    text-align: left;
+    animation: popIn 0.25s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.draw-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 16px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.draw-cat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.draw-cat-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+.draw-cat-card.active {
+    border-color: #6366f1;
+    background: #f5f3ff;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+}
+.draw-cat-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #1e293b;
+}
+.draw-cat-card p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+.draw-paper-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.draw-paper-pill {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.draw-paper-pill.active {
+    background: #6366f1;
+    color: #fff;
+    border-color: #6366f1;
+    font-weight: 600;
+}
+.draw-stepper-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.btn-stepper {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 18px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+.btn-stepper:hover {
+    background: #e2e8f0;
+}
+.draw-count-display {
+    font-size: 22px;
+    font-weight: 800;
+    color: #6366f1;
+    min-width: 60px;
+    text-align: center;
+}
+.btn-count-pill {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.btn-count-pill.active {
+    background: #ede9fe;
+    color: #6366f1;
+    border-color: #c4b5fd;
+    font-weight: 700;
+}
+.draw-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.draw-mode-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+.draw-mode-card.active {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+.draw-mode-card.active.exam-mode {
+    border-color: #ef4444;
+    background: #fef2f2;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+}
+.draw-mode-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 13.5px;
+    color: #1e293b;
+}
+.draw-mode-card p {
+    margin: 0;
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* 考试模式 50秒极速单题冲刺条 */
+.sprint-countdown-bar {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+.sprint-progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #e2e8f0;
+    width: 100%;
+}
+.sprint-progress-fill {
+    height: 100%;
+    background: #3b82f6;
+    transition: width 1s linear, background-color 0.3s ease;
+}
+.sprint-progress-fill.urgency {
+    background: #ef4444 !important;
+}
+.sprint-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sprint-timer-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2563eb;
+    font-family: monospace;
+}
+.sprint-timer-val.urgency {
+    color: #ef4444;
+    animation: pulseSprint 0.8s infinite alternate;
+}
+@keyframes pulseSprint {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+.sprint-urgency-toast {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 700;
+    animation: blinkWarn 0.6s infinite alternate;
+}
+@keyframes blinkWarn {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* 做题复盘与错因记录组件 */
+.btn-q-note {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    color: #475569;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+}
+.btn-q-note:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+.btn-q-note.has-note {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #7c3aed;
+    font-weight: 600;
+}
+.note-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    display: inline-block;
+}
+.q-note-container {
+    background: #fcfaff;
+    border: 1px solid #e9d5ff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    animation: fadeInNote 0.2s ease-out;
+}
+@keyframes fadeInNote {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.q-note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.q-note-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #6b21a8;
+}
+.q-note-status {
+    font-size: 11px;
+    color: #a855f7;
+}
+.q-note-tags-label {
+    font-size: 11.5px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+.q-note-tags-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.tag-pill {
+    padding: 3px 9px;
+    border-radius: 14px;
+    font-size: 11.5px;
+    border: 1px solid #d8b4fe;
+    background: #fff;
+    color: #581c87;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.tag-pill:hover {
+    background: #f3e8ff;
+}
+.tag-pill.active {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(124, 58, 237, 0.25);
+}
+.q-note-textarea {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 6px;
+    border: 1px solid #d8b4fe;
+    padding: 8px;
+    font-size: 12.5px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    background: #fff;
+    color: #1e293b;
+}
+.q-note-textarea:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+}
+.q-note-summary-chip {
+    background: #faf5ff;
+    border: 1px dashed #d8b4fe;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #6b21a8;
+    margin-top: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.q-note-summary-chip:hover {
+    background: #f3e8ff;
+}
+.chip-tag {
+    background: #e9d5ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.chip-text {
+    color: #475569;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.chip-edit-hint {
+    color: #9333ea;
+    font-size: 11px;
+    margin-left: auto;
+}
+
+/* 答题卡复盘笔记标记 */
+.sheet-btn.has-notes {
+    position: relative;
+}
+.sheet-btn.has-notes::after {
+    content: '📝';
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    font-size: 8px;
+    line-height: 1;
+}
+
     </style>
 </head>
 <body>
@@ -2514,6 +2908,7 @@
             <span><i class="legend-dot" style="background:#f59e0b;"></i>🚩存疑</span>
             <span id="legend-correct" style="display:none;"><i class="legend-dot" style="background:#22c55e;"></i>正确</span>
             <span id="legend-wrong" style="display:none;"><i class="legend-dot" style="background:#ef4444;"></i>错误</span>
+            <span><i class="legend-dot" style="background:#8b5cf6;"></i>📝复盘</span>
         </div>
 
         <div class="sheet-grid" id="sheet-grid">
@@ -2614,6 +3009,73 @@
     </div>
 </div>
 
+
+<!-- 极速抽卡组卷 Modal -->
+<div class="modal-overlay" id="card-draw-modal" onclick="closeCardDrawModal(event)">
+    <div class="card-draw-modal-card" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:20px;">🎲</span>
+                <h3 style="margin:0; font-size:17px; color:#0f172a;">极速抽卡 · 智能重组题库</h3>
+            </div>
+            <button class="btn btn-sm" onclick="closeCardDrawModal()">✕</button>
+        </div>
+
+        <!-- 1. 选择抽卡大范围 -->
+        <div class="draw-section-title">📂 1. 选择抽卡范围</div>
+        <div class="draw-cat-grid">
+            <div class="draw-cat-card active" id="draw-cat-pol" onclick="setDrawCategory('政治')">
+                <h4>🏛️ 政治理论</h4>
+                <p>十五五、求是、国省考精选 (300题)</p>
+            </div>
+            <div class="draw-cat-card" id="draw-cat-sec" onclick="setDrawCategory('公安')">
+                <h4>🛡️ 公安专业科目</h4>
+                <p>人民警察招录全真模拟卷 (100题)</p>
+            </div>
+        </div>
+
+        <div style="margin-top:10px;">
+            <div style="font-size:12px; color:#64748b; margin-bottom:4px;">细选来源试卷（保证不跳大范围）：</div>
+            <div class="draw-paper-pills" id="draw-paper-pills">
+                <!-- 动态填充该大类下的试卷 -->
+            </div>
+        </div>
+
+        <!-- 2. 抽选题数 -->
+        <div class="draw-section-title">🔢 2. 抽选题数</div>
+        <div class="draw-stepper-wrap">
+            <button type="button" class="btn-stepper" onclick="adjustDrawCount(-5)">-</button>
+            <span class="draw-count-display" id="draw-count-val">20</span>
+            <button type="button" class="btn-stepper" onclick="adjustDrawCount(5)">+</button>
+            <div style="display:flex; gap:6px; margin-left:10px;">
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(5)">5题</button>
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(10)">10题</button>
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(15)">15题</button>
+                <button type="button" class="btn-count-pill active" onclick="setDrawCount(20)">20题</button>
+            </div>
+        </div>
+
+        <!-- 3. 作答模式 -->
+        <div class="draw-section-title">⏱️ 3. 选择刷题模式</div>
+        <div class="draw-mode-grid">
+            <div class="draw-mode-card" id="draw-mode-practice" onclick="setDrawMode('practice')">
+                <h4>🟢 练习模式 (自主慢练)</h4>
+                <p>自由作答，无单题倒计时，作答后即时查看深度名师精讲与原声。</p>
+            </div>
+            <div class="draw-mode-card active exam-mode" id="draw-mode-exam" onclick="setDrawMode('exam')">
+                <h4>⚡ 考试模式 (50秒极速)</h4>
+                <p>单题默认 50 秒，最后 5 秒强提醒，超时自动下一题，沉浸考场手感！</p>
+            </div>
+        </div>
+
+        <div style="margin-top:20px;">
+            <button class="btn btn-primary btn-block" style="padding:11px; font-size:15px; font-weight:700; background:linear-gradient(135deg,#6366f1,#8b5cf6); border:none;" onclick="startCardDraw()">
+                🚀 生成抽卡试卷并开练
+            </button>
+        </div>
+    </div>
+</div>
+
 <!-- 高清板书图片灯箱全屏预览弹窗 -->
 <div id="image-lightbox-modal" class="image-lightbox-modal" onclick="closeImageLightbox()">
     <button class="lightbox-close-btn" onclick="closeImageLightbox()">&times;</button>
@@ -2683,6 +3145,22 @@ let currentQuestionIndex = 1;
 let examTimerInterval = null;
 let activeQuestionEnterTime = Date.now();
 
+// 自动跳题与复盘笔记全局状态
+let autoJumpOnCorrect = true;
+let questionNotes = {}; // { [paperId]: { [serialNumber]: { tags: [], note: "" } } }
+let openedNotePanels = {}; // { [serialNumber]: boolean }
+
+// 极速抽卡全局配置与倒计时
+let cardDrawConfig = {
+    cat: '政治',
+    paper: 'all',
+    count: 20,
+    mode: 'exam'
+};
+let sprintRemainingSec = 50;
+let sprintTimerInterval = null;
+
+
 // 初始化
 window.addEventListener('DOMContentLoaded', () => {
     loadStorageData();
@@ -2690,6 +3168,8 @@ window.addEventListener('DOMContentLoaded', () => {
     updateWrongBadge();
     switchPaper(currentPaperId, false);
     setupKeyboardListeners();
+    initTouchSwipe();
+    updateAutoJumpBtn();
     startLiveQuestionTimer();
     fetchCloudProgressOnBoot();
 });
@@ -2718,6 +3198,10 @@ function loadStorageData() {
             examRemainingTime = parsed.examRemainingTime || {};
             flaggedQuestions = parsed.flaggedQuestions || {};
             questionTimeSpent = parsed.questionTimeSpent || {};
+            questionNotes = parsed.questionNotes || {};
+            if (localStorage.getItem('gongkaotong_autojump') !== null) {
+                autoJumpOnCorrect = localStorage.getItem('gongkaotong_autojump') === 'true';
+            }
             if (parsed.lastPaperId && allPapers[parsed.lastPaperId]) {
                 currentPaperId = parsed.lastPaperId;
             }
@@ -2765,6 +3249,7 @@ function triggerAutoCloudSync() {
                 examRemainingTime,
                 flaggedQuestions,
                 questionTimeSpent,
+                questionNotes,
                 globalWrongBank,
                 lastPaperId: currentPaperId,
                 lastMode: currentMode,
@@ -2886,6 +3371,7 @@ function persistUserData() {
             examRemainingTime,
             flaggedQuestions,
             questionTimeSpent,
+            questionNotes,
             lastPaperId: currentPaperId,
             lastMode: currentMode
         };
@@ -3144,7 +3630,7 @@ function setupKeyboardListeners() {
 
         if (document.getElementById('score-modal').style.display === 'flex') return;
         if (document.getElementById('paper-modal').style.display === 'flex') return;
-        if (e.target && (e.target.tagName === 'INPUT' && e.target.type === 'text')) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
 
         const key = e.key.toUpperCase();
         const questions = getQuestions();
@@ -3236,6 +3722,7 @@ function updateFocusCard(num, smoothScroll = true) {
 
     // 聚焦即启动实时单题计时
     startLiveQuestionTimer();
+    startSprintCountdown(num);
 }
 
 function nextQuestion() {
@@ -3448,7 +3935,29 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     const circlePercent = isOverOneMin ? 100 : Math.min(100, Math.max(0, (timeCostSec / 60) * 100));
     const textSize = timeCostSec >= 100 ? '7.5' : (timeCostSec >= 10 ? '8.5' : '9.5');
 
+    const curQNoteObj = (questionNotes[currentPaperId] && questionNotes[currentPaperId][s]) || { tags: [], note: '' };
+    const hasNoteForQ = (curQNoteObj.tags && curQNoteObj.tags.length > 0) || (curQNoteObj.note && curQNoteObj.note.trim());
+    const isSprintExam = !!(allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw && allPapers[currentPaperId].cardDrawMode === 'exam');
+
     let cardHtml = `<div class="question-item${statusClass}" id="q-${displayIdx}" onclick="updateFocusCard(${displayIdx}, false)">`;
+    
+    // 50秒极速考场单题冲刺倒计时条 (仅抽卡考试模式显示)
+    if (isSprintExam && displayIdx === currentQuestionIndex) {
+        cardHtml += `
+        <div class="sprint-countdown-bar" id="sprint-bar">
+            <div class="sprint-info-row">
+                <span style="font-size:12.5px; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:4px;">
+                    ⚡ 50秒极速考场冲刺
+                </span>
+                <span class="sprint-urgency-toast" id="sprint-urgency-toast" style="display:none;">⚠️ 仅剩 5 秒，请尽快确认！</span>
+                <span class="sprint-timer-val" id="sprint-timer-text">${sprintRemainingSec}s</span>
+            </div>
+            <div class="sprint-progress-track">
+                <div class="sprint-progress-fill" id="sprint-progress-fill" style="width: ${(sprintRemainingSec / 50) * 100}%;"></div>
+            </div>
+        </div>`;
+    }
+
     cardHtml += `  <div class="q-header-bar">
                      <span class="q-num-badge">${displayIdx}. ${q.type_label}</span>
                      <div class="q-tools">
@@ -3477,6 +3986,9 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                 </svg>
                             </button>
                         </div>
+                        <button type="button" class="btn-q-note ${hasNoteForQ ? 'has-note' : ''}" onclick="event.stopPropagation(); toggleQuestionNotePanel(${s})" title="做题复盘与错因记录">
+                            <span>📝 复盘</span>${hasNoteForQ ? '<span class="note-dot"></span>' : ''}
+                        </button>
                         <button class="btn-flag ${isFlagged ? 'flagged' : ''}" onclick="event.stopPropagation(); toggleFlagQuestion(${s})">
                             🚩
                         </button>
@@ -3652,6 +4164,9 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                      </div>`;
     }
 
+    // 做题复盘与错因记录区
+    cardHtml += renderQuestionNotesSection(s, curQNoteObj);
+
     cardHtml += `</div>`;
     return cardHtml;
 }
@@ -3810,6 +4325,10 @@ function renderSheet() {
 
         if (displayIdx === currentQuestionIndex) cls += ' current-active';
         if (curFlags[s]) cls += ' flagged';
+        const hasNotes = !!(questionNotes[currentPaperId] && questionNotes[currentPaperId][s] && 
+            ((questionNotes[currentPaperId][s].tags && questionNotes[currentPaperId][s].tags.length > 0) || 
+             (questionNotes[currentPaperId][s].note && questionNotes[currentPaperId][s].note.trim())));
+        if (hasNotes) cls += ' has-notes';
 
         if (currentMode === 'browse') {
             if (browseShowAnswers) subText = q.correctOptions || q.official_answer || "";
@@ -3885,12 +4404,21 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         renderQuestions();
         renderSheet();
 
+        const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
         if (currentMode === 'exam') {
             setTimeout(() => { nextQuestion(); }, 220);
-        } else if (currentMode === 'practice' || currentMode === 'wrong') {
+        } else if (currentMode === 'practice' || currentMode === 'wrong' || (allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw)) {
             if (isRight) {
-                setTimeout(() => { nextQuestion(); }, 280);
+                if (autoJumpOnCorrect && !isFlagged) {
+                    // 做对了且没标记存疑：自动跳下一题
+                    setTimeout(() => { nextQuestion(); }, 280);
+                } else {
+                    // 标记了存疑，或关闭了自动跳题：停留在本题
+                    const targetQ = document.getElementById('q-' + currentQuestionIndex);
+                    if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
             } else {
+                // 做错了：停在这里（看解析与记录错因）
                 const targetQ = document.getElementById('q-' + currentQuestionIndex);
                 if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
@@ -3940,8 +4468,14 @@ function submitMultiQuestion(serialNumber) {
     renderQuestions();
     renderSheet();
 
+    const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
     if (isRight) {
-        setTimeout(() => { nextQuestion(); }, 350);
+        if (autoJumpOnCorrect && !isFlagged) {
+            setTimeout(() => { nextQuestion(); }, 350);
+        } else {
+            const targetQ = document.getElementById('q-' + currentQuestionIndex);
+            if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
     } else {
         const targetQ = document.getElementById('q-' + currentQuestionIndex);
         if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4517,31 +5051,7 @@ function toggleFlagCurrentQuestion() {
     }
 }
 
-// 触摸手势左右滑动切题
-let touchStartX = 0;
-let touchStartY = 0;
-
-document.addEventListener('touchstart', (e) => {
-    if (e.target.closest('.scenario-material-col') || e.target.closest('.sidebar')) return;
-    touchStartX = e.changedTouches[0].screenX;
-    touchStartY = e.changedTouches[0].screenY;
-}, { passive: true });
-
-document.addEventListener('touchend', (e) => {
-    if (e.target.closest('.scenario-material-col') || e.target.closest('.sidebar')) return;
-    const touchEndX = e.changedTouches[0].screenX;
-    const touchEndY = e.changedTouches[0].screenY;
-    const dx = touchEndX - touchStartX;
-    const dy = touchEndY - touchStartY;
-
-    if (Math.abs(dx) > 65 && Math.abs(dy) < 55) {
-        if (dx < 0) {
-            nextQuestion();
-        } else {
-            prevQuestion();
-        }
-    }
-}, { passive: true });
+// 触摸手势左右滑动切题已由 initTouchSwipe 接管
 
 // 注册 PWA Service Worker (离线刷题支持)
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
@@ -4550,6 +5060,399 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
             console.log('ServiceWorker 注册:', err);
         });
     });
+}
+
+
+// ========================================================
+// 1. 移动端左右滑动切题手势 (Touch Swipe Gestures)
+// ========================================================
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+
+function initTouchSwipe() {
+    const container = document.querySelector('.paper-container') || document.body;
+    container.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
+    }, { passive: true });
+
+    container.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const target = e.target;
+        if (target && (
+            target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'BUTTON' ||
+            target.closest('.q-note-container') ||
+            target.closest('.modal-overlay') ||
+            target.closest('.lightbox-overlay') ||
+            target.closest('.sidebar')
+        )) {
+            return;
+        }
+
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+        const elapsed = Date.now() - touchStartTime;
+
+        // 水平滑动位移大于等于 48px，且水平为主导位移 (1.4倍)，时间在 550ms 之内
+        if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4 && elapsed < 550) {
+            if (deltaX < 0) {
+                // 左滑 -> 下一题
+                nextQuestion();
+            } else {
+                // 右滑 -> 上一题
+                prevQuestion();
+            }
+        }
+    }, { passive: true });
+}
+
+// ========================================================
+// 2. 自动跳题开关控制
+// ========================================================
+function toggleAutoJump() {
+    autoJumpOnCorrect = !autoJumpOnCorrect;
+    localStorage.setItem('gongkaotong_autojump', autoJumpOnCorrect ? 'true' : 'false');
+    updateAutoJumpBtn();
+}
+
+function updateAutoJumpBtn() {
+    const btn = document.getElementById('btn-toggle-autojump');
+    const txt = document.getElementById('autojump-text');
+    if (!btn || !txt) return;
+    if (autoJumpOnCorrect) {
+        btn.classList.add('active-jump');
+        txt.innerText = '⚡ 自动跳题: 开';
+    } else {
+        btn.classList.remove('active-jump');
+        txt.innerText = '⏸️ 自动跳题: 关';
+    }
+}
+
+// ========================================================
+// 3. 做题复盘记录与错因打标系统
+// ========================================================
+function toggleQuestionNotePanel(serialNumber) {
+    openedNotePanels[serialNumber] = !openedNotePanels[serialNumber];
+    const el = document.getElementById('note-container-' + serialNumber);
+    if (el) {
+        el.style.display = openedNotePanels[serialNumber] ? 'block' : 'none';
+    }
+}
+
+function toggleNoteTag(serialNumber, tag) {
+    if (!questionNotes[currentPaperId]) questionNotes[currentPaperId] = {};
+    if (!questionNotes[currentPaperId][serialNumber]) questionNotes[currentPaperId][serialNumber] = { tags: [], note: '' };
+    const cur = questionNotes[currentPaperId][serialNumber];
+    if (!cur.tags) cur.tags = [];
+    const idx = cur.tags.indexOf(tag);
+    if (idx >= 0) {
+        cur.tags.splice(idx, 1);
+    } else {
+        cur.tags.push(tag);
+    }
+    persistUserData();
+    renderQuestions();
+    renderSheet();
+    updateFocusCard(currentQuestionIndex, false);
+}
+
+function saveNoteText(serialNumber, text) {
+    if (!questionNotes[currentPaperId]) questionNotes[currentPaperId] = {};
+    if (!questionNotes[currentPaperId][serialNumber]) questionNotes[currentPaperId][serialNumber] = { tags: [], note: '' };
+    questionNotes[currentPaperId][serialNumber].note = text;
+    persistUserData();
+    const statusEl = document.getElementById('note-status-' + serialNumber);
+    if (statusEl) {
+        statusEl.innerText = '✓ 已保存';
+        setTimeout(() => { if (statusEl) statusEl.innerText = '已自动保存'; }, 1500);
+    }
+}
+
+function renderQuestionNotesSection(serialNumber, noteObj) {
+    const isOpen = !!openedNotePanels[serialNumber];
+    const tags = noteObj.tags || [];
+    const noteText = noteObj.note || '';
+    const hasContent = tags.length > 0 || noteText.trim();
+
+    const PRESET_TAGS = [
+        '🎯 蒙对/存疑',
+        '⚠️ 答案虽对但有表述不符',
+        '👀 审题粗心/看漏词',
+        '🔄 概念/主体混淆',
+        '📅 时间/数据/阶段记错',
+        '❓ 知识盲区/初见考点',
+        '⭐ 优质好题/需二刷'
+    ];
+
+    let html = '';
+
+    // 折叠状态下的精简复盘标签指示条
+    if (!isOpen && hasContent) {
+        html += `
+        <div class="q-note-summary-chip" onclick="toggleQuestionNotePanel(${serialNumber})">
+            <span class="chip-label">📝 复盘标记：</span>
+            ${tags.map(t => `<span class="chip-tag">${t}</span>`).join('')}
+            ${noteText ? `<span class="chip-text">${escapeHtml(noteText)}</span>` : ''}
+            <span class="chip-edit-hint">点击展开编辑 ✏️</span>
+        </div>`;
+    }
+
+    // 展开后的完整笔记与错因选择面板
+    html += `
+    <div class="q-note-container" id="note-container-${serialNumber}" style="display: ${isOpen ? 'block' : 'none'};">
+        <div class="q-note-header">
+            <span class="q-note-title">📝 做题复盘与错因诊断记录</span>
+            <span class="q-note-status" id="note-status-${serialNumber}">已自动保存</span>
+        </div>
+        <div class="q-note-tags-label">🏷️ 快速打标（可多选归因）：</div>
+        <div class="q-note-tags-group">
+            ${PRESET_TAGS.map(t => {
+                const isActive = tags.includes(t);
+                return `<button type="button" class="tag-pill ${isActive ? 'active' : ''}" onclick="toggleNoteTag(${serialNumber}, '${t}')">${t}</button>`;
+            }).join('')}
+        </div>
+        <div class="q-note-text-wrap">
+            <textarea class="q-note-textarea" id="note-text-${serialNumber}" placeholder="记录你当时的做题思路、错因细节或疑惑（例如：虽然答案选B蒙对了，但②③两项的判断依据和原题对不上...）" oninput="saveNoteText(${serialNumber}, this.value)">${escapeHtml(noteText)}</textarea>
+        </div>
+    </div>`;
+
+    return html;
+}
+
+// ========================================================
+// 4. 极速抽卡组卷与 50 秒冲刺引擎
+// ========================================================
+function openCardDrawModal() {
+    // 智能默认选中当前试卷所在大类
+    const curPaper = allPapers[currentPaperId];
+    if (curPaper) {
+        let cat = curPaper.category;
+        if (!cat) {
+            if (currentPaperId.includes('qs') || currentPaperId.includes('sww') || currentPaperId.includes('gsk')) cat = '政治';
+            else if (currentPaperId.includes('29')) cat = '公安';
+        }
+        if (cat === '政治' || cat === '公安') {
+            cardDrawConfig.cat = cat;
+        }
+    }
+    updateCardDrawModalUI();
+    document.getElementById('card-draw-modal').style.display = 'flex';
+}
+
+function closeCardDrawModal(event) {
+    if (event && event.target !== event.currentTarget) return;
+    document.getElementById('card-draw-modal').style.display = 'none';
+}
+
+function setDrawCategory(cat) {
+    cardDrawConfig.cat = cat;
+    cardDrawConfig.paper = 'all';
+    updateCardDrawModalUI();
+}
+
+function setDrawPaper(pId) {
+    cardDrawConfig.paper = pId;
+    updateCardDrawModalUI();
+}
+
+function adjustDrawCount(delta) {
+    let next = cardDrawConfig.count + delta;
+    if (next < 5) next = 5;
+    if (next > 50) next = 50;
+    cardDrawConfig.count = next;
+    updateCardDrawModalUI();
+}
+
+function setDrawCount(c) {
+    cardDrawConfig.count = c;
+    updateCardDrawModalUI();
+}
+
+function setDrawMode(mode) {
+    cardDrawConfig.mode = mode;
+    updateCardDrawModalUI();
+}
+
+function updateCardDrawModalUI() {
+    // 大分类高亮
+    const polCard = document.getElementById('draw-cat-pol');
+    const secCard = document.getElementById('draw-cat-sec');
+    if (polCard && secCard) {
+        polCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '政治' ? ' active' : '');
+        secCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '公安' ? ' active' : '');
+    }
+
+    // 细化来源试卷标签
+    const pillsContainer = document.getElementById('draw-paper-pills');
+    if (pillsContainer) {
+        let pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全库随机抽</span>`;
+        for (let pid in allPapers) {
+            const p = allPapers[pid];
+            if (p.isCardDraw) continue;
+            let cat = p.category;
+            if (!cat) {
+                if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
+                else if (pid.includes('29')) cat = '公安';
+            }
+            if (cat === cardDrawConfig.cat) {
+                const isActive = cardDrawConfig.paper === pid;
+                const shortName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+                pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('${pid}')">${shortName}</span>`;
+            }
+        }
+        pillsContainer.innerHTML = pillsHtml;
+    }
+
+    // 题数更新
+    const countVal = document.getElementById('draw-count-val');
+    if (countVal) countVal.innerText = cardDrawConfig.count;
+    document.querySelectorAll('.btn-count-pill').forEach(b => {
+        const val = parseInt(b.innerText);
+        b.className = 'btn-count-pill' + (val === cardDrawConfig.count ? ' active' : '');
+    });
+
+    // 模式更新
+    const prCard = document.getElementById('draw-mode-practice');
+    const exCard = document.getElementById('draw-mode-exam');
+    if (prCard && exCard) {
+        prCard.className = 'draw-mode-card' + (cardDrawConfig.mode === 'practice' ? ' active' : '');
+        exCard.className = 'draw-mode-card exam-mode' + (cardDrawConfig.mode === 'exam' ? ' active' : '');
+    }
+}
+
+function startCardDraw() {
+    let pool = [];
+    for (let pid in allPapers) {
+        const p = allPapers[pid];
+        if (p.isCardDraw) continue;
+        let cat = p.category;
+        if (!cat) {
+            if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
+            else if (pid.includes('29')) cat = '公安';
+        }
+        if (cat === cardDrawConfig.cat) {
+            if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
+                (p.questions || []).forEach(q => {
+                    pool.push({ ...q, originPaperId: pid });
+                });
+            }
+        }
+    }
+
+    if (pool.length === 0) {
+        alert('选定范围内未找到可用题目！');
+        return;
+    }
+
+    // 随机乱序洗牌抽取指定题数
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+
+    const drawCount = Math.min(cardDrawConfig.count, pool.length);
+    const selectedQuestions = pool.slice(0, drawCount).map((q, idx) => ({
+        ...q,
+        serialNumber: idx + 1
+    }));
+
+    const paperId = 'paper_card_draw';
+    allPapers[paperId] = {
+        id: paperId,
+        name: `🎲 极速抽卡 · ${cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业'} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
+        total: drawCount,
+        questions: selectedQuestions,
+        category: cardDrawConfig.cat,
+        isCardDraw: true,
+        cardDrawMode: cardDrawConfig.mode
+    };
+
+    // 重置抽卡试卷的用户数据
+    userAnswers[paperId] = {};
+    multiSubmitted[paperId] = {};
+    flaggedQuestions[paperId] = {};
+    questionTimeSpent[paperId] = {};
+    questionNotes[paperId] = {};
+
+    closeCardDrawModal();
+    initPaperSelector();
+    switchPaper(paperId, true);
+    switchMode('practice');
+}
+
+function playUrgencyBeep() {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime); // 音高 E5
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.16);
+    } catch (e) {}
+}
+
+function startSprintCountdown(displayIdx) {
+    if (sprintTimerInterval) {
+        clearInterval(sprintTimerInterval);
+        sprintTimerInterval = null;
+    }
+    const p = allPapers[currentPaperId];
+    if (!p || !p.isCardDraw || p.cardDrawMode !== 'exam') return;
+
+    sprintRemainingSec = 50;
+    updateSprintUI(sprintRemainingSec);
+
+    sprintTimerInterval = setInterval(() => {
+        sprintRemainingSec--;
+        updateSprintUI(sprintRemainingSec);
+
+        if (sprintRemainingSec <= 5 && sprintRemainingSec > 0) {
+            playUrgencyBeep();
+        }
+
+        if (sprintRemainingSec <= 0) {
+            clearInterval(sprintTimerInterval);
+            sprintTimerInterval = null;
+            // 50秒用尽，超时自动切至下一题
+            const questions = getQuestions();
+            if (currentQuestionIndex < questions.length) {
+                nextQuestion();
+            } else {
+                submitExam();
+            }
+        }
+    }, 1000);
+}
+
+function updateSprintUI(sec) {
+    const textEl = document.getElementById('sprint-timer-text');
+    const fillEl = document.getElementById('sprint-progress-fill');
+    const toastEl = document.getElementById('sprint-urgency-toast');
+    if (!textEl || !fillEl) return;
+
+    textEl.innerText = sec + 's';
+    const percent = Math.max(0, (sec / 50) * 100);
+    fillEl.style.width = percent + '%';
+
+    if (sec <= 5) {
+        textEl.classList.add('urgency');
+        fillEl.classList.add('urgency');
+        if (toastEl) toastEl.style.display = 'inline-block';
+    } else {
+        textEl.classList.remove('urgency');
+        fillEl.classList.remove('urgency');
+        if (toastEl) toastEl.style.display = 'none';
+    }
 }
 
 </script>
