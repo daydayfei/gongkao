@@ -2801,6 +2801,15 @@
     line-height: 1;
 }
 
+    
+.mode-tab-draw {
+    color: #6366f1 !important;
+    font-weight: 600 !important;
+}
+.mode-tab-draw:hover {
+    background: #ede9fe !important;
+}
+
     </style>
 </head>
 <body>
@@ -2843,11 +2852,21 @@
                     <span>消灭错题</span>
                     <span class="tab-badge" id="wrong-count-badge">0</span>
                 </button>
+                <button class="mode-tab mode-tab-draw" id="tab-draw" onclick="openCardDrawModal()" title="重组题库，极速抽卡刷题">
+                    <span style="font-size:13px;">🎲</span>
+                    <span>极速抽卡</span>
+                </button>
             </div>
         </div>
 
         <!-- 移动端第1行右侧 / 桌面端右侧：全局操作工具栏 -->
         <div class="navbar-right">
+            <button class="btn btn-sm btn-nav-pill btn-card-draw" onclick="openCardDrawModal()" title="重组题库，极速抽卡刷题">
+                <span style="font-size:13px;">🎲</span> <span>极速抽卡</span>
+            </button>
+            <button class="btn btn-sm btn-nav-pill btn-autojump-toggle active-jump" id="btn-toggle-autojump" onclick="toggleAutoJump()" title="自动跳题开关：做对自动切题，标记存疑与做错时停下">
+                <span id="autojump-text">⚡ 自动跳题: 开</span>
+            </button>
             <button class="btn btn-sm btn-nav-pill btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()">
                 <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
             </button>
@@ -2885,6 +2904,7 @@
                 <span id="meta-total">总题数：100题</span>
                 <span id="meta-score">满分：100分</span>
                 <span id="meta-mode-text" style="color:var(--primary); font-weight:600;">当前：全览/背题模式</span>
+                <button class="btn btn-sm btn-card-draw btn-meta-draw" onclick="openCardDrawModal()" style="margin-left:6px; padding:3px 10px; border-radius:14px; font-size:12px; cursor:pointer;" title="重组题库，极速抽卡组卷"><span>🎲 极速抽卡</span></button>
                 <span class="save-indicator" id="save-indicator">💾 进度已自动存档</span>
             </div>
         </div>
