@@ -3315,22 +3315,33 @@ function renderQuestions() {
         const s = q.serialNumber;
         const displayIdx = item.displayIdx;
 
-        // 大题模块标题（非错题模式下显示）
+        // 大题模块标题（根据试卷题型动态判断，避免单选题专项卷错误出现多选/情境题分段）
         if (currentMode !== 'wrong') {
-            if (s === 1) {
-                html += '<div class="section-header">第一部分：单项选择题（共50题，每题1分）</div>';
-            } else if (s === 51) {
-                html += '<div class="section-header">第二部分：多项选择题（共20题，每题1分，多选、少选、错选均不得分）</div>';
-            } else if (s === 71) {
-                html += `<div class="section-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                            <span>第三部分：情境分析题（共30题 · 粉笔式左右分屏对照模式）</span>
-                            <div class="split-ratio-controls">
-                                <span style="font-size:12px; font-weight:normal; color:#64748b;">分屏比例：</span>
-                                <button class="split-ratio-btn ${scenarioSplitRatio === '4:6' ? 'active' : ''}" data-ratio="4:6" onclick="setScenarioSplitRatio('4:6')" title="材料46% : 题目54%">4:6</button>
-                                <button class="split-ratio-btn ${scenarioSplitRatio === '5:5' ? 'active' : ''}" data-ratio="5:5" onclick="setScenarioSplitRatio('5:5')" title="材料50% : 题目50%">5:5</button>
-                                <button class="split-ratio-btn ${scenarioSplitRatio === '6:4' ? 'active' : ''}" data-ratio="6:4" onclick="setScenarioSplitRatio('6:4')" title="材料58% : 题目42%">6:4</button>
-                            </div>
-                         </div>`;
+            const paper = allPapers[currentPaperId];
+            const hasMultipleTypes = paper && paper.questions && paper.questions.some(item => item.is_multi || item.materialName);
+
+            if (hasMultipleTypes) {
+                // 综合题型试卷（如公安专业科目：单选50 + 多选20 + 情境30）
+                if (s === 1) {
+                    html += '<div class="section-header">第一部分：单项选择题（共50题，每题1分）</div>';
+                } else if (s === 51) {
+                    html += '<div class="section-header">第二部分：多项选择题（共20题，每题1分，多选、少选、错选均不得分）</div>';
+                } else if (s === 71) {
+                    html += `<div class="section-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                                <span>第三部分：情境分析题（共30题 · 粉笔式左右分屏对照模式）</span>
+                                <div class="split-ratio-controls">
+                                    <span style="font-size:12px; font-weight:normal; color:#64748b;">分屏比例：</span>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '4:6' ? 'active' : ''}" data-ratio="4:6" onclick="setScenarioSplitRatio('4:6')" title="材料46% : 题目54%">4:6</button>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '5:5' ? 'active' : ''}" data-ratio="5:5" onclick="setScenarioSplitRatio('5:5')" title="材料50% : 题目50%">5:5</button>
+                                    <button class="split-ratio-btn ${scenarioSplitRatio === '6:4' ? 'active' : ''}" data-ratio="6:4" onclick="setScenarioSplitRatio('6:4')" title="材料58% : 题目42%">6:4</button>
+                                </div>
+                             </div>`;
+                }
+            } else {
+                // 纯单选题专项卷（如政治理论各卷：全卷均为单项选择题）
+                if (i === 0) {
+                    html += `<div class="section-header">单项选择题专项（全卷共${paper ? paper.questions.length : 100}题 · 每题1分）</div>`;
+                }
             }
         }
 
