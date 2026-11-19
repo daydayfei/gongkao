@@ -2700,6 +2700,18 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
 }
 
+
+.draw-cat-icon {
+    font-size: 15px;
+    margin-right: 3px;
+    vertical-align: -1px;
+}
+.cat-header-icon {
+    font-size: 13px;
+    margin-right: 3px;
+    vertical-align: -1px;
+}
+
 </style>
 </head>
 <body>
@@ -2751,9 +2763,6 @@
 
         <!-- 移动端第1行右侧 / 桌面端右侧：全局操作工具栏 -->
         <div class="navbar-right">
-            <button class="btn btn-sm btn-nav-pill btn-card-draw" onclick="openCardDrawModal()" title="重组题库，极速抽卡刷题">
-                <span style="font-size:13px;">🎲</span> <span>极速抽卡</span>
-            </button>
             <button class="btn btn-sm btn-nav-pill btn-autojump-toggle active-jump" id="btn-toggle-autojump" onclick="toggleAutoJump()" title="自动跳题开关：做对自动切题，标记存疑与做错时停下">
                 <span id="autojump-text">⚡ 自动跳题: 开</span>
             </button>
@@ -2982,11 +2991,11 @@
         <div class="draw-field-label">范围</div>
         <div class="draw-cat-grid">
             <div class="draw-cat-card active" id="draw-cat-pol" onclick="setDrawCategory('政治')">
-                <div class="draw-cat-title">政治</div>
+                <div class="draw-cat-title"><span class="draw-cat-icon">🏛️</span> 政治</div>
                 <div class="draw-cat-sub">300题</div>
             </div>
             <div class="draw-cat-card" id="draw-cat-sec" onclick="setDrawCategory('公安')">
-                <div class="draw-cat-title">公安</div>
+                <div class="draw-cat-title"><span class="draw-cat-icon">🛡️</span> 公安</div>
                 <div class="draw-cat-sub">100题</div>
             </div>
         </div>
@@ -5572,13 +5581,13 @@ function renderMobileDrawerContent() {
 
         let outHtml = '';
         if (polItems) {
-            outHtml += `<div class="drawer-cat-header">政治</div><div class="drawer-item-list">${polItems}</div>`;
+            outHtml += `<div class="drawer-cat-header"><span class="cat-header-icon">🏛️</span> 政治</div><div class="drawer-item-list">${polItems}</div>`;
         }
         if (secItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:12px;">公安</div><div class="drawer-item-list">${secItems}</div>`;
+            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🛡️</span> 公安</div><div class="drawer-item-list">${secItems}</div>`;
         }
         if (drawItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:12px;">抽卡</div><div class="drawer-item-list">${drawItems}</div>`;
+            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🎲</span> 抽卡</div><div class="drawer-item-list">${drawItems}</div>`;
         }
         listEl.innerHTML = outHtml;
     }
