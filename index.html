@@ -2109,74 +2109,110 @@
         letter-spacing: 0.2px;
     }
 
-    /* 粉笔式选项设计（大圆形 A/B/C/D 标识） */
+    /* 粉笔式选项设计（紧凑行距、无笨重灰框、纯色微投影高亮圆标） */
     .option-input {
         display: none !important;
     }
     .option-row {
         display: flex !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
-        padding: 13px 14px !important;
-        border-radius: 12px !important;
-        border: 1px solid #f1f5f9 !important;
-        background: #f8fafc !important;
-        margin-bottom: 12px !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 6px 4px !important;
+        border-radius: 10px !important;
+        border: none !important;
+        background: transparent !important;
+        margin-bottom: 8px !important;
         transition: all 0.15s ease !important;
     }
     .option-row:active {
-        background: #f1f5f9 !important;
+        background: #f8fafc !important;
     }
     .opt-badge {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
         border-radius: 50% !important;
-        border: 1.5px solid #cbd5e1 !important;
+        border: 1.5px solid #e2e8f0 !important;
         background: #ffffff !important;
-        color: #475569 !important;
-        font-size: 14.5px !important;
+        color: #64748b !important;
+        font-size: 15.5px !important;
         font-weight: 700 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        margin-top: 1px !important;
+        margin-top: 0 !important;
         transition: all 0.15s ease !important;
     }
     .opt-text {
-        font-size: 15.5px !important;
-        line-height: 1.55 !important;
-        color: #334155 !important;
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        color: #1e293b !important;
         flex: 1 !important;
     }
 
-    /* 选项状态高亮 */
-    .option-row.selected {
-        background: #eff6ff !important;
-        border-color: #93c5fd !important;
-    }
+    /* 选项状态高亮 - 1:1 对标粉笔 App */
     .option-row.selected .opt-badge {
         background: #2563eb !important;
         color: #ffffff !important;
         border-color: #2563eb !important;
-    }
-    .option-row.correct-ans-highlight {
-        background: #ecfdf5 !important;
-        border-color: #6ee7b7 !important;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25) !important;
     }
     .option-row.correct-ans-highlight .opt-badge {
         background: #10b981 !important;
         color: #ffffff !important;
         border-color: #10b981 !important;
+        box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28) !important;
     }
-    .option-row.wrong-ans-highlight {
-        background: #fef2f2 !important;
-        border-color: #fca5a5 !important;
+    .option-row.correct-ans-highlight {
+        background: transparent !important;
+        border: none !important;
     }
     .option-row.wrong-ans-highlight .opt-badge {
-        background: #ef4444 !important;
+        background: #f87171 !important;
         color: #ffffff !important;
-        border-color: #ef4444 !important;
+        border-color: #f87171 !important;
+        box-shadow: 0 4px 10px rgba(248, 113, 113, 0.28) !important;
+    }
+    .option-row.wrong-ans-highlight {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    /* 粉笔原版答案结果条 */
+    .fenbi-result-bar {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 13px 18px;
+        margin-top: 16px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #f1f5f9;
+    }
+    .fenbi-res-item {
+        display: flex;
+        align-items: center;
+        font-size: 14.5px;
+    }
+    .fenbi-res-label {
+        color: #64748b;
+        font-weight: 500;
+    }
+    .fenbi-res-val {
+        font-size: 16px;
+        font-weight: 700;
+        margin-left: 2px;
+    }
+    .fenbi-res-val.corr {
+        color: #10b981;
+    }
+    .fenbi-res-val.wrong {
+        color: #f87171;
+    }
+    .fenbi-res-val.time {
+        color: #334155;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
     }
 
     /* 移动端粉笔原生极简顶栏 */
@@ -2626,6 +2662,44 @@
 .draw-start-btn:active {
     background: #1d4ed8;
 }
+
+/* 粉笔原版答案结果条 (通用) */
+.fenbi-result-bar {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 13px 18px;
+    margin-top: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #f1f5f9;
+}
+.fenbi-res-item {
+    display: flex;
+    align-items: center;
+    font-size: 14.5px;
+}
+.fenbi-res-label {
+    color: #64748b;
+    font-weight: 500;
+}
+.fenbi-res-val {
+    font-size: 16px;
+    font-weight: 700;
+    margin-left: 2px;
+}
+.fenbi-res-val.corr {
+    color: #10b981;
+}
+.fenbi-res-val.wrong {
+    color: #f87171;
+}
+.fenbi-res-val.time {
+    color: #334155;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+}
+
 </style>
 </head>
 <body>
@@ -3973,36 +4047,25 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     });
     cardHtml += `</div>`;
 
-    // 刷题模式/消灭模式反馈条
-    if ((currentMode === 'practice' || currentMode === 'wrong') && isEvaluated) {
+    // 1:1 复刻粉笔结果反馈条：正确答案 / 你的答案 / 答题时间
+    if (((currentMode === 'practice' || currentMode === 'wrong') && isEvaluated) || (currentMode === 'exam' && isSubmitted)) {
         const userAnsStr = mySelected.sort().join('') || '未作答';
-        if (!isRight) {
-            cardHtml += `<div class="practice-feedback-banner wrong">
-                            <div class="fb-main-row">
-                                <span class="fb-status-label">❌ <strong>回答错误</strong>${q.is_multi ? ' (错选/漏选)' : ''}</span>
-                                <div class="fb-ans-pills">
-                                    <span class="fb-pill fb-pill-user">你的作答: <strong>${userAnsStr}</strong></span>
-                                    <span class="fb-pill fb-pill-corr">正确答案: <strong>${q.correctOptions || q.official_answer || ""}</strong></span>
-                                </div>
-                            </div>
-                            <div class="fb-btn-row">
-                                <button class="btn btn-sm btn-retry-q" onclick="event.stopPropagation(); retryQuestion(${s})">重做此题 ↺</button>
-                                <button class="btn btn-sm btn-primary btn-next-q" onclick="nextQuestion()">下一题 ➡</button>
-                            </div>
-                         </div>`;
-        } else {
-            cardHtml += `<div class="practice-feedback-banner correct">
-                            <div class="fb-main-row">
-                                <span class="fb-status-label">✅ <strong>回答正确！</strong></span>
-                                <div class="fb-ans-pills">
-                                    <span class="fb-pill fb-pill-corr">正确答案: <strong>${q.correctOptions || q.official_answer || ""}</strong></span>
-                                </div>
-                            </div>
-                            <div class="fb-btn-row">
-                                <button class="btn btn-sm btn-primary btn-next-q" onclick="nextQuestion()">下一题 ➡</button>
-                            </div>
-                         </div>`;
-        }
+        const corrAns = q.correctOptions || q.official_answer || "";
+        cardHtml += `
+        <div class="fenbi-result-bar">
+            <div class="fenbi-res-item">
+                <span class="fenbi-res-label">正确答案：</span>
+                <span class="fenbi-res-val corr">${corrAns}</span>
+            </div>
+            <div class="fenbi-res-item">
+                <span class="fenbi-res-label">你的答案：</span>
+                <span class="fenbi-res-val ${isRight ? 'corr' : 'wrong'}">${userAnsStr}</span>
+            </div>
+            <div class="fenbi-res-item">
+                <span class="fenbi-res-label">答题时间：</span>
+                <span class="fenbi-res-val time">${timeCostSec}s</span>
+            </div>
+        </div>`;
     }
 
     // 多选题未确认提示
