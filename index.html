@@ -2433,565 +2433,184 @@
     font-weight: 600;
 }
 
-/* 抽卡配置弹窗 */
+/* 极速抽卡精炼现代卡片样式 */
 .card-draw-modal-card {
-    background: #fff;
+    background: #ffffff;
     border-radius: 16px;
-    width: 92%;
-    max-width: 540px;
-    padding: 24px 28px;
-    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+    width: 90%;
+    max-width: 400px;
+    padding: 20px 20px 22px 20px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
     text-align: left;
-    animation: popIn 0.25s ease-out;
     max-height: 90vh;
     overflow-y: auto;
+    border: 1px solid #f1f5f9;
 }
-.draw-section-title {
+.draw-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.draw-modal-header h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.draw-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+.draw-modal-close:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+}
+.draw-field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin: 12px 0 6px 0;
+}
+.draw-cat-grid, .draw-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.draw-cat-card, .draw-mode-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.draw-cat-card.active, .draw-mode-card.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+.draw-cat-title, .draw-mode-title {
     font-size: 14px;
     font-weight: 700;
     color: #1e293b;
-    margin: 16px 0 8px 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
-.draw-cat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+.draw-cat-card.active .draw-cat-title, .draw-mode-card.active .draw-mode-title {
+    color: #1d4ed8;
 }
-.draw-cat-card {
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background: #f8fafc;
-}
-.draw-cat-card.active {
-    border-color: #6366f1;
-    background: #f5f3ff;
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
-}
-.draw-cat-card h4 {
-    margin: 0 0 4px 0;
-    font-size: 14px;
-    color: #1e293b;
-}
-.draw-cat-card p {
-    margin: 0;
-    font-size: 12px;
+.draw-cat-sub, .draw-mode-sub {
+    font-size: 11.5px;
     color: #64748b;
+}
+.draw-cat-card.active .draw-cat-sub, .draw-mode-card.active .draw-mode-sub {
+    color: #3b82f6;
+}
+.draw-pills-wrap {
+    margin-top: 8px;
 }
 .draw-paper-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 8px;
 }
 .draw-paper-pill {
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    border: 1px solid #cbd5e1;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    border: 1px solid #e2e8f0;
     background: #fff;
     color: #475569;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 .draw-paper-pill.active {
-    background: #6366f1;
+    background: #2563eb;
     color: #fff;
-    border-color: #6366f1;
+    border-color: #2563eb;
     font-weight: 600;
 }
 .draw-stepper-wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+    justify-content: space-between;
+    gap: 10px;
+}
+.draw-stepper-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
 }
 .btn-stepper {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
+    width: 34px;
+    height: 34px;
+    border: none;
     background: #f8fafc;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: #334155;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s ease;
 }
-.btn-stepper:hover {
+.btn-stepper:active {
     background: #e2e8f0;
 }
 .draw-count-display {
-    font-size: 22px;
-    font-weight: 800;
-    color: #6366f1;
-    min-width: 60px;
+    width: 38px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
     text-align: center;
 }
+.draw-count-pills {
+    display: flex;
+    gap: 5px;
+}
 .btn-count-pill {
-    padding: 4px 12px;
+    padding: 5px 10px;
     border-radius: 6px;
     font-size: 12px;
+    font-weight: 600;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
     color: #475569;
     cursor: pointer;
-    transition: all 0.15s ease;
 }
 .btn-count-pill.active {
-    background: #ede9fe;
-    color: #6366f1;
-    border-color: #c4b5fd;
-    font-weight: 700;
-}
-.draw-mode-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-.draw-mode-card {
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background: #f8fafc;
-}
-.draw-mode-card.active {
-    border-color: #3b82f6;
     background: #eff6ff;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
-}
-.draw-mode-card.active.exam-mode {
-    border-color: #ef4444;
-    background: #fef2f2;
-    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
-}
-.draw-mode-card h4 {
-    margin: 0 0 4px 0;
-    font-size: 13.5px;
-    color: #1e293b;
-}
-.draw-mode-card p {
-    margin: 0;
-    font-size: 11.5px;
-    color: #64748b;
-    line-height: 1.4;
-}
-
-/* 考试模式 50秒极速单题冲刺条 */
-.sprint-countdown-bar {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    position: relative;
-    overflow: hidden;
-}
-.sprint-progress-track {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    background: #e2e8f0;
-    width: 100%;
-}
-.sprint-progress-fill {
-    height: 100%;
-    background: #3b82f6;
-    transition: width 1s linear, background-color 0.3s ease;
-}
-.sprint-progress-fill.urgency {
-    background: #ef4444 !important;
-}
-.sprint-info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.sprint-timer-val {
-    font-size: 16px;
-    font-weight: 800;
     color: #2563eb;
-    font-family: monospace;
+    border-color: #93c5fd;
 }
-.sprint-timer-val.urgency {
-    color: #ef4444;
-    animation: pulseSprint 0.8s infinite alternate;
-}
-@keyframes pulseSprint {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.15); }
-}
-.sprint-urgency-toast {
-    color: #ef4444;
-    font-size: 12px;
-    font-weight: 700;
-    animation: blinkWarn 0.6s infinite alternate;
-}
-@keyframes blinkWarn {
-    0% { opacity: 0.6; }
-    100% { opacity: 1; }
-}
-
-/* 做题复盘与错因记录组件 */
-.btn-q-note {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 11.5px;
-    color: #475569;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.15s ease;
-}
-.btn-q-note:hover {
-    background: #f1f5f9;
-    color: #1e293b;
-}
-.btn-q-note.has-note {
-    background: #f5f3ff;
-    border-color: #c4b5fd;
-    color: #7c3aed;
-    font-weight: 600;
-}
-.note-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #8b5cf6;
-    display: inline-block;
-}
-.q-note-container {
-    background: #fcfaff;
-    border: 1px solid #e9d5ff;
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 10px;
-    margin-bottom: 8px;
-    animation: fadeInNote 0.2s ease-out;
-}
-@keyframes fadeInNote {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.q-note-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-.q-note-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #6b21a8;
-}
-.q-note-status {
-    font-size: 11px;
-    color: #a855f7;
-}
-.q-note-tags-label {
-    font-size: 11.5px;
-    color: #6b7280;
-    margin-bottom: 6px;
-}
-.q-note-tags-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-}
-.tag-pill {
-    padding: 3px 9px;
-    border-radius: 14px;
-    font-size: 11.5px;
-    border: 1px solid #d8b4fe;
-    background: #fff;
-    color: #581c87;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-.tag-pill:hover {
-    background: #f3e8ff;
-}
-.tag-pill.active {
-    background: #7c3aed;
-    color: #fff;
-    border-color: #7c3aed;
-    font-weight: 600;
-    box-shadow: 0 1px 4px rgba(124, 58, 237, 0.25);
-}
-.q-note-textarea {
+.draw-start-btn {
     width: 100%;
-    min-height: 52px;
-    border-radius: 6px;
-    border: 1px solid #d8b4fe;
-    padding: 8px;
-    font-size: 12.5px;
-    font-family: inherit;
-    resize: vertical;
-    box-sizing: border-box;
-    outline: none;
-    background: #fff;
-    color: #1e293b;
-}
-.q-note-textarea:focus {
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
-}
-.q-note-summary-chip {
-    background: #faf5ff;
-    border: 1px dashed #d8b4fe;
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-size: 12px;
-    color: #6b21a8;
-    margin-top: 8px;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    background: #2563eb;
+    color: #fff;
+    border: none;
     cursor: pointer;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+    transition: background 0.15s ease;
 }
-.q-note-summary-chip:hover {
-    background: #f3e8ff;
-}
-.chip-tag {
-    background: #e9d5ff;
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-}
-.chip-text {
-    color: #475569;
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.chip-edit-hint {
-    color: #9333ea;
-    font-size: 11px;
-    margin-left: auto;
+.draw-start-btn:active {
+    background: #1d4ed8;
 }
 
-/* 答题卡复盘笔记标记 */
-.sheet-btn.has-notes {
-    position: relative;
-}
-.sheet-btn.has-notes::after {
-    content: '📝';
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    font-size: 8px;
-    line-height: 1;
-}
-
-    
-.mode-tab-draw {
-    color: #6366f1 !important;
-    font-weight: 600 !important;
-}
-.mode-tab-draw:hover {
-    background: #ede9fe !important;
-}
-
-    
-/* ========================================================
-   粉笔 App 1:1 极简单页面移动端架构 (Fenbi Native Mobile Experience)
-   ======================================================== */
-@media (min-width: 769px) {
-    /* 桌面端隐藏手机专属顶栏与左侧抽屉 */
-    .mobile-fenbi-header,
-    .mobile-fenbi-bottom-bar,
-    .mobile-drawer,
-    .mobile-drawer-backdrop {
-        display: none !important;
-    }
-}
-
-@media (max-width: 768px) {
-    /* 手机端隐藏电脑版冗余杂乱的双行顶栏、大标题以及底部栏 */
-    .top-navbar,
-    .paper-header,
-    .bottom-shortcut-bar,
-    .split-resizer,
-    .mobile-bottom-bar,
-    .mobile-fenbi-bottom-bar {
-        display: none !important;
-    }
-
-    body {
-        background-color: #ffffff !important;
-        padding-top: 76px !important;
-        padding-bottom: calc(24px + env(safe-area-inset-bottom, 16px)) !important;
-        overflow-x: hidden !important;
-        -webkit-text-size-adjust: 100%;
-        overscroll-behavior-y: none;
-    }
-
-    .main-layout {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-
-    .paper-container {
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    /* 核心：粉笔单页面卡片，只显示当前激活题，彻底移除其余所有题 */
-    #questions-list {
-        width: 100% !important;
-        overflow-x: hidden !important;
-    }
-    .question-item {
-        display: none !important;
-    }
-    .question-item.active-focus {
-        display: block !important;
-        padding: 16px 18px calc(40px + env(safe-area-inset-bottom, 20px)) 18px !important;
-        margin: 0 !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-        min-height: calc(100vh - 120px) !important;
-    }
-
-    /* 左右切题流畅平滑入场动画 */
-    @keyframes fenbiSlideRight {
-        from { opacity: 0.5; transform: translateX(28px); }
-        to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes fenbiSlideLeft {
-        from { opacity: 0.5; transform: translateX(-28px); }
-        to { opacity: 1; transform: translateX(0); }
-    }
-    .question-item.active-focus.fenbi-slide-right {
-        animation: fenbiSlideRight 0.2s cubic-bezier(0.2, 0, 0, 1);
-    }
-    .question-item.active-focus.fenbi-slide-left {
-        animation: fenbiSlideLeft 0.2s cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    /* 题干排版（参考粉笔App：清爽大方、舒适字号与行距） */
-    .q-header-bar {
-        margin-bottom: 14px !important;
-        padding-bottom: 0 !important;
-        border-bottom: none !important;
-    }
-    .q-num-badge {
-        background: #eff6ff !important;
-        color: #2563eb !important;
-        font-size: 12px !important;
-        font-weight: 600 !important;
-        padding: 3px 8px !important;
-        border-radius: 4px !important;
-    }
-    .q-tools {
-        display: none !important; /* 工具全部移入顶栏图标区 */
-    }
-    .q-stem {
-        font-size: 16.5px !important;
-        line-height: 1.68 !important;
-        color: #1e293b !important;
-        font-weight: 500 !important;
-        margin-bottom: 22px !important;
-        letter-spacing: 0.2px;
-    }
-
-    /* 粉笔式选项设计（大圆形 A/B/C/D 标识） */
-    .option-input {
-        display: none !important;
-    }
-    .option-row {
-        display: flex !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
-        padding: 13px 14px !important;
-        border-radius: 12px !important;
-        border: 1px solid #f1f5f9 !important;
-        background: #f8fafc !important;
-        margin-bottom: 12px !important;
-        transition: all 0.15s ease !important;
-    }
-    .option-row:active {
-        background: #f1f5f9 !important;
-    }
-    .opt-badge {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
-        border-radius: 50% !important;
-        border: 1.5px solid #cbd5e1 !important;
-        background: #ffffff !important;
-        color: #475569 !important;
-        font-size: 14.5px !important;
-        font-weight: 700 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin-top: 1px !important;
-        transition: all 0.15s ease !important;
-    }
-    .opt-text {
-        font-size: 15.5px !important;
-        line-height: 1.55 !important;
-        color: #334155 !important;
-        flex: 1 !important;
-    }
-
-    /* 选项状态高亮 */
-    .option-row.selected {
-        background: #eff6ff !important;
-        border-color: #93c5fd !important;
-    }
-    .option-row.selected .opt-badge {
-        background: #2563eb !important;
-        color: #fff !important;
-        border-color: #2563eb !important;
-    }
-    .option-row.correct-ans-highlight {
-        background: #ecfdf5 !important;
-        border-color: #6ee7b7 !important;
-    }
-    .option-row.correct-ans-highlight .opt-badge {
-        background: #10b981 !important;
-        color: #fff !important;
-        border-color: #10b981 !important;
-    }
-    .option-row.wrong-ans-highlight {
-        background: #fef2f2 !important;
-        border-color: #fca5a5 !important;
-    }
-    .option-row.wrong-ans-highlight .opt-badge {
-        background: #ef4444 !important;
-        color: #fff !important;
-        border-color: #ef4444 !important;
-    }
-
-    /* 移动端粉笔原生极简顶栏 */
+/* 移动端粉笔原生极简顶栏 */
     .mobile-fenbi-header {
         position: fixed;
         top: 0;
@@ -3247,7 +2866,23 @@
         font-weight: 700;
     }
 }
-    </style>
+    
+.drawer-cat-header {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    padding-left: 2px;
+}
+.drawer-check {
+    font-weight: 700;
+    color: #2563eb;
+    margin-left: auto;
+}
+
+</style>
 </head>
 <body>
 
@@ -3394,7 +3029,7 @@
                 <span id="meta-total">总题数：100题</span>
                 <span id="meta-score">满分：100分</span>
                 <span id="meta-mode-text" style="color:var(--primary); font-weight:600;">当前：全览/背题模式</span>
-                <button class="btn btn-sm btn-card-draw btn-meta-draw" onclick="openCardDrawModal()" style="margin-left:6px; padding:3px 10px; border-radius:14px; font-size:12px; cursor:pointer;" title="重组题库，极速抽卡组卷"><span>🎲 极速抽卡</span></button>
+                <button class="btn btn-sm btn-card-draw btn-meta-draw" onclick="openCardDrawModal()" style="margin-left:6px; padding:3px 10px; border-radius:14px; font-size:12px; cursor:pointer;" title="重组题库，极速抽卡组卷"><span>极速抽卡</span></button>
                 <span class="save-indicator" id="save-indicator">💾 进度已自动存档</span>
             </div>
         </div>
@@ -3427,10 +3062,6 @@
         </div>
 
         <div id="exam-controls" style="display:none; margin-top:16px;">
-            <div style="display:flex; gap:8px;">
-                <button class="btn" style="flex:1;" onclick="prevQuestion()">⬅ 上一题</button>
-                <button class="btn btn-primary" style="flex:1;" onclick="nextQuestion()">下一题 ➡</button>
-            </div>
             <button class="btn btn-success btn-block" onclick="submitExam()">📨 确认交卷</button>
             <button class="btn btn-block" id="btn-filter-flag" onclick="toggleOnlyFlagged()">🚩 只看标记存疑题</button>
             <button class="btn btn-block" id="btn-filter-wrong" onclick="toggleOnlyWrong()" style="display:none; color:var(--danger); border-color:#fca5a5;">❌ 只看错题</button>
@@ -3524,64 +3155,62 @@
 <!-- 极速抽卡组卷 Modal -->
 <div class="modal-overlay" id="card-draw-modal" onclick="closeCardDrawModal(event)">
     <div class="card-draw-modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:20px;">🎲</span>
-                <h3 style="margin:0; font-size:17px; color:#0f172a;">极速抽卡 · 智能重组题库</h3>
-            </div>
-            <button class="btn btn-sm" onclick="closeCardDrawModal()">✕</button>
+        <div class="draw-modal-header">
+            <h3>极速抽卡</h3>
+            <button class="draw-modal-close" onclick="closeCardDrawModal()">✕</button>
         </div>
 
-        <!-- 1. 选择抽卡大范围 -->
-        <div class="draw-section-title">📂 1. 选择抽卡范围</div>
+        <!-- 1. 范围 -->
+        <div class="draw-field-label">范围</div>
         <div class="draw-cat-grid">
             <div class="draw-cat-card active" id="draw-cat-pol" onclick="setDrawCategory('政治')">
-                <h4>🏛️ 政治理论</h4>
-                <p>十五五、求是、国省考精选 (300题)</p>
+                <div class="draw-cat-title">政治</div>
+                <div class="draw-cat-sub">300题</div>
             </div>
             <div class="draw-cat-card" id="draw-cat-sec" onclick="setDrawCategory('公安')">
-                <h4>🛡️ 公安专业科目</h4>
-                <p>人民警察招录全真模拟卷 (100题)</p>
+                <div class="draw-cat-title">公安</div>
+                <div class="draw-cat-sub">100题</div>
             </div>
         </div>
 
-        <div style="margin-top:10px;">
-            <div style="font-size:12px; color:#64748b; margin-bottom:4px;">细选来源试卷（保证不跳大范围）：</div>
+        <div class="draw-pills-wrap">
             <div class="draw-paper-pills" id="draw-paper-pills">
-                <!-- 动态填充该大类下的试卷 -->
+                <!-- 动态填充 -->
             </div>
         </div>
 
-        <!-- 2. 抽选题数 -->
-        <div class="draw-section-title">🔢 2. 抽选题数</div>
+        <!-- 2. 题数 -->
+        <div class="draw-field-label">题数</div>
         <div class="draw-stepper-wrap">
-            <button type="button" class="btn-stepper" onclick="adjustDrawCount(-5)">-</button>
-            <span class="draw-count-display" id="draw-count-val">20</span>
-            <button type="button" class="btn-stepper" onclick="adjustDrawCount(5)">+</button>
-            <div style="display:flex; gap:6px; margin-left:10px;">
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(5)">5题</button>
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(10)">10题</button>
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(15)">15题</button>
-                <button type="button" class="btn-count-pill active" onclick="setDrawCount(20)">20题</button>
+            <div class="draw-stepper-box">
+                <button type="button" class="btn-stepper" onclick="adjustDrawCount(-5)">−</button>
+                <span class="draw-count-display" id="draw-count-val">20</span>
+                <button type="button" class="btn-stepper" onclick="adjustDrawCount(5)">+</button>
+            </div>
+            <div class="draw-count-pills">
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(5)">5</button>
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(10)">10</button>
+                <button type="button" class="btn-count-pill" onclick="setDrawCount(15)">15</button>
+                <button type="button" class="btn-count-pill active" onclick="setDrawCount(20)">20</button>
             </div>
         </div>
 
-        <!-- 3. 作答模式 -->
-        <div class="draw-section-title">⏱️ 3. 选择刷题模式</div>
+        <!-- 3. 模式 -->
+        <div class="draw-field-label">模式</div>
         <div class="draw-mode-grid">
             <div class="draw-mode-card" id="draw-mode-practice" onclick="setDrawMode('practice')">
-                <h4>🟢 练习模式 (自主慢练)</h4>
-                <p>自由作答，无单题倒计时，作答后即时查看深度名师精讲与原声。</p>
+                <div class="draw-mode-title">练习</div>
+                <div class="draw-mode-sub">无倒计时</div>
             </div>
             <div class="draw-mode-card active exam-mode" id="draw-mode-exam" onclick="setDrawMode('exam')">
-                <h4>⚡ 考试模式 (50秒极速)</h4>
-                <p>单题默认 50 秒，最后 5 秒强提醒，超时自动下一题，沉浸考场手感！</p>
+                <div class="draw-mode-title">模考</div>
+                <div class="draw-mode-sub">50秒/题</div>
             </div>
         </div>
 
-        <div style="margin-top:20px;">
-            <button class="btn btn-primary btn-block" style="padding:11px; font-size:15px; font-weight:700; background:linear-gradient(135deg,#6366f1,#8b5cf6); border:none;" onclick="startCardDraw()">
-                🚀 生成抽卡试卷并开练
+        <div style="margin-top:22px;">
+            <button class="draw-start-btn" onclick="startCardDraw()">
+                开始抽卡
             </button>
         </div>
     </div>
@@ -3955,7 +3584,7 @@ function tickCurrentQuestionTimer() {
         return;
     }
 
-    // 全览背题模式下无需计时（只用于刷题、模考、错题训练）
+    // 背题模式下无需计时（只用于刷题、模考、错题训练）
     if (currentMode === 'browse') {
         return;
     }
@@ -4284,7 +3913,7 @@ function switchMode(mode) {
     toggleBtn.style.display = 'inline-flex';
 
     if (mode === 'browse') {
-        modeText.innerText = '当前：全览/背题模式';
+        modeText.innerText = '背题';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
@@ -4293,7 +3922,7 @@ function switchMode(mode) {
         hideShortcutBar();
         stopTimer();
     } else if (mode === 'exam') {
-        modeText.innerText = '当前：模拟考试模式（全真机考·带节奏分析）';
+        modeText.innerText = '模考';
         timerEl.style.display = 'inline-block';
         examControls.style.display = 'block';
         showShortcutBarBriefly();
@@ -4308,7 +3937,7 @@ function switchMode(mode) {
             toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
         }
     } else if (mode === 'practice') {
-        modeText.innerText = '当前：刷题即显模式（对即过，错即留）';
+        modeText.innerText = '刷题';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
@@ -4317,7 +3946,7 @@ function switchMode(mode) {
         showShortcutBarBriefly();
         stopTimer();
     } else if (mode === 'wrong') {
-        modeText.innerText = '当前：🎯 错题消灭专练（连续对2次彻底斩除错题）';
+        modeText.innerText = '消错';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
@@ -4326,7 +3955,7 @@ function switchMode(mode) {
         showShortcutBarBriefly();
         stopTimer();
     } else if (mode === 'exam') {
-        modeText.innerText = '当前：模拟考试模式（全真机考·带节奏分析）';
+        modeText.innerText = '模考';
         toggleBtn.style.display = 'none';
         timerEl.style.display = 'inline-block';
         examControls.style.display = 'block';
@@ -4335,14 +3964,14 @@ function switchMode(mode) {
             startTimer();
         }
     } else if (mode === 'practice') {
-        modeText.innerText = '当前：刷题即显模式（对即过，错即留）';
+        modeText.innerText = '刷题';
         toggleBtn.style.display = 'none';
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
         showShortcutBarBriefly();
         stopTimer();
     } else if (mode === 'wrong') {
-        modeText.innerText = '当前：🎯 错题消灭专练（连续对2次彻底斩除错题）';
+        modeText.innerText = '消错';
         toggleBtn.style.display = 'none';
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
@@ -5469,7 +5098,7 @@ function openPdfExportModal() {
         }
     }
 
-    // 生成卷尾答案速查表
+    // 生成打印自测答案表
     generatePrintAnswerTable();
 
     switchExportVersionTab(currentExportTab);
@@ -5892,7 +5521,7 @@ function startCardDraw() {
     const paperId = 'paper_card_draw';
     allPapers[paperId] = {
         id: paperId,
-        name: `🎲 极速抽卡 · ${cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业'} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
+        name: `极速抽卡 · ${cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业'} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
         total: drawCount,
         questions: selectedQuestions,
         category: cardDrawConfig.cat,
@@ -6097,29 +5726,45 @@ function closeMobileDrawer() {
 }
 
 function renderMobileDrawerContent() {
-    // 渲染试卷库列表
+    // 渲染试卷库列表（区分政治与公安，彻底取消图标）
     const listEl = document.getElementById('drawer-paper-list');
     if (listEl) {
-        let html = '';
+        let polItems = '';
+        let secItems = '';
+        let drawItems = '';
+
         for (let pid in allPapers) {
             const p = allPapers[pid];
             const isCur = pid === currentPaperId;
-            let icon = '📄';
-            if (pid.includes('sww')) icon = '🎯';
-            else if (pid.includes('qs')) icon = '📑';
-            else if (pid.includes('gsk')) icon = '🏛️';
-            else if (pid.includes('29')) icon = '🛡️';
-            else if (p.isCardDraw) icon = '🎲';
+            let cleanName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+            if (!cleanName) cleanName = p.name;
 
-            const cleanName = p.name.replace(/2027年?|全量题库与答案/g, '').trim();
-            html += `
+            const itemHtml = `
             <div class="drawer-item ${isCur ? 'active' : ''}" onclick="switchPaperAndCloseDrawer('${pid}')">
-                <span class="item-icon">${icon}</span>
-                <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${cleanName}</span>
-                ${isCur ? '<span style="font-weight:700; color:#2563eb;">✓</span>' : ''}
+                <span class="drawer-item-title">${cleanName}</span>
+                ${isCur ? '<span class="drawer-check">✓</span>' : ''}
             </div>`;
+
+            if (p.isCardDraw) {
+                drawItems += itemHtml;
+            } else if (pid.includes('29') || (p.category && p.category.includes('公安'))) {
+                secItems += itemHtml;
+            } else {
+                polItems += itemHtml;
+            }
         }
-        listEl.innerHTML = html;
+
+        let outHtml = '';
+        if (polItems) {
+            outHtml += `<div class="drawer-cat-header">政治</div><div class="drawer-item-list">${polItems}</div>`;
+        }
+        if (secItems) {
+            outHtml += `<div class="drawer-cat-header" style="margin-top:12px;">公安</div><div class="drawer-item-list">${secItems}</div>`;
+        }
+        if (drawItems) {
+            outHtml += `<div class="drawer-cat-header" style="margin-top:12px;">抽卡</div><div class="drawer-item-list">${drawItems}</div>`;
+        }
+        listEl.innerHTML = outHtml;
     }
 
     // 更新模式高亮
@@ -6134,7 +5779,7 @@ function renderMobileDrawerContent() {
     // 更新跳题开关显示
     const autoJumpText = document.getElementById('drawer-autojump-text');
     if (autoJumpText) {
-        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启中' : '自动跳题：已关闭';
+        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启' : '自动跳题：关闭';
     }
 }
 
@@ -6157,7 +5802,7 @@ function toggleAutoJumpFromDrawer() {
     toggleAutoJump();
     const autoJumpText = document.getElementById('drawer-autojump-text');
     if (autoJumpText) {
-        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启中' : '自动跳题：已关闭';
+        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启' : '自动跳题：关闭';
     }
 }
 
@@ -6181,22 +5826,9 @@ function initDrawerSwipeClose() {
 
 </script>
 
-        <div class="scenario-modal-body" id="scenario-modal-body"></div>
-        <div class="scenario-modal-footer">
-            <span style="font-size:12.5px; color:#64748b;">💡 提示：按 <kbd>M</kbd> 或 <kbd>Esc</kbd> 即可随时开闭浮窗，无需上下来回翻滚</span>
-            <button class="btn btn-sm btn-primary" onclick="closeScenarioDrawer()">继续作答 ➔</button>
-        </div>
-    </div>
-</div>
 
-<!-- 卷尾参考答案速查表（仅在打印自测版时在最后一页呈现） -->
-        <div class="print-answer-key-page" id="print-answer-key-container">
-            <div style="text-align:center; margin-bottom:12px;">
-                <h3 style="font-size:15pt; color:#0f172a; margin:0 0 4px 0;">═══ 卷尾：全真模拟自测参考答案速查表 ═══</h3>
-                <span style="font-size:9pt; color:#64748b;">（建议考生完成整卷作答后，再行翻阅核对批改）</span>
-            </div>
-            <div id="print-ak-table-placeholder"></div>
-        </div>
+
+
 
 <!-- 专属 PDF / Word 导出对话框（支持自测纯题版与全量解析版） -->
 <div class="modal-overlay" id="pdf-export-modal" style="display:none;" onclick="if(event.target===this) closePdfExportModal()">
@@ -6271,70 +5903,56 @@ function initDrawerSwipeClose() {
 </div>
 
 <!-- 移动端遮罩背景 (抽屉式答题卡激活时) -->
-<!-- Google / 原生 App 风格左侧滑出导航抽屉 (Left Drawer) -->
+<!-- 侧滑抽屉导航 (Left Drawer) -->
 <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
     <div class="drawer-header">
-        <div class="drawer-brand">
-            <span style="font-size:20px;">🎯</span>
-            <div>
-                <h3>公考通 · 题库与设置</h3>
-                <p>政治理论 · 公安科目 · 刷题模考</p>
-            </div>
-        </div>
+        <h3 style="margin:0; font-size:16px; font-weight:700; color:#fff;">公考通</h3>
         <button class="drawer-close-btn" onclick="closeMobileDrawer()">✕</button>
     </div>
     <div class="drawer-content">
-        <!-- 试卷库选择 -->
+        <!-- 切换试卷库 -->
         <div>
-            <div class="drawer-section-title">📂 切换试卷库</div>
-            <div class="drawer-item-list" id="drawer-paper-list">
-                <!-- 动态填充 -->
+            <div class="drawer-section-title">试卷库</div>
+            <div id="drawer-paper-list">
+                <!-- 动态按“政治”、“公安”填充，无图标 -->
             </div>
         </div>
 
-        <!-- 模式切换 -->
+        <!-- 模式切换（彻底精简，无全览模式与括号） -->
         <div>
-            <div class="drawer-section-title">🎯 作答模式</div>
+            <div class="drawer-section-title">模式</div>
             <div class="drawer-item-list">
                 <div class="drawer-item" id="drawer-mode-browse" onclick="switchModeAndCloseDrawer('browse')">
-                    <span class="item-icon">📖</span>
-                    <span>全览背题模式</span>
+                    <span class="drawer-item-title">背题</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-exam" onclick="switchModeAndCloseDrawer('exam')">
-                    <span class="item-icon">⏱️</span>
-                    <span>模拟考试模式 (全真模考)</span>
+                    <span class="drawer-item-title">模考</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-practice" onclick="switchModeAndCloseDrawer('practice')">
-                    <span class="item-icon">⚡</span>
-                    <span>逐题精练模式 (即选即评)</span>
+                    <span class="drawer-item-title">刷题</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-wrong" onclick="switchModeAndCloseDrawer('wrong')">
-                    <span class="item-icon">🎯</span>
-                    <span>消灭错题模式</span>
+                    <span class="drawer-item-title">消错</span>
                 </div>
                 <div class="drawer-item draw-card-item" onclick="openCardDrawAndCloseDrawer()">
-                    <span class="item-icon">🎲</span>
-                    <span>极速抽卡组卷 (50s冲刺/练习)</span>
+                    <span class="drawer-item-title">极速抽卡</span>
                 </div>
             </div>
         </div>
 
-        <!-- 快捷功能与设置 -->
+        <!-- 功能设置（精简文字：“同步”、“自动跳题”） -->
         <div>
-            <div class="drawer-section-title">⚙️ 快捷功能</div>
+            <div class="drawer-section-title">设置</div>
             <div class="drawer-item-list">
                 <div class="drawer-item" onclick="toggleAutoJumpFromDrawer()">
-                    <span class="item-icon">⚡</span>
-                    <span id="drawer-autojump-text">自动跳题：开启中</span>
+                    <span class="drawer-item-title" id="drawer-autojump-text">自动跳题：开启</span>
                 </div>
                 <div class="drawer-item" onclick="manualTriggerCloudSync(); closeMobileDrawer();">
-                    <span class="item-icon">☁️</span>
-                    <span>立即同步云端做题进度</span>
+                    <span class="drawer-item-title">同步</span>
                 </div>
                 <div class="drawer-item" onclick="openPdfExportModal(); closeMobileDrawer();">
-                    <span class="item-icon">📄</span>
-                    <span>导出高清试卷 PDF / 打印</span>
+                    <span class="drawer-item-title">导出试卷</span>
                 </div>
             </div>
         </div>
@@ -6342,21 +5960,7 @@ function initDrawerSwipeClose() {
 </aside>
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
-<!-- 移动端常驻底部控制栏 -->
-<div class="mobile-fenbi-bottom-bar" id="mobile-bottom-bar">
-    <button class="m-bottom-nav-btn" onclick="prevQuestion()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>上一题</span>
-    </button>
-    <button class="m-bottom-sheet-btn" onclick="toggleMobileSidebar(true)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-        <span id="m-bottom-sheet-text">答题卡 (1/100)</span>
-    </button>
-    <button class="m-bottom-nav-btn primary" onclick="nextQuestion()">
-        <span>下一题</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-</div>
+
 
 </body>
 </html>
