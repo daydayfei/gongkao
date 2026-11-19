@@ -2810,7 +2810,521 @@
     background: #ede9fe !important;
 }
 
-    </style>
+    
+/* ========================================================
+   粉笔 App 极简单页面移动端体验 (Fenbi-Style Mobile Architecture)
+   ======================================================== */
+@media (min-width: 769px) {
+    /* 桌面端隐藏手机专属顶栏、底栏和左侧滑抽屉 */
+    .mobile-fenbi-header,
+    .mobile-fenbi-bottom-bar,
+    .mobile-drawer,
+    .mobile-drawer-backdrop {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 手机端隐藏电脑版冗余杂乱的双行顶栏与大标题 */
+    .top-navbar,
+    .paper-header,
+    .bottom-shortcut-bar,
+    .split-resizer {
+        display: none !important;
+    }
+
+    body {
+        background-color: #fff !important;
+        padding-top: 86px !important;
+        padding-bottom: calc(62px + env(safe-area-inset-bottom, 12px)) !important;
+        overflow-x: hidden !important;
+    }
+
+    .main-layout {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .paper-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* 核心：粉笔式单页面，只渲染当前激活题，彻底移除其余所有题，消除纵向堆叠滚动！ */
+    #questions-list {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    .question-item {
+        display: none !important;
+    }
+    .question-item.active-focus {
+        display: block !important;
+        padding: 14px 16px 40px 16px !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        min-height: calc(100vh - 160px) !important;
+    }
+    .question-item.active-focus.fenbi-slide-anim {
+        animation: fenbiSlideIn 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+    @keyframes fenbiSlideRight {
+        from { opacity: 0.6; transform: translateX(26px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fenbiSlideLeft {
+        from { opacity: 0.6; transform: translateX(-26px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    .question-item.active-focus.fenbi-slide-right {
+        animation: fenbiSlideRight 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .question-item.active-focus.fenbi-slide-left {
+        animation: fenbiSlideLeft 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* 题干排版（参考粉笔App：清爽大方、舒适字号与行距） */
+    .q-header-bar {
+        margin-bottom: 12px !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+    }
+    .q-num-badge {
+        background: #eff6ff !important;
+        color: #2563eb !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        padding: 3px 8px !important;
+        border-radius: 4px !important;
+    }
+    .q-tools {
+        display: none !important; /* 手机端工具移入顶栏图标区，消除题干上方杂乱按钮 */
+    }
+    .q-stem {
+        font-size: 16.5px !important;
+        line-height: 1.65 !important;
+        color: #1e293b !important;
+        font-weight: 500 !important;
+        margin-bottom: 20px !important;
+        letter-spacing: 0.2px;
+    }
+
+    /* 粉笔式选项设计（大圆形 A/B/C/D 标识，隐藏丑陋的浏览器原生单选圆点） */
+    .option-input {
+        display: none !important;
+    }
+    .option-row {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        padding: 12px 14px !important;
+        border-radius: 10px !important;
+        border: 1px solid #f1f5f9 !important;
+        background: #f8fafc !important;
+        margin-bottom: 12px !important;
+        transition: all 0.15s ease !important;
+    }
+    .option-row:active {
+        background: #f1f5f9 !important;
+    }
+    .opt-badge {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        border-radius: 50% !important;
+        border: 1.5px solid #cbd5e1 !important;
+        background: #fff !important;
+        color: #475569 !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-top: 1px !important;
+        transition: all 0.15s ease !important;
+    }
+    .opt-text {
+        font-size: 15.5px !important;
+        line-height: 1.55 !important;
+        color: #334155 !important;
+        flex: 1 !important;
+    }
+
+    /* 选项状态高亮 */
+    .option-row.selected {
+        background: #eff6ff !important;
+        border-color: #93c5fd !important;
+    }
+    .option-row.selected .opt-badge {
+        background: #2563eb !important;
+        color: #fff !important;
+        border-color: #2563eb !important;
+    }
+    .option-row.correct-ans-highlight {
+        background: #ecfdf5 !important;
+        border-color: #6ee7b7 !important;
+    }
+    .option-row.correct-ans-highlight .opt-badge {
+        background: #10b981 !important;
+        color: #fff !important;
+        border-color: #10b981 !important;
+    }
+    .option-row.wrong-ans-highlight {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+    }
+    .option-row.wrong-ans-highlight .opt-badge {
+        background: #ef4444 !important;
+        color: #fff !important;
+        border-color: #ef4444 !important;
+    }
+
+    /* 移动端粉笔极简顶栏 */
+    .mobile-fenbi-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #f1f5f9;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        display: flex;
+        flex-direction: column;
+    }
+    .m-header-row1 {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+    }
+    .m-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .m-header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .m-icon-btn {
+        background: transparent;
+        border: none;
+        padding: 6px;
+        color: #334155;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: background-color 0.15s ease;
+    }
+    .m-icon-btn:active {
+        background-color: #f1f5f9;
+    }
+    .m-timer-box {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #475569;
+        font-family: monospace;
+        cursor: pointer;
+    }
+    .m-header-row2 {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        background: #fafafa;
+        border-top: 1px solid #f8fafc;
+    }
+    .m-paper-info {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 75%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .m-paper-title {
+        font-size: 12px;
+        color: #475569;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .m-mode-badge {
+        font-size: 10.5px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #ede9fe;
+        color: #7c3aed;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+    .m-progress-badge {
+        font-size: 12.5px;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+    .m-progress-badge strong {
+        color: #1e293b;
+        font-size: 14px;
+    }
+
+    /* 移动端粉笔极简底栏 */
+    .mobile-fenbi-bottom-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: calc(54px + env(safe-area-inset-bottom, 12px));
+        padding-bottom: env(safe-area-inset-bottom, 12px);
+        background: #fff;
+        border-top: 1px solid #f1f5f9;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        z-index: 1050;
+    }
+    .m-bottom-nav-btn {
+        flex: 1;
+        height: 100%;
+        background: transparent;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+    }
+    .m-bottom-nav-btn:active {
+        background-color: #f8fafc;
+    }
+    .m-bottom-nav-btn.primary {
+        color: #2563eb;
+    }
+    .m-bottom-sheet-btn {
+        flex: 1.2;
+        height: 38px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1d4ed8;
+        cursor: pointer;
+    }
+    .m-bottom-sheet-btn:active {
+        background: #dbeafe;
+    }
+
+    /* 手机端答题卡改为上拉式 Bottom Sheet (粉笔抽屉体验) */
+    .sidebar {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 75vh !important;
+        max-height: 80vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        background: #fff !important;
+        box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.25) !important;
+        z-index: 2200 !important;
+        transform: translateY(100%) !important;
+        transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 16px 18px 24px 18px !important;
+        overflow-y: auto !important;
+    }
+    .sidebar.mobile-open {
+        transform: translateY(0) !important;
+    }
+    .sidebar-header {
+        position: relative;
+        padding-top: 6px;
+    }
+    .sidebar-header::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 4px;
+        border-radius: 2px;
+        background: #cbd5e1;
+    }
+
+    /* Google / 原生 App 风格左侧滑出导航抽屉 (Left Drawer) */
+    .mobile-drawer-backdrop {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(3px);
+        z-index: 3000;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+    .mobile-drawer-backdrop.active {
+        display: block;
+        opacity: 1;
+    }
+    .mobile-drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 82%;
+        max-width: 320px;
+        background: #fff;
+        z-index: 3001;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .mobile-drawer.open {
+        transform: translateX(0);
+    }
+    .drawer-header {
+        padding: 20px 18px 16px 18px;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .drawer-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .drawer-brand h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+    }
+    .drawer-brand p {
+        margin: 2px 0 0 0;
+        font-size: 11px;
+        color: #94a3b8;
+    }
+    .drawer-close-btn {
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        font-size: 20px;
+        padding: 4px 8px;
+        cursor: pointer;
+    }
+    .drawer-content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .drawer-section-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .drawer-item-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .drawer-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #f1f5f9;
+        background: #f8fafc;
+        font-size: 13.5px;
+        color: #334155;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .drawer-item:active {
+        background: #f1f5f9;
+    }
+    .drawer-item.active {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+        font-weight: 600;
+    }
+    .drawer-item .item-icon {
+        font-size: 16px;
+    }
+    .drawer-item.draw-card-item {
+        background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        border-color: #c4b5fd;
+        color: #6d28d9;
+        font-weight: 700;
+    }
+}
+
+    
+.sidebar-close-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    line-height: 1;
+}
+.sidebar-close-btn:active {
+    background: #f1f5f9;
+}
+@media (max-width: 768px) {
+    .sidebar-close-btn {
+        display: inline-block !important;
+    }
+}
+
+</style>
 </head>
 <body>
 
@@ -2920,6 +3434,7 @@
         <div class="sidebar-header">
             <span class="sidebar-title" id="sheet-title">📋 答题卡</span>
             <span class="exam-timer" id="exam-timer" style="display:none;">120:00</span>
+            <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" title="收起答题卡">✕</button>
         </div>
 
         <div class="sheet-legend" id="sheet-legend">
@@ -3189,6 +3704,7 @@ window.addEventListener('DOMContentLoaded', () => {
     switchPaper(currentPaperId, false);
     setupKeyboardListeners();
     initTouchSwipe();
+    initDrawerSwipeClose();
     updateAutoJumpBtn();
     startLiveQuestionTimer();
     fetchCloudProgressOnBoot();
@@ -3496,6 +4012,12 @@ function tickCurrentQuestionTimer() {
 }
 
 function updateCircleDisplay(displayIdx, t) {
+    const mTimer = document.getElementById('m-header-timer');
+    if (mTimer) {
+        const mins = Math.floor(t / 60).toString().padStart(2, '0');
+        const secs = (t % 60).toString().padStart(2, '0');
+        mTimer.innerText = `${mins}:${secs}`;
+    }
     const progressEl = document.getElementById(`circle-progress-${displayIdx}`);
     const textEl = document.getElementById(`circle-text-${displayIdx}`);
     if (!progressEl || !textEl) return;
@@ -3729,7 +4251,16 @@ function updateFocusCard(num, smoothScroll = true) {
     const targetQ = document.getElementById('q-' + num);
     if (targetQ) {
         targetQ.classList.add('active-focus');
-        if (smoothScroll) {
+        if (window.innerWidth <= 768) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            const isFwd = num >= (window._lastFocusedIndex || 1);
+            window._lastFocusedIndex = num;
+            const animCls = isFwd ? 'fenbi-slide-right' : 'fenbi-slide-left';
+            targetQ.classList.remove('fenbi-slide-right', 'fenbi-slide-left', 'fenbi-slide-anim');
+            void targetQ.offsetWidth;
+            targetQ.classList.add(animCls);
+            toggleMobileSidebar(false);
+        } else if (smoothScroll) {
             targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
     }
@@ -3743,6 +4274,7 @@ function updateFocusCard(num, smoothScroll = true) {
     // 聚焦即启动实时单题计时
     startLiveQuestionTimer();
     startSprintCountdown(num);
+    updateMobileUI();
 }
 
 function nextQuestion() {
@@ -5475,6 +6007,179 @@ function updateSprintUI(sec) {
     }
 }
 
+
+// ========================================================
+// 粉笔式移动端架构与交互控制器
+// ========================================================
+function updateMobileUI() {
+    const questions = getQuestions();
+    const total = questions.length;
+    const cur = currentQuestionIndex;
+    const q = questions[cur - 1];
+
+    // 更新进度
+    const mCurEl = document.getElementById('m-progress-cur');
+    const mTotalEl = document.getElementById('m-progress-total');
+    if (mCurEl) mCurEl.innerText = cur;
+    if (mTotalEl) mTotalEl.innerText = total;
+
+    // 更新底栏答题卡文字
+    const mBottomText = document.getElementById('m-bottom-sheet-text');
+    if (mBottomText) mBottomText.innerText = `答题卡 (${cur}/${total})`;
+
+    // 更新试卷标题与模式
+    const mPaperEl = document.getElementById('m-paper-title');
+    const mModeEl = document.getElementById('m-mode-badge');
+    const curPaper = allPapers[currentPaperId];
+    if (mPaperEl && curPaper) {
+        let shortName = curPaper.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+        mPaperEl.innerText = shortName;
+    }
+    if (mModeEl) {
+        const modeMap = {
+            'browse': '背题',
+            'exam': '模考',
+            'practice': '刷题',
+            'wrong': '消错'
+        };
+        mModeEl.innerText = modeMap[currentMode] || '刷题';
+    }
+
+    // 更新存疑高亮
+    const mFlagIcon = document.getElementById('m-flag-icon');
+    const isFlagged = !!(q && flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][q.serialNumber]);
+    if (mFlagIcon) {
+        mFlagIcon.style.filter = isFlagged ? 'none' : 'grayscale(100%) opacity(40%)';
+    }
+
+    // 更新复盘笔记高亮
+    const mNoteIcon = document.getElementById('m-note-icon');
+    const curNote = q && questionNotes[currentPaperId] && questionNotes[currentPaperId][q.serialNumber];
+    const hasNote = !!(curNote && ((curNote.tags && curNote.tags.length > 0) || (curNote.note && curNote.note.trim())));
+    if (mNoteIcon) {
+        mNoteIcon.style.filter = hasNote ? 'none' : 'grayscale(100%) opacity(40%)';
+    }
+}
+
+function toggleCurrentQuestionNote() {
+    const questions = getQuestions();
+    if (!questions || questions.length === 0) return;
+    const q = questions[currentQuestionIndex - 1];
+    if (q) {
+        toggleQuestionNotePanel(q.serialNumber);
+        const el = document.getElementById('note-container-' + q.serialNumber);
+        if (el && el.style.display !== 'none') {
+            setTimeout(() => {
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 60);
+        }
+    }
+}
+
+function openMobileDrawer() {
+    renderMobileDrawerContent();
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    if (drawer && backdrop) {
+        drawer.classList.add('open');
+        backdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeMobileDrawer() {
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    if (drawer && backdrop) {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+function renderMobileDrawerContent() {
+    // 渲染试卷库列表
+    const listEl = document.getElementById('drawer-paper-list');
+    if (listEl) {
+        let html = '';
+        for (let pid in allPapers) {
+            const p = allPapers[pid];
+            const isCur = pid === currentPaperId;
+            let icon = '📄';
+            if (pid.includes('sww')) icon = '🎯';
+            else if (pid.includes('qs')) icon = '📑';
+            else if (pid.includes('gsk')) icon = '🏛️';
+            else if (pid.includes('29')) icon = '🛡️';
+            else if (p.isCardDraw) icon = '🎲';
+
+            const cleanName = p.name.replace(/2027年?|全量题库与答案/g, '').trim();
+            html += `
+            <div class="drawer-item ${isCur ? 'active' : ''}" onclick="switchPaperAndCloseDrawer('${pid}')">
+                <span class="item-icon">${icon}</span>
+                <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${cleanName}</span>
+                ${isCur ? '<span style="font-weight:700; color:#2563eb;">✓</span>' : ''}
+            </div>`;
+        }
+        listEl.innerHTML = html;
+    }
+
+    // 更新模式高亮
+    ['browse', 'exam', 'practice', 'wrong'].forEach(m => {
+        const el = document.getElementById('drawer-mode-' + m);
+        if (el) {
+            if (m === currentMode) el.classList.add('active');
+            else el.classList.remove('active');
+        }
+    });
+
+    // 更新跳题开关显示
+    const autoJumpText = document.getElementById('drawer-autojump-text');
+    if (autoJumpText) {
+        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启中' : '自动跳题：已关闭';
+    }
+}
+
+function switchPaperAndCloseDrawer(paperId) {
+    switchPaper(paperId, true);
+    closeMobileDrawer();
+}
+
+function switchModeAndCloseDrawer(mode) {
+    switchMode(mode);
+    closeMobileDrawer();
+}
+
+function openCardDrawAndCloseDrawer() {
+    closeMobileDrawer();
+    openCardDrawModal();
+}
+
+function toggleAutoJumpFromDrawer() {
+    toggleAutoJump();
+    const autoJumpText = document.getElementById('drawer-autojump-text');
+    if (autoJumpText) {
+        autoJumpText.innerText = autoJumpOnCorrect ? '自动跳题：开启中' : '自动跳题：已关闭';
+    }
+}
+
+
+function initDrawerSwipeClose() {
+    const drawer = document.getElementById('mobile-drawer');
+    if (!drawer) return;
+    let dStartX = 0;
+    drawer.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) dStartX = e.touches[0].clientX;
+    }, { passive: true });
+    drawer.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+            const diffX = e.changedTouches[0].clientX - dStartX;
+            if (diffX < -45) {
+                closeMobileDrawer();
+            }
+        }
+    }, { passive: true });
+}
+
 </script>
 
         <div class="scenario-modal-body" id="scenario-modal-body"></div>
@@ -5570,22 +6275,18 @@ function updateSprintUI(sec) {
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
 <!-- 移动端常驻底部控制栏 -->
-<div class="mobile-bottom-bar" id="mobile-bottom-bar">
-    <button class="m-nav-btn" onclick="prevQuestion()">
-        <span class="m-icon">◀</span>
+<div class="mobile-fenbi-bottom-bar" id="mobile-bottom-bar">
+    <button class="m-bottom-nav-btn" onclick="prevQuestion()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
         <span>上一题</span>
     </button>
-    <button class="m-nav-btn primary" onclick="toggleMobileSidebar(true)">
-        <span class="m-icon">📝</span>
-        <span id="m-btn-sheet-text">答题卡</span>
+    <button class="m-bottom-sheet-btn" onclick="toggleMobileSidebar(true)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <span id="m-bottom-sheet-text">答题卡 (1/100)</span>
     </button>
-    <button class="m-nav-btn" onclick="nextQuestion()">
-        <span class="m-icon">▶</span>
+    <button class="m-bottom-nav-btn primary" onclick="nextQuestion()">
         <span>下一题</span>
-    </button>
-    <button class="m-nav-btn" onclick="toggleFlagCurrentQuestion()">
-        <span class="m-icon">🚩</span>
-        <span>存疑</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
 </div>
 
