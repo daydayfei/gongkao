@@ -2007,17 +2007,17 @@
         display: none !important;
     }
 
-    /* 页面基底：纯白沉浸，留出顶部 72px 空间，彻底禁止页面横向越界 */
-    html, body {
-        background-color: #ffffff !important;
+    /* 页面基底：纯白沉浸，留出顶部 72px 空间，支持题目向下顺畅垂直滑动 */
+    html {
         -webkit-text-size-adjust: 100%;
-        overscroll-behavior-y: none;
-        overflow-x: hidden !important;
-        touch-action: pan-y;
     }
     body {
-        padding-top: 72px !important;
-        padding-bottom: calc(20px + env(safe-area-inset-bottom, 16px)) !important;
+        background-color: #ffffff !important;
+        padding-top: 74px !important;
+        padding-bottom: calc(48px + env(safe-area-inset-bottom, 24px)) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
         -webkit-tap-highlight-color: transparent;
     }
 
@@ -2027,6 +2027,7 @@
         max-width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
+        overflow: visible !important;
     }
 
     .paper-container {
@@ -2037,15 +2038,16 @@
         box-shadow: none !important;
         width: 100% !important;
         max-width: 100% !important;
+        overflow: visible !important;
     }
 
     /* ========================================================
        核心：粉笔式单页面刷题卡片
-       只展示当前激活题，彻底隐藏其余99道题，杜绝任何纵向堆叠上下滑动！
+       只渲染当前题，其余题目彻底隐藏；同时当前题支持无限纵向向下滚动阅读全部选项与解析！
        ======================================================== */
     #questions-list {
         width: 100% !important;
-        overflow: hidden !important;
+        overflow: visible !important;
     }
 
     .question-item {
@@ -2054,13 +2056,15 @@
 
     .question-item.active-focus {
         display: block !important;
-        padding: 16px 18px calc(36px + env(safe-area-inset-bottom, 16px)) 18px !important;
+        padding: 16px 18px calc(64px + env(safe-area-inset-bottom, 28px)) 18px !important;
         margin: 0 !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         background: #ffffff !important;
-        min-height: calc(100vh - 110px) !important;
+        min-height: auto !important;
+        height: auto !important;
+        overflow: visible !important;
     }
 
     /* 左右滑屏切换平滑入场动画 */
@@ -3585,10 +3589,15 @@ function toggleFlagQuestion(serialNumber) {
 
 // 题目聚焦
 function updateFocusCard(num, smoothScroll = true) {
-    recordCurrentQuestionPace();
     const questions = getQuestions();
+    if (!questions || questions.length === 0) return;
     if (num < 1) num = 1;
     if (num > questions.length) num = questions.length;
+
+    const isDifferentQuestion = (num !== currentQuestionIndex);
+    const prevIndex = currentQuestionIndex;
+
+    recordCurrentQuestionPace();
     currentQuestionIndex = num;
     activeQuestionEnterTime = Date.now();
 
@@ -3597,15 +3606,17 @@ function updateFocusCard(num, smoothScroll = true) {
     if (targetQ) {
         targetQ.classList.add('active-focus');
         if (window.innerWidth <= 768) {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            const isFwd = num >= (window._lastFocusedIndex || 1);
-            window._lastFocusedIndex = num;
-            const animCls = isFwd ? 'fenbi-slide-right' : 'fenbi-slide-left';
-            targetQ.classList.remove('fenbi-slide-right', 'fenbi-slide-left', 'fenbi-slide-anim');
-            void targetQ.offsetWidth;
-            targetQ.classList.add(animCls);
+            // 只有当真正切换到另一道题时，才重置到顶部并播放左右滑入动画！同题点击绝不重置滚动！
+            if (isDifferentQuestion) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                const isFwd = num > prevIndex;
+                const animCls = isFwd ? 'fenbi-slide-right' : 'fenbi-slide-left';
+                targetQ.classList.remove('fenbi-slide-right', 'fenbi-slide-left', 'fenbi-slide-anim');
+                void targetQ.offsetWidth;
+                targetQ.classList.add(animCls);
+            }
             toggleMobileSidebar(false);
-        } else if (smoothScroll) {
+        } else if (smoothScroll && isDifferentQuestion) {
             targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
     }
@@ -3836,7 +3847,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     const hasNoteForQ = (curQNoteObj.tags && curQNoteObj.tags.length > 0) || (curQNoteObj.note && curQNoteObj.note.trim());
     const isSprintExam = !!(allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw && allPapers[currentPaperId].cardDrawMode === 'exam');
 
-    let cardHtml = `<div class="question-item${statusClass}" id="q-${displayIdx}" onclick="updateFocusCard(${displayIdx}, false)">`;
+    let cardHtml = `<div class="question-item${statusClass}" id="q-${displayIdx}">`;
     
     // 50秒极速考场单题冲刺倒计时条 (仅抽卡考试模式显示)
     if (isSprintExam && displayIdx === currentQuestionIndex) {
@@ -4986,7 +4997,8 @@ function initTouchSwipe() {
             target.closest('.q-note-container') ||
             target.closest('.modal-overlay') ||
             target.closest('.lightbox-overlay') ||
-            target.closest('.sidebar')
+            target.closest('.sidebar') ||
+            target.closest('.mobile-drawer')
         )) {
             return;
         }
@@ -4995,8 +5007,9 @@ function initTouchSwipe() {
         const deltaY = e.changedTouches[0].clientY - touchStartY;
         const elapsed = Date.now() - touchStartTime;
 
-        // 水平滑动位移大于等于 48px，且水平为主导位移 (1.4倍)，时间在 550ms 之内
-        if (Math.abs(deltaX) >= 32 && Math.abs(deltaX) > Math.abs(deltaY) * 1.1 && elapsed < 650) {
+        // 核心保护：水平位移必须 >= 45px，且水平滑动距离必须是垂直滚动的 1.6 倍以上！
+        // 这样用户在题目内垂直向上向下滚动翻看选项时，绝对不会误触切题！
+        if (Math.abs(deltaX) >= 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.6 && elapsed < 550) {
             if (deltaX < 0) {
                 // 左滑 -> 下一题
                 nextQuestion();
