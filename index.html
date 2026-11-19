@@ -2712,6 +2712,49 @@
     vertical-align: -1px;
 }
 
+
+/* 错题查看顶部过滤器样式 */
+.wrong-filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: #f8fafc;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+.wrong-filter-tab {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+.wrong-filter-tab:active {
+    background: #e2e8f0;
+}
+.wrong-filter-tab.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 768px) {
+    .wrong-filter-bar {
+        margin: 6px 16px 12px 16px;
+        padding: 4px;
+    }
+    .wrong-filter-tab {
+        padding: 6px 8px;
+        font-size: 12.5px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -2751,7 +2794,7 @@
                 </button>
                 <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                    <span>消灭错题</span>
+                    <span>错题查看</span>
                     <span class="tab-badge" id="wrong-count-badge">0</span>
                 </button>
                 <button class="mode-tab mode-tab-draw" id="tab-draw" onclick="openCardDrawModal()" title="重组题库，极速抽卡刷题">
@@ -2856,7 +2899,7 @@
                 <span id="meta-total">总题数：100题</span>
                 <span id="meta-score">满分：100分</span>
                 <span id="meta-mode-text" style="color:var(--primary); font-weight:600;">当前：全览/背题模式</span>
-                <button class="btn btn-sm btn-card-draw btn-meta-draw" onclick="openCardDrawModal()" style="margin-left:6px; padding:3px 10px; border-radius:14px; font-size:12px; cursor:pointer;" title="重组题库，极速抽卡组卷"><span>极速抽卡</span></button>
+                
                 <span class="save-indicator" id="save-indicator">💾 进度已自动存档</span>
             </div>
         </div>
@@ -2989,7 +3032,7 @@
 
         <!-- 1. 范围 -->
         <div class="draw-field-label">范围</div>
-        <div class="draw-cat-grid">
+        <div class="draw-cat-grid" style="grid-template-columns: 1fr 1fr 1fr;">
             <div class="draw-cat-card active" id="draw-cat-pol" onclick="setDrawCategory('政治')">
                 <div class="draw-cat-title"><span class="draw-cat-icon">🏛️</span> 政治</div>
                 <div class="draw-cat-sub">300题</div>
@@ -2997,6 +3040,10 @@
             <div class="draw-cat-card" id="draw-cat-sec" onclick="setDrawCategory('公安')">
                 <div class="draw-cat-title"><span class="draw-cat-icon">🛡️</span> 公安</div>
                 <div class="draw-cat-sub">100题</div>
+            </div>
+            <div class="draw-cat-card" id="draw-cat-wrong" onclick="setDrawCategory('错题')">
+                <div class="draw-cat-title"><span class="draw-cat-icon">🎯</span> 错题</div>
+                <div class="draw-cat-sub" id="draw-cat-wrong-count">0题</div>
             </div>
         </div>
 
@@ -3516,18 +3563,22 @@ function updateWrongBadge() {
 // 试卷选择器
 function initPaperSelector() {
     const sel = document.getElementById('paper-selector');
+    if (!sel) return;
     sel.innerHTML = '';
     
     const groups = {
-        '政治': { label: '📌 政治理论专项', options: [] },
-        '公安': { label: '🛡️ 公安专业科目', options: [] },
-        '其他': { label: '📁 其他题库', options: [] }
+        '政治': { label: '🏛️ 政治理论题库', icon: '🏛️ ', options: [] },
+        '公安': { label: '🛡️ 公安专业题库', icon: '🛡️ ', options: [] },
+        '抽卡': { label: '🎲 极速抽卡专项', icon: '🎲 ', options: [] },
+        '其他': { label: '📁 其他题库', icon: '📄 ', options: [] }
     };
     
     for (let id in allPapers) {
         const p = allPapers[id];
         let cat = p.category;
-        if (!cat) {
+        if (p.isCardDraw) {
+            cat = '抽卡';
+        } else if (!cat) {
             if (id.includes('qs') || id.includes('sww') || id.includes('gsk') || p.name.includes('政治') || p.name.includes('求是') || p.name.includes('十五五')) {
                 cat = '政治';
             } else if (id.includes('29') || p.name.includes('公安') || p.name.includes('警考')) {
@@ -3536,6 +3587,7 @@ function initPaperSelector() {
                 cat = '其他';
             }
         }
+        if (!groups[cat]) groups[cat] = { label: cat, icon: '', options: [] };
         groups[cat].options.push({ id: id, name: p.name });
     }
     
@@ -3547,7 +3599,8 @@ function initPaperSelector() {
             grp.options.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
-                opt.innerText = item.name;
+                let cleanName = item.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+                opt.innerText = grp.icon + (cleanName || item.name);
                 if (item.id === currentPaperId) opt.selected = true;
                 optGroup.appendChild(opt);
             });
@@ -3562,6 +3615,8 @@ function changePaper(paperId) {
 
 function switchPaper(paperId, resetScroll = true) {
     recordCurrentQuestionPace();
+    stopSprintCountdown();
+    stopTimer();
     if (!allPapers[paperId]) paperId = Object.keys(allPapers)[0];
     currentPaperId = paperId;
     currentQuestionIndex = 1;
@@ -3587,11 +3642,42 @@ function switchPaper(paperId, resetScroll = true) {
 }
 
 // 获取当前上下文题目列表
+let wrongCategoryFilter = 'all'; // 'all' | '政治' | '公安'
+
+function isPoliticalQuestion(item) {
+    if (!item) return false;
+    const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
+    if (pid.includes('29')) return false;
+    if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return false;
+    return true;
+}
+
+function isSecurityQuestion(item) {
+    if (!item) return false;
+    const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
+    if (pid.includes('29')) return true;
+    if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return true;
+    return false;
+}
+
+function setWrongCategoryFilter(cat) {
+    wrongCategoryFilter = cat;
+    currentQuestionIndex = 1;
+    renderQuestions();
+    renderSheet();
+    updateFocusCard(1, false);
+}
+
 function getQuestions() {
     if (currentMode === 'wrong') {
-        // 错题消灭模式：展示全局未消灭错题
-        const activeWrongs = Object.values(globalWrongBank).filter(item => !item.mastered);
-        return activeWrongs.map(w => w.qObj);
+        // 错题查看模式：按政治/公安分类查看错题
+        let wrongs = Object.values(globalWrongBank);
+        if (wrongCategoryFilter === '政治') {
+            wrongs = wrongs.filter(w => isPoliticalQuestion(w));
+        } else if (wrongCategoryFilter === '公安') {
+            wrongs = wrongs.filter(w => isSecurityQuestion(w));
+        }
+        return wrongs.map(w => w.qObj);
     }
     return allPapers[currentPaperId]?.questions || [];
 }
@@ -3712,7 +3798,12 @@ function updateFocusCard(num, smoothScroll = true) {
 
     // 聚焦即启动实时单题计时
     startLiveQuestionTimer();
-    startSprintCountdown(num);
+    const curQ = questions[num - 1];
+    if (curQ && isQuestionAnswered(curQ, currentPaperId)) {
+        stopSprintCountdown();
+    } else {
+        startSprintCountdown(num);
+    }
     updateMobileUI();
 }
 
@@ -3732,6 +3823,7 @@ function prevQuestion() {
 // 切换模式
 function switchMode(mode) {
     recordCurrentQuestionPace();
+    stopSprintCountdown();
     currentMode = mode;
     onlyWrongFilter = false;
     onlyFlagFilter = false;
@@ -3780,7 +3872,7 @@ function switchMode(mode) {
         showShortcutBarBriefly();
         stopTimer();
     } else if (mode === 'wrong') {
-        modeText.innerText = '消错';
+        modeText.innerText = '错题查看';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
         toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
@@ -3805,7 +3897,7 @@ function switchMode(mode) {
         showShortcutBarBriefly();
         stopTimer();
     } else if (mode === 'wrong') {
-        modeText.innerText = '消错';
+        modeText.innerText = '错题查看';
         toggleBtn.style.display = 'none';
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
@@ -4160,9 +4252,36 @@ function renderQuestions() {
     const curFlags = flaggedQuestions[currentPaperId] || {};
     const curTimes = questionTimeSpent[currentPaperId] || {};
 
+    // 错题查看顶部：分类筛选切换条 (全部 / 政治 / 公安)
+    let wrongHeaderHtml = '';
+    if (currentMode === 'wrong') {
+        const allWrongs = Object.values(globalWrongBank);
+        const polCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
+        const secCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
+        const totalCount = allWrongs.length;
+
+        wrongHeaderHtml = `
+        <div class="wrong-filter-bar">
+            <button class="wrong-filter-tab ${wrongCategoryFilter === 'all' ? 'active' : ''}" onclick="setWrongCategoryFilter('all')">
+                全部错题 (${totalCount})
+            </button>
+            <button class="wrong-filter-tab ${wrongCategoryFilter === '政治' ? 'active' : ''}" onclick="setWrongCategoryFilter('政治')">
+                🏛️ 政治错题 (${polCount})
+            </button>
+            <button class="wrong-filter-tab ${wrongCategoryFilter === '公安' ? 'active' : ''}" onclick="setWrongCategoryFilter('公安')">
+                🛡️ 公安错题 (${secCount})
+            </button>
+        </div>`;
+    }
+
     if (questions.length === 0) {
         if (currentMode === 'wrong') {
-            container.innerHTML = '<div style="text-align:center; padding:60px; color:var(--success); font-size:16px;">🎉 恭喜！当前没有未消灭的错题，所有知识点已全部攻克！</div>';
+            const catName = wrongCategoryFilter === '政治' ? '政治理论' : (wrongCategoryFilter === '公安' ? '公安专业' : '全部');
+            container.innerHTML = wrongHeaderHtml + `<div style="text-align:center; padding:50px 20px; color:#64748b; font-size:15px; background:#fff; border-radius:12px; margin:16px 0;">
+                <div style="font-size:36px; margin-bottom:10px;">🎉</div>
+                <strong>当前暂无【${catName}】错题记录！</strong>
+                <p style="font-size:13px; color:#94a3b8; margin:6px 0 0 0;">请在刷题或模拟考试中作答，做错的题目会自动沉淀在此处供随时查看复习。</p>
+            </div>`;
             return;
         }
     }
@@ -4276,7 +4395,7 @@ function renderQuestions() {
         }
     }
 
-    container.innerHTML = html;
+    container.innerHTML = (currentMode === 'wrong' ? wrongHeaderHtml : '') + html;
     applyScenarioSplitRatio();
 }
 
@@ -4377,6 +4496,7 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
             updateCircleDisplay(currentQuestionIndex, 1);
         }
 
+        stopSprintCountdown();
         const isRight = checkIsCorrect(q);
         updateWrongRecord(q, isRight);
 
@@ -4437,6 +4557,13 @@ function submitMultiQuestion(serialNumber) {
     }
 
     multiSubmitted[currentPaperId][serialNumber] = true;
+    stopSprintCountdown();
+    stopLiveQuestionTimer();
+    if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
+    if (!questionTimeSpent[currentPaperId][serialNumber]) {
+        questionTimeSpent[currentPaperId][serialNumber] = 1;
+        updateCircleDisplay(currentQuestionIndex, 1);
+    }
 
     const questions = getQuestions();
     const q = questions.find(item => item.serialNumber === serialNumber);
@@ -4688,6 +4815,7 @@ function copyMaterialById(elementId) {
 
 
   function openPaperManagerModal() {
+    stopAllTimersAndCountdowns();
     document.getElementById('paper-modal').style.display = 'flex';
 }
 function closePaperModal() {
@@ -4871,6 +4999,7 @@ function switchExportVersionTab(ver) {
 }
 
 function openPdfExportModal() {
+    stopAllTimersAndCountdowns();
     const modal = document.getElementById('pdf-export-modal');
     if (!modal) return;
 
@@ -5210,6 +5339,7 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
 // 4. 极速抽卡组卷与 50 秒冲刺引擎
 // ========================================================
 function openCardDrawModal() {
+    stopAllTimersAndCountdowns();
     // 智能默认选中当前试卷所在大类
     const curPaper = allPapers[currentPaperId];
     if (curPaper) {
@@ -5261,30 +5391,46 @@ function setDrawMode(mode) {
 }
 
 function updateCardDrawModalUI() {
-    // 大分类高亮
+    // 大分类高亮 (政治 / 公安 / 错题)
     const polCard = document.getElementById('draw-cat-pol');
     const secCard = document.getElementById('draw-cat-sec');
+    const wrongCard = document.getElementById('draw-cat-wrong');
+    const wrongCountEl = document.getElementById('draw-cat-wrong-count');
+    const allWrongs = Object.values(globalWrongBank);
+    if (wrongCountEl) wrongCountEl.innerText = allWrongs.length + '题';
+
     if (polCard && secCard) {
         polCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '政治' ? ' active' : '');
         secCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '公安' ? ' active' : '');
+        if (wrongCard) wrongCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '错题' ? ' active' : '');
     }
 
     // 细化来源试卷标签
     const pillsContainer = document.getElementById('draw-paper-pills');
     if (pillsContainer) {
-        let pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全库随机抽</span>`;
-        for (let pid in allPapers) {
-            const p = allPapers[pid];
-            if (p.isCardDraw) continue;
-            let cat = p.category;
-            if (!cat) {
-                if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                else if (pid.includes('29')) cat = '公安';
-            }
-            if (cat === cardDrawConfig.cat) {
-                const isActive = cardDrawConfig.paper === pid;
-                const shortName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
-                pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('${pid}')">${shortName}</span>`;
+        let pillsHtml = '';
+        if (cardDrawConfig.cat === '错题') {
+            const polWCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
+            const secWCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
+            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全部错题 (${allWrongs.length})</span>`;
+            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'pol' ? 'active' : ''}" onclick="setDrawPaper('pol')">🏛️ 政治错题 (${polWCount})</span>`;
+            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'sec' ? 'active' : ''}" onclick="setDrawPaper('sec')">🛡️ 公安错题 (${secWCount})</span>`;
+        } else {
+            pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全库随机抽</span>`;
+            for (let pid in allPapers) {
+                const p = allPapers[pid];
+                if (p.isCardDraw) continue;
+                let cat = p.category;
+                if (!cat) {
+                    if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
+                    else if (pid.includes('29')) cat = '公安';
+                }
+                if (cat === cardDrawConfig.cat) {
+                    const isActive = cardDrawConfig.paper === pid;
+                    const shortName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+                    const pillIcon = cat === '政治' ? '🏛️ ' : '🛡️ ';
+                    pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('${pid}')">${pillIcon}${shortName}</span>`;
+                }
             }
         }
         pillsContainer.innerHTML = pillsHtml;
@@ -5309,19 +5455,38 @@ function updateCardDrawModalUI() {
 
 function startCardDraw() {
     let pool = [];
-    for (let pid in allPapers) {
-        const p = allPapers[pid];
-        if (p.isCardDraw) continue;
-        let cat = p.category;
-        if (!cat) {
-            if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-            else if (pid.includes('29')) cat = '公安';
+    if (cardDrawConfig.cat === '错题') {
+        const wrongs = Object.values(globalWrongBank);
+        wrongs.forEach(w => {
+            const isPol = isPoliticalQuestion(w);
+            const isSec = isSecurityQuestion(w);
+            if (cardDrawConfig.paper === 'all') {
+                pool.push({ ...w.qObj, originPaperId: w.paperId });
+            } else if (cardDrawConfig.paper === 'pol' && isPol) {
+                pool.push({ ...w.qObj, originPaperId: w.paperId });
+            } else if (cardDrawConfig.paper === 'sec' && isSec) {
+                pool.push({ ...w.qObj, originPaperId: w.paperId });
+            }
+        });
+        if (pool.length === 0) {
+            alert('当前错题库中暂无符合条件的错题！请先在刷题或模考中作答。');
+            return;
         }
-        if (cat === cardDrawConfig.cat) {
-            if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
-                (p.questions || []).forEach(q => {
-                    pool.push({ ...q, originPaperId: pid });
-                });
+    } else {
+        for (let pid in allPapers) {
+            const p = allPapers[pid];
+            if (p.isCardDraw) continue;
+            let cat = p.category;
+            if (!cat) {
+                if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
+                else if (pid.includes('29')) cat = '公安';
+            }
+            if (cat === cardDrawConfig.cat) {
+                if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
+                    (p.questions || []).forEach(q => {
+                        pool.push({ ...q, originPaperId: pid });
+                    });
+                }
             }
         }
     }
@@ -5346,7 +5511,7 @@ function startCardDraw() {
     const paperId = 'paper_card_draw';
     allPapers[paperId] = {
         id: paperId,
-        name: `极速抽卡 · ${cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业'} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
+        name: `极速抽卡 · ${cardDrawConfig.cat === '错题' ? '错题专项' : (cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业')} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
         total: drawCount,
         questions: selectedQuestions,
         category: cardDrawConfig.cat,
@@ -5382,6 +5547,46 @@ function playUrgencyBeep() {
         osc.stop(audioCtx.currentTime + 0.16);
     } catch (e) {}
 }
+
+function stopSprintCountdown() { stopAllTimersAndCountdowns(); }
+// ========================================================
+// 中央全局计时器治理引擎 (全面杜绝计时器后台泄漏与跨页面跑秒)
+// ========================================================
+function stopAllTimersAndCountdowns() {
+    // 1. 彻底清除 50 秒极速抽卡倒计时
+    if (sprintTimerInterval) {
+        clearInterval(sprintTimerInterval);
+        sprintTimerInterval = null;
+    }
+    sprintRemainingSec = 50;
+    const textEl = document.getElementById('sprint-timer-text');
+    const fillEl = document.getElementById('sprint-progress-fill');
+    const toastEl = document.getElementById('sprint-urgency-toast');
+    if (textEl) {
+        textEl.innerText = '50s';
+        textEl.classList.remove('urgency');
+    }
+    if (fillEl) {
+        fillEl.style.width = '100%';
+        fillEl.classList.remove('urgency');
+    }
+    if (toastEl) toastEl.style.display = 'none';
+
+    // 2. 彻底清除单题实时作答秒表
+    if (liveQuestionTimer) {
+        clearInterval(liveQuestionTimer);
+        liveQuestionTimer = null;
+    }
+
+    // 3. 非模考模式下彻底停止 120 分钟大倒计时
+    if (currentMode !== 'exam') {
+        if (typeof timerInterval !== 'undefined' && timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+}
+
 
 function startSprintCountdown(displayIdx) {
     if (sprintTimerInterval) {
@@ -5457,20 +5662,23 @@ function updateMobileUI() {
     if (mCurEl) mCurEl.innerText = cur;
     if (mTotalEl) mTotalEl.innerText = total;
 
-    // 更新试卷标题与模式
+    // 更新试卷标题与模式（增加分类图标）
     const mPaperEl = document.getElementById('m-paper-title');
     const mModeEl = document.getElementById('m-mode-badge');
     const curPaper = allPapers[currentPaperId];
     if (mPaperEl && curPaper) {
-        let shortName = curPaper.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
-        mPaperEl.innerText = shortName;
+        let cleanName = curPaper.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+        let icon = '🏛️ ';
+        if (curPaper.isCardDraw) icon = '🎲 ';
+        else if (currentPaperId.includes('29') || (curPaper.category && curPaper.category.includes('公安'))) icon = '🛡️ ';
+        mPaperEl.innerText = icon + cleanName;
     }
     if (mModeEl) {
         const modeMap = {
             'browse': '-背题',
             'exam': '-模考',
             'practice': '-刷题',
-            'wrong': '-消错'
+            'wrong': '-错题'
         };
         mModeEl.innerText = modeMap[currentMode] || '-刷题';
     }
@@ -5502,7 +5710,16 @@ function updateMobileUI() {
         }
     }
 
-    // 同步单题计时器显示当前题的时间
+    // 背题模式无需作答计时；做题模式同步单题秒表
+    const timerBox = document.querySelector('.m-timer-box');
+    if (timerBox) {
+        if (currentMode === 'browse') {
+            timerBox.style.visibility = 'hidden';
+        } else {
+            timerBox.style.visibility = 'visible';
+        }
+    }
+
     if (q) {
         const t = (questionTimeSpent[currentPaperId] && questionTimeSpent[currentPaperId][q.serialNumber]) || 0;
         const mTimer = document.getElementById('m-header-timer');
@@ -5530,6 +5747,7 @@ function toggleCurrentQuestionNote() {
 }
 
 function openMobileDrawer() {
+    stopAllTimersAndCountdowns();
     renderMobileDrawerContent();
     const drawer = document.getElementById('mobile-drawer');
     const backdrop = document.getElementById('mobile-drawer-backdrop');
@@ -5551,7 +5769,7 @@ function closeMobileDrawer() {
 }
 
 function renderMobileDrawerContent() {
-    // 渲染试卷库列表（区分政治与公安，彻底取消图标）
+    // 渲染试卷库列表（区分政治与公安，增加专属图标）
     const listEl = document.getElementById('drawer-paper-list');
     if (listEl) {
         let polItems = '';
@@ -5564,9 +5782,16 @@ function renderMobileDrawerContent() {
             let cleanName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
             if (!cleanName) cleanName = p.name;
 
+            let iconPrefix = '🏛️';
+            if (p.isCardDraw) {
+                iconPrefix = '🎲';
+            } else if (pid.includes('29') || (p.category && p.category.includes('公安'))) {
+                iconPrefix = '🛡️';
+            }
+
             const itemHtml = `
             <div class="drawer-item ${isCur ? 'active' : ''}" onclick="switchPaperAndCloseDrawer('${pid}')">
-                <span class="drawer-item-title">${cleanName}</span>
+                <span class="drawer-item-title"><span style="margin-right:6px;">${iconPrefix}</span>${cleanName}</span>
                 ${isCur ? '<span class="drawer-check">✓</span>' : ''}
             </div>`;
 
@@ -5581,13 +5806,13 @@ function renderMobileDrawerContent() {
 
         let outHtml = '';
         if (polItems) {
-            outHtml += `<div class="drawer-cat-header"><span class="cat-header-icon">🏛️</span> 政治</div><div class="drawer-item-list">${polItems}</div>`;
+            outHtml += `<div class="drawer-cat-header"><span class="cat-header-icon">🏛️</span> 政治理论题库</div><div class="drawer-item-list">${polItems}</div>`;
         }
         if (secItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🛡️</span> 公安</div><div class="drawer-item-list">${secItems}</div>`;
+            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🛡️</span> 公安专业题库</div><div class="drawer-item-list">${secItems}</div>`;
         }
         if (drawItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🎲</span> 抽卡</div><div class="drawer-item-list">${drawItems}</div>`;
+            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🎲</span> 极速抽卡专项</div><div class="drawer-item-list">${drawItems}</div>`;
         }
         listEl.innerHTML = outHtml;
     }
@@ -5749,19 +5974,19 @@ function initDrawerSwipeClose() {
             <div class="drawer-section-title">模式</div>
             <div class="drawer-item-list">
                 <div class="drawer-item" id="drawer-mode-browse" onclick="switchModeAndCloseDrawer('browse')">
-                    <span class="drawer-item-title">背题</span>
+                    <span class="drawer-item-title">📖 背题</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-exam" onclick="switchModeAndCloseDrawer('exam')">
-                    <span class="drawer-item-title">模考</span>
+                    <span class="drawer-item-title">⏱️ 模考</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-practice" onclick="switchModeAndCloseDrawer('practice')">
-                    <span class="drawer-item-title">刷题</span>
+                    <span class="drawer-item-title">⚡ 刷题</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-wrong" onclick="switchModeAndCloseDrawer('wrong')">
-                    <span class="drawer-item-title">消错</span>
+                    <span class="drawer-item-title">🎯 错题查看</span>
                 </div>
                 <div class="drawer-item draw-card-item" onclick="openCardDrawAndCloseDrawer()">
-                    <span class="drawer-item-title">极速抽卡</span>
+                    <span class="drawer-item-title">🎲 极速抽卡</span>
                 </div>
             </div>
         </div>
