@@ -2917,6 +2917,154 @@
     color: #d97706;
 }
 
+
+/* ========================================================
+   极简现代顶栏右侧 & ⚙️ 设置下拉浮层 (Linear / Notion 风格)
+   ======================================================== */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+.btn-cloud-sync {
+    background: transparent !important;
+    border: none !important;
+    padding: 4px 8px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #64748b !important;
+    border-radius: 6px !important;
+}
+.btn-cloud-sync:hover {
+    background: #f1f5f9 !important;
+}
+.btn-cloud-sync.synced {
+    background: transparent !important;
+    color: #475569 !important;
+}
+.btn-cloud-sync.synced .cloud-dot {
+    color: #10b981 !important;
+}
+.nav-settings-wrap {
+    position: relative;
+    display: inline-flex;
+}
+.btn-nav-settings {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 0;
+}
+.btn-nav-settings:hover,
+.btn-nav-settings.active {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+.nav-settings-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 248px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    padding: 8px;
+    z-index: 2500;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    animation: navPopoverFade 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-settings-popover.open {
+    display: flex;
+}
+@keyframes navPopoverFade {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.popover-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    padding: 6px 10px 4px 10px;
+    letter-spacing: 0.4px;
+}
+.popover-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s ease;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+}
+.popover-item:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+.popover-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.popover-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.popover-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 4px 6px;
+}
+/* 现代迷你拨动开关 (Toggle Switch) */
+.ui-switch {
+    width: 34px;
+    height: 19px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    transition: background 0.18s ease;
+    flex-shrink: 0;
+}
+.ui-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ui-switch.on {
+    background: #2563eb;
+}
+.ui-switch.on::after {
+    transform: translateX(15px);
+}
+
 </style>
 </head>
 <body>
@@ -2966,29 +3114,57 @@
             </div>
         </div>
 
-        <!-- 移动端第1行右侧 / 桌面端右侧：全局操作工具栏 -->
+        <!-- 桌面端右侧：极简三控件（轻量同步指示 + 导出 + ⚙️ 设置菜单） -->
         <div class="navbar-right">
-            <button class="btn btn-sm btn-nav-pill btn-autojump-toggle active-jump" id="btn-toggle-autojump" onclick="toggleAutoJump()" title="自动跳题开关：做对自动切题，标记存疑与做错时停下">
-                <span id="autojump-text">⚡ 自动跳题: 开</span>
-            </button>
-            <button class="btn btn-sm btn-nav-pill btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()">
+            <button class="btn btn-sm btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="点击立即同步云端做题进度">
                 <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
-            </button>
-            <button class="btn btn-sm btn-nav-pill btn-ans-toggle" id="btn-toggle-ans" onclick="toggleBrowseAnswers()">
-                <span id="btn-ans-toggle-text">隐藏解析</span>
-            </button>
-            <button class="btn btn-sm btn-nav-pill btn-paper-mgr" onclick="openPaperManagerModal()">
-                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>题库</span>
-            </button>
-            <button class="btn btn-sm btn-nav-pill btn-shortcut-help" onclick="toggleShortcutBar()">
-                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
-                <span>快捷键</span>
             </button>
             <button class="btn btn-sm btn-primary btn-export-pdf" onclick="openPdfExportModal()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>导出</span>
             </button>
+            <div class="nav-settings-wrap" id="nav-settings-wrap">
+                <button type="button" class="btn-nav-settings" id="btn-nav-settings" onclick="toggleNavSettingsPopover(event)" title="偏好设置与工具">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <div class="nav-settings-popover" id="nav-settings-popover" onclick="event.stopPropagation()">
+                    <div class="popover-group-label">做题偏好</div>
+                    <div class="popover-item" id="btn-toggle-autojump" onclick="toggleAutoJump()">
+                        <span class="popover-item-left">
+                            <span>⚡</span>
+                            <span id="autojump-text">对题自动跳下一题</span>
+                        </span>
+                        <span class="ui-switch on" id="switch-autojump"></span>
+                    </div>
+                    <div class="popover-item" id="btn-toggle-ans" onclick="toggleBrowseAnswers()">
+                        <span class="popover-item-left">
+                            <span>👁️</span>
+                            <span id="btn-ans-toggle-text">显示题目解析</span>
+                        </span>
+                        <span class="ui-switch on" id="switch-show-ans"></span>
+                    </div>
+                    <div class="popover-divider"></div>
+                    <div class="popover-group-label">题库与辅助</div>
+                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); openPaperManagerModal();">
+                        <span class="popover-item-left">
+                            <span>📂</span>
+                            <span>题库导入与备份 (JSON)</span>
+                        </span>
+                    </button>
+                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); toggleShortcutBar();">
+                        <span class="popover-item-left">
+                            <span>⌨️</span>
+                            <span>键盘快捷键指南</span>
+                        </span>
+                    </button>
+                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); resetExamAnswers();" style="color:#dc2626;">
+                        <span class="popover-item-left">
+                            <span>🔄</span>
+                            <span>清空当前试卷作答</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 </nav>
@@ -4126,11 +4302,42 @@ function prevQuestion() {
 // 切换模式
 function setAnsToggleBtnText(text) {
     const span = document.getElementById('btn-ans-toggle-text');
-    if (span) span.innerText = text;
-    else {
-        const btn = document.getElementById('btn-toggle-ans');
-        if (btn) btn.innerText = text;
+    const sw = document.getElementById('switch-show-ans');
+    const item = document.getElementById('btn-toggle-ans');
+    const isLocked = text.includes('锁定');
+    if (span) span.innerText = isLocked ? '模考中答案已锁定' : '显示题目解析';
+    if (item) {
+        item.style.display = 'flex';
+        item.classList.toggle('disabled', isLocked);
     }
+    if (sw) {
+        sw.classList.toggle('on', !isLocked && browseShowAnswers);
+    }
+}
+
+function toggleNavSettingsPopover(event) {
+    if (event) event.stopPropagation();
+    const pop = document.getElementById('nav-settings-popover');
+    const btn = document.getElementById('btn-nav-settings');
+    if (!pop) return;
+    const isOpen = pop.classList.toggle('open');
+    if (btn) btn.classList.toggle('active', isOpen);
+}
+
+function closeNavSettingsPopover() {
+    const pop = document.getElementById('nav-settings-popover');
+    const btn = document.getElementById('btn-nav-settings');
+    if (pop) pop.classList.remove('open');
+    if (btn) btn.classList.remove('active');
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('nav-settings-wrap');
+        if (wrap && !wrap.contains(e.target)) {
+            closeNavSettingsPopover();
+        }
+    });
 }
 
 function switchMode(mode) {
@@ -4266,6 +4473,7 @@ function stopTimer() {
 }
 
 function toggleBrowseAnswers() {
+    if (currentMode === 'exam' && !examSubmitted[currentPaperId]) return;
     browseShowAnswers = !browseShowAnswers;
     setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
     renderQuestions();
@@ -5512,15 +5720,9 @@ function toggleAutoJump() {
 }
 
 function updateAutoJumpBtn() {
-    const btn = document.getElementById('btn-toggle-autojump');
-    const txt = document.getElementById('autojump-text');
-    if (!btn || !txt) return;
-    if (autoJumpOnCorrect) {
-        btn.classList.add('active-jump');
-        txt.innerText = '⚡ 自动跳题: 开';
-    } else {
-        btn.classList.remove('active-jump');
-        txt.innerText = '⏸️ 自动跳题: 关';
+    const sw = document.getElementById('switch-autojump');
+    if (sw) {
+        sw.classList.toggle('on', !!autoJumpOnCorrect);
     }
 }
 
