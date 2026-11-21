@@ -56,11 +56,12 @@ dist_cloudflare/
 ├── _worker.js                 # Cloudflare Workers 后端 API (/api/progress 云同步与静态资源路由)
 ├── wrangler.json              # Cloudflare Workers & KV (GONGKAO_KV) 部署配置
 ├── manifest.json              # PWA 离线应用清单
-├── sw.js                      # Service Worker 离线缓存引擎 (v27)
+├── sw.js                      # Service Worker 离线缓存引擎 (v28)
 ├── icons/                     # PWA 应用图标 (192x192 / 512x512)
-├── images/                    # 公安卷与国省考卷题目及解析配图
-├── images_qs100/              # 《求是》100题名师手写板书高清切图
-├── images_sww100/             # “十五五”规划100题名师手写板书高清切图
+├── images/                    # 全站统一图片资源总目录
+│   ├── qs100/                 # 《求是》100题名师手写板书高清切图
+│   ├── sww100/                # “十五五”规划100题名师手写板书高清切图
+│   └── *.png                  # 公安卷与国省考卷题目及解析配图
 └── papers/                    # 政治与公安配套可打印 PDF / Word (.docx) 试卷包
     ├── 政治/
     └── 公安/
