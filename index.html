@@ -4455,6 +4455,33 @@ function toggleFlagQuestion(serialNumber) {
 }
 
 // 题目聚焦
+
+// 智能静默预加载当前题与后两题的板书/题干配图（读题时后台缓存，点选答案 0 延迟秒出）
+const preloadedImageUrls = new Set();
+function preloadSingleImage(url) {
+    if (!url || preloadedImageUrls.has(url)) return;
+    preloadedImageUrls.add(url);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+}
+
+function preloadNearbyQuestionImages(centerNum) {
+    const questions = getQuestions();
+    if (!questions || questions.length === 0) return;
+    // 预加载当前题 (centerNum)、下一题 (centerNum+1)、下下题 (centerNum+2)
+    [centerNum, centerNum + 1, centerNum + 2].forEach(num => {
+        if (num >= 1 && num <= questions.length) {
+            const q = questions[num - 1];
+            if (!q) return;
+            if (q.answerUrl) preloadSingleImage(q.answerUrl);
+            if (q.pictureUrl) preloadSingleImage(q.pictureUrl);
+            if (q.local_picture_path) preloadSingleImage(q.local_picture_path);
+            if (q.materialImgUrl) preloadSingleImage(q.materialImgUrl);
+        }
+    });
+}
+
 function updateFocusCard(num, smoothScroll = true) {
     const questions = getQuestions();
     if (!questions || questions.length === 0) return;
@@ -4506,6 +4533,7 @@ function updateFocusCard(num, smoothScroll = true) {
         startSprintCountdown(num);
     }
     updateMobileUI();
+    preloadNearbyQuestionImages(num);
 }
 
 function nextQuestion() {
@@ -4940,8 +4968,9 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         }
 
         if (q.answerUrl) {
+            const loadAttr = (displayIdx === currentQuestionIndex) ? 'eager' : 'lazy';
             bodyHtml += `<div class="analysis-img-wrap" onclick="openImageLightbox('${q.answerUrl}')">
-                <img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图" loading="lazy">
+                <img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图" loading="${loadAttr}" decoding="async">
             </div>`;
         }
 
