@@ -3065,6 +3065,228 @@
     transform: translateX(15px);
 }
 
+
+/* ========================================================
+   做题复盘记录面板 (现代卡片 · 圆角胶囊标签 · 全宽自适应输入框)
+   ======================================================== */
+.q-note-summary-chip {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: #4c1d95;
+    transition: all 0.15s ease;
+}
+.q-note-summary-chip:hover {
+    background: #ede9fe;
+    border-color: #c4b5fd;
+}
+.q-note-summary-chip .chip-label {
+    font-weight: 700;
+    color: #5b21b6;
+}
+.q-note-summary-chip .chip-tag {
+    background: #ffffff;
+    border: 1px solid #c4b5fd;
+    color: #5b21b6;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.q-note-summary-chip .chip-text {
+    color: #475569;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.q-note-summary-chip .chip-edit-hint {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: #7c3aed;
+    font-weight: 600;
+}
+
+.q-note-container {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-sizing: border-box;
+    animation: navPopoverFade 0.16s ease;
+}
+.q-note-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.q-note-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+.q-note-status {
+    font-size: 11.5px;
+    color: #10b981;
+    font-weight: 600;
+}
+.q-note-tags-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+.tag-pill {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.3;
+    user-select: none;
+}
+.tag-pill:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+.tag-pill.active {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.12);
+}
+.q-note-text-wrap {
+    width: 100%;
+}
+.q-note-textarea {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #1e293b;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.q-note-textarea::placeholder {
+    color: #94a3b8;
+}
+.q-note-textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* ========================================================
+   全局通用：粉笔原版答案结果反馈条 & 50秒冲刺倒计时条
+   ======================================================== */
+.fenbi-result-bar {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 11px 16px;
+    margin-top: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e2e8f0;
+}
+.fenbi-res-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+.fenbi-res-label {
+    color: #64748b;
+    font-weight: 500;
+}
+.fenbi-res-val {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-left: 3px;
+}
+.fenbi-res-val.corr {
+    color: #10b981;
+}
+.fenbi-res-val.wrong {
+    color: #ef4444;
+}
+.fenbi-res-val.time {
+    color: #334155;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+}
+
+.sprint-countdown-bar {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+.sprint-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.sprint-timer-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563eb;
+    font-family: monospace;
+}
+.sprint-timer-val.urgency {
+    color: #dc2626;
+}
+.sprint-urgency-toast {
+    font-size: 12px;
+    font-weight: 700;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+.sprint-progress-track {
+    width: 100%;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.sprint-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    border-radius: 999px;
+    transition: width 0.3s linear;
+}
+.sprint-progress-fill.urgency {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
 </style>
 </head>
 <body>
@@ -5779,13 +6001,13 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
     const hasContent = tags.length > 0 || noteText.trim();
 
     const PRESET_TAGS = [
-        '🎯 蒙对/存疑',
-        '⚠️ 答案虽对但有表述不符',
-        '👀 审题粗心/看漏词',
-        '🔄 概念/主体混淆',
-        '📅 时间/数据/阶段记错',
-        '❓ 知识盲区/初见考点',
-        '⭐ 优质好题/需二刷'
+        '蒙对/存疑',
+        '选项表述存疑',
+        '审题粗心',
+        '概念混淆',
+        '时间/数据记错',
+        '知识盲区',
+        '好题二刷'
     ];
 
     let html = '';
@@ -5794,10 +6016,10 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
     if (!isOpen && hasContent) {
         html += `
         <div class="q-note-summary-chip" onclick="toggleQuestionNotePanel(${serialNumber})">
-            <span class="chip-label">📝 复盘标记：</span>
+            <span class="chip-label">复盘：</span>
             ${tags.map(t => `<span class="chip-tag">${t}</span>`).join('')}
             ${noteText ? `<span class="chip-text">${escapeHtml(noteText)}</span>` : ''}
-            <span class="chip-edit-hint">点击展开编辑 ✏️</span>
+            <span class="chip-edit-hint">编辑</span>
         </div>`;
     }
 
@@ -5805,10 +6027,9 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
     html += `
     <div class="q-note-container" id="note-container-${serialNumber}" style="display: ${isOpen ? 'block' : 'none'};">
         <div class="q-note-header">
-            <span class="q-note-title">📝 做题复盘与错因诊断记录</span>
+            <span class="q-note-title">复盘记录</span>
             <span class="q-note-status" id="note-status-${serialNumber}">已自动保存</span>
         </div>
-        <div class="q-note-tags-label">🏷️ 快速打标（可多选归因）：</div>
         <div class="q-note-tags-group">
             ${PRESET_TAGS.map(t => {
                 const isActive = tags.includes(t);
@@ -5816,7 +6037,7 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
             }).join('')}
         </div>
         <div class="q-note-text-wrap">
-            <textarea class="q-note-textarea" id="note-text-${serialNumber}" placeholder="记录你当时的做题思路、错因细节或疑惑（例如：虽然答案选B蒙对了，但②③两项的判断依据和原题对不上...）" oninput="saveNoteText(${serialNumber}, this.value)">${escapeHtml(noteText)}</textarea>
+            <textarea class="q-note-textarea" id="note-text-${serialNumber}" placeholder="记录做题思路、错因细节或易混点..." oninput="saveNoteText(${serialNumber}, this.value)">${escapeHtml(noteText)}</textarea>
         </div>
     </div>`;
 
