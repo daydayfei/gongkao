@@ -2788,6 +2788,134 @@
     }
 }
 
+
+/* ========================================================
+   题目卡片右上角工具栏统一 UI 设计 (高度 30px · 圆角 8px · 视觉严密对齐)
+   ======================================================== */
+.q-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.q-num-badge {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+.q-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+/* 1. 计时+重置一体式胶囊 (与其他按钮同高 30px、同圆角 8px) */
+.q-timer-wrapper {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0 4px 0 6px;
+    gap: 4px;
+    box-sizing: border-box;
+    box-shadow: none;
+    transition: all 0.15s ease;
+}
+.q-timer-wrapper:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+.q-circle-timer {
+    width: 25px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.q-circle-timer .timer-svg {
+    width: 25px;
+    height: 25px;
+}
+.btn-reset-timer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    margin-left: 2px;
+    border: none;
+    border-left: 1px solid #e2e8f0;
+    padding-left: 4px;
+    border-radius: 0 6px 6px 0;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+.btn-reset-timer:hover {
+    background: transparent;
+    color: #2563eb;
+}
+
+/* 2. 复盘按钮与存疑按钮：统一高度 30px、圆角 8px、同色边框 */
+.btn-q-note,
+.btn-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.15s ease;
+    user-select: none;
+    line-height: 1;
+    position: relative;
+}
+.btn-q-note:hover,
+.btn-flag:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+.btn-q-note.has-note {
+    background: #eef2ff;
+    border-color: #a5b4fc;
+    color: #4338ca;
+}
+.btn-q-note .note-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4f46e5;
+    display: inline-block;
+    margin-left: 1px;
+}
+.btn-flag.flagged {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #d97706;
+}
+
 </style>
 </head>
 <body>
@@ -4228,10 +4356,12 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                             </button>
                         </div>
                         <button type="button" class="btn-q-note ${hasNoteForQ ? 'has-note' : ''}" onclick="event.stopPropagation(); toggleQuestionNotePanel(${s})" title="做题复盘与错因记录">
-                            <span>📝 复盘</span>${hasNoteForQ ? '<span class="note-dot"></span>' : ''}
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span>复盘</span>${hasNoteForQ ? '<span class="note-dot"></span>' : ''}
                         </button>
-                        <button class="btn-flag ${isFlagged ? 'flagged' : ''}" onclick="event.stopPropagation(); toggleFlagQuestion(${s})">
-                            🚩
+                        <button type="button" class="btn-flag ${isFlagged ? 'flagged' : ''}" onclick="event.stopPropagation(); toggleFlagQuestion(${s})" title="标记存疑 (快捷键 F)">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            <span>存疑</span>
                         </button>
                      </div>
                    </div>
