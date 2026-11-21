@@ -2050,6 +2050,39 @@
         overflow: visible !important;
     }
 
+    .section-header {
+        display: none !important;
+    }
+
+    .scenario-split-wrapper {
+        display: none !important;
+    }
+
+    .scenario-split-wrapper.has-active-focus {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    .scenario-split-wrapper.has-active-focus .scenario-material-col {
+        position: static !important;
+        width: 100% !important;
+        max-height: 36vh !important;
+        overflow-y: auto !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: none !important;
+        border-bottom: 2px solid #e2e8f0 !important;
+        margin: 0 !important;
+    }
+
+    .scenario-split-wrapper.has-active-focus .scenario-sub-nav,
+    .scenario-split-wrapper.has-active-focus .material-col-footer {
+        display: none !important;
+    }
+
     .question-item {
         display: none !important;
     }
@@ -3225,10 +3258,33 @@ function loadStorageData() {
             }
         }
 
-        // 全局错题池
+        // 全局错题池（自动清洗并归位历史抽卡临时ID错题）
         const storedWrongs = localStorage.getItem(STORAGE_KEY_WRONGS);
         if (storedWrongs) {
-            globalWrongBank = JSON.parse(storedWrongs);
+            const rawWrongs = JSON.parse(storedWrongs) || {};
+            globalWrongBank = {};
+            for (let k in rawWrongs) {
+                const w = rawWrongs[k];
+                if (!w || !w.qObj) continue;
+                if (w.paperId === 'paper_card_draw') {
+                    const realPid = w.qObj.originPaperId;
+                    const realSerial = w.qObj.originSerialNumber;
+                    if (realPid && realSerial && realPid !== 'paper_card_draw') {
+                        const realKey = `${realPid}_${realSerial}`;
+                        if (!globalWrongBank[realKey]) {
+                            globalWrongBank[realKey] = {
+                                ...w,
+                                id: realKey,
+                                paperId: realPid,
+                                serialNumber: realSerial,
+                                qObj: { ...w.qObj, serialNumber: realSerial }
+                            };
+                        }
+                    }
+                    continue;
+                }
+                globalWrongBank[k] = w;
+            }
         }
     } catch (e) {
         console.error('加载本地存储失败:', e);
@@ -3307,6 +3363,7 @@ async function manualTriggerCloudSync() {
             examRemainingTime,
             flaggedQuestions,
             questionTimeSpent,
+            questionNotes,
             globalWrongBank,
             lastPaperId: currentPaperId,
             lastMode: currentMode,
@@ -3363,6 +3420,29 @@ async function fetchCloudProgressOnBoot() {
                         Object.assign(flaggedQuestions[pid], result.flaggedQuestions[pid]);
                     }
                 }
+                if (result.questionNotes) {
+                    for (let pid in result.questionNotes) {
+                        if (!questionNotes[pid]) questionNotes[pid] = {};
+                        Object.assign(questionNotes[pid], result.questionNotes[pid]);
+                        merged = true;
+                    }
+                }
+                if (result.multiSubmitted) {
+                    for (let pid in result.multiSubmitted) {
+                        if (!multiSubmitted[pid]) multiSubmitted[pid] = {};
+                        Object.assign(multiSubmitted[pid], result.multiSubmitted[pid]);
+                    }
+                }
+                if (result.questionTimeSpent) {
+                    for (let pid in result.questionTimeSpent) {
+                        if (!questionTimeSpent[pid]) questionTimeSpent[pid] = {};
+                        for (let s in result.questionTimeSpent[pid]) {
+                            if (!questionTimeSpent[pid][s]) {
+                                questionTimeSpent[pid][s] = result.questionTimeSpent[pid][s];
+                            }
+                        }
+                    }
+                }
                 if (merged) {
                     persistUserData();
                     renderQuestions();
@@ -3412,13 +3492,27 @@ function stopLiveQuestionTimer() {
         clearInterval(liveQuestionTimer);
         liveQuestionTimer = null;
     }
+}
 
-// 离开网页/切到后台/锁屏时自动停止计时，返回时自动恢复
+function isAnyModalOrDrawerOpen() {
+    const ids = ['score-modal', 'paper-modal', 'card-draw-modal', 'pdf-export-modal'];
+    for (let id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.style.display === 'flex') return true;
+    }
+    const drawer = document.getElementById('mobile-drawer');
+    if (drawer && drawer.classList.contains('open')) return true;
+    const lightbox = document.getElementById('image-lightbox-modal');
+    if (lightbox && lightbox.classList.contains('active')) return true;
+    return false;
+}
+
+// 全局只注册一次页面可见性与焦点监听，严禁放在 stopLiveQuestionTimer 内重复注册
 if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             stopLiveQuestionTimer();
-        } else {
+        } else if (!isAnyModalOrDrawerOpen() && currentMode !== 'browse') {
             startLiveQuestionTimer();
         }
     });
@@ -3428,11 +3522,10 @@ if (typeof window !== 'undefined') {
         stopLiveQuestionTimer();
     });
     window.addEventListener('focus', () => {
-        startLiveQuestionTimer();
+        if (!isAnyModalOrDrawerOpen() && currentMode !== 'browse') {
+            startLiveQuestionTimer();
+        }
     });
-}
-
-
 }
 
 function isQuestionAnswered(q, paperId) {
@@ -3459,7 +3552,7 @@ function tickCurrentQuestionTimer() {
     }
 
     // 背题模式下无需计时（只用于刷题、模考、错题训练）
-    if (currentMode === 'browse') {
+    if (currentMode === 'browse' || currentMode === 'wrong') {
         return;
     }
 
@@ -3668,16 +3761,89 @@ function setWrongCategoryFilter(cat) {
     updateFocusCard(1, false);
 }
 
+function getQuestionBySerialInCurrentView(serialNumber) {
+    const questions = getQuestions();
+    return questions.find(item => item.serialNumber === serialNumber) || null;
+}
+
+function getEffectiveAnsForQuestion(q) {
+    if (!q) return [];
+    const s = q.serialNumber;
+    if (currentMode === 'wrong') {
+        const origPid = getOriginPaperId(q);
+        const origS = getOriginSerial(q);
+        return (userAnswers[origPid] && userAnswers[origPid][origS]) || [];
+    }
+    return (userAnswers[currentPaperId] && userAnswers[currentPaperId][s]) || [];
+}
+
+function getEffectiveTimeForQuestion(q) {
+    if (!q) return 0;
+    const s = q.serialNumber;
+    if (currentMode === 'wrong') {
+        const origPid = getOriginPaperId(q);
+        const origS = getOriginSerial(q);
+        return (questionTimeSpent[origPid] && questionTimeSpent[origPid][origS]) || 0;
+    }
+    return (questionTimeSpent[currentPaperId] && questionTimeSpent[currentPaperId][s]) || 0;
+}
+
+function getEffectiveFlagForQuestion(q) {
+    if (!q) return false;
+    const origPid = getOriginPaperId(q);
+    const origS = getOriginSerial(q);
+    return !!(flaggedQuestions[origPid] && flaggedQuestions[origPid][origS]);
+}
+
+function getEffectiveNoteForQuestion(q) {
+    if (!q) return { tags: [], note: '' };
+    const origPid = getOriginPaperId(q);
+    const origS = getOriginSerial(q);
+    return (questionNotes[origPid] && questionNotes[origPid][origS]) || { tags: [], note: '' };
+}
+
+function getOriginPaperId(q) {
+    return (q && q.originPaperId) ? q.originPaperId : currentPaperId;
+}
+
+function getOriginSerial(q) {
+    return (q && q.originSerialNumber) ? q.originSerialNumber : (q ? q.serialNumber : 1);
+}
+
+function getActiveWrongsList() {
+    return Object.values(globalWrongBank).filter(w => w && !w.mastered && w.qObj);
+}
+
+function removeWrongQuestion(uniqueKey, event) {
+    if (event) event.stopPropagation();
+    if (globalWrongBank[uniqueKey]) {
+        globalWrongBank[uniqueKey].mastered = true;
+        persistUserData();
+        const qs = getQuestions();
+        if (currentQuestionIndex > qs.length) {
+            currentQuestionIndex = Math.max(1, qs.length);
+        }
+        renderQuestions();
+        renderSheet();
+        updateFocusCard(currentQuestionIndex, false);
+    }
+}
+
 function getQuestions() {
     if (currentMode === 'wrong') {
-        // 错题查看模式：按政治/公安分类查看错题
-        let wrongs = Object.values(globalWrongBank);
+        let wrongs = getActiveWrongsList();
         if (wrongCategoryFilter === '政治') {
             wrongs = wrongs.filter(w => isPoliticalQuestion(w));
         } else if (wrongCategoryFilter === '公安') {
             wrongs = wrongs.filter(w => isSecurityQuestion(w));
         }
-        return wrongs.map(w => w.qObj);
+        return wrongs.map((w, idx) => ({
+            ...w.qObj,
+            originPaperId: w.paperId || w.qObj.originPaperId || currentPaperId,
+            originSerialNumber: w.serialNumber || w.qObj.originSerialNumber || w.qObj.serialNumber,
+            wrongUniqueKey: w.id || `${w.paperId}_${w.serialNumber}`,
+            serialNumber: idx + 1
+        }));
     }
     return allPapers[currentPaperId]?.questions || [];
 }
@@ -3747,9 +3913,11 @@ function setupKeyboardListeners() {
 
 // 切换当前题存疑标记
 function toggleFlagQuestion(serialNumber) {
-    if (!flaggedQuestions[currentPaperId]) flaggedQuestions[currentPaperId] = {};
-    const cur = !flaggedQuestions[currentPaperId][serialNumber];
-    flaggedQuestions[currentPaperId][serialNumber] = cur;
+    const q = getQuestionBySerialInCurrentView(serialNumber);
+    const pid = q ? getOriginPaperId(q) : currentPaperId;
+    const s = q ? getOriginSerial(q) : serialNumber;
+    if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
+    flaggedQuestions[pid][s] = !flaggedQuestions[pid][s];
     persistUserData();
     renderQuestions();
     renderSheet();
@@ -3771,9 +3939,12 @@ function updateFocusCard(num, smoothScroll = true) {
     activeQuestionEnterTime = Date.now();
 
     document.querySelectorAll('.question-item').forEach(el => el.classList.remove('active-focus'));
+    document.querySelectorAll('.scenario-split-wrapper').forEach(el => el.classList.remove('has-active-focus'));
     const targetQ = document.getElementById('q-' + num);
     if (targetQ) {
         targetQ.classList.add('active-focus');
+        const parentScenario = targetQ.closest('.scenario-split-wrapper');
+        if (parentScenario) parentScenario.classList.add('has-active-focus');
         if (window.innerWidth <= 768) {
             // 只有当真正切换到另一道题时，才重置到顶部并播放左右滑入动画！同题点击绝不重置滚动！
             if (isDifferentQuestion) {
@@ -3821,28 +3992,37 @@ function prevQuestion() {
 }
 
 // 切换模式
+function setAnsToggleBtnText(text) {
+    const span = document.getElementById('btn-ans-toggle-text');
+    if (span) span.innerText = text;
+    else {
+        const btn = document.getElementById('btn-toggle-ans');
+        if (btn) btn.innerText = text;
+    }
+}
+
 function switchMode(mode) {
     recordCurrentQuestionPace();
-    stopSprintCountdown();
+    stopAllTimersAndCountdowns();
     currentMode = mode;
     onlyWrongFilter = false;
     onlyFlagFilter = false;
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + mode).classList.add('active');
+    const activeTab = document.getElementById('tab-' + mode);
+    if (activeTab) activeTab.classList.add('active');
 
     const toggleBtn = document.getElementById('btn-toggle-ans');
     const timerEl = document.getElementById('exam-timer');
     const examControls = document.getElementById('exam-controls');
     const modeText = document.getElementById('meta-mode-text');
 
-    // 无论何种模式，答案开关按钮常驻右侧，绝不动态增删导致导航栏跳动
     toggleBtn.style.display = 'inline-flex';
 
     if (mode === 'browse') {
         modeText.innerText = '背题';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
+        setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
         timerEl.style.display = 'none';
         examControls.style.display = 'none';
         hideShortcutBar();
@@ -3855,18 +4035,18 @@ function switchMode(mode) {
         if (!examSubmitted[currentPaperId]) {
             toggleBtn.disabled = true;
             toggleBtn.style.opacity = '0.6';
-            toggleBtn.innerText = '🔒 答案锁定';
+            setAnsToggleBtnText('🔒 答案锁定');
             startTimer();
         } else {
             toggleBtn.disabled = false;
             toggleBtn.style.opacity = '1';
-            toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
+            setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
         }
     } else if (mode === 'practice') {
         modeText.innerText = '刷题';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
+        setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
         timerEl.style.display = 'none';
         examControls.style.display = 'block';
         showShortcutBarBriefly();
@@ -3875,32 +4055,9 @@ function switchMode(mode) {
         modeText.innerText = '错题查看';
         toggleBtn.disabled = false;
         toggleBtn.style.opacity = '1';
-        toggleBtn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
+        setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
         timerEl.style.display = 'none';
-        examControls.style.display = 'block';
-        showShortcutBarBriefly();
-        stopTimer();
-    } else if (mode === 'exam') {
-        modeText.innerText = '模考';
-        toggleBtn.style.display = 'none';
-        timerEl.style.display = 'inline-block';
-        examControls.style.display = 'block';
-        showShortcutBarBriefly();
-        if (!examSubmitted[currentPaperId]) {
-            startTimer();
-        }
-    } else if (mode === 'practice') {
-        modeText.innerText = '刷题';
-        toggleBtn.style.display = 'none';
-        timerEl.style.display = 'none';
-        examControls.style.display = 'block';
-        showShortcutBarBriefly();
-        stopTimer();
-    } else if (mode === 'wrong') {
-        modeText.innerText = '错题查看';
-        toggleBtn.style.display = 'none';
-        timerEl.style.display = 'none';
-        examControls.style.display = 'block';
+        examControls.style.display = 'none';
         showShortcutBarBriefly();
         stopTimer();
     }
@@ -3978,8 +4135,7 @@ function stopTimer() {
 
 function toggleBrowseAnswers() {
     browseShowAnswers = !browseShowAnswers;
-    const btn = document.getElementById('btn-toggle-ans');
-    btn.innerText = browseShowAnswers ? '隐藏解析' : '显示解析';
+    setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
     renderQuestions();
     renderSheet();
     updateFocusCard(currentQuestionIndex, false);
@@ -3989,16 +4145,18 @@ function toggleBrowseAnswers() {
 // 单题卡片渲染
 function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFlags, curTimes) {
     const s = q.serialNumber;
-    const mySelected = curPaperAns[s] || [];
+    const mySelected = getEffectiveAnsForQuestion(q);
     const hasAnswered = mySelected.length > 0;
     const isRight = checkIsCorrect(q);
 
     let isEvaluated = false;
-    if (currentMode === 'browse') {
+    if (currentMode === 'browse' || currentMode === 'wrong') {
         isEvaluated = browseShowAnswers;
+    } else if (currentMode === 'wrong') {
+        isEvaluated = browseShowAnswers; // 错题查看模式默认直接展示错题答案与解析
     } else if (currentMode === 'exam') {
         isEvaluated = isSubmitted;
-    } else if (currentMode === 'practice' || currentMode === 'wrong') {
+    } else if (currentMode === 'practice') {
         if (!q.is_multi) {
             isEvaluated = hasAnswered;
         } else {
@@ -4012,13 +4170,13 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     }
     if (displayIdx === currentQuestionIndex) statusClass += ' active-focus';
 
-    const isFlagged = !!curFlags[s];
-    const timeCostSec = curTimes[s] || 0;
+    const isFlagged = getEffectiveFlagForQuestion(q);
+    const timeCostSec = getEffectiveTimeForQuestion(q);
     const isOverOneMin = timeCostSec >= 60;
     const circlePercent = isOverOneMin ? 100 : Math.min(100, Math.max(0, (timeCostSec / 60) * 100));
     const textSize = timeCostSec >= 100 ? '7.5' : (timeCostSec >= 10 ? '8.5' : '9.5');
 
-    const curQNoteObj = (questionNotes[currentPaperId] && questionNotes[currentPaperId][s]) || { tags: [], note: '' };
+    const curQNoteObj = getEffectiveNoteForQuestion(q);
     const hasNoteForQ = (curQNoteObj.tags && curQNoteObj.tags.length > 0) || (curQNoteObj.note && curQNoteObj.note.trim());
     const isSprintExam = !!(allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw && allPapers[currentPaperId].cardDrawMode === 'exam');
 
@@ -4084,13 +4242,17 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         cardHtml += `<img src="${stemPic}" class="q-pic" alt="题图">`;
     }
 
-    // 错题消灭进度指示
-    const uniqueKey = `${currentPaperId}_${s}`;
+    // 错题查看来源与状态指示
+    const origPid = getOriginPaperId(q);
+    const origSerial = getOriginSerial(q);
+    const uniqueKey = q.wrongUniqueKey || `${origPid}_${origSerial}`;
     const wrongRecord = globalWrongBank[uniqueKey];
-    if (currentMode === 'wrong' && wrongRecord) {
-        cardHtml += `<div class="eliminate-streak-bar">
-                        <span>🎯 消灭进度：历史做错 <strong>${wrongRecord.wrongCount}</strong> 次</span>
-                        <span>| 连续答对 <strong>${wrongRecord.correctStreak || 0} / 2</strong> 次即可彻底消除</span>
+    if (currentMode === 'wrong') {
+        const origPaperName = (allPapers[origPid] && allPapers[origPid].name) ? allPapers[origPid].name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim() : '题库';
+        const wCount = wrongRecord ? wrongRecord.wrongCount : 1;
+        cardHtml += `<div class="eliminate-streak-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span>📌 来源：<strong>${origPaperName} (第${origSerial}题)</strong> · 历史做错 <strong>${wCount}</strong> 次</span>
+                        <button type="button" class="btn btn-sm" style="padding:2px 10px; font-size:12px; color:#16a34a; border-color:#86efac; background:#f0fdf4;" onclick="removeWrongQuestion('${uniqueKey}', event)">✓ 已掌握 (移出错题)</button>
                      </div>`;
     }
 
@@ -4106,7 +4268,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         let rowClass = 'option-row';
         let checkBadge = '';
 
-        if (currentMode === 'browse') {
+        if (currentMode === 'browse' || currentMode === 'wrong') {
             if (browseShowAnswers && correctList.includes(optChar)) {
                 rowClass += ' correct-ans-highlight';
                 checkBadge = '';
@@ -4255,7 +4417,7 @@ function renderQuestions() {
     // 错题查看顶部：分类筛选切换条 (全部 / 政治 / 公安)
     let wrongHeaderHtml = '';
     if (currentMode === 'wrong') {
-        const allWrongs = Object.values(globalWrongBank);
+        const allWrongs = getActiveWrongsList();
         const polCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
         const secCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
         const totalCount = allWrongs.length;
@@ -4418,18 +4580,17 @@ function renderSheet() {
     questions.forEach((q, idx) => {
         const s = q.serialNumber;
         const displayIdx = idx + 1;
-        const myAns = curPaperAns[s] || [];
+        const myAns = getEffectiveAnsForQuestion(q);
         let cls = 'sheet-btn';
         let subText = '';
 
         if (displayIdx === currentQuestionIndex) cls += ' current-active';
-        if (curFlags[s]) cls += ' flagged';
-        const hasNotes = !!(questionNotes[currentPaperId] && questionNotes[currentPaperId][s] && 
-            ((questionNotes[currentPaperId][s].tags && questionNotes[currentPaperId][s].tags.length > 0) || 
-             (questionNotes[currentPaperId][s].note && questionNotes[currentPaperId][s].note.trim())));
+        if (getEffectiveFlagForQuestion(q)) cls += ' flagged';
+        const noteObj = getEffectiveNoteForQuestion(q);
+        const hasNotes = !!((noteObj.tags && noteObj.tags.length > 0) || (noteObj.note && noteObj.note.trim()));
         if (hasNotes) cls += ' has-notes';
 
-        if (currentMode === 'browse') {
+        if (currentMode === 'browse' || currentMode === 'wrong') {
             if (browseShowAnswers) subText = q.correctOptions || q.official_answer || "";
         } else {
             if (myAns.length > 0) {
@@ -4461,35 +4622,34 @@ function renderSheet() {
 }
 
 // 选项点击事件（集成错题消灭机制与 Pace 节奏监控）
+function findDisplayIdxBySerial(serialNumber) {
+    const questions = getQuestions();
+    const idx = questions.findIndex(item => item.serialNumber === serialNumber);
+    return idx >= 0 ? (idx + 1) : currentQuestionIndex;
+}
+
 function handleOptionClick(serialNumber, optChar, isMulti) {
-    if (currentMode === 'browse') return;
+    if (currentMode === 'browse' || currentMode === 'wrong') return;
     if (currentMode === 'exam' && examSubmitted[currentPaperId]) return;
 
-    // 无论点击哪里，始终同步题号聚焦
-    currentQuestionIndex = serialNumber;
+    const questions = getQuestions();
+    const qIdx = questions.findIndex(item => item.serialNumber === serialNumber);
+    if (qIdx === -1) return;
+    const q = questions[qIdx];
+
+    // 始终使用当前列表中的真实位置 (1..N)，严禁直接把原题 serialNumber 赋给 currentQuestionIndex
+    currentQuestionIndex = qIdx + 1;
     recordCurrentQuestionPace();
 
-    if (!userAnswers[currentPaperId]) {
-        userAnswers[currentPaperId] = {};
-    }
-    if (!multiSubmitted[currentPaperId]) {
-        multiSubmitted[currentPaperId] = {};
-    }
+    if (!userAnswers[currentPaperId]) userAnswers[currentPaperId] = {};
+    if (!multiSubmitted[currentPaperId]) multiSubmitted[currentPaperId] = {};
 
     const curPaperAns = userAnswers[currentPaperId];
-    if (!curPaperAns[serialNumber]) {
-        curPaperAns[serialNumber] = [];
-    }
-
-    const questions = getQuestions();
-    const q = questions.find(item => item.serialNumber === serialNumber);
-    if (!q) return;
+    if (!curPaperAns[serialNumber]) curPaperAns[serialNumber] = [];
 
     if (!isMulti) {
-        // 单选题：点击即可作答并自动判定
         curPaperAns[serialNumber] = [optChar];
-        
-        // 选定答案瞬间锁定当前题目最终耗时（至少计 1 秒）
+
         if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
         if (!questionTimeSpent[currentPaperId][serialNumber]) {
             questionTimeSpent[currentPaperId][serialNumber] = 1;
@@ -4497,12 +4657,14 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         }
 
         stopSprintCountdown();
+        stopLiveQuestionTimer();
         const isRight = checkIsCorrect(q);
         updateWrongRecord(q, isRight);
 
         persistUserData();
         renderQuestions();
         renderSheet();
+        updateMobileUI();
 
         const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
         if (currentMode === 'exam') {
@@ -4510,21 +4672,11 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         } else if (currentMode === 'practice' || currentMode === 'wrong' || (allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw)) {
             if (isRight) {
                 if (autoJumpOnCorrect && !isFlagged) {
-                    // 做对了且没标记存疑：自动跳下一题
                     setTimeout(() => { nextQuestion(); }, 280);
-                } else {
-                    // 标记了存疑，或关闭了自动跳题：停留在本题
-                    const targetQ = document.getElementById('q-' + currentQuestionIndex);
-                    if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-            } else {
-                // 做错了：停在这里（看解析与记录错因）
-                const targetQ = document.getElementById('q-' + currentQuestionIndex);
-                if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
     } else {
-        // 多选题：如果已提交判分，不允许再乱点修改；未提交前自由复选
         if ((currentMode === 'practice' || currentMode === 'wrong') && multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][serialNumber]) {
             return;
         }
@@ -4536,16 +4688,21 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
             curPaperAns[serialNumber].push(optChar);
         }
 
-        // 多选题在用户确认前不进行自动错题记录和提前判分
         persistUserData();
         renderQuestions();
         renderSheet();
+        updateMobileUI();
     }
 }
 
-// 错题消灭记录更新与多选题提交
+// 多选题提交
 function submitMultiQuestion(serialNumber) {
-    currentQuestionIndex = serialNumber;
+    const questions = getQuestions();
+    const qIdx = questions.findIndex(item => item.serialNumber === serialNumber);
+    if (qIdx === -1) return;
+    const q = questions[qIdx];
+    currentQuestionIndex = qIdx + 1;
+
     if (!userAnswers[currentPaperId]) userAnswers[currentPaperId] = {};
     if (!multiSubmitted[currentPaperId]) multiSubmitted[currentPaperId] = {};
     const curPaperAns = userAnswers[currentPaperId];
@@ -4565,33 +4722,23 @@ function submitMultiQuestion(serialNumber) {
         updateCircleDisplay(currentQuestionIndex, 1);
     }
 
-    const questions = getQuestions();
-    const q = questions.find(item => item.serialNumber === serialNumber);
-    if (!q) return;
-
     const isRight = checkIsCorrect(q);
     updateWrongRecord(q, isRight);
     persistUserData();
     renderQuestions();
     renderSheet();
+    updateMobileUI();
 
     const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
-    if (isRight) {
-        if (autoJumpOnCorrect && !isFlagged) {
-            setTimeout(() => { nextQuestion(); }, 350);
-        } else {
-            const targetQ = document.getElementById('q-' + currentQuestionIndex);
-            if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-    } else {
-        const targetQ = document.getElementById('q-' + currentQuestionIndex);
-        if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (isRight && autoJumpOnCorrect && !isFlagged) {
+        setTimeout(() => { nextQuestion(); }, 350);
     }
 }
 
 // 重新作答单题
 function retryQuestion(serialNumber) {
-    currentQuestionIndex = serialNumber;
+    const displayIdx = findDisplayIdxBySerial(serialNumber);
+    currentQuestionIndex = displayIdx;
     if (multiSubmitted[currentPaperId]) {
         delete multiSubmitted[currentPaperId][serialNumber];
     }
@@ -4601,20 +4748,23 @@ function retryQuestion(serialNumber) {
     persistUserData();
     renderQuestions();
     renderSheet();
-    updateFocusCard(serialNumber, false);
+    updateFocusCard(displayIdx, false);
 }
 
-// 错题消灭记录更新
+// 错题记录更新（始终归属到原试卷 ID 与原题号，杜绝抽卡产生幽灵重复错题）
 function updateWrongRecord(q, isRight) {
-    const uniqueKey = `${currentPaperId}_${q.serialNumber}`;
+    const origPid = getOriginPaperId(q);
+    const origSerial = getOriginSerial(q);
+    const uniqueKey = q.wrongUniqueKey || `${origPid}_${origSerial}`;
     if (!isRight) {
-        // 做错：入池
+        const cleanQObj = { ...q, serialNumber: origSerial, originPaperId: origPid, originSerialNumber: origSerial };
+        delete cleanQObj.wrongUniqueKey;
         if (!globalWrongBank[uniqueKey]) {
             globalWrongBank[uniqueKey] = {
                 id: uniqueKey,
-                paperId: currentPaperId,
-                serialNumber: q.serialNumber,
-                qObj: q,
+                paperId: origPid,
+                serialNumber: origSerial,
+                qObj: cleanQObj,
                 wrongCount: 0,
                 correctStreak: 0,
                 mastered: false,
@@ -4626,12 +4776,8 @@ function updateWrongRecord(q, isRight) {
         globalWrongBank[uniqueKey].mastered = false;
         globalWrongBank[uniqueKey].lastWrongTime = Date.now();
     } else {
-        // 做对：如果已经在错题本里，累加 streak
         if (globalWrongBank[uniqueKey]) {
             globalWrongBank[uniqueKey].correctStreak = (globalWrongBank[uniqueKey].correctStreak || 0) + 1;
-            if (globalWrongBank[uniqueKey].correctStreak >= 2) {
-                globalWrongBank[uniqueKey].mastered = true; // 连续对2次，斩获消灭！
-            }
         }
     }
 }
@@ -4643,10 +4789,10 @@ function getCorrectList(q) {
 }
 
 function checkIsCorrect(q) {
-    const curPaperAns = userAnswers[currentPaperId] || {};
-    const user = (curPaperAns[q.serialNumber] || []).slice().sort().join('');
+    const mySelected = getEffectiveAnsForQuestion(q);
+    const user = mySelected.slice().sort().join('');
     const correct = getCorrectList(q).sort().join('');
-    return user === correct;
+    return user.length > 0 && user === correct;
 }
 
 // 交卷与做题诊断
@@ -5256,9 +5402,12 @@ function toggleQuestionNotePanel(serialNumber) {
 }
 
 function toggleNoteTag(serialNumber, tag) {
-    if (!questionNotes[currentPaperId]) questionNotes[currentPaperId] = {};
-    if (!questionNotes[currentPaperId][serialNumber]) questionNotes[currentPaperId][serialNumber] = { tags: [], note: '' };
-    const cur = questionNotes[currentPaperId][serialNumber];
+    const q = getQuestionBySerialInCurrentView(serialNumber);
+    const pid = q ? getOriginPaperId(q) : currentPaperId;
+    const s = q ? getOriginSerial(q) : serialNumber;
+    if (!questionNotes[pid]) questionNotes[pid] = {};
+    if (!questionNotes[pid][s]) questionNotes[pid][s] = { tags: [], note: '' };
+    const cur = questionNotes[pid][s];
     if (!cur.tags) cur.tags = [];
     const idx = cur.tags.indexOf(tag);
     if (idx >= 0) {
@@ -5273,9 +5422,12 @@ function toggleNoteTag(serialNumber, tag) {
 }
 
 function saveNoteText(serialNumber, text) {
-    if (!questionNotes[currentPaperId]) questionNotes[currentPaperId] = {};
-    if (!questionNotes[currentPaperId][serialNumber]) questionNotes[currentPaperId][serialNumber] = { tags: [], note: '' };
-    questionNotes[currentPaperId][serialNumber].note = text;
+    const q = getQuestionBySerialInCurrentView(serialNumber);
+    const pid = q ? getOriginPaperId(q) : currentPaperId;
+    const s = q ? getOriginSerial(q) : serialNumber;
+    if (!questionNotes[pid]) questionNotes[pid] = {};
+    if (!questionNotes[pid][s]) questionNotes[pid][s] = { tags: [], note: '' };
+    questionNotes[pid][s].note = text;
     persistUserData();
     const statusEl = document.getElementById('note-status-' + serialNumber);
     if (statusEl) {
@@ -5396,7 +5548,7 @@ function updateCardDrawModalUI() {
     const secCard = document.getElementById('draw-cat-sec');
     const wrongCard = document.getElementById('draw-cat-wrong');
     const wrongCountEl = document.getElementById('draw-cat-wrong-count');
-    const allWrongs = Object.values(globalWrongBank);
+    const allWrongs = getActiveWrongsList();
     if (wrongCountEl) wrongCountEl.innerText = allWrongs.length + '题';
 
     if (polCard && secCard) {
@@ -5456,7 +5608,7 @@ function updateCardDrawModalUI() {
 function startCardDraw() {
     let pool = [];
     if (cardDrawConfig.cat === '错题') {
-        const wrongs = Object.values(globalWrongBank);
+        const wrongs = getActiveWrongsList();
         wrongs.forEach(w => {
             const isPol = isPoliticalQuestion(w);
             const isSec = isSecurityQuestion(w);
@@ -5505,6 +5657,8 @@ function startCardDraw() {
     const drawCount = Math.min(cardDrawConfig.count, pool.length);
     const selectedQuestions = pool.slice(0, drawCount).map((q, idx) => ({
         ...q,
+        originPaperId: q.originPaperId || currentPaperId,
+        originSerialNumber: q.originSerialNumber || q.serialNumber,
         serialNumber: idx + 1
     }));
 
@@ -5526,6 +5680,9 @@ function startCardDraw() {
     questionTimeSpent[paperId] = {};
     questionNotes[paperId] = {};
 
+    try {
+        localStorage.setItem(STORAGE_KEY_PAPERS, JSON.stringify(allPapers));
+    } catch (e) {}
     closeCardDrawModal();
     initPaperSelector();
     switchPaper(paperId, true);
@@ -5580,10 +5737,7 @@ function stopAllTimersAndCountdowns() {
 
     // 3. 非模考模式下彻底停止 120 分钟大倒计时
     if (currentMode !== 'exam') {
-        if (typeof timerInterval !== 'undefined' && timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-        }
+        stopTimer();
     }
 }
 
@@ -5685,7 +5839,7 @@ function updateMobileUI() {
 
     // 更新收藏/存疑高亮 (Star SVG)
     const starSvg = document.getElementById('m-star-svg');
-    const isFlagged = !!(q && flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][q.serialNumber]);
+    const isFlagged = getEffectiveFlagForQuestion(q);
     if (starSvg) {
         if (isFlagged) {
             starSvg.setAttribute('fill', '#f59e0b');
@@ -5698,7 +5852,7 @@ function updateMobileUI() {
 
     // 更新做题记录高亮 (Pencil/Note SVG)
     const noteSvg = document.getElementById('m-note-svg');
-    const curNote = q && questionNotes[currentPaperId] && questionNotes[currentPaperId][q.serialNumber];
+    const curNote = getEffectiveNoteForQuestion(q);
     const hasNote = !!(curNote && ((curNote.tags && curNote.tags.length > 0) || (curNote.note && curNote.note.trim())));
     if (noteSvg) {
         if (hasNote) {
@@ -5713,7 +5867,7 @@ function updateMobileUI() {
     // 背题模式无需作答计时；做题模式同步单题秒表
     const timerBox = document.querySelector('.m-timer-box');
     if (timerBox) {
-        if (currentMode === 'browse') {
+        if (currentMode === 'browse' || currentMode === 'wrong') {
             timerBox.style.visibility = 'hidden';
         } else {
             timerBox.style.visibility = 'visible';
