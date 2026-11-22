@@ -1,7 +1,7 @@
 {
-  "name": "警考通·公安专业与国省考刷题宝",
-  "short_name": "警考刷题",
-  "description": "公安专业科目与国省考真题智能备考与模考系统，支持离线刷题与名师原声精讲",
+  "name": "公考通 · 政治理论与公安专业智能备考系统",
+  "short_name": "公考通",
+  "description": "政治理论与公安专业科目智能备考与模考系统，支持极速抽卡与名师原声精讲",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,12 @@
   "background_color": "#f8fafc",
   "theme_color": "#1e3a8a",
   "icons": [
+    {
+      "src": "icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",

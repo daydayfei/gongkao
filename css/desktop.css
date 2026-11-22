@@ -2726,3 +2726,19 @@
 .sprint-progress-fill.urgency {
     background: linear-gradient(90deg, #ef4444, #dc2626);
 }
+
+.brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.brand-logo-svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(30, 58, 138, 0.18));
+    transition: transform 0.2s ease;
+}
+.brand-title:hover .brand-logo-svg {
+    transform: scale(1.04);
+}
