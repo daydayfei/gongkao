@@ -63,15 +63,20 @@ dist_cloudflare/
 ├── worker.js                  # Cloudflare Workers 后端 API (/api/progress 云同步与静态资源路由)
 ├── wrangler.json              # Cloudflare Workers & KV 部署配置
 ├── manifest.json              # PWA 离线应用清单
-├── sw.js                      # Service Worker 离线缓存引擎 (v36)
+├── sw.js                      # Service Worker 离线缓存引擎 (v37)
 ├── icons/                     # PWA 应用图标 (192x192 / 512x512)
-├── images/                    # 全站统一图片资源总目录
-│   ├── qs100/                 # 《求是》100题名师手写板书高清切图
-│   ├── sww100/                # “十五五”规划100题名师手写板书高清切图
-│   └── *.png                  # 公安卷与国省考卷题目及解析配图
-└── papers/                    # 政治与公安配套可打印 PDF / Word (.docx) 试卷包
-    ├── 政治/
-    └── 公安/
+├── images/                    # 全站统一图片总目录（严格按卷分柜，根目录 0 散落文件）
+│   ├── gongan_mn1/            # 公安专业模拟卷（一）配图
+│   ├── gongan_mn2/            # 公安专业模拟卷（二）配图
+│   ├── gsk100/                # 国省考精选100题配图
+│   ├── qs100/                 # 《求是》100题板书图
+│   ├── sww100/                # “十五五”规划纲要100题板书图
+│   └── xsx100/                # 新思想马原100题板书图
+└── papers/                    # 试卷数据与打印文档分层目录
+    ├── json/                  # 7 套完整题库标准 JSON 数据备份
+    └── docs/                  # 可下载打印的 PDF / Word (.docx) 文档
+        ├── 政治/
+        └── 公安/
 ```
 
 ---

@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v18';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v19';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -133,7 +133,16 @@ function loadStorageData() {
                 const w = rawWrongs[k];
                 if (!w || !w.qObj) continue;
                 if (w.qObj.answerUrl) {
-                    w.qObj.answerUrl = w.qObj.answerUrl.replace('images_qs100/', 'images/qs100/').replace('images_sww100/', 'images/sww100/');
+                    w.qObj.answerUrl = w.qObj.answerUrl
+                        .replace('images_qs100/', 'images/qs100/')
+                        .replace('images_sww100/', 'images/sww100/')
+                        .replace('images/2027_gsk100_', 'images/gsk100/2027_gsk100_')
+                        .replace('images/2027_gongan_mn1_', 'images/gongan_mn1/2027_gongan_mn1_');
+                }
+                if (w.qObj.pictureUrl) {
+                    w.qObj.pictureUrl = w.qObj.pictureUrl
+                        .replace('images/2027_gongan_mn1_', 'images/gongan_mn1/2027_gongan_mn1_')
+                        .replace('images/2027_gsk100_', 'images/gsk100/2027_gsk100_');
                 }
                 if (w.paperId === 'paper_card_draw') {
                     const realPid = w.qObj.originPaperId;
@@ -2076,61 +2085,51 @@ function switchExportVersionTab(ver) {
     }
 }
 
+const PAPER_EXPORT_DOCS = {
+    'paper_gsk100': {
+        v1Pdf:  { href: 'papers/docs/政治/2027国省考历年精选100题(纯试卷自测版).pdf', name: '2027国省考历年精选100题(纯试卷自测版).pdf' },
+        v1Docx: { href: 'papers/docs/政治/2027国省考历年精选100题(纯试卷自测版).docx', name: '2027国省考历年精选100题(纯试卷自测版).docx' },
+        v2Pdf:  { href: 'papers/docs/政治/2027国省考历年精选100题答案与解析(含配图讲义版).pdf', name: '2027国省考历年精选100题答案与解析(含配图讲义版).pdf' },
+        v2Docx: { href: 'papers/docs/政治/2027国省考历年精选100题答案与解析(含配图讲义版).docx', name: '2027国省考历年精选100题答案与解析(含配图讲义版).docx' }
+    },
+    'paper_29': {
+        v1Pdf:  { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf', name: '2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf' },
+        v1Docx: { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx', name: '2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx' },
+        v2Pdf:  { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf', name: '2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf' },
+        v2Docx: { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx', name: '2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx' }
+    },
+    'paper_30': {
+        v1Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
+        v1Docx: null,
+        v2Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
+        v2Docx: null
+    }
+};
+
+function bindExportBtn(el, docObj) {
+    if (!el) return;
+    if (docObj && docObj.href) {
+        el.href = docObj.href;
+        el.download = docObj.name;
+        el.style.display = 'inline-flex';
+    } else {
+        el.href = '#';
+        el.style.display = 'none';
+    }
+}
+
 function openPdfExportModal() {
     stopAllTimersAndCountdowns();
     const modal = document.getElementById('pdf-export-modal');
     if (!modal) return;
 
-    const paper = allPapers[currentPaperId];
-    const paperName = paper ? paper.name : '试卷';
+    const docs = PAPER_EXPORT_DOCS[currentPaperId] || {};
+    bindExportBtn(document.getElementById('btn-v1-pdf'), docs.v1Pdf);
+    bindExportBtn(document.getElementById('btn-v1-docx'), docs.v1Docx);
+    bindExportBtn(document.getElementById('btn-v2-pdf'), docs.v2Pdf);
+    bindExportBtn(document.getElementById('btn-v2-docx'), docs.v2Docx);
 
-    // 绑定版本一（纯自测版）下载路径
-    const btnV1Pdf = document.getElementById('btn-v1-pdf');
-    const btnV1Docx = document.getElementById('btn-v1-docx');
-
-    // 绑定版本二（全解析版）下载路径
-    const btnV2Pdf = document.getElementById('btn-v2-pdf');
-    const btnV2Docx = document.getElementById('btn-v2-docx');
-
-    if (currentPaperId === 'paper_gsk100') {
-        if (btnV1Pdf) {
-            btnV1Pdf.href = 'papers/政治/2027国省考历年精选100题(纯试卷自测版).pdf';
-            btnV1Pdf.download = '2027国省考历年精选100题(纯试卷自测版).pdf';
-        }
-        if (btnV1Docx) {
-            btnV1Docx.href = 'papers/政治/2027国省考历年精选100题(纯试卷自测版).docx';
-            btnV1Docx.download = '2027国省考历年精选100题(纯试卷自测版).docx';
-        }
-        if (btnV2Pdf) {
-            btnV2Pdf.href = 'papers/政治/2027国省考历年精选100题答案与解析(含配图讲义版).pdf';
-            btnV2Pdf.download = '2027国省考历年精选100题答案与解析(含配图讲义版).pdf';
-        }
-        if (btnV2Docx) {
-            btnV2Docx.href = 'papers/政治/2027国省考历年精选100题答案与解析(含配图讲义版).docx';
-            btnV2Docx.download = '2027国省考历年精选100题答案与解析(含配图讲义版).docx';
-        }
-    } else {
-        if (btnV1Pdf) {
-            btnV1Pdf.href = 'papers/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf';
-            btnV1Pdf.download = '警考通2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf';
-        }
-        if (btnV1Docx) {
-            btnV1Docx.href = 'papers/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx';
-            btnV1Docx.download = '警考通2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx';
-        }
-        if (btnV2Pdf) {
-            btnV2Pdf.href = 'papers/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf';
-            btnV2Pdf.download = '警考通2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf';
-        }
-        if (btnV2Docx) {
-            btnV2Docx.href = 'papers/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx';
-            btnV2Docx.download = '警考通2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx';
-        }
-    }
-
-    // 生成打印自测答案表
     generatePrintAnswerTable();
-
     switchExportVersionTab(currentExportTab);
     modal.style.display = 'flex';
 }

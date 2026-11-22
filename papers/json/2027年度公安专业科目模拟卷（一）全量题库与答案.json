@@ -1596,7 +1596,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q042_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q042_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "B",
@@ -1604,7 +1604,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q042_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q042_question.png",
       "cleanExplanation": "B 本题考查习近平法治思想。党的十一届三中全会确立“发展社会主义民主、健全社会主义法制”的重要方针；党的十五大把‌“依法治国”确立为党领导人民治理国家的基本方略，把建设社会主义法治国家作为建设社会主义现代化国家的重要目标；1999年，九届全国人大二次会议通过宪法修正案，将 ‌“依法治国，建设社会主义法治国家”写入宪法；2011年3月‌，十一届全国人大四次会议宣告‌中国特色社会主义法律体系已经形成；‌‌党的十八大提出 ‌“全面推进依法治国”‌，并确立法治是治国理政的基本方式；党的十八届四中全会通过《中共中央关于全面推进依法治国若干重大问题的决定》，提出了“建设中国特色社会主义法治体系、建设社会主义法治国家”的总目标；党的十九届三中全会决定组建中央全面依法治国委员会，加强党对全面依法治国的集中统一领导；2020年11月，中央全面依法治国工作会议确立习近平法治思想在全面依法治国中的指导地位，故B正确。‌‌"
     },
     {
@@ -1634,7 +1634,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q043_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q043_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "B",
@@ -1642,7 +1642,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q043_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q043_question.png",
       "cleanExplanation": "B 本题考查宪法基础知识。《宪法》第30条规定：中华人民共和国的行政区域划分如下：（一）全国分为省、自治区、直辖市；（二）省、自治区分为自治州、县、自治县、市；（三）县、自治县分为乡、民族乡、镇。直辖市和较大的市分为区、县。自治州分为县、自治县、市。自治区、自治州、自治县都是民族自治地方。本题中，①只能是直辖市，③只能是自治州，④只能是乡、民族乡、镇，故AD错误。判断BC，省、自治区分为自治州、县、自治县、市，市辖区是区（县）一级，且不在宪法规定的行政区域划分内，故B正确，C错误。"
     },
     {
@@ -1672,7 +1672,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q044_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q044_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "D",
@@ -1680,7 +1680,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q044_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q044_question.png",
       "cleanExplanation": "D 本题考查公安基础知识。A选项属于“50”式警服，该警服是新中国第一代制式警服于1950年2月—1955年11月配发，见证了新中国成立初期人民公安的规范统一，故A错误。B选项属于“72”式警服，该警服配发于1972年2月—1983年12月，恢复“55式”警服大檐帽式样，保留软式解放帽，均为藏蓝色，故B错误。C选项属于“99”式警服，该警服配发于2000年10月至今，2000年10月1日凌晨起，北京等全国大中城市公安民警换装“九九式”警服，见证了新时代人民警察砥砺奋进历程，故C错误。D选项，该警服属于2025式警服中的冬执勤服（一线款），故D正确。"
     },
     {
@@ -1710,7 +1710,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q045_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q045_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "C",
@@ -1718,7 +1718,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q045_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q045_question.png",
       "cleanExplanation": "C 本题考查情报信息分析。A选项，虽然2月发案数量最少，但图表只给出上半年数据，下半年数据还不得而知，故A错误。B选项，5月发案数量最多，其导致原因较多，没法推断“5月份没有采取打击整治措施”，且过于绝对，故B错误。C选项，由图可知，1-6月发案数量分别为80、65、90、75、110、95起，整体呈现波动上升趋势，这表明该时间段内治安形势较为严峻，需要持续加强整体治安管理，故C正确。D选项，6月发案数量比5月下降，但仍高于1-4月，不能仅凭单月下降就判定防控措施见效，需观察后续趋势，故D错误。"
     },
     {
@@ -1748,7 +1748,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q046_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q046_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "C",
@@ -1756,7 +1756,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q046_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q046_question.png",
       "cleanExplanation": "﻿C 本题考查证据的审查判断。首先对证据进行逐一分析：\n①书面证言没有经证人核对确认的，应强制排除，因此①分类错误；\n②讯问笔录填写的讯问时间、讯问人、记录人、法定代理人等有误或存在矛盾，可补正。玄武同一时间段对犯罪嫌疑人查某、吴某进行讯问，作出合理解释可以作为证据使用，属于可补正的证据，因此②分类错误；\n③书证有更改或更改痕迹不能作出合理解释，或者书证的复印件不能反映原件及其内容的，应强制排除，因此③分类正确；\n④鉴定文书缺少签名、盖章的，应强制排除，因此④分类错误；\n⑤主持辨认的侦查人员少于2人的，可补正，因此⑤分类正确；\n⑥处于醉酒、中毒或者麻醉等状态且无法感知或正确表达的人的证言，应强制排除，因此⑥分类正确。\n综上，③⑤⑥正确，即C正确。"
     },
     {
@@ -1786,7 +1786,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q047_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q047_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "D",
@@ -1794,7 +1794,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q047_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q047_question.png",
       "cleanExplanation": "D 本题考查情报信息分析。题干指出作案手段均是假装购买手机，让手机店老板拿手机使用时，故③在超市抢夺不符合要求，C错误。①中凶器为木棍，其他几个案件均没有，身形微胖，其他案件为中等或瘦，故①与其他几起案件不一致，AB错误。D选项，②④⑤三件案件中时间均为18时至20时之间，地点均为手机店，身高均为159-161cm之间，身形为中等或瘦，衣着为黑色或深色，均为作案工具，故可能属于同一人所为，故D正确。﻿"
     },
     {
@@ -1824,7 +1824,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q048_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q048_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "D",
@@ -1832,7 +1832,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q048_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q048_question.png",
       "cleanExplanation": "D 本题考查现场处置，为选非题。本题中，犯罪嫌疑人沿天工胡同向西逃窜，其后逃跑路径为斜云路或者云河胡同，而支援警力要互相配合，形成包围圈，堵截其逃跑路线。A选项，派出所沿新华街→白牛胡同→白沙胡同与斜云路路口支援拦截，堵住犯罪嫌疑人往斜云路东北方向逃跑的可能，故A正确。B选项，执勤点①警力沿东云路→白沙胡同→云河胡同支援拦截，堵住犯罪嫌疑人沿云河胡同逃跑可能，故B正确。C选项，执勤点②警力沿解放街→斜云路支援拦截，堵住犯罪嫌疑人沿斜云路向西南方向逃跑可能，故C正确。D选项，执勤点③警力西云路→清华胡同→烟袋胡同没有意义，题干已经告知嫌疑人往西边逃跑、并有逃跑方向，嫌疑人后面有巡逻民警在追缉，不会再出现在天工胡同东边的烟袋胡同，执勤点③警力应当沿西云路→斜云路支援拦截，堵住嫌疑人往斜云路东北方向逃跑的路线，故D错误，应选。"
     },
     {
@@ -1862,7 +1862,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q049_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q049_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "B",
@@ -1870,7 +1870,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q049_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q049_question.png",
       "cleanExplanation": "B 本题考查公安情报信息分析。题干中提及跑分以类似网约车“抢单”的模式进行运作，因此借鉴网约车“抢单”的模式进行分析。赌博网站向跑分平台发布需求⑦，跑分平台接单后，在平台上发布订单⑥，跑分员“抢单”成功后发送二维码③，赌博网站将二维码提供给赌客，赌客进行充值①，跑分员收到钱后，将钱通过平台转到赌博网站账户⑤，赌博网站收到钱后，会给赌客添加积分④，同时对跑分平台支付佣金②，因此正确的流程是⑦⑥③①⑤④②，故B正确。"
     },
     {
@@ -1900,7 +1900,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q050_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q050_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "C",
@@ -1908,7 +1908,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "单选题",
-      "local_picture_path": "images/2027_gongan_mn1_q050_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q050_question.png",
       "cleanExplanation": "C 本题考查安全标识。A选项的标识是“应急避难场所”，B选项的标识是“必须穿防护服”，C选项的标识是“急救点”，D选项的标识是“紧急医疗站”，故C正确。"
     },
     {
@@ -2584,7 +2584,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q068_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q068_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "ABCD",
@@ -2592,7 +2592,7 @@
       "answerUrl": "",
       "is_multi": true,
       "type_label": "多选题",
-      "local_picture_path": "images/2027_gongan_mn1_q068_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q068_question.png",
       "cleanExplanation": "ABCD 本题考查刑事执法常用法律规范，为选非题。\nA选项，《公安机关办理刑事案件程序规定》第43条规定：公安机关在第一次讯问犯罪嫌疑人或者对犯罪嫌疑人采取强制措施的时候，应当告知犯罪嫌疑人有权委托律师作为辩护人，故A错误，应选。\nB选项，只有审查起诉之后，犯罪嫌疑人才改称为被告人。本题中，侦查员讯问时称呼犯罪嫌疑人为“被告人玄武”错误，故B错误，应选。\nC选项，《公安机关办理刑事案件程序规定》第203条规定：侦查人员讯问犯罪嫌疑人时，应当首先讯问犯罪嫌疑人是否有犯罪行为，并告知犯罪嫌疑人享有的诉讼权利，如实供述自己罪行可以从宽处理以及认罪认罚的法律规定，让他陈述有罪的情节或者无罪的辩解，然后向他提出问题。根据上述规定，只有坦白从宽之规定，但是没有抗拒从严之规定，故C错误，应选。\nD选项，《刑事诉讼法》第118条第2款规定：犯罪嫌疑人被送交看守所羁押以后，侦查人员对其进行讯问，应当在看守所内进行。本题中，玄武已经被刑事拘留，讯问时应当在看守所进行，而非星巴克，故D错误，应选。"
     },
     {
@@ -2622,7 +2622,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q069_question.jpg",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q069_question.jpg",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "ABC",
@@ -2630,7 +2630,7 @@
       "answerUrl": "",
       "is_multi": true,
       "type_label": "多选题",
-      "local_picture_path": "images/2027_gongan_mn1_q069_question.jpg",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q069_question.jpg",
       "cleanExplanation": "ABC 本题考查情报信息分析。A选项，7起案件都发生在夜间，故嫌疑人通常选择在夜间作案，故A正确。B选项，7起案件中，5起为高档车型，且车内贵重物品较多，故嫌疑人更偏向于选择高档车下手，故B正确。C选项，3起宝马车型都是因后备箱被技术开锁方式盗窃得手，推断可能存在安全漏洞，故C正确。D选项，除小区停车场，其余酒吧停车场、饭店停车场、路边通常处于街面，因此加强街面巡逻有助于发现违法犯罪行为，故D错误。"
     },
     {
@@ -2660,7 +2660,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q070_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q070_question.png",
       "materialName": null,
       "materialImgUrl": null,
       "correctOptions": "BC",
@@ -2668,7 +2668,7 @@
       "answerUrl": "",
       "is_multi": true,
       "type_label": "多选题",
-      "local_picture_path": "images/2027_gongan_mn1_q070_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q070_question.png",
       "cleanExplanation": "BC 本题考查情报信息分析。\nA选项，华夏直播平台卖出100万个平台币给华子收益500万元，从瓜哥处回收100万个平台币仅花480万元，属于低价回收，故A错误。\nB选项，华子花500万元从直播平台购入100万个平台币，却以总价180+270=450万元卖给保爷和赵飞燕，因此属于折价转让，故B正确。\nC选项，保爷的价格为180万/40万=4.5元/个，赵飞燕的价格为270万/60万=4.5元/个，单价相同，故C正确。\nD选项，瓜哥从保爷处收购的单价为190万/40万=4.75元/个，瓜哥从赵飞燕处收购的单价为290万/60万=4.83元/个，单价不同，故D错误。"
     },
     {
@@ -2888,7 +2888,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q076_question.jpg",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q076_question.jpg",
       "materialName": "二、根据以下情境材料，回答75-79题。\n2026年11月11日19时48分许，樊某因对其离婚后财产分割判决结果不满意，为报复社会，驾驶汽车闯闸强行进入某中心广场，冲撞正在跳广场舞的市民，现场多人死亡、重伤。",
       "materialImgUrl": null,
       "correctOptions": "B",
@@ -2896,7 +2896,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "情境题·单选",
-      "local_picture_path": "images/2027_gongan_mn1_q076_question.jpg",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q076_question.jpg",
       "cleanExplanation": "B 本题考查现场保护。本题将现场从外到内依次分为三层保护区，即一般保护区、区域性保护区、核心保护区。①一般保护区（C区）。通常设在现场周边，限制通过现场的车辆和阻止无关人员进入，必要时，可在一般保护区之内、区域性保护区之外设立新闻中心，接待媒体记者；②区域性保护区（B区）。只允许到场的相关领导、民警、急救人员、警用车辆进入，并可设立现场指挥部；③核心保护区（A区）。现场保护的核心，只允许现场勘验人员进入。综上所述，B正确。"
     },
     {
@@ -2964,7 +2964,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q078_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q078_question.png",
       "materialName": "二、根据以下情境材料，回答75-79题。\n2026年11月11日19时48分许，樊某因对其离婚后财产分割判决结果不满意，为报复社会，驾驶汽车闯闸强行进入某中心广场，冲撞正在跳广场舞的市民，现场多人死亡、重伤。",
       "materialImgUrl": null,
       "correctOptions": "AD",
@@ -2972,7 +2972,7 @@
       "answerUrl": "",
       "is_multi": true,
       "type_label": "情境题·多选",
-      "local_picture_path": "images/2027_gongan_mn1_q078_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q078_question.png",
       "cleanExplanation": "AD 本题考查情报信息分析。A选项，根据统计表，手段均是使用刀械行凶、爆炸、驾车撞人等手段实施犯罪，手段极其恶劣，故A正确。B选项，根据统计表，部分个人极端事件造成人员受伤，并不是每一起案件均造成人员死亡，故B错误。C选项，根据事件一栏，部分事件针对学生进行，但并不是主要针对学生实施，故C错误。D选项，个人极端案事件是指一个人针对特定或不特定多数人使用残忍的武力手段实施的造成严重伤亡和重大社会影响的行为。本题中，根据行为人一栏，均是一人实施，且造成了重大人员伤亡，因此属于个人极端事件，故D正确。"
     },
     {
@@ -3733,7 +3733,7 @@
           "isAnswer": "1"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q098_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q098_question.png",
       "materialName": "八、根据以下情境材料，回答98-100题。\n研究表明，违法犯罪案件的时空分布研究，有助于提高公安机关在犯罪防控、警情响应等方面的科学性和能效性。某学者将浙江省某市作为研究样本空间，选择该市部分区域2011年至2014年共1.56万起案件盗窃案件作为研究的违法犯罪类型，以路段为单位对违法犯罪案件在空间分布特性上展开研究，路段是指研究区域中可供车辆或行人通行的公共道路。通过将该区域违法犯罪数据影射到相应的路网上，计算得到相应路段3年的违法犯罪数据总量（图1），利用SANET工具绘制了3个年度的违法犯罪路网分析图，路段长度为20m，路网搜索半径200m（图2）。",
       "materialImgUrl": null,
       "correctOptions": "B",
@@ -3741,7 +3741,7 @@
       "answerUrl": "",
       "is_multi": false,
       "type_label": "情境题·单选",
-      "local_picture_path": "images/2027_gongan_mn1_q098_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q098_question.png",
       "cleanExplanation": "B 本题考查情报信息分析，为选非题。A选项，根据图1，犯罪数量在10起以下的路段有198段，占总路段493段（198+69+45+...+3+2）的40%，故A正确。B选项，根据图1，虽然总体上随着犯罪数量的增加，路段数量在减少，但是也存在起伏，不是一直持续下降，故B错误，应选。C选项，根据图1，案件数量在151—200之间的路段有6段，故C正确。D选项，犯罪数量在20起以下的路段有198+69=267段，占总路段的54.2%，超过总路段的一半，故D正确。"
     },
     {
@@ -3771,7 +3771,7 @@
           "isAnswer": "0"
         }
       ],
-      "pictureUrl": "images/2027_gongan_mn1_q099_question.png",
+      "pictureUrl": "images/gongan_mn1/2027_gongan_mn1_q099_question.png",
       "materialName": "八、根据以下情境材料，回答98-100题。\n研究表明，违法犯罪案件的时空分布研究，有助于提高公安机关在犯罪防控、警情响应等方面的科学性和能效性。某学者将浙江省某市作为研究样本空间，选择该市部分区域2011年至2014年共1.56万起案件盗窃案件作为研究的违法犯罪类型，以路段为单位对违法犯罪案件在空间分布特性上展开研究，路段是指研究区域中可供车辆或行人通行的公共道路。通过将该区域违法犯罪数据影射到相应的路网上，计算得到相应路段3年的违法犯罪数据总量（图1），利用SANET工具绘制了3个年度的违法犯罪路网分析图，路段长度为20m，路网搜索半径200m（图2）。",
       "materialImgUrl": null,
       "correctOptions": "ACD",
@@ -3779,7 +3779,7 @@
       "answerUrl": "",
       "is_multi": true,
       "type_label": "情境题·多选",
-      "local_picture_path": "images/2027_gongan_mn1_q099_question.png",
+      "local_picture_path": "images/gongan_mn1/2027_gongan_mn1_q099_question.png",
       "cleanExplanation": "ACD 本题考查情报信息分析。A选项，根据图2（a），3年内的违法犯罪在路网上分布是不均匀的，从分布特性上看具有明显的汇聚性，故A正确。B选项，根据图2（b）～（d），2012年、2013年以及2014年的违法犯罪在路网上分布是不均匀的，也具有汇聚特性，有些路段成为犯罪高发区域（红色部分），而此图仅仅是该市部分区域，据此并不能推测这些地方是全市犯罪者的聚集地，故B错误。CD选项，根据图2（b）～（d），历年的违法犯罪多发点路段在整个区域的空间位置基本上是一致的，也就是说在空间分布上具有一定的稳定性，故CD正确。"
     },
     {
