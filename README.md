@@ -50,11 +50,17 @@
 
 ```text
 dist_cloudflare/
-├── index.html                 # 公考通单页核心应用 (HTML5 + CSS3 + Vanilla JS)
-├── _worker.js                 # Cloudflare Workers 后端 API (/api/progress 云同步与静态资源路由)
-├── wrangler.json              # Cloudflare Workers & KV (GONGKAO_KV) 部署配置
+├── index.html                 # 纯净 HTML 页面骨架 (约 360 行)
+├── css/
+│   ├── desktop.css            # 桌面端双栏工作台与全局组件样式表
+│   └── mobile.css             # 手机端 1:1 粉笔原生单页卡片与抽屉样式表
+├── js/
+│   ├── papers-data.js         # 内置 4 套精品题库数据 (400 题 + 300 篇原声逐字稿)
+│   └── app.js                 # 刷题、抽卡、计时器、预加载与云同步核心逻辑
+├── worker.js                  # Cloudflare Workers 后端 API (/api/progress 云同步与静态资源路由)
+├── wrangler.json              # Cloudflare Workers & KV 部署配置
 ├── manifest.json              # PWA 离线应用清单
-├── sw.js                      # Service Worker 离线缓存引擎 (v28)
+├── sw.js                      # Service Worker 离线缓存引擎 (v33)
 ├── icons/                     # PWA 应用图标 (192x192 / 512x512)
 ├── images/                    # 全站统一图片资源总目录
 │   ├── qs100/                 # 《求是》100题名师手写板书高清切图

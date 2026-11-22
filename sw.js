@@ -1,7 +1,11 @@
-const CACHE_NAME = 'gongkaotong-cache-v32';
+const CACHE_NAME = 'gongkaotong-cache-v33';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './css/desktop.css',
+  './css/mobile.css',
+  './js/papers-data.js',
+  './js/app.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -32,7 +36,6 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Network first, falling back to cache
   event.respondWith(
     fetch(event.request)
       .then((response) => {
