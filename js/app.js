@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v17';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v18';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -543,7 +543,7 @@ function initPaperSelector() {
         } else if (!cat) {
             if (id.includes('qs') || id.includes('sww') || id.includes('gsk') || p.name.includes('政治') || p.name.includes('求是') || p.name.includes('十五五')) {
                 cat = '政治';
-            } else if (id.includes('29') || p.name.includes('公安') || p.name.includes('警考')) {
+            } else if ((id.includes('29') || id.includes('30')) || p.name.includes('公安') || p.name.includes('警考')) {
                 cat = '公安';
             } else {
                 cat = '其他';
@@ -609,7 +609,7 @@ let wrongCategoryFilter = 'all'; // 'all' | '政治' | '公安'
 function isPoliticalQuestion(item) {
     if (!item) return false;
     const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if (pid.includes('29')) return false;
+    if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) return false;
     if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return false;
     return true;
 }
@@ -617,7 +617,7 @@ function isPoliticalQuestion(item) {
 function isSecurityQuestion(item) {
     if (!item) return false;
     const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if (pid.includes('29')) return true;
+    if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) return true;
     if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return true;
     return false;
 }
@@ -2423,7 +2423,7 @@ function openCardDrawModal() {
         let cat = curPaper.category;
         if (!cat) {
             if (currentPaperId.includes('qs') || currentPaperId.includes('sww') || currentPaperId.includes('gsk')) cat = '政治';
-            else if (currentPaperId.includes('29')) cat = '公安';
+            else if ((currentPaperId.includes('29') || currentPaperId.includes('30'))) cat = '公安';
         }
         if (cat === '政治' || cat === '公安') {
             cardDrawConfig.cat = cat;
@@ -2480,7 +2480,7 @@ function updateCardDrawModalUI() {
         const p = allPapers[pid];
         if (!p || p.isCardDraw) continue;
         const len = (p.questions || []).length;
-        if (pid.includes('29') || (p.category && p.category.includes('公安'))) secTotal += len;
+        if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) secTotal += len;
         else polTotal += len;
     }
     const polCountEl = document.getElementById('draw-cat-pol-count');
@@ -2512,7 +2512,7 @@ function updateCardDrawModalUI() {
                 let cat = p.category;
                 if (!cat) {
                     if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                    else if (pid.includes('29')) cat = '公安';
+                    else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) cat = '公安';
                 }
                 if (cat === cardDrawConfig.cat) {
                     const isActive = cardDrawConfig.paper === pid;
@@ -2568,7 +2568,7 @@ function startCardDraw() {
             let cat = p.category;
             if (!cat) {
                 if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                else if (pid.includes('29')) cat = '公安';
+                else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) cat = '公安';
             }
             if (cat === cardDrawConfig.cat) {
                 if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
@@ -2761,7 +2761,7 @@ function updateMobileUI() {
         let cleanName = curPaper.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
         let icon = '🏛️ ';
         if (curPaper.isCardDraw) icon = '🎲 ';
-        else if (currentPaperId.includes('29') || (curPaper.category && curPaper.category.includes('公安'))) icon = '🛡️ ';
+        else if ((currentPaperId.includes('29') || currentPaperId.includes('30')) || (curPaper.category && curPaper.category.includes('公安'))) icon = '🛡️ ';
         mPaperEl.innerText = icon + cleanName;
     }
     if (mModeEl) {
@@ -2876,7 +2876,7 @@ function renderMobileDrawerContent() {
             let iconPrefix = '🏛️';
             if (p.isCardDraw) {
                 iconPrefix = '🎲';
-            } else if (pid.includes('29') || (p.category && p.category.includes('公安'))) {
+            } else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
                 iconPrefix = '🛡️';
             }
 
@@ -2888,7 +2888,7 @@ function renderMobileDrawerContent() {
 
             if (p.isCardDraw) {
                 drawItems += itemHtml;
-            } else if (pid.includes('29') || (p.category && p.category.includes('公安'))) {
+            } else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
                 secItems += itemHtml;
             } else {
                 polItems += itemHtml;
