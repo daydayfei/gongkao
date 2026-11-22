@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v16';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v17';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -2475,6 +2475,18 @@ function updateCardDrawModalUI() {
     const wrongCountEl = document.getElementById('draw-cat-wrong-count');
     const allWrongs = getActiveWrongsList();
     if (wrongCountEl) wrongCountEl.innerText = allWrongs.length + '题';
+    let polTotal = 0, secTotal = 0;
+    for (let pid in allPapers) {
+        const p = allPapers[pid];
+        if (!p || p.isCardDraw) continue;
+        const len = (p.questions || []).length;
+        if (pid.includes('29') || (p.category && p.category.includes('公安'))) secTotal += len;
+        else polTotal += len;
+    }
+    const polCountEl = document.getElementById('draw-cat-pol-count');
+    const secCountEl = document.getElementById('draw-cat-sec-count');
+    if (polCountEl) polCountEl.innerText = polTotal + '题';
+    if (secCountEl) secCountEl.innerText = secTotal + '题';
 
     if (polCard && secCard) {
         polCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '政治' ? ' active' : '');
