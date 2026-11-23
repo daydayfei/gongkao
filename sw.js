@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gongkaotong-cache-v37';
+const CACHE_NAME = 'gongkaotong-cache-v38';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,29 +14,27 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
+    caches.keys().then((keys) => Promise.all(
+      keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null))
+    ))
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
+  const reqUrl = new URL(event.request.url);
+  // 严禁拦截或缓存 /api/ 云同步接口以及任何非 GET 请求
+  if (event.request.method !== 'GET' || reqUrl.pathname.startsWith('/api/')) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {

@@ -75,7 +75,9 @@ let sprintTimerInterval = null;
 
 
 // 初始化
-window.addEventListener('DOMContentLoaded', () => {
+let isAppBooting = true;
+window.addEventListener('DOMContentLoaded', async () => {
+    isAppBooting = true;
     loadStorageData();
     initPaperSelector();
     updateWrongBadge();
@@ -85,7 +87,8 @@ window.addEventListener('DOMContentLoaded', () => {
     initDrawerSwipeClose();
     updateAutoJumpBtn();
     startLiveQuestionTimer();
-    fetchCloudProgressOnBoot();
+    await fetchCloudProgressOnBoot();
+    isAppBooting = false;
 });
 
 // 读取 localStorage 数据
@@ -177,6 +180,7 @@ function loadStorageData() {
 // ========================================================
 let cloudSyncTimer = null;
 let lastCloudSyncPayload = null;
+let isCloudKvBound = true;
 
 function updateSyncIndicator(status, text) {
     const btn = document.getElementById('btn-cloud-sync');
@@ -186,95 +190,112 @@ function updateSyncIndicator(status, text) {
     txt.innerText = text;
 }
 
+function buildSyncPayload() {
+    return {
+        userAnswers,
+        multiSubmitted,
+        examSubmitted,
+        examRemainingTime,
+        flaggedQuestions,
+        questionTimeSpent,
+        questionNotes,
+        globalWrongBank,
+        lastPaperId: currentPaperId,
+        lastMode: currentMode,
+        last_synced_at: new Date().toISOString()
+    };
+}
+
 function triggerAutoCloudSync() {
+    // 核心防覆盖锁：页面刚打开尚未从云端拉取完成前，绝不允许把新设备本地空数据推上云端覆盖！
+    if (isAppBooting) return;
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(async () => {
         try {
             updateSyncIndicator('syncing', '同步中');
-            const payload = {
-                userAnswers,
-                multiSubmitted,
-                examSubmitted,
-                examRemainingTime,
-                flaggedQuestions,
-                questionTimeSpent,
-                questionNotes,
-                globalWrongBank,
-                lastPaperId: currentPaperId,
-                lastMode: currentMode,
-                last_synced_at: new Date().toISOString()
-            };
+            const payload = buildSyncPayload();
             const jsonStr = JSON.stringify(payload);
-            if (jsonStr === lastCloudSyncPayload) {
+            if (jsonStr === lastCloudSyncPayload && isCloudKvBound) {
                 updateSyncIndicator('synced', '已同步');
                 return;
             }
             const res = await fetch('/api/progress', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
                 body: jsonStr
             });
-            if (res.ok) {
-                const resData = await res.json().catch(() => ({}));
-                if (resData.success) {
-                    lastCloudSyncPayload = jsonStr;
-                    updateSyncIndicator('synced', '已同步');
-                } else {
-                    updateSyncIndicator('synced', '已同步');
-                }
-            } else {
+            const resData = await res.json().catch(() => ({}));
+            if (res.ok && resData.success && resData.kvBound !== false) {
+                isCloudKvBound = true;
+                lastCloudSyncPayload = jsonStr;
                 updateSyncIndicator('synced', '已同步');
+            } else if (resData.kvBound === false) {
+                isCloudKvBound = false;
+                updateSyncIndicator('offline', '仅本地');
+            } else {
+                updateSyncIndicator('offline', '同步失败');
             }
         } catch (e) {
-            updateSyncIndicator('synced', '已同步');
+            updateSyncIndicator('offline', '仅本地');
         }
-    }, 400); // 400ms 防抖，做完一题 0.4 秒内静默保存
+    }, 450);
 }
 
 async function manualTriggerCloudSync() {
     updateSyncIndicator('syncing', '同步中');
     try {
-        const payload = {
-            userAnswers,
-            multiSubmitted,
-            examSubmitted,
-            examRemainingTime,
-            flaggedQuestions,
-            questionTimeSpent,
-            questionNotes,
-            globalWrongBank,
-            lastPaperId: currentPaperId,
-            lastMode: currentMode,
-            last_synced_at: new Date().toISOString()
-        };
+        // 先从云端拉取一次做双向合并，再推送最新全量数据，确保多设备互不覆盖
+        await fetchCloudProgressOnBoot(true);
+        const payload = buildSyncPayload();
+        const jsonStr = JSON.stringify(payload);
         const res = await fetch('/api/progress', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            cache: 'no-store',
+            body: jsonStr
         });
-        if (res.ok) {
+        const resData = await res.json().catch(() => ({}));
+        if (res.ok && resData.success && resData.kvBound !== false) {
+            isCloudKvBound = true;
+            lastCloudSyncPayload = jsonStr;
             updateSyncIndicator('synced', '已同步');
-            alert('🎉 做题数据已成功保存至云端！');
+            alert('🎉 多设备云端进度双向同步成功！');
+        } else if (resData.kvBound === false) {
+            isCloudKvBound = false;
+            updateSyncIndicator('offline', '仅本地');
+            alert('⚠️ 当前 Cloudflare Worker 尚未绑定 KV 云数据库 (PROGRESS_KV)，数据仅保存在本机浏览器。\n请在 Cloudflare 控制台 -> gongkao -> Settings -> Bindings 中绑定变量名为 PROGRESS_KV 的 KV Namespace 即可开启全设备实时同步！');
         } else {
-            updateSyncIndicator('synced', '已同步');
-            alert('💡 数据已在本地安全存储并完成同步！');
+            updateSyncIndicator('offline', '同步失败');
+            alert('⚠️ 云端同步暂时失败：' + (resData.error || '网络异常') + '，数据已安全保存在本地。');
         }
     } catch (e) {
-        updateSyncIndicator('synced', '已同步');
-        alert('💡 数据已在本地安全存储并完成同步！');
+        updateSyncIndicator('offline', '仅本地');
+        alert('💡 当前为离线/本地模式，数据已安全保存在本机浏览器。');
     }
 }
 
-async function fetchCloudProgressOnBoot() {
+async function fetchCloudProgressOnBoot(silentSkipSave = false) {
     try {
-        const res = await fetch('/api/progress', {
+        const res = await fetch('/api/progress?t=' + Date.now(), {
             method: 'GET',
+            cache: 'no-store',
             headers: { 'Cache-Control': 'no-cache' }
         });
-        if (res.ok) {
-            const result = await res.json().catch(() => null);
-            if (result && result.userAnswers) {
-                let merged = false;
+        if (!res.ok) {
+            updateSyncIndicator('offline', '仅本地');
+            return;
+        }
+        const result = await res.json().catch(() => null);
+        if (!result || result.kvBound === false) {
+            isCloudKvBound = false;
+            updateSyncIndicator('offline', '仅本地');
+            return;
+        }
+        isCloudKvBound = true;
+        if (result.userAnswers || result.globalWrongBank || result.questionNotes) {
+            let merged = false;
+            if (result.userAnswers) {
                 for (let pid in result.userAnswers) {
                     if (!userAnswers[pid]) userAnswers[pid] = {};
                     for (let q in result.userAnswers[pid]) {
@@ -284,55 +305,93 @@ async function fetchCloudProgressOnBoot() {
                         }
                     }
                 }
-                if (result.globalWrongBank) {
-                    for (let k in result.globalWrongBank) {
-                        if (!globalWrongBank[k]) {
-                            globalWrongBank[k] = result.globalWrongBank[k];
+            }
+            if (result.multiSubmitted) {
+                for (let pid in result.multiSubmitted) {
+                    if (!multiSubmitted[pid]) multiSubmitted[pid] = {};
+                    for (let q in result.multiSubmitted[pid]) {
+                        if (!multiSubmitted[pid][q]) {
+                            multiSubmitted[pid][q] = result.multiSubmitted[pid][q];
                             merged = true;
                         }
                     }
                 }
-                if (result.flaggedQuestions) {
-                    for (let pid in result.flaggedQuestions) {
-                        if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
-                        Object.assign(flaggedQuestions[pid], result.flaggedQuestions[pid]);
-                    }
-                }
-                if (result.questionNotes) {
-                    for (let pid in result.questionNotes) {
-                        if (!questionNotes[pid]) questionNotes[pid] = {};
-                        Object.assign(questionNotes[pid], result.questionNotes[pid]);
+            }
+            if (result.examSubmitted) {
+                for (let pid in result.examSubmitted) {
+                    if (result.examSubmitted[pid] && !examSubmitted[pid]) {
+                        examSubmitted[pid] = true;
                         merged = true;
                     }
                 }
-                if (result.multiSubmitted) {
-                    for (let pid in result.multiSubmitted) {
-                        if (!multiSubmitted[pid]) multiSubmitted[pid] = {};
-                        Object.assign(multiSubmitted[pid], result.multiSubmitted[pid]);
+            }
+            if (result.globalWrongBank) {
+                for (let k in result.globalWrongBank) {
+                    const cw = result.globalWrongBank[k];
+                    if (!cw || !cw.qObj) continue;
+                    if (!globalWrongBank[k]) {
+                        globalWrongBank[k] = cw;
+                        merged = true;
+                    } else if ((cw.lastWrongTime || 0) > (globalWrongBank[k].lastWrongTime || 0)) {
+                        globalWrongBank[k] = cw;
+                        merged = true;
                     }
                 }
-                if (result.questionTimeSpent) {
-                    for (let pid in result.questionTimeSpent) {
-                        if (!questionTimeSpent[pid]) questionTimeSpent[pid] = {};
-                        for (let s in result.questionTimeSpent[pid]) {
-                            if (!questionTimeSpent[pid][s]) {
-                                questionTimeSpent[pid][s] = result.questionTimeSpent[pid][s];
-                            }
+            }
+            if (result.flaggedQuestions) {
+                for (let pid in result.flaggedQuestions) {
+                    if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
+                    for (let q in result.flaggedQuestions[pid]) {
+                        if (result.flaggedQuestions[pid][q] && !flaggedQuestions[pid][q]) {
+                            flaggedQuestions[pid][q] = true;
+                            merged = true;
                         }
                     }
                 }
-                if (merged) {
-                    persistUserData();
-                    renderQuestions();
-                    renderSheet();
-                    updateWrongBadge();
-                }
-                updateSyncIndicator('synced', '已同步');
-            } else {
-                updateSyncIndicator('synced', '已同步');
             }
+            if (result.questionNotes) {
+                for (let pid in result.questionNotes) {
+                    if (!questionNotes[pid]) questionNotes[pid] = {};
+                    for (let q in result.questionNotes[pid]) {
+                        if (!questionNotes[pid][q] || (!questionNotes[pid][q].note && (!questionNotes[pid][q].tags || questionNotes[pid][q].tags.length === 0))) {
+                            questionNotes[pid][q] = result.questionNotes[pid][q];
+                            merged = true;
+                        }
+                    }
+                }
+            }
+            if (result.questionTimeSpent) {
+                for (let pid in result.questionTimeSpent) {
+                    if (!questionTimeSpent[pid]) questionTimeSpent[pid] = {};
+                    for (let s in result.questionTimeSpent[pid]) {
+                        if (!questionTimeSpent[pid][s]) {
+                            questionTimeSpent[pid][s] = result.questionTimeSpent[pid][s];
+                            merged = true;
+                        }
+                    }
+                }
+            }
+            if (merged) {
+                // 只写本地 localStorage，不反向触发 POST 竞态
+                try {
+                    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({
+                        userAnswers, multiSubmitted, examSubmitted, examRemainingTime,
+                        flaggedQuestions, questionTimeSpent, questionNotes,
+                        lastPaperId: currentPaperId, lastMode: currentMode
+                    }));
+                    localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
+                } catch (e) {}
+                updateWrongBadge();
+                renderQuestions();
+                renderSheet();
+                updateFocusCard(currentQuestionIndex, false);
+            }
+            lastCloudSyncPayload = JSON.stringify(buildSyncPayload());
         }
-    } catch (e) {}
+        updateSyncIndicator('synced', '已同步');
+    } catch (e) {
+        updateSyncIndicator('offline', '仅本地');
+    }
 }
 
 function persistUserData() {
