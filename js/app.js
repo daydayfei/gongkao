@@ -260,7 +260,10 @@ async function manualTriggerCloudSync() {
             isCloudKvBound = true;
             lastCloudSyncPayload = jsonStr;
             updateSyncIndicator('synced', '已同步');
-            alert('🎉 多设备云端进度双向同步成功！');
+            let totalAnsCnt = 0;
+            for (let p in userAnswers) totalAnsCnt += Object.keys(userAnswers[p] || {}).length;
+            const totalWrongCnt = getActiveWrongsList().length;
+            alert(`🎉 多设备云端进度双向同步成功！\n当前云端已保存：${totalAnsCnt} 道作答记录、${totalWrongCnt} 道错题。`);
         } else if (resData.kvBound === false) {
             isCloudKvBound = false;
             updateSyncIndicator('offline', '仅本地');
@@ -371,6 +374,13 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
                     }
                 }
             }
+            // 如果当前设备本地是空的，自动无缝切换到云端最后刷的那套试卷和模式
+            const localHadData = !!localStorage.getItem(STORAGE_KEY_DATA);
+            if (!localHadData && result.lastPaperId && allPapers[result.lastPaperId]) {
+                currentPaperId = result.lastPaperId;
+                if (result.lastMode) currentMode = result.lastMode;
+                merged = true;
+            }
             if (merged) {
                 // 只写本地 localStorage，不反向触发 POST 竞态
                 try {
@@ -381,10 +391,11 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
                     }));
                     localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
                 } catch (e) {}
+                initPaperSelector();
                 updateWrongBadge();
-                renderQuestions();
-                renderSheet();
-                updateFocusCard(currentQuestionIndex, false);
+                const sel = document.getElementById('paper-selector');
+                if (sel) sel.value = currentPaperId;
+                switchMode(currentMode);
             }
             lastCloudSyncPayload = JSON.stringify(buildSyncPayload());
         }
