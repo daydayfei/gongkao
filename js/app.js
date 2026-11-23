@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v19';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v20';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -1249,7 +1249,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
     const stemPic = q.pictureUrl || q.local_picture_path;
     if (stemPic) {
-        cardHtml += `<img src="${stemPic}" class="q-pic" alt="题图">`;
+        cardHtml += `<div class="stem-img-wrap" onclick="openImageLightbox('${stemPic}')" title="点击全屏放大查看"><img src="${stemPic}" class="q-pic zoomable-img" alt="题图"></div>`;
     }
 
     // 错题查看来源与状态指示
@@ -1488,14 +1488,12 @@ function renderQuestions() {
                 } else if (s === 51) {
                     html += '<div class="section-header">第二部分：多项选择题（共20题，每题1分，多选、少选、错选均不得分）</div>';
                 } else if (s === 71) {
+                    const isSplit = scenarioLayoutMode === 'split';
                     html += `<div class="section-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                                <span>第三部分：情境分析题（共30题 · 粉笔式左右分屏对照模式）</span>
-                                <div class="split-ratio-controls">
-                                    <span style="font-size:12px; font-weight:normal; color:#64748b;">分屏比例：</span>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '4:6' ? 'active' : ''}" data-ratio="4:6" onclick="setScenarioSplitRatio('4:6')">4:6</button>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '5:5' ? 'active' : ''}" data-ratio="5:5" onclick="setScenarioSplitRatio('5:5')">5:5</button>
-                                    <button class="split-ratio-btn ${scenarioSplitRatio === '6:4' ? 'active' : ''}" data-ratio="6:4" onclick="setScenarioSplitRatio('6:4')">6:4</button>
-                                </div>
+                                <span>第三部分：情境分析题（共30题）</span>
+                                <button type="button" class="btn-scenario-layout-toggle ${isSplit ? 'active' : ''}" onclick="toggleScenarioLayoutMode()">
+                                    ${isSplit ? '◫ 切回上下全宽' : '◫ 宽屏左右分屏'}
+                                </button>
                              </div>`;
                 }
             } else {
@@ -1506,10 +1504,16 @@ function renderQuestions() {
             }
         }
 
-        // 如果是有情境材料的题目，采用粉笔式左右分屏渲染！
+        // 情境分析题：默认上下全宽大图布局 (layout-stack)，支持一键切换宽屏左右分屏 (layout-split)
         if (q.materialName) {
             const currentMaterial = q.materialName;
-            const currentMatImg = q.materialImgUrl;
+            const matImgs = [];
+            if (Array.isArray(q.materialImgUrls)) {
+                q.materialImgUrls.forEach(u => { if (u && !matImgs.includes(u)) matImgs.push(u); });
+            }
+            if (q.materialImgUrl && !matImgs.includes(q.materialImgUrl)) {
+                matImgs.push(q.materialImgUrl);
+            }
             const groupItems = [];
 
             // 收集属于同一材料的所有子题目
@@ -1521,31 +1525,44 @@ function renderQuestions() {
             const startNum = groupItems[0].displayIdx;
             const endNum = groupItems[groupItems.length - 1].displayIdx;
             const matId = `mat-text-${startNum}`;
+            const isSplit = scenarioLayoutMode === 'split';
+            const layoutCls = isSplit ? 'layout-split' : 'layout-stack';
 
-            html += `<div class="scenario-split-wrapper" id="scenario-group-${startNum}-${endNum}">
-                        <!-- 左侧：常驻吸顶情境材料 (粉笔经典左栏) -->
+            const matImgsHtml = matImgs.length > 0 ? `
+                <div class="material-imgs-gallery">
+                    ${matImgs.map((imgSrc, idx) => `
+                        <div class="material-img-wrap" onclick="openImageLightbox('${imgSrc}')" title="点击全屏高清放大">
+                            <img src="${imgSrc}" class="zoomable-img" alt="情境配图${idx + 1}" loading="lazy">
+                            <span class="img-zoom-tip">🔍 点击放大</span>
+                        </div>
+                    `).join('')}
+                </div>` : '';
+
+            html += `<div class="scenario-split-wrapper ${layoutCls}" id="scenario-group-${startNum}-${endNum}">
+                        <!-- 情境材料栏 -->
                         <div class="scenario-material-col" id="material-col-${startNum}">
                             <div class="material-col-header">
                                 <div class="material-title-badge">
-                                    📑 <strong>【情境材料】</strong>
-                                    <span class="material-range-pill">对应第 ${startNum} - ${endNum} 题</span>
+                                    <span>📑</span>
+                                    <strong>情境材料</strong>
+                                    <span class="material-range-pill">第 ${startNum}–${endNum} 题</span>
                                 </div>
                                 <div class="material-tools">
-                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(1)">A+</button>
-                                    <button class="btn-tool-pill" onclick="adjustMaterialZoom(-1)">A-</button>
-                                    <button class="btn-tool-pill" onclick="copyMaterialById('${matId}')">📋 复制</button>
+                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(1)" title="放大字号">A+</button>
+                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(-1)" title="缩小字号">A-</button>
+                                    <button type="button" class="btn-tool-pill" onclick="toggleMaterialCollapse('${matId}', this)" title="收起或展开材料">收起</button>
+                                    <button type="button" class="btn-tool-pill btn-tool-split ${isSplit ? 'active' : ''}" onclick="toggleScenarioLayoutMode()" title="切换上下全宽 / 宽屏分屏">
+                                        ${isSplit ? '◫ 上下全宽' : '◫ 宽屏分屏'}
+                                    </button>
                                 </div>
                             </div>
                             <div class="material-col-body" id="${matId}" style="font-size:${materialFontSize}px;">
-                                ${escapeHtml(currentMaterial)}
-                                ${currentMatImg ? `<div class="material-img-wrap"><img src="${currentMatImg}" alt="情境配图"></div>` : ''}
-                            </div>
-                            <div class="material-col-footer">
-                                <span>📌 左侧材料固定吸顶 · 右侧题目向下滚动自动对照</span>
+                                <div class="material-text-content">${escapeHtml(currentMaterial)}</div>
+                                ${matImgsHtml}
                             </div>
                         </div>
 
-                        <!-- 右侧：对应子题目栏 -->
+                        <!-- 对应子题目栏 -->
                         <div class="scenario-questions-col">
                             <div class="scenario-sub-nav">
                                 <span class="sub-nav-label">本组题目：</span>
@@ -1925,6 +1942,31 @@ function resetExamAnswers() {
   
 // 粉笔式情境材料分屏控制逻辑
 let scenarioSplitRatio = localStorage.getItem('scenario_split_ratio') || '4:6';
+let scenarioLayoutMode = localStorage.getItem('scenario_layout_mode') || 'stack'; // 'stack'(默认上下全宽) | 'split'(宽屏左右分屏)
+
+function toggleScenarioLayoutMode() {
+    scenarioLayoutMode = (scenarioLayoutMode === 'split') ? 'stack' : 'split';
+    localStorage.setItem('scenario_layout_mode', scenarioLayoutMode);
+    applyScenarioLayoutMode();
+    renderQuestions();
+    updateFocusCard(currentQuestionIndex, false);
+}
+
+function applyScenarioLayoutMode() {
+    const hasScenario = !!document.querySelector('.scenario-split-wrapper');
+    if (scenarioLayoutMode === 'split' && window.innerWidth > 768 && hasScenario) {
+        document.body.classList.add('scenario-wide-split');
+    } else {
+        document.body.classList.remove('scenario-wide-split');
+    }
+}
+
+function toggleMaterialCollapse(matId, btn) {
+    const el = document.getElementById(matId);
+    if (!el) return;
+    const isCollapsed = el.classList.toggle('collapsed');
+    if (btn) btn.innerText = isCollapsed ? '展开' : '收起';
+}
 let materialFontSize = parseInt(localStorage.getItem('material_font_size') || '15', 10);
 
 function setScenarioSplitRatio(ratio) {
@@ -1934,6 +1976,7 @@ function setScenarioSplitRatio(ratio) {
 }
 
 function applyScenarioSplitRatio() {
+    applyScenarioLayoutMode();
     const root = document.documentElement;
     if (!root || !root.style) return;
     if (scenarioSplitRatio === '5:5') {
