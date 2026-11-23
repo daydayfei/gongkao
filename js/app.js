@@ -677,7 +677,7 @@ let wrongCategoryFilter = 'all'; // 'all' | '政治' | '公安'
 function isPoliticalQuestion(item) {
     if (!item) return false;
     const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) return false;
+    if ((pid.includes('29') || pid.includes('30'))) return false;
     if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return false;
     return true;
 }
@@ -685,7 +685,7 @@ function isPoliticalQuestion(item) {
 function isSecurityQuestion(item) {
     if (!item) return false;
     const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) return true;
+    if ((pid.includes('29') || pid.includes('30'))) return true;
     if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return true;
     return false;
 }
@@ -2538,7 +2538,7 @@ function updateCardDrawModalUI() {
         const p = allPapers[pid];
         if (!p || p.isCardDraw) continue;
         const len = (p.questions || []).length;
-        if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) secTotal += len;
+        if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) secTotal += len;
         else polTotal += len;
     }
     const polCountEl = document.getElementById('draw-cat-pol-count');
@@ -2570,7 +2570,7 @@ function updateCardDrawModalUI() {
                 let cat = p.category;
                 if (!cat) {
                     if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                    else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) cat = '公安';
+                    else if ((pid.includes('29') || pid.includes('30'))) cat = '公安';
                 }
                 if (cat === cardDrawConfig.cat) {
                     const isActive = cardDrawConfig.paper === pid;
@@ -2626,7 +2626,7 @@ function startCardDraw() {
             let cat = p.category;
             if (!cat) {
                 if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30'))) cat = '公安';
+                else if ((pid.includes('29') || pid.includes('30'))) cat = '公安';
             }
             if (cat === cardDrawConfig.cat) {
                 if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
@@ -2934,7 +2934,7 @@ function renderMobileDrawerContent() {
             let iconPrefix = '🏛️';
             if (p.isCardDraw) {
                 iconPrefix = '🎲';
-            } else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
+            } else if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
                 iconPrefix = '🛡️';
             }
 
@@ -2946,7 +2946,7 @@ function renderMobileDrawerContent() {
 
             if (p.isCardDraw) {
                 drawItems += itemHtml;
-            } else if ((p(id.includes('29') || id.includes('30')) || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
+            } else if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
                 secItems += itemHtml;
             } else {
                 polItems += itemHtml;
