@@ -1915,14 +1915,6 @@
         .lightbox-close-btn:hover {
             background: rgba(255,255,255,0.45);
         }
-        .lightbox-hint {
-            position: absolute;
-            bottom: 20px;
-            color: rgba(255,255,255,0.75);
-            font-size: 13px;
-            letter-spacing: 0.5px;
-            user-select: none;
-        }
 
 
         /* 云端同步胶囊样式 */
@@ -2922,19 +2914,6 @@
 .material-img-wrap:hover img,
 .stem-img-wrap:hover .q-pic {
     box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
-}
-.img-zoom-tip {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    background: rgba(15, 23, 42, 0.72);
-    color: #ffffff;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    pointer-events: none;
-    opacity: 0.85;
 }
 
 /* 严格限定桌面端视口 (>768px) 使用双布局，绝不覆盖移动端 mobile.css 单页卡片隐藏规则或打印样式 */

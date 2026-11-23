@@ -1249,7 +1249,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
     const stemPic = q.pictureUrl || q.local_picture_path;
     if (stemPic) {
-        cardHtml += `<div class="stem-img-wrap" onclick="openImageLightbox('${stemPic}')" title="点击全屏放大查看"><img src="${stemPic}" class="q-pic zoomable-img" alt="题图"></div>`;
+        cardHtml += `<div class="stem-img-wrap" onclick="openImageLightbox('${stemPic}')"><img src="${stemPic}" class="q-pic zoomable-img" alt="题图"></div>`;
     }
 
     // 错题查看来源与状态指示
@@ -1531,9 +1531,8 @@ function renderQuestions() {
             const matImgsHtml = matImgs.length > 0 ? `
                 <div class="material-imgs-gallery">
                     ${matImgs.map((imgSrc, idx) => `
-                        <div class="material-img-wrap" onclick="openImageLightbox('${imgSrc}')" title="点击全屏高清放大">
+                        <div class="material-img-wrap" onclick="openImageLightbox('${imgSrc}')">
                             <img src="${imgSrc}" class="zoomable-img" alt="情境配图${idx + 1}" loading="lazy">
-                            <span class="img-zoom-tip">🔍 点击放大</span>
                         </div>
                     `).join('')}
                 </div>` : '';
