@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gongkaotong-cache-v45';
+const CACHE_NAME = 'gongkaotong-cache-v46';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
