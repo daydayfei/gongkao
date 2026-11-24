@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v20';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v21';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -2214,6 +2214,18 @@ const PAPER_EXPORT_DOCS = {
         v1Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
         v1Docx: null,
         v2Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
+        v2Docx: null
+    },
+    'paper_zj2026': {
+        v1Pdf:  { href: 'papers/docs/公安/2026年浙江省考公安专业科目真题（回忆版）.pdf', name: '2026年浙江省考公安专业科目真题（回忆版）.pdf' },
+        v1Docx: null,
+        v2Pdf:  { href: 'papers/docs/公安/2026年浙江省考公安专业科目真题（回忆版）.pdf', name: '2026年浙江省考公安专业科目真题（回忆版）.pdf' },
+        v2Docx: null
+    },
+    'paper_zj2025': {
+        v1Pdf:  { href: 'papers/docs/公安/2025年浙江省考公安专业科目真题（回忆版）.pdf', name: '2025年浙江省考公安专业科目真题（回忆版）.pdf' },
+        v1Docx: null,
+        v2Pdf:  { href: 'papers/docs/公安/2025年浙江省考公安专业科目真题（回忆版）.pdf', name: '2025年浙江省考公安专业科目真题（回忆版）.pdf' },
         v2Docx: null
     }
 };
