@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v21';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v22';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
@@ -1247,6 +1247,14 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                    </div>
                    <div class="q-stem">${formatQuestionStem(q, isEvaluated)}</div>`;
 
+    if (q.tableData && Array.isArray(q.tableData.headers) && Array.isArray(q.tableData.rows)) {
+        const theadHtml = q.tableData.headers.map(h => `<th>${escapeHtml(String(h))}</th>`).join('');
+        const tbodyHtml = q.tableData.rows.map(row =>
+            `<tr>${row.map(cell => `<td>${escapeHtml(String(cell))}</td>`).join('')}</tr>`
+        ).join('');
+        cardHtml += `<div class="q-table-wrap"><table class="q-data-table"><thead><tr>${theadHtml}</tr></thead><tbody>${tbodyHtml}</tbody></table></div>`;
+    }
+
     const stemPic = q.pictureUrl || q.local_picture_path;
     if (stemPic) {
         cardHtml += `<div class="stem-img-wrap" onclick="openImageLightbox('${stemPic}')"><img src="${stemPic}" class="q-pic zoomable-img" alt="题图"></div>`;
@@ -1527,6 +1535,7 @@ function renderQuestions() {
             const matId = `mat-text-${startNum}`;
             const isSplit = scenarioLayoutMode === 'split';
             const layoutCls = isSplit ? 'layout-split' : 'layout-stack';
+            const groupHasActive = groupItems.some(gi => gi.displayIdx === currentQuestionIndex);
 
             const matImgsHtml = matImgs.length > 0 ? `
                 <div class="material-imgs-gallery">
@@ -1537,7 +1546,7 @@ function renderQuestions() {
                     `).join('')}
                 </div>` : '';
 
-            html += `<div class="scenario-split-wrapper ${layoutCls}" id="scenario-group-${startNum}-${endNum}">
+            html += `<div class="scenario-split-wrapper ${layoutCls}${groupHasActive ? ' has-active-focus' : ''}" id="scenario-group-${startNum}-${endNum}">
                         <!-- 情境材料栏 -->
                         <div class="scenario-material-col" id="material-col-${startNum}">
                             <div class="material-col-header">
@@ -2396,6 +2405,7 @@ function initTouchSwipe() {
             target.tagName === 'INPUT' ||
             target.tagName === 'TEXTAREA' ||
             target.tagName === 'BUTTON' ||
+            target.closest('.q-table-wrap') ||
             target.closest('.q-note-container') ||
             target.closest('.modal-overlay') ||
             target.closest('.lightbox-overlay') ||

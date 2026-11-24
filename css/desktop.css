@@ -2990,3 +2990,41 @@
         padding: 8px 12px !important;
     }
 }
+
+/* ========================================================
+   题干结构化数据表格样式
+   ======================================================== */
+.q-table-wrap {
+    margin: 12px 0 16px;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    -webkit-overflow-scrolling: touch;
+}
+.q-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: left;
+    color: #1e293b;
+}
+.q-data-table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-bottom: 1px solid #cbd5e1;
+    white-space: nowrap;
+}
+.q-data-table tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.q-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.q-data-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}

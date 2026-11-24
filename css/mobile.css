@@ -77,14 +77,16 @@
         display: none !important;
     }
 
-    .scenario-split-wrapper.has-active-focus {
+    .scenario-split-wrapper.has-active-focus,
+    .scenario-split-wrapper:has(.question-item.active-focus) {
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
         border: none !important;
     }
 
-    .scenario-split-wrapper.has-active-focus .scenario-material-col {
+    .scenario-split-wrapper.has-active-focus .scenario-material-col,
+    .scenario-split-wrapper:has(.question-item.active-focus) .scenario-material-col {
         position: static !important;
         width: 100% !important;
         max-height: 36vh !important;
@@ -98,7 +100,9 @@
     }
 
     .scenario-split-wrapper.has-active-focus .scenario-sub-nav,
-    .scenario-split-wrapper.has-active-focus .material-col-footer {
+    .scenario-split-wrapper.has-active-focus .material-col-footer,
+    .scenario-split-wrapper:has(.question-item.active-focus) .scenario-sub-nav,
+    .scenario-split-wrapper:has(.question-item.active-focus) .material-col-footer {
         display: none !important;
     }
 
@@ -546,5 +550,10 @@
     .wrong-filter-tab {
         padding: 6px 8px;
         font-size: 12.5px;
+    }
+    .q-data-table thead th,
+    .q-data-table tbody td {
+        font-size: 13px;
+        padding: 7px 9px;
     }
 }
