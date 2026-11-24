@@ -1,5 +1,5 @@
 // 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v22';
+const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v23';
 const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
 const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
 
