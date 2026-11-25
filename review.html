@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>公考通 · 错题诊断与 2027 命题预测</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-soft: #eff6ff;
+            --primary-border: #bfdbfe;
+            --green: #16a34a;
+            --green-soft: #f0fdf4;
+            --green-border: #86efac;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --red-border: #fecaca;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.65;
+            height: 100%;
+        }
+
+        /* 顶部导航栏 */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            gap: 12px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #334155;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .back-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .tab-group {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 10px;
+            gap: 4px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mobile-panel-toggle {
+            display: none;
+            border: 1px solid var(--primary-border);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* 主分栏布局 */
+        .workspace {
+            display: flex;
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 20px 18px 40px;
+            gap: 20px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .doc-pane {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 920px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        }
+        .workspace.has-cards .doc-pane {
+            max-width: none;
+            flex: 1 1 54%;
+        }
+
+        /* 右侧叠加题目面板 */
+        .cards-pane {
+            display: none;
+            flex: 0 0 46%;
+            max-width: 640px;
+            min-width: 360px;
+            position: sticky;
+            top: 72px;
+            max-height: calc(100vh - 90px);
+            flex-direction: column;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+        }
+        .workspace.has-cards .cards-pane {
+            display: flex;
+        }
+        .cards-pane-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .cards-pane-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cards-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 7px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .cards-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-clear-all {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-clear-all:hover {
+            border-color: var(--red-border);
+            color: var(--red);
+            background: var(--red-soft);
+        }
+        .btn-mobile-hide {
+            display: none;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .cards-stack {
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 单道叠加题目卡片 */
+        .q-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            transition: box-shadow 0.25s, border-color 0.25s;
+        }
+        .q-card.pulse {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+        .q-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .q-card-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .pill-paper {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #334155;
+        }
+        .pill-paper.y2025 { background: #ede9fe; color: #5b21b6; }
+        .pill-paper.y2026 { background: #dbeafe; color: #1d4ed8; }
+        .pill-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .pill-type {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .q-close-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .q-close-btn:hover {
+            background: var(--red-soft);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        /* 情境材料折叠 */
+        .q-material {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+        .q-material summary {
+            padding: 8px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #1e40af;
+            user-select: none;
+        }
+        .q-material-body {
+            padding: 0 12px 10px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        .q-stem {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.65;
+        }
+        .q-table-wrap {
+            margin: 10px 0 12px;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .q-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+        .q-data-table th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap;
+        }
+        .q-data-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .q-data-table tr:last-child td { border-bottom: none; }
+        .q-data-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+        .q-options {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+        .q-opt {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 13.8px;
+            line-height: 1.5;
+            background: #fff;
+        }
+        .q-opt.is-correct {
+            background: var(--green-soft);
+            border-color: var(--green-border);
+        }
+        .q-opt.is-user-wrong {
+            background: var(--red-soft);
+            border-color: var(--red-border);
+        }
+        .q-opt-tag {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .q-opt.is-correct .q-opt-tag {
+            background: var(--green);
+            color: #fff;
+        }
+        .q-opt.is-user-wrong .q-opt-tag {
+            background: var(--red);
+            color: #fff;
+        }
+        .q-ans-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .ans-val-right { color: var(--green); font-weight: 700; }
+        .ans-val-wrong { color: var(--red); font-weight: 700; }
+        .q-exp {
+            font-size: 13.5px;
+            color: #334155;
+            line-height: 1.7;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* 左侧报告正文排版 */
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .doc-pane h1 { font-size: 22px; margin: 0 0 14px; color: #0f172a; line-height: 1.35; }
+        .doc-pane h2 { font-size: 18px; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+        .doc-pane h3 { font-size: 15.5px; margin: 18px 0 8px; color: #1e3a8a; }
+        .doc-pane p { margin: 8px 0; font-size: 14.5px; color: #334155; }
+        .doc-pane ul, .doc-pane ol { margin: 8px 0 12px; padding-left: 22px; }
+        .doc-pane li { margin: 5px 0; font-size: 14.5px; color: #334155; }
+        .doc-pane hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+        .doc-pane table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 13.5px;
+            display: block;
+            overflow-x: auto;
+        }
+        .doc-pane th, .doc-pane td {
+            border: 1px solid var(--border);
+            padding: 8px 11px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .doc-pane th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .doc-pane tbody tr:nth-child(even) { background: #f8fafc; }
+
+        .callout {
+            margin: 12px 0 16px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--primary-border);
+            background: var(--primary-soft);
+            font-size: 14px;
+            color: #1e293b;
+        }
+        .callout.tip { border-color: var(--green-border); background: var(--green-soft); }
+        .callout.important { border-color: #c7d2fe; background: #eef2ff; }
+        .callout.caution { border-color: var(--red-border); background: var(--red-soft); }
+        .callout-title { font-weight: 700; margin-bottom: 4px; display: block; }
+        .callout p:last-child, .callout ol:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+        /* 可点击题号标签 */
+        .q-ref {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 7px;
+            margin: 1px 2px;
+            border-radius: 6px;
+            border: 1px solid var(--primary-border);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            vertical-align: baseline;
+            transition: all 0.15s;
+        }
+        .q-ref:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .q-ref.is-open {
+            background: #1d4ed8;
+            color: #fff;
+            border-color: #1d4ed8;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+        }
+
+        /* 讲义自测押题答案折叠 */
+        .self-quiz-ans {
+            margin: 8px 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 8px 12px;
+            font-size: 13.8px;
+        }
+        .self-quiz-ans summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            user-select: none;
+        }
+        .self-quiz-ans-body { margin-top: 8px; color: #334155; }
+
+        /* 移动端自适应：抽屉式覆盖 */
+        @media (max-width: 960px) {
+            .topbar { padding: 0 12px; }
+            .workspace { padding: 12px 10px 32px; }
+            .doc-pane { padding: 18px 16px; border-radius: 12px; }
+            .mobile-panel-toggle.show { display: inline-flex; align-items: center; gap: 5px; }
+            .cards-pane {
+                position: fixed;
+                top: 54px;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                max-width: none;
+                min-width: 0;
+                max-height: none;
+                z-index: 50;
+                border-radius: 0;
+                border: none;
+            }
+            .workspace.mobile-collapsed .cards-pane {
+                display: none !important;
+            }
+            .btn-mobile-hide { display: inline-flex; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="back-link" href="index.html">← 返回刷题</a>
+    <div class="tab-group">
+        <button type="button" class="tab-btn active" id="tab-btn-diag" onclick="switchReportTab('diag')">错题诊断与 2027 预测</button>
+        <button type="button" class="tab-btn" id="tab-btn-hot" onclick="switchReportTab('hot')">2026 浙江本土热点</button>
+    </div>
+    <div class="topbar-right">
+        <button type="button" class="mobile-panel-toggle" id="mobile-panel-toggle" onclick="toggleMobileCards(true)">
+            已展开 <span id="mobile-cards-num">0</span> 题
+        </button>
+    </div>
+</header>
+
+<main class="workspace" id="workspace">
+    <article class="doc-pane">
+        <section class="tab-panel active" id="panel-diag">
+            <h1>🎯 浙江省考公安个人错题诊断与 2027 命题预测报告</h1>
+<div class="callout note"><span class="callout-title">📌 说明</span><p>本报告基于你在线完成 <strong>2025 年浙江省考公安真题（80/80 全量作答）</strong> 与 <strong>2026 年浙江省考公安真题（79/80 作答，仅缺图题 Q58 未答）</strong> 的真实做题记录，结合近两年省考命题规律及 2026 年浙江本土公安最新政策深度复盘。</p></div>
+<hr>
+<h2>一、你的两年真题实测成绩画像</h2>
+<table><thead><tr><th>试卷</th><th>总得分 / 题数</th><th>总正确率</th><th>单选（1–40）</th><th>多选（41–60）</th><th>情境分析（61–80）</th></tr></thead><tbody><tr><td><strong>2025 年浙江省考真题</strong></td><td><strong>48 / 80</strong></td><td><strong>60.0%</strong></td><td>26 / 40（65.0%）</td><td><strong>6 / 20（30.0%）</strong></td><td><strong>16 / 20（80.0%）</strong></td></tr><tr><td><strong>2026 年浙江省考真题</strong></td><td><strong>39 / 80</strong></td><td><strong>48.8%</strong></td><td>20 / 40（50.0%）</td><td><strong>9 / 20（45.0%）</strong></td><td>10 / 20（50.0%）</td></tr></tbody></table>
+<div class="callout important"><span class="callout-title">🎯 核心诊断</span><p><strong>核心画像诊断</strong>：</p>
+<ol>
+<li><strong>情境实战直觉强，但“法条精确度”和“多选精准度”拖了后腿</strong>：你在 2025 卷情境分析拿下 <strong>80%</strong> 的高分，说明基层工作大方向与常识直觉不错；但独立多选正确率仅 <strong>30%–45%</strong>，是当前制约突破 75% 的最大失分黑洞。</li>
+<li><strong>多选失分呈现两极形态</strong>：一半是因为“惯性多选 1 个干扰项”甚至直接选 <code>ABCD</code>（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">2025 Q48</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49">2025 Q49</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54">2025 Q54</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76">2025 Q76</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20">2025 Q20</button></button>26 Q41/43/47/75）；另一半则是“漏选 1 个法定条件”（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41">2025 Q41</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43">2025 Q43</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51">2025 Q51</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20">2025 Q20</button></button>26 Q50/52/55/57/63/66/71/74/79）。</li>
+<li><strong>存在审题抢答/误触现象</strong>：2026 卷中有 <strong>5 道 1 秒速答错题</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">Q37</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button></button>），原本基础概念清晰却因点击过快失分，仅稳定读题就能直接追回 5 分以上。</li>
+</ol></div>
+<hr>
+<h2>二、个人六大知识盲区与薄弱点精析</h2>
+<h3>盲区 1：《人民警察法》及三大条令（内务 / 纪律 / 督察）细则与字眼陷阱</h3>
+<p><strong>你的错题档案（共 12 题）</strong>：</p>
+<ul>
+<li><strong>2025 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="8">Q8</button>（选D→正解A，宪法宣誓提拔就职）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="16">Q16</button>（选A→正解D，优先权）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="46">Q46</button>（选ABC→正解AB，2019后队伍建设成效）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">Q47</button>（选BCD→正解BD，两个40%）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">Q48</button>（选ABC→正解BC，现场督察权限）</li>
+<li><strong>2026 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button>（选A→正解C，内务条令窗口三机制）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="10">Q10</button>（选C→正解D，开除处分情形）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="12">Q12</button>（选B→正解A，督察体制）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="14">Q14</button>（选A→正解B，着装与停止执行职务）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="47">Q47</button>（选ABCD→正解BC，专政与民主职能关系）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="48">Q48</button>（选AD→正解AC，组织管理学历/年龄）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="49">Q49</button>（选BC→正解BD，拒绝超职责指令与请示答复）</li>
+</ul>
+<p><strong>易混条文对比速记表（考前必背）</strong>：</p>
+<table><thead><tr><th>极易混淆考点</th><th>你的误区</th><th>法条精准表述（核心字眼）</th></tr></thead><tbody><tr><td><strong>督察人员条件与体制</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="12">2026 Q12</button> 选错 B</td><td>县级以上地方督察机构属<strong>执法勤务机构、实行队建制</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="12">2026 Q12</button> A）；督察长由同级行政首长兼任仅限县级以上地方（公安部督察长由副部长担任）；督察人员须有 <strong>3 年以上</strong>公安经历（非 5 年）；停止执行职务/禁闭须报<strong>批准</strong></td></tr><tr><td><strong>内务着装规范</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="14">2026 Q14</button> 误选 A</td><td>被停止执行职务、禁闭期间是<strong>“不得着装”</strong>（绝对禁止，非“可不穿”）；非因公请假外出看望朋友<strong>不得着警服</strong></td></tr><tr><td><strong>窗口服务与现场督察</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">2026 Q8</button> 误选 A；<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">2025 Q48</button> 漏判</td><td>窗口单位法定实行<strong>首问（接）责任制、接报案登记制、分流移交机制</strong>（“微笑服务”非条令用语）；督察发现<strong>假冒警察</strong>移交派出所、执勤<strong>抽烟</strong>当场纠正；一般违停或争吵先纠违而非直接带离或一律扣车</td></tr><tr><td><strong>警察法优先权与学历</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="16">2025 Q16</button> 误选 A；<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="48">2026 Q48</button> 误选 D</td><td>优先乘坐交通工具仅限<strong>紧急执行职务/侦查犯罪需要</strong>，休假探亲不适用（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="16">2025 Q16</button>）；担任领导职务法定最低学历为<strong>大学专科以上</strong>（非必须本科，<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="48">2026 Q48</button>）</td></tr><tr><td><strong>专政与民主职能 / 两个 40%</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="47">2026 Q47</button> 选全；<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button> 漏判 C</td><td><strong>民主职能是专政职能的社会基础</strong>，专政职能是民主职能的基本保障（顺序别颠倒）；基层警力硬指标是<strong>县级警力 40%+ 在基层、社区民警占派出所警力 40%+</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button> BD）</td></tr></tbody></table>
+<div class="callout tip"><span class="callout-title">💡 提示</span><p><strong>纠偏口诀</strong>：“停职不得着、领导大专起、督察满三年、优先限因公、民主是基础”。</p></div>
+<hr>
+<h3>盲区 2：刑诉与治安程序法（审批权限、时限、证据规则、强制措施）</h3>
+<p><strong>你的错题档案（共 16 题）</strong>：</p>
+<ul>
+<li><strong>2025 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="30">Q30</button>（选A→正解C，紧急检查危险物质）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="37">Q37</button>（选A→正解B，受案阶段无须查明被害人具体身份）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43">Q43</button>（选AB→正解ABD，选举权）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49">Q49</button>（选ABD→正解AB，法律关系）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51">Q51</button>（选AD→正解ACD，治安处罚从轻减轻不予处罚）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="59">Q59</button>（选ABCD→正解ACD，保证人职责）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="69">Q69</button>（选D→正解A，15岁盗窃不负刑责不可“讯问”）</li>
+<li><strong>2026 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="28">Q28</button>（选C→正解B，勘验证明文件与检查妇女）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="30">Q30</button>（选B→正解A，讯问笔录绝对排除情形）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="33">Q33</button>（选C→正解A，认罪认罚从宽）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="36">Q36</button>（选A→正解C，有碍侦查暂不通知家属限制）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="57">Q57</button>（选BCD→正解ABCD，电诈多地管辖）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="67">Q67</button>（选B→正解C，继续盘问 12h 时限）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button>（选BC→正解ABCD，人身检查采集生物样本）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="79">Q79</button>（选ABC→正解ABCD，治安处罚证据种类）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="80">Q80</button>（选D→正解A，行政拘留批准领导）</li>
+</ul>
+<p><strong>公安执法审批权限 &amp; 时限一张表</strong>：</p>
+<table><thead><tr><th>执法措施 / 程序</th><th>批准权限（谁来批）</th><th>关键时限 / 绝对红线</th><th>对应错题</th></tr></thead><tbody><tr><td><strong>行政拘留决定</strong></td><td><strong>县级以上公安机关负责人</strong>（区公安分局负责人，非治安大队长/所长）</td><td>合并执行最长不超 <strong>20 日</strong>；满 16 不满 18 初次违治不执行</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="80">2026 Q80</button></td></tr><tr><td><strong>继续盘问</strong></td><td>带回需<strong>派出所负责人</strong>批；延至 24h 需县级值班负责人；延至 48h 需主管负责人</td><td>一般 <strong>12 小时</strong>内（4:00→10:00 共 6h 合法），结束后不可送看守所</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="67">2026 Q67</button></td></tr><tr><td><strong>拘留暂不通知家属</strong></td><td><strong>公安机关负责人</strong>批准（非办案民警自行决定）</td><td>仅限<strong>国安、恐怖</strong>两类犯罪有碍侦查才可暂不通知；其余一律 <strong>24 小时</strong>内通知</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="36">2026 Q36</button></td></tr><tr><td><strong>检查公民住所（行政）</strong></td><td>一般需县级以上公安机关<strong>检查证</strong></td><td>遇室内<strong>违法存放危险物质</strong>不立即查将致重大危害，持<strong>工作证</strong>可立即查</td><td><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="30">2025 Q30</button></td></tr><tr><td><strong>勘验检查妇女身体</strong></td><td>侦查人员须持<strong>证明文件</strong></td><td>检查妇女身体应由<strong>“女工作人员或者医师”</strong>（法条未限定女医师，是经典抠字陷阱）</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="28">2026 Q28</button></td></tr><tr><td><strong>讯问笔录绝对排除</strong></td><td>审前程序合法性审查</td><td><strong>未签名</strong>（B）、<strong>未配手语翻译</strong>（C）、<strong>未核对确认</strong>（D）绝对排除；单纯未全程录音录像不当然一概排除（A）</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="30">2026 Q30</button></td></tr><tr><td><strong>刑事人身检查采样本</strong></td><td>犯罪嫌疑人拒绝可强制检查</td><td>可依法采集<strong>肖像、指纹、血液、尿液</strong>等全部生物识别信息及样本</td><td><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">2026 Q72</button></td></tr><tr><td><strong>保证人违责 vs 被保证人</strong></td><td>公安机关决定</td><td>保证人失职→<strong>罚款 1000–20000 元</strong>；被保证人→换保/交保、<strong>具结悔过</strong>、变更监视居住/逮捕</td><td><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="59">2025 Q59</button></td></tr></tbody></table>
+<hr>
+<h3>盲区 3：刑法高频罪名界分与罪数 / 刑罚制度</h3>
+<p><strong>你的错题档案（共 9 题）</strong>：</p>
+<ul>
+<li><strong>2025 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="34">Q34</button>（选B→正解C，镀金假黄金构生产销售伪劣产品罪）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="38">Q38</button>（选D→正解A，香烟藏毒推定明知）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54">Q54</button>（选ACD→正解AD，雇佣印假币与教唆未成年人）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="55">Q55</button>（选ACD→正解ABD，骗取贷款罪 vs 贷款诈骗罪）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="57">Q57</button>（选BC→正解BD，大麻种植论文与一对一传授犯罪方法罪）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="60">Q60</button>（选CD→正解BCD，AI换脸淫秽视频重罪吸收+协助AI刷脸数罪并罚）</li>
+<li><strong>2026 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="39">Q39</button>（选D→正解C，杀妻骗保数罪并罚）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button>（选B→正解D，一般累犯不可假释可减刑）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="75">Q75</button>（选ABCD→正解BCD，洗钱罪上游犯罪不含普通电诈）</li>
+</ul>
+<p><strong>高频必背刑法结论清单</strong>：</p>
+<ol>
+<li><strong>骗保杀人铁律</strong>：《刑法》第 198 条第 2 款明文规定——投保人/受益人故意造成被保险人死亡/伤残/疾病骗取保险金，同时构成故意杀人/伤害罪的，<strong>依法数罪并罚</strong>（非择一重罪，<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="39">2026 Q39</button>）。</li>
+<li><strong>累犯“两不两可”</strong>：一般累犯应当从重、<strong>不得缓刑、不得假释</strong>，但<strong>可以减刑</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">2026 Q40</button>）。</li>
+<li><strong>电诈全链条定性边界</strong>：《刑法》第 191 条<strong>洗钱罪仅限 7 类上游犯罪</strong>（毒品、黑社会、恐怖、走私、贪污贿赂、破坏金融秩序、金融诈骗），<strong>不包含普通电信网络诈骗罪</strong>！提供银行卡转账一般定帮信罪、掩隐罪或诈骗共犯（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="75">2026 Q75</button> 排除 A）。</li>
+<li><strong>贷款犯罪区分</strong>：欺骗银行取得贷款但未明确“非法占有目的”→ <strong>骗取贷款罪</strong>；银行员工与客户通谋违规放贷→ 可构成<strong>违法发放贷款罪与骗贷共犯</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="55">2025 Q55</button>）。</li>
+<li><strong>毒品主观明知</strong>：将毒品高度隐蔽藏匿（如藏于<strong>香烟</strong>盒支内入境）直接推定明知；单纯车内、包内查出或垃圾桶指纹不能直接机械推定（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="38">2025 Q38</button>）。</li>
+</ol>
+<hr>
+<h3>盲区 4：警务实战处置规范、优先级与执法边界</h3>
+<p><strong>你的错题档案（共 14 题）</strong>：</p>
+<ul>
+<li><strong>2025 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="28">Q28</button>（选C→正解D，机场滞留勿赶出航站楼）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="29">Q29</button>（选C→正解B，持菜刀追砍直接用武器）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="62">Q62</button>（选ABD→正解ABCD，蓝天救援队也可纳入社区警务团队）</li>
+<li><strong>2026 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="15">Q15</button>（选C→正解D，线人线索不公开、不消极放任）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="16">Q16</button>（选B→正解D，大型活动安保首先识别隐患）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="19">Q19</button>（选A→正解C，无人机勿低空偷拍室内隐私）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="26">Q26</button>（选C→正解B，警械制服袭警属正常执法非防卫）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button>（选A→正解B，涉网窝点取证先控人再固定断网）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="52">Q52</button>（选AC→正解ACD，独居老人组织动员）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="53">Q53</button>（选BCD→正解BC，校园高风险立即干预项）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="55">Q55</button>（选CD→正解BCD，女童坠楼迫切动作不含事后申请见义勇为）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="63">Q63</button>（选ABC→正解BCD，男警勿单独走访女居民）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="66">Q66</button>（选CD→正解ACD，设卡拔车钥匙+多警配合）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="68">Q68</button>（选D→正解C，防盗通报不公开具体案情）</li>
+</ul>
+<p><strong>现场处警四大铁律（考场直接套用）</strong>：</p>
+<ol>
+<li><strong>四级优先铁律（先安全、后固定、再调查）</strong>：</li>
+<ul>
+<li>面临持刀追砍等现行致命威胁→来不及警告可<strong>立即使用武器</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="29">2025 Q29</button>）；</li>
+<li>抓捕涉网/电诈窝点→<strong>先③控制人身 → ①拍照固定原始屏幕现场 → ②切断网络电源防毁证 → ⑤④扣押搜查</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">2026 Q38</button> 选 <code>③①②⑤④</code>）；</li>
+<li>突发危重伤情（坠楼/重伤）→ 先安抚、搭救生垫、拉警戒，<strong>事后表彰奖励（见义勇为）不属现场迫切动作</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="55">2026 Q55</button>）。</li>
+</ul>
+<li><strong>法律边界与隐私防线</strong>：</li>
+<ul>
+<li><strong>不泄线人、不泄案情</strong>：积极分子线索记入社情民意暗中控查，不可带去抓人或公开警情（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="15">2026 Q15</button>）；复盘防盗发预警常识，<strong>不公开具体案情</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="68">2026 Q68</button>）。</li>
+<li><strong>男女避嫌、合法不扰</strong>：男民警不单独上门走访女性居民（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="63">2026 Q63</button>）；警用无人机巡逻不得低空窥拍住宅内部细节，应高空盘旋待命（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="19">2026 Q19</button>）。</li>
+<li><strong>大型活动第一步</strong>：先<strong>识别风险隐患</strong>，再划等级、定警力、出预案（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="16">2026 Q16</button>）。</li>
+</ul>
+</ol>
+<hr>
+<h3>盲区 5：时政固定表述与浙江本土警务热词</h3>
+<p><strong>你的错题档案（共 9 题）</strong>：</p>
+<ul>
+<li><strong>2025 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="2">Q2</button>（选B→正解C，学纪知纪明纪守纪）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="5">Q5</button>（选B→正解C，2024.8.25 瑞金启动“人民公安从这里走来”对应 1931 国家政治保卫局）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="7">Q7</button>（选C→正解D，缉枪治爆“进社区、进农村、进家庭、进学校、进企业”）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13">Q13</button>（选A→正解C，浙江三大警务：共富+共治+<strong>生态警务</strong>）、<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41">Q41</button>（选ABD→正解ABCD，发扬斗争精神也是重大原则）</li>
+<li><strong>2026 卷</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="6">Q6</button>（选A→正解D，“党政办吹哨、各部门报到”属社会治安综合治理成效）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="7">Q7</button>（选C→正解B，<strong>专业+机制+大数据</strong>）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="41">Q41</button>（选ABCD→正解ABD，“十五五”六个坚持<strong>不含“坚持可持续发展”</strong>）、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="43">Q43</button>（选ABCD→正解BCD，依法治国十六字方针<strong>无“人人学法”</strong>）</li>
+</ul>
+<div class="callout caution"><span class="callout-title">⚠️ 重要提醒</span><p><strong>一字之差绝不妥协</strong>：时政题千万不要看词义“好像对”就选上——“科学立法、严格执法、公正司法、全民守法”没有“人人学法”；“专业+机制+大数据”不是“技术+机制+大数据”；“十五五”原则只有“六个坚持”，不包含“可持续发展”。</p></div>
+<hr>
+<h3>盲区 6：多选题“惯性全选”与审题节奏失控</h3>
+<p><strong>核心数据</strong>：你在 2025 多选题错了 14 题、2026 多选题错了 11 题；其中 <strong>至少 10 道题是因为多选了 1 个错误选项（或直接选了 <code>ABCD</code>）</strong>，例如：</p>
+<ul>
+<li><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="41">2026 Q41</button>（把“坚持可持续发展”放进 ABCD）、Q43（把“人人学法”放进 ABCD）、Q47（把“作用完全相同”与“专政是基础”也选进 ABCD）、Q53（加选了一般围墙隐患 D）、Q63（没看清男警独自入户走访女居民 A 违规）、Q75（错把洗钱罪 A 选进 ABCD）。</li>
+<li><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">2025 Q48</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49">2025 Q49</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="52">2025 Q52</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54">2025 Q54</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="59">2025 Q59</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76">2025 Q76</button> 同理，多选一错即零分。</li>
+</ul>
+<p><strong>提分操作规程</strong>：</p>
+<ul>
+<li><strong>多选题“三不选”自检法</strong>：见“完全相同/一律不得/应当立即拒绝/所有人均安装实时监测”等<strong>绝对化用词</strong>先排；见<strong>主体错位</strong>（派出所长批拘留、办案民警批不通知家属、担保人具结悔过）必排；见<strong>超越权限</strong>（无人机闯住宅、无权强迫看视频、建议当事人离婚）必排。</li>
+<li><strong>杜绝 1 秒盲点</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">Q37</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button></button> 全在 1 秒内误选丢分，做题切忌连点误触或看半句就下笔。</li>
+</ul>
+<hr>
+<h2>三、2025—2026 浙江省考公安真题命题规律拆解</h2>
+<p>两年试卷高度稳定，均为 <strong>80 题（1–40 单选 + 41–60 多选 + 61–80 情境分析 5 组×4 题）</strong>，各大模块权重与连续必考母题如下：</p>
+<table><thead><tr><th>题型 / 知识板块</th><th>典型题号分布</th><th>核心考查特点与连续母题</th></tr></thead><tbody><tr><td><strong>时政 + 公安基础与队伍纪律</strong></td><td>单选 1–14、多选 41–49</td><td>每年开头 3 题必考当年 7–11 月核心时政与国务院/公安部新文件；必考 <strong>1 道浙江本土警务</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13">2025 Q13</button> 三大警务）和 <strong>督察/着装/开除处分</strong></td></tr><tr><td><strong>基层警务、群众工作与应急处置</strong></td><td>单选 15–28、多选 50–55、情境第 1/2/4 组</td><td><strong>连续两年重复考</strong>：<strong>无人机巡逻/偷拍隐私与依法查处</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="53">2025 Q53</button> / <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="19">2026 Q19</button>）、校园隐患排查与校欺凌（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="21">2025 Q21</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="50">2025 Q50</button> / <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="51">2026 Q51</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="53">2026 Q53</button>）、涉企优化营商环境、群防群治团队组建、持刀/跳楼/自杀优先处置</td></tr><tr><td><strong>治安与刑事程序实务</strong></td><td>单选 23–40、多选 56–60、情境第 2/3/5 组</td><td>高频围绕<strong>涉案未成年人程序与刑责年龄</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="69">2025 Q69</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="72">2025 Q72</button> / <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="51">2026 Q51</button>）、<strong>证据分类与非法证据排除</strong>（<button type="button" class="q-ref" data-paper="paper_zj2025" data-q="67">2025 Q67</button> / <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="30">2026 Q30</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="60">2026 Q60</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="71">2026 Q71</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">2026 Q72</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="79">2026 Q79</button>）、<strong>涉毒主观明知、盗窃/诈骗/假币/保险诈骗、多地管辖与辨认/解剖/检查</strong></td></tr><tr><td><strong>实战大数据与图表研判（浙江特色）</strong></td><td>单选 26,29,31,32,37、多选 52,58、情境 70–71</td><td>浙江真题极爱考<strong>卡口在线率/识别率推演、车辆时空轨迹测速、一级卡共用手机号碰撞、出入境回流研判、发案时段/热点图分析</strong></td></tr><tr><td><strong>跨境电诈“全链条”拆解</strong></td><td><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="31">2025 Q31</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="32">2025 Q32</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="58">2025 Q58</button>；<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">2026 Q38</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="57">2026 Q57</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="59">2026 Q59</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="73">2026 Q73</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="74">2026 Q74</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="75">2026 Q75</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="76">2026 Q76</button></td><td>从 2025 年考“一级卡、回流人员、水房洗钱”，升级到 2026 年用<strong>一整组情境题</strong>专门考“杀猪盘”金主/供料/技术/话务分工、罪名认定与技术反制</td></tr></tbody></table>
+<hr>
+<h2>四、2027 浙江省考公安命题重点预测与考前注意清单</h2>
+<p>结合 2025–2026 命题惯性与 2026 年全年浙江及国家警务动态，<strong>2027 省考（含 2026 年底/2027 年初联考）</strong> 重点预测如下：</p>
+<h3>🔮 预测 1：2026 年施行的《新治安管理处罚法》进入深度案例考查</h3>
+<p>2026 年已初试牛刀（考了 Q18 新增违法行为、Q25 公职人员违法通报、Q77–80 烈性犬咬人治安调解与处罚），接下来将继续深挖新增条款的场景应用：</p>
+<ul>
+<li><strong>正当防卫条款首次写入治安法</strong>：治安冲突中被殴打反击、互殴与制止不法侵害的免罚界分（极易替换传统刑法防卫题考治安案件）。</li>
+<li><strong>新型违法治安认定</strong>：“黑飞”无人机（联动浙江空域范围）、<strong>高空抛物</strong>（未伤人也有现实危险即罚）、<strong>虐待老幼病残</strong>、<strong>校园欺凌与拒不履行监护/报告义务</strong>、<strong>违规饲养烈性犬伤人</strong>、<strong>非法出售提供公民个人信息（尚不构罪层面的治安处罚）</strong>、<strong>公职人员违法依《政务处分法》应予处分及时通报监察机关</strong>。</li>
+<li><strong>程序细节</strong>：未成年人治安案件听证与同步录音录像、封存治安违法记录（防止泄露未成年人/轻违记录）、当场处罚与快速办理时限。</li>
+</ul>
+<h3>🔮 预测 2：浙江本土最新警务品牌与地方立法（2026 新增必看）</h3>
+<ol>
+<li><strong>全国首部反诈地方性法规《浙江省实施〈中华人民共和国反电信网络诈骗法〉办法》（2025.12.1 施行）</strong>：</li>
+<ul>
+<li>必背要点：<strong>全国首创单设“宣传教育”专章</strong>；电信运营商拒绝办卡情形、GOIP/外联设备排查报告；金融机构账户分类分级；互联网账号关联核验；<strong>科学精准治理、避免“一刀切”</strong>。</li>
+</ul>
+<li><strong>2026 年 11 月“深化共治警务建设”最新提法</strong>：</li>
+<ul>
+<li><strong>“智慧 110”与 12345 贯通</strong>（到场时长缩短两成以上、行刑衔接协同率 97%）；</li>
+<li>省公安厅联合<strong>省委社工部</strong>规范义警工作体系、“社区警校”、“红枫义警/武林大妈/乌镇管家”；</li>
+<li><strong>杭州“一呼百应”</strong>（9 类重点场所“3+X”机制）、<strong>嘉兴“民声一键办”</strong> 极可能直接成为情境题背景。</li>
+</ul>
+<li><strong>护航民营经济与营商环境——“11087·亲清在浙里” &amp; “浙里安芯”</strong>：</li>
+<ul>
+<li>“11087”含义（依您帮企）、“警企联络站”、“浙里安芯”商业秘密刑事保护、涉企案件“轻微不罚、首违不罚”及严格审查企业负责人羁押性强制措施（呼应 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="68">2025 Q68</button>）。</li>
+</ul>
+<li><strong>浙江无人机低空安全管理新规</strong>：</li>
+<ul>
+<li>2026 年 5 月 14 日启用新版《浙江省无人驾驶航空器适飞空域范围》（<strong>真高 120 米以下</strong>）、2026 年 8 月《浙江省无人驾驶航空器公共安全管理暂行办法（征求意见稿）》，极大概率在<strong>多选或无人机处警情境题</strong>中出题。</li>
+</ul>
+<li><strong>“人工智能+公共安全”与“浙警智治”</strong>：</li>
+<ul>
+<li>“专业+机制+大数据”、公安部“警跃计划”、<strong>“杭警智行”交管机器人</strong>、“浙警大模型/警小视”、AI 警用外骨骼与无人机/机器狗联动巡防；同时<strong>“AI 换脸/深度伪造电信诈骗”</strong>会继续考取证与平台责任。</li>
+</ul>
+<li><strong>2026.10 全省法治公安建设会议 &amp; 第四批全国“枫桥式公安派出所”</strong>：</li>
+<ul>
+<li><strong>“法治导引+法治监督+法治赋能”</strong>、执法监督<strong>“日盯办、周调度、月研判”</strong>机制、执法办案管理中心一体化监督；浙江第四批新入选 5 家全国“枫桥式公安派出所”（全省总数 <strong>20 个</strong>）。</li>
+</ul>
+</ol>
+<hr>
+<h3>✅ 考前最后阶段提分行动清单（按性价比排序）</h3>
+<ol>
+<li><strong>第一优先级（立刻追回 5–8 分）：清理错题本中“一字之差与 1s 抢答题”</strong></li>
+<ul>
+<li>把上面列出的 2025/2026 所有 <strong>法规审批权限、时限、年龄、刑罚“两不两可”、以及时政原文固定词</strong> 单独抽卡片背一遍；做题强制看完整题干、4 个选项与表格数字再落选项。</li>
+</ul>
+<li><strong>第二优先级（攻克多选题，稳拿 12–15/20 题）：练熟“排错法”而不是“凑满法”</strong></li>
+<ul>
+<li>重刷 2025 与 2026 两年真题里的全部 <strong>40 道多选题 + 14 道情境多选题</strong>；每道题强迫自己先说出“<strong>哪一项绝对错、错在哪一条</strong>”，不盲目凑 3 个或全选 ABCD。</li>
+</ul>
+<li><strong>第三优先级（巩固浙江本土拿分项）：精读本土热点讲义 + 新增法规对比</strong></li>
+<ul>
+<li>熟记《2026年浙江本土公安热点备考讲义》中的品牌、日期、数字与 5 道押题，重点吃透《浙江省实施反电诈法办法》、新《治安管理处罚法》与“共治/共富/生态”三大警务。</li>
+</ul>
+<li><strong>第四优先级（情境题拿满 16+/20）：套用“处警四级顺序 + 大数据图表三步看数”</strong></li>
+<ul>
+<li>遇现场警情先排优先级（救人/控暴 → 控人 → 固证/断网 → 询问走访）；遇卡口/轨迹/流水表格题先圈出<strong>最极端的异常值（最低车速、最低在线率、最高识别率、出境 vs 入境状态）</strong>，用“在线率+识别率双高才可排除无数据，哪怕率低只要有数据即可确认”铁律拿满分。</li>
+</ul>
+</ol>
+        </section>
+        <section class="tab-panel" id="panel-hot">
+            <h1>🛡️ 2026 年浙江本土公安热点备考讲义（省考公安专项）</h1>
+<div class="callout note"><span class="callout-title">📌 说明</span><p>浙江省考《公安专业科目》历来紧扣当年浙江本土警务品牌、省级重要会议、特色基层治理机制与地方性立法（例如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13">2025 年省考第 13 题</button></button>直接考查浙江“三大警务”）。本讲义系统梳理 <strong>2025 年 12 月—2026 年 11 月</strong> 浙江公安核心热点，直接对接 <strong>2027 年浙江省考备考</strong>。</p></div>
+<hr>
+<h2>一、时间轴速览（2025.12 — 2026.11 关键节点）</h2>
+<table><thead><tr><th>时间</th><th>重大事件 / 政策文件</th><th>核心关键词（备考必背）</th></tr></thead><tbody><tr><td><strong>2025 年 12 月 1 日</strong></td><td><strong>《浙江省实施〈中华人民共和国反电信网络诈骗法〉办法》正式施行</strong>（2025.9.26 省人大常委会通过）</td><td><strong>全国首部</strong>反诈地方性法规；首创单设“宣传教育”章</td></tr><tr><td><strong>2026 年 1 月 1 日</strong></td><td>新修订《中华人民共和国治安管理处罚法》全国施行</td><td>浙江衔接落地无人机“黑飞”、高空抛物等新型违法查处</td></tr><tr><td><strong>2026 年 1 月</strong></td><td>公安部公布第四批全国“枫桥式公安派出所”名单</td><td>浙江 <strong>5 所</strong>入选，全省总数达 <strong>20 个</strong>，稳居全国第一方阵</td></tr><tr><td><strong>2026 年 5 月 14 日</strong></td><td>新版《浙江省无人驾驶航空器适飞空域范围》零时起全面启用（5.12 省交通厅公告）</td><td>真高 120 米以下适飞边界动态优化、“无证不上天、实名不激活、超高必从严”</td></tr><tr><td><strong>2026 年 8 月</strong></td><td>《浙江省无人驾驶航空器公共安全管理暂行办法（征求意见稿）》公开征求意见</td><td>省公安厅联合省司法厅起草；依托一体化智能化公共数据平台建省低空公共安全管理系统</td></tr><tr><td><strong>2026 年 10 月</strong></td><td><strong>全省法治公安建设工作会议暨深化执法监督管理体系建设现场推进会</strong></td><td>“法治导引+法治监督+法治赋能”、全层级/全警种/全流程执法监督、“日盯办、周调度、月研判”</td></tr><tr><td><strong>2026 年 10 月</strong></td><td><strong>浙江省公安科技工作会议</strong>（杭州） &amp; <strong>首届智能机器人应用技能大展</strong></td><td>公安部“警跃计划”、“浙警智治”主载体、“人工智能+公共安全”、60 余台自研智能警用装备亮相</td></tr><tr><td><strong>2026 年 11 月</strong></td><td><strong>浙江省深化共治警务建设新闻发布会</strong></td><td>省级深化共治警务联席会议、“智慧110”升级、到场时间缩短两成以上、行刑衔接协同率 97%</td></tr><tr><td><strong>2026 年 11 月下旬</strong></td><td><strong>第八届新时代“枫桥经验”论坛暨“平安浙江”学术年会</strong>（杭州）</td><td>发布《中国新时代“枫桥经验”调研报告（2026）》《平安浙江建设发展报告（2026）》及 AI 智能调解成果</td></tr></tbody></table>
+<hr>
+<h2>二、核心模块一：浙江公安“三大警务”建设（最高频考点）</h2>
+<p>浙江公安围绕公安工作现代化省域先行目标，以 <strong>“共富警务、共治警务、生态警务”</strong>（合称浙江公安“三大警务”）作为系统重塑警务体制机制的总抓手。</p>
+<h3>1. 共富警务：法治化营商环境与政务增值服务</h3>
+<ul>
+<li><strong>“11087·亲清在浙里”为企服务总品牌</strong>（核心必识）</li>
+<ul>
+<li>含义：“<strong>11087</strong>”谐音“<strong>依您帮企</strong>”，是浙江公安专门面向民营经济打造的统一助企金名片。</li>
+<li>服务体系：在重点产业园区、商贸平台普遍设立实体化 <strong>“警企联络站”</strong>，迭代 <strong>“浙警在线”</strong>，推行 <strong>“一窗通办”“一窗通拍、全域应用”</strong>（一次免费拍照、多业务共享），公安政务服务网上可办率持续保持 <strong>98% 以上</strong>，推动服务从“一网通办”向“一类事”增值服务升级。</li>
+</ul>
+<li><strong>涉企商业秘密与知识产权保护</strong></li>
+<ul>
+<li>协同市场监管等部门构建 <strong>“浙里安芯”商业秘密保护体系</strong>，建立商业秘密刑事保护重点企业名录，实施标准化“体检”与风险评估，全链条严打侵犯商业秘密及涉企合同诈骗、职务侵占犯罪。</li>
+</ul>
+<li><strong>“三官”护航与高水平对外开放</strong></li>
+<ul>
+<li>全面推行 <strong>“项目警官、知产警官、涉外警官”</strong> 专属联络机制；推出出入境便民助企措施，在自贸区及外向型企业聚集区建立重点企业邀请紧急外籍商务人员口岸签证 <strong>“白名单”</strong> 制度。</li>
+</ul>
+<li><strong>柔性执法与容错免罚</strong></li>
+<ul>
+<li>严格落实行政处罚裁量基准与 <strong>“轻微不罚、首违不罚”</strong> 清单；交通管理领域深化推行 <strong>“优驾容错”</strong>（如未影响安全通行的偶发轻微违法首违警告/教育提醒，累计惠及千万人次，实现机动车增长与违章/亡人率双降）。</li>
+</ul>
+</ul>
+<h3>2. 共治警务：新时代“枫桥经验”体系化升级</h3>
+<p>2026 年 11 月浙江省政府新闻办专场新闻发布会集中推出共治警务最新成果：</p>
+<ul>
+<li><strong>顶层机制重塑</strong>：建立 <strong>省级深化共治警务建设联席会议制度</strong>，围绕反恐防恐、网络空间治理、无人机安全防控、电诈与跨境赌博打击治理强化跨部门统筹。</li>
+<li><strong>“智慧110”体系化迭代</strong>：纳入浙江“数字政府 2.0”重大应用清单，接警瞬间自动关联生成多维“警情画像”“人员画像”直推移动警务终端；贯通 <strong>12345 政务热线</strong> 与防控治理中心—综治中心，使<strong>警力到达现场平均时长缩短两成以上</strong>，线上<strong>行政执法与刑事司法衔接协同率达 97%</strong>。</li>
+<li><strong>群防群治新格局</strong>：</li>
+<ul>
+<li>省公安厅联合 <strong>省委社工部</strong> 出台义警志愿服务工作体系指导意见。</li>
+<li>全省建成运行数千家 <strong>“社区警校”</strong>，持续擦亮 <strong>“红枫义警”“武林大妈”“乌镇管家”</strong> 等全国群防群治名片。</li>
+</ul>
+<li><strong>地市典型共治样板</strong>（最易入情境题材料）：</li>
+<ul>
+<li><strong>杭州“一呼百应”共治机制</strong>：聚焦学校、医院、商业综合体等 <strong>9 类重点场所</strong>，构建 <strong>“3+X”</strong> 共治架构，推动“就近、就早、就小”先期协同处置。</li>
+<li><strong>嘉兴“民声一键办”</strong>：打通“110”与“12345”双号及基层智治平台，解决噪音、邻里纠纷等非警务/交叉诉求“不知打哪个号码、多头推诿”难题，实现“一次拨打、闭环处置”。</li>
+</ul>
+</ul>
+<h3>3. 生态警务：科技赋能绿水青山守护</h3>
+<ul>
+<li><strong>三级联勤组织</strong>：构建市、县、乡、村负责人牵头的 <strong>“生态警长 + 生态义警”</strong> 体系，覆盖林区、河湖湿地、矿区、园区。</li>
+<li><strong>跨区域实体站</strong>：持续深化太湖流域等 <strong>跨省/跨区域生态联勤警务站</strong>，公安、生态环境、水利、交通等部门常态合署、联管联处。</li>
+<li><strong>科技守绿</strong>：大规模运用警用无人艇、水下 AI 仿生机器鱼、水质在线实时监测系统精准追踪查处非法捕捞、污染环境等生态犯罪。</li>
+</ul>
+<hr>
+<h2>三、核心模块二：新质公安战斗力与“人工智能+”警务科技</h2>
+<p>围绕 <strong>“专业+机制+大数据”新型警务运行模式</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="7">2026 浙江省考第 7 题</button>已直接考过概念名称）与“数字浙江”产业优势，2026 年 10 月 <strong>浙江省公安科技工作会议</strong> 明确以实施公安部 <strong>“警跃计划”</strong> 和建设 <strong>“浙警智治”</strong> 为牵引，全面推进 <strong>“人工智能+公共安全”</strong> 行动：</p>
+<ol>
+<li><strong>“浙警大模型”与视觉智能体</strong></li>
+<ul>
+<li>依托“浙警智治”平台底座持续迭代警务大模型，推出 <strong>“警小视”</strong> 等视觉智能体，在失踪寻人、路面交通态势感知、电信网络诈骗高危预警拦截中发挥秒级响应作用。</li>
+</ul>
+<li><strong>智能警用机器人与单兵前沿装备</strong>（2026.10 首届智能机器人应用技能大展 60 余台自研装备成建制亮相）</li>
+<ul>
+<li><strong>“杭警智行”交管机器人</strong>：在杭州路口常态执勤管控秩序，高峰时段可优化降低 <strong>30%–50%</strong> 一线警力负荷。</li>
+<li><strong>特种机器集群</strong>：具备格斗、抓捕、搜救能力的巡逻机器狗、防暴球形机器人及水下 AI 仿生机器鱼。</li>
+<li><strong>全国首款 AI 警用外骨骼</strong>：具备 <strong>30 千克负重补偿</strong> 与 <strong>50 公里双电池续航</strong>，大幅减轻特警、山林搜救及高强度执勤负荷。</li>
+<li><strong>多模态 AI 智能眼镜</strong>：支持跨国语言实时同声传译、异常车牌与重点目标秒级识别。</li>
+</ul>
+</ol>
+<hr>
+<h2>四、核心模块三：法治公安建设与 2026 重点地方立法</h2>
+<h3>1. 全国首部反诈地方性法规——《浙江省实施〈反电信网络诈骗法〉办法》</h3>
+<ul>
+<li><strong>时间节点</strong>：2025 年 9 月 26 日浙江省十四届人大常委会第十九次会议通过，<strong>2025 年 12 月 1 日起正式施行</strong>（全国首部反诈领域地方性法规）。</li>
+<li><strong>五大制度亮点</strong>（极易考单选/多选）：</li>
+<ol>
+<li><strong>全国首创单设“宣传教育”专章</strong>：将精准反诈警示宣传由“软任务”固化为部门、基层与运营商的法定硬职责。</li>
+<li><strong>强化电信源头治理</strong>：明确电信运营商有权拒绝办卡的具体情形（如持卡超限、名下有涉诈异常卡未核验等），压实宾馆、医院、网吧等场所对非法加装 GOIP/VOIP 外联设备的排查报告义务。</li>
+<li><strong>金融账户分类分级</strong>：银行与非银行支付机构实施账户分类分级与风险动态调控，规定可依法拒绝开户情形。</li>
+<li><strong>扩大互联网关联账号核验</strong>：在上位法基础上，规定对涉案及涉诈异常互联网账号<strong>关联注册的其他互联网账号</strong>一并纳入重新核验。</li>
+<li><strong>精准治理防“一刀切”</strong>：要求按涉诈风险程度采取相适应措施，最大限度保障企业与群众正常通讯、用卡权益。</li>
+</ol>
+</ul>
+<h3>2. 低空安全与无人机管控（联动新《治安管理处罚法》）</h3>
+<ul>
+<li><strong>国家法+地方规衔接</strong>：2026 年 1 月 1 日施行的国家新修订《治安管理处罚法》正式将违规飞行无人驾驶航空器（“黑飞”）等列入治安管理处罚范围（严重者可处行政拘留）。</li>
+<li><strong>2026 年 5 月 14 日</strong>：浙江省交通运输厅公告启用新版 <strong>《浙江省无人驾驶航空器适飞空域范围》</strong>，动态划清真高 120 米以下免审批适飞空域边界，严守“无证不上天、实名不激活、超高必从严”。</li>
+<li><strong>2026 年 8 月</strong>：浙江省公安厅联合省司法厅就 <strong>《浙江省无人驾驶航空器公共安全管理暂行办法（征求意见稿）》</strong> 公开征求意见，明确依托省一体化智能化公共数据平台建设<strong>省低空公共安全管理系统</strong>。</li>
+</ul>
+<h3>3. 全省法治公安建设与执法监督管理体系升级（2026 年 10 月会议）</h3>
+<ul>
+<li>提出坚持 <strong>“法治导引 + 法治监督 + 法治赋能”</strong> 三位一体推进。</li>
+<li>打造 <strong>全层级、全警种、全流程</strong> 的执法监督管理体系，推广 <strong>“日盯办、周调度、月研判”</strong> 闭环执法监督机制，迭代升级一流执法办案管理中心与智慧执法办案系统。</li>
+</ul>
+<hr>
+<h2>五、核心模块四：新时代“枫桥经验”与重点平安建设举措</h2>
+<ol>
+<li><strong>第四批全国“枫桥式公安派出所”（2026 年 1 月公安部命名）</strong></li>
+<ul>
+<li>浙江入选 <strong>5 个</strong>（全省累计达 <strong>20 个</strong>，位居全国前列）：</li>
+<ul>
+<li><strong>杭州市公安局上城区分局四季青派出所</strong>（商务集群/专业市场治理）</li>
+<li><strong>义乌市公安局佛堂派出所</strong>（古镇涉外/商贸治理）</li>
+<li><strong>平湖市公安局当湖派出所</strong></li>
+<li><strong>温岭市公安局太平派出所</strong></li>
+<li><strong>绍兴市公安局上虞区分局百官派出所</strong></li>
+</ul>
+</ul>
+<li><strong>第八届新时代“枫桥经验”论坛暨“平安浙江”学术年会（2026 年 11 月下旬，杭州）</strong></li>
+<ul>
+<li>发布《中国新时代“枫桥经验”调研报告（2026）》《平安浙江建设发展报告（2026）》及 AI 智能调解应用成果。</li>
+</ul>
+<li><strong>常态化专项行动与重点场景联防</strong></li>
+<ul>
+<li>推进 <strong>“浙里平安”</strong> 系列行动、<strong>“净网 2026”</strong> 专项行动（重点打击网络谣言、网络暴力、侵犯公民个人信息）及道路交通 <strong>“排险除患”</strong>。</li>
+<li>聚焦校园、医院两大核心场所，深化 <strong>“校警驿站”“医路护航”</strong> 建设，全面配齐公安法治副校长。</li>
+</ul>
+</ol>
+<hr>
+<h2>六、命题方向点拨 &amp; 高频热点自测押题（5 题）</h2>
+<h3>🎯 浙江省考命题三大高频切入点</h3>
+<ol>
+<li><strong>单选精准概念辨析</strong>：重点记准专属品牌数字与简称（如 <strong>“11087”</strong> 代表亲清助企、<strong>“浙里安芯”</strong> 主攻商业秘密保护、<strong>三大警务</strong> 是共富/共治/生态、<strong>全国首部</strong>反诈地方性法规于 2025.12.1 施行）。</li>
+<li><strong>多选制度要点还原</strong>：重点考《浙江省实施〈反电信网络诈骗法〉办法》五大机制、共治警务中“智慧110”与 12345 联动、无人机监管空域与适飞规则、以及新质战斗力中 AI 警务装备实战场景。</li>
+<li><strong>情境题材料改写</strong>：极可能直接把 <strong>杭州“一呼百应”</strong>、<strong>嘉兴“民声一键办”</strong>、<strong>“11087”警企联络站</strong>、<strong>生态警长跨区执法</strong> 或 <strong>无人机“黑飞”处置</strong> 改编成材料题，考查处警分流原则、涉企柔性执法边界与证据收集规范。</li>
+</ol>
+<hr>
+<h3>📝 热点自测押题（附答案与精解）</h3>
+<p><strong>1.（单选题）浙江公安机关紧扣优化营商环境部署，专门打造护航民营经济高质量发展的统一为企服务金名片。其中，下列主要聚焦建立重点企业名录、开展标准化“体检”与全链条严打侵犯商业秘密犯罪的品牌体系是：（　　）</strong><br>A. “11087·亲清在浙里”<br>B. “浙里安芯”<br>C. “民声一键办”<br>D. “红枫义警”</p>
+<details class="self-quiz-ans"><summary>查看答案与解析</summary><div class="self-quiz-ans-body"><p><strong>参考答案：B</strong><br><strong>解析</strong>：B项“浙里安芯”是浙江公安协同市场监管等部门专门构建的<strong>商业秘密保护体系</strong>（建立重点企业名录、标准化体检与风险评估、严打侵犯商业秘密犯罪）；A项“11087·亲清在浙里”（依您帮企）是浙江公安护航民营经济的统一为企服务<strong>总品牌</strong>；C项“民声一键办”是嘉兴打通110与12345的民生诉求闭环机制；D项“红枫义警”是群防群治志愿品牌，故B正确。</p></div></details>
+<hr>
+<p><strong>2.（单选题）关于2025年12月1日起正式施行的《浙江省实施〈中华人民共和国反电信网络诈骗法〉办法》，下列表述不正确的是：（　　）</strong><br>A. 该《办法》是我国反电信网络诈骗领域的全国首部地方性法规<br>B. 该《办法》在全国范围内首创单设“宣传教育”专章<br>C. 为加大涉诈惩戒力度，只要个人名下出现异常账号，运营商应当“一刀切”停用其全部通信业务<br>D. 互联网服务提供者对涉案、涉诈异常账号关联注册的其他互联网账号也应纳入重新核验范围</p>
+<details class="self-quiz-ans"><summary>查看答案与解析</summary><div class="self-quiz-ans-body"><p><strong>参考答案：C</strong><br><strong>解析</strong>：该《办法》贯彻科学精准治理与宽严相济理念，要求根据涉诈风险程度采取精准、适当的预防处置措施，<strong>避免“一刀切”</strong>，以保障群众与企业正常通讯、用卡权益，故C错误；A、B、D均完全符合《办法》规定。</p></div></details>
+<hr>
+<p><strong>3.（多选题）近年来，浙江公安纵深推进“共富、共治、生态”三大警务建设。2026年11月浙江省深化共治警务建设新闻发布会重点展示了共治警务的实践成果。下列举措属于深化“共治警务”重要内容的有：（　　）</strong><br>A. 迭代升级“智慧110”，打通12345等政务热线平台，实现处警提速增效<br>B. 建立省级深化共治警务建设联席会议制度，推进公安防控治理中心与综治中心融合<br>C. 联合省委社工部出台义警志愿服务指导意见，建成大批社区警校<br>D. 探索推广杭州“一呼百应”、嘉兴“民声一键办”等基层治理品牌</p>
+<details class="self-quiz-ans"><summary>查看答案与解析</summary><div class="self-quiz-ans-body"><p><strong>参考答案：ABCD</strong><br><strong>解析</strong>：2026年浙江深化“共治警务”的核心路径包括：健全省级联席会议制度与双中心融合（B）、体系化升级“智慧110”并贯通12345平台（A）、联合省委社工部规范壮大义警队伍与社区警校（C），以及推广杭州“一呼百应”（9类重点场所“3+X”）与嘉兴“民声一键办”（D）等创新实践，故ABCD全选。</p></div></details>
+<hr>
+<p><strong>4.（多选题）2026年浙江省进一步加强无人机低空公共安全法治化管理。下列关于浙江无人机管控与新法衔接的说法，正确的有：（　　）</strong><br>A. 2026年1月1日施行的新修订《治安管理处罚法》已将违规飞行无人机“黑飞”行为纳入治安管理处罚范围<br>B. 2026年5月14日起，新版《浙江省无人驾驶航空器适飞空域范围》正式启用<br>C. 2026年8月省公安厅联合省司法厅就《浙江省无人驾驶航空器公共安全管理暂行办法（征求意见稿）》公开征求意见<br>D. 所有无人机在真高120米以上适飞空域飞行时均无须申请即可起飞</p>
+<details class="self-quiz-ans"><summary>查看答案与解析</summary><div class="self-quiz-ans-body"><p><strong>参考答案：ABC</strong><br><strong>解析</strong>：D明显错误——真高<strong>120米以下</strong>才是《无人驾驶航空器飞行管理暂行条例》及省级适飞空域图划定的适飞范围；进入120米以上管制空域或禁飞区未批准起飞属于违法“黑飞”，A、B、C均准确无误。</p></div></details>
+<hr>
+<p><strong>5.（多选题）2026年1月，公安部公布了第四批全国“枫桥式公安派出所”命名名单，浙江共有5家派出所获此荣誉，使全省获评总数增至20个。下列入选第四批全国“枫桥式公安派出所”的浙江派出所有：（　　）</strong><br>A. 杭州市公安局上城区分局四季青派出所<br>B. 义乌市公安局佛堂派出所<br>C. 温岭市公安局太平派出所<br>D. 绍兴市公安局上虞区分局百官派出所</p>
+<details class="self-quiz-ans"><summary>查看答案与解析</summary><div class="self-quiz-ans-body"><p><strong>参考答案：ABCD</strong><br><strong>解析</strong>：2026年1月公安部公布的第四批全国“枫桥式公安派出所”浙江上榜的5家单位分别是：杭州上城四季青派出所、义乌佛堂派出所、平湖当湖派出所、温岭太平派出所、绍兴上虞百官派出所，ABCD均为本次新获命名单位。</p></div></details>
+        </section>
+    </article>
+
+    <aside class="cards-pane" id="cards-pane">
+        <div class="cards-pane-header">
+            <div class="cards-pane-title">
+                <span>原题对照</span>
+                <span class="cards-count-badge" id="cards-count-badge">0</span>
+            </div>
+            <div class="cards-header-actions">
+                <button type="button" class="btn-clear-all" id="btn-clear-all" style="display:none;" onclick="clearAllCards()">清空全部</button>
+                <button type="button" class="btn-mobile-hide" onclick="toggleMobileCards(false)">收起</button>
+            </div>
+        </div>
+        <div class="cards-stack" id="cards-stack"></div>
+    </aside>
+</main>
+
+<script src="js/papers-data.js"></script>
+<script>
+const DEFAULT_ANSWER_SNAPSHOT = {"paper_zj2025":{"1":["A"],"2":["B"],"3":["B"],"4":["B"],"5":["B"],"6":["A"],"7":["C"],"8":["D"],"9":["B"],"10":["D"],"11":["D"],"12":["D"],"13":["A"],"14":["A"],"15":["A"],"16":["A"],"17":["C"],"18":["B"],"19":["D"],"20":["C"],"21":["C"],"22":["A"],"23":["D"],"24":["A"],"25":["D"],"26":["D"],"27":["A"],"28":["C"],"29":["C"],"30":["A"],"31":["D"],"32":["B"],"33":["C"],"34":["B"],"35":["B"],"36":["C"],"37":["A"],"38":["D"],"39":["B"],"40":["C"],"41":["A","B","D"],"42":["A","B","C","D"],"43":["A","B"],"44":["A","B"],"45":["A","B","D"],"46":["A","B","C"],"47":["B","C","D"],"48":["A","B","C"],"49":["A","B","D"],"50":["A","C","D"],"51":["A","D"],"52":["A","B","C"],"53":["A","B","C"],"54":["A","C","D"],"55":["A","C","D"],"56":["A","B","D"],"57":["B","C"],"58":["A","B","C","D"],"59":["A","B","C","D"],"60":["C","D"],"61":["A","C"],"62":["A","B","D"],"63":["B"],"64":["D"],"65":["C"],"66":["A","B","C","D"],"67":["D"],"68":["A","B","D"],"69":["D"],"70":["A","B"],"71":["A","B","C"],"72":["B"],"73":["B"],"74":["C","D"],"75":["D"],"76":["A","B","C","D"],"77":["B","C","D"],"78":["A","B","C","D"],"79":["A","B","C"],"80":["C"]},"paper_zj2026":{"1":["B"],"2":["C"],"3":["A"],"4":["D"],"5":["C"],"6":["A"],"7":["C"],"8":["A"],"9":["A"],"10":["C"],"11":["A"],"12":["B"],"13":["B"],"14":["A"],"15":["C"],"16":["B"],"17":["B"],"18":["D"],"19":["A"],"20":["D"],"21":["C"],"22":["D"],"23":["D"],"24":["D"],"25":["B"],"26":["C"],"27":["D"],"28":["C"],"29":["A"],"30":["B"],"31":["B"],"32":["B"],"33":["C"],"34":["C"],"35":["A"],"36":["A"],"37":["C"],"38":["A"],"39":["D"],"40":["B"],"41":["A","B","C","D"],"42":["A","B","C","D"],"43":["A","B","C","D"],"44":["A","B","C","D"],"45":["B","C","D"],"46":["A","B","D"],"47":["A","B","C","D"],"48":["A","D"],"49":["B","C"],"50":["C","D"],"51":["A","D"],"52":["A","C"],"53":["B","C","D"],"54":["A","B","C"],"55":["C","D"],"56":["B","D"],"57":["B","C","D"],"59":["B","C"],"60":["A","B"],"61":["C"],"62":["C"],"63":["A","B","C"],"64":["A","B","C"],"65":["A","C"],"66":["C","D"],"67":["B"],"68":["D"],"69":["B"],"70":["D"],"71":["C","D"],"72":["B","C"],"73":["A"],"74":["A","B","C"],"75":["A","B","C","D"],"76":["A","B","C","D"],"77":["B"],"78":["A","C"],"79":["A","B","C"],"80":["D"]}};
+let userAnswerMap = JSON.parse(JSON.stringify(DEFAULT_ANSWER_SNAPSHOT));
+const openCards = []; // [{ paperId, qNum }]
+
+function loadLocalAnswers() {
+    try {
+        const raw = localStorage.getItem('gongkaotong_user_data_v10');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.userAnswers) {
+                ['paper_zj2025', 'paper_zj2026'].forEach(pid => {
+                    if (parsed.userAnswers[pid] && Object.keys(parsed.userAnswers[pid]).length > 0) {
+                        userAnswerMap[pid] = parsed.userAnswers[pid];
+                    }
+                });
+            }
+        }
+    } catch (e) {}
+}
+
+async function refreshCloudAnswers() {
+    if (!location.protocol.startsWith('http')) return;
+    try {
+        const res = await fetch('/api/progress?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const ua = data && (data.userAnswers || (data.data && data.data.userAnswers));
+        if (ua) {
+            let changed = false;
+            ['paper_zj2025', 'paper_zj2026'].forEach(pid => {
+                if (ua[pid] && Object.keys(ua[pid]).length > 0) {
+                    userAnswerMap[pid] = ua[pid];
+                    changed = true;
+                }
+            });
+            if (changed && openCards.length > 0) renderStackedCards();
+        }
+    } catch (e) {}
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function switchReportTab(key) {
+    document.getElementById('tab-btn-diag').classList.toggle('active', key === 'diag');
+    document.getElementById('tab-btn-hot').classList.toggle('active', key === 'hot');
+    document.getElementById('panel-diag').classList.toggle('active', key === 'diag');
+    document.getElementById('panel-hot').classList.toggle('active', key === 'hot');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMobileCards(show) {
+    const ws = document.getElementById('workspace');
+    ws.classList.toggle('mobile-collapsed', !show);
+}
+
+function getPaperShortLabel(paperId) {
+    return paperId === 'paper_zj2025' ? '2025 浙江真题' : '2026 浙江真题';
+}
+
+function renderCardHtml(paperId, qNum) {
+    const paper = (typeof DEFAULT_PAPERS !== 'undefined') ? DEFAULT_PAPERS[paperId] : null;
+    const q = paper && paper.questions ? paper.questions.find(item => item.serialNumber === qNum) : null;
+    if (!q) return '';
+
+    const ansMap = userAnswerMap[paperId] || {};
+    const myArr = Array.isArray(ansMap[String(qNum)]) ? [...ansMap[String(qNum)]].sort() : [];
+    const myAns = myArr.join('') || '未答';
+    const corrAns = (q.official_answer || q.correctOptions || '').split('').sort().join('');
+    const isRight = myAns === corrAns;
+    const yearCls = paperId === 'paper_zj2025' ? 'y2025' : 'y2026';
+
+    let matHtml = '';
+    if (q.materialName) {
+        matHtml = `
+            <details class="q-material">
+                <summary>查看情境材料</summary>
+                <div class="q-material-body">${escapeHtml(q.materialName)}</div>
+            </details>`;
+    }
+
+    let tblHtml = '';
+    if (q.tableData && Array.isArray(q.tableData.headers) && Array.isArray(q.tableData.rows)) {
+        const ths = q.tableData.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('');
+        const trs = q.tableData.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+        tblHtml = `<div class="q-table-wrap"><table class="q-data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+
+    const optsHtml = (q.options || []).map(opt => {
+        const ch = opt.option;
+        const isCorrOpt = corrAns.includes(ch);
+        const isMyWrong = myArr.includes(ch) && !isCorrOpt;
+        let cls = 'q-opt';
+        if (isCorrOpt) cls += ' is-correct';
+        else if (isMyWrong) cls += ' is-user-wrong';
+        return `<div class="${cls}"><span class="q-opt-tag">${escapeHtml(ch)}</span><span>${escapeHtml(opt.content)}</span></div>`;
+    }).join('');
+
+    const expText = q.cleanExplanation || '';
+
+    return `
+        <div class="q-card" id="card-${paperId}-${qNum}">
+            <div class="q-card-header">
+                <div class="q-card-meta">
+                    <span class="pill-paper ${yearCls}">${getPaperShortLabel(paperId)}</span>
+                    <span class="pill-num">第 ${qNum} 题</span>
+                    <span class="pill-type">${escapeHtml(q.type_label || (q.is_multi ? '多选题' : '单选题'))}</span>
+                </div>
+                <button type="button" class="q-close-btn" onclick="closeQuestionCard('${paperId}', ${qNum})" aria-label="关闭">&times;</button>
+            </div>
+            ${matHtml}
+            <div class="q-stem">${escapeHtml(q.name)}</div>
+            ${tblHtml}
+            <div class="q-options">${optsHtml}</div>
+            <div class="q-ans-bar">
+                <span>你的答案：<strong class="${isRight ? 'ans-val-right' : 'ans-val-wrong'}">${escapeHtml(myAns)}</strong></span>
+                <span>正确答案：<strong class="ans-val-right">${escapeHtml(corrAns)}</strong></span>
+            </div>
+            <div class="q-exp">${escapeHtml(expText)}</div>
+        </div>`;
+}
+
+function updateChipStates() {
+    const activeSet = new Set(openCards.map(c => `${c.paperId}_${c.qNum}`));
+    document.querySelectorAll('.q-ref').forEach(btn => {
+        const key = `${btn.dataset.paper}_${btn.dataset.q}`;
+        btn.classList.toggle('is-open', activeSet.has(key));
+    });
+}
+
+function renderStackedCards(scrollToId) {
+    const ws = document.getElementById('workspace');
+    const stack = document.getElementById('cards-stack');
+    const countBadge = document.getElementById('cards-count-badge');
+    const clearBtn = document.getElementById('btn-clear-all');
+    const mobToggle = document.getElementById('mobile-panel-toggle');
+    const mobNum = document.getElementById('mobile-cards-num');
+
+    countBadge.textContent = String(openCards.length);
+    mobNum.textContent = String(openCards.length);
+    ws.classList.toggle('has-cards', openCards.length > 0);
+    clearBtn.style.display = openCards.length >= 2 ? 'inline-flex' : 'none';
+    mobToggle.classList.toggle('show', openCards.length > 0);
+
+    stack.innerHTML = openCards.map(c => renderCardHtml(c.paperId, c.qNum)).join('');
+    updateChipStates();
+
+    if (scrollToId) {
+        const el = document.getElementById(scrollToId);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            el.classList.remove('pulse');
+            void el.offsetWidth;
+            el.classList.add('pulse');
+        }
+    }
+}
+
+function openQuestionCard(paperId, qNum) {
+    const ws = document.getElementById('workspace');
+    ws.classList.remove('mobile-collapsed');
+    const idx = openCards.findIndex(c => c.paperId === paperId && c.qNum === qNum);
+    const cardId = `card-${paperId}-${qNum}`;
+    if (idx === -1) {
+        openCards.push({ paperId, qNum });
+        renderStackedCards(cardId);
+    } else {
+        renderStackedCards(cardId);
+    }
+}
+
+function closeQuestionCard(paperId, qNum) {
+    const idx = openCards.findIndex(c => c.paperId === paperId && c.qNum === qNum);
+    if (idx !== -1) {
+        openCards.splice(idx, 1);
+        renderStackedCards();
+    }
+}
+
+function clearAllCards() {
+    openCards.length = 0;
+    document.getElementById('workspace').classList.remove('mobile-collapsed');
+    renderStackedCards();
+}
+
+document.addEventListener('click', (e) => {
+    const chip = e.target.closest('.q-ref');
+    if (chip) {
+        const pid = chip.dataset.paper;
+        const qn = parseInt(chip.dataset.q, 10);
+        if (pid && !isNaN(qn)) openQuestionCard(pid, qn);
+    }
+});
+
+loadLocalAnswers();
+refreshCloudAnswers();
+</script>
+</body>
+</html>
