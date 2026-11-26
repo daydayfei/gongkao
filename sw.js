@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gongkaotong-cache-v48';
+const CACHE_NAME = 'gongkaotong-cache-v49';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './review.html',
   './css/desktop.css',
   './css/mobile.css',
-  './js/papers-data.js',
-  './js/app.js',
+  './js/papers-data.js?v=49',
+  './js/app.js?v=49',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -36,8 +36,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isCoreAsset = event.request.mode === 'navigate' || /\.(html|js|css)$/.test(reqUrl.pathname) || reqUrl.pathname === '/';
+
   event.respondWith(
-    fetch(event.request)
+    fetch(isCoreAsset ? new Request(event.request, { cache: 'no-cache' }) : event.request)
       .then((response) => {
         if (response && response.status === 200) {
           const responseToCache = response.clone();
@@ -48,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
+        return caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');

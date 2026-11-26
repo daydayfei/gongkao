@@ -640,7 +640,7 @@ function initPaperSelector() {
             grp.options.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
-                let cleanName = item.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+                let cleanName = item.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
                 opt.innerText = grp.icon + (cleanName || item.name);
                 if (item.id === currentPaperId) opt.selected = true;
                 optGroup.appendChild(opt);
@@ -1266,7 +1266,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     const uniqueKey = q.wrongUniqueKey || `${origPid}_${origSerial}`;
     const wrongRecord = globalWrongBank[uniqueKey];
     if (currentMode === 'wrong') {
-        const origPaperName = (allPapers[origPid] && allPapers[origPid].name) ? allPapers[origPid].name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim() : '题库';
+        const origPaperName = (allPapers[origPid] && allPapers[origPid].name) ? allPapers[origPid].name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim() : '题库';
         const wCount = wrongRecord ? wrongRecord.wrongCount : 1;
         cardHtml += `<div class="eliminate-streak-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <span>📌 来源：<strong>${origPaperName} (第${origSerial}题)</strong> · 历史做错 <strong>${wCount}</strong> 次</span>
@@ -2375,9 +2375,19 @@ function toggleFlagCurrentQuestion() {
 // 注册 PWA Service Worker (离线刷题支持)
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(err => {
-            console.log('ServiceWorker 注册:', err);
+        const hadController = !!navigator.serviceWorker.controller;
+        let swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (hadController && !swReloading) {
+                swReloading = true;
+                window.location.reload();
+            }
         });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(reg => { if (reg && reg.update) reg.update().catch(() => {}); })
+            .catch(err => {
+                console.log('ServiceWorker 注册:', err);
+            });
     });
 }
 
@@ -2649,7 +2659,7 @@ function updateCardDrawModalUI() {
                 }
                 if (cat === cardDrawConfig.cat) {
                     const isActive = cardDrawConfig.paper === pid;
-                    const shortName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+                    const shortName = p.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
                     const pillIcon = cat === '政治' ? '🏛️ ' : '🛡️ ';
                     pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('${pid}')">${pillIcon}${shortName}</span>`;
                 }
@@ -2891,7 +2901,7 @@ function updateMobileUI() {
     const mModeEl = document.getElementById('m-mode-badge');
     const curPaper = allPapers[currentPaperId];
     if (mPaperEl && curPaper) {
-        let cleanName = curPaper.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+        let cleanName = curPaper.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
         let icon = '🏛️ ';
         if (curPaper.isCardDraw) icon = '🎲 ';
         else if ((currentPaperId.includes('29') || currentPaperId.includes('30')) || (curPaper.category && curPaper.category.includes('公安'))) icon = '🛡️ ';
@@ -3003,7 +3013,7 @@ function renderMobileDrawerContent() {
         for (let pid in allPapers) {
             const p = allPapers[pid];
             const isCur = pid === currentPaperId;
-            let cleanName = p.name.replace(/2027年?|必刷100题|全量题库与答案/g, '').trim();
+            let cleanName = p.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
             if (!cleanName) cleanName = p.name;
 
             let iconPrefix = '🏛️';
