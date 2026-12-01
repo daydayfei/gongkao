@@ -59,6 +59,8 @@ body {
 }
 .stats-row { display: flex; justify-content: space-between; margin: 2px 0; }
 .nav-list { display: flex; flex-direction: column; gap: 4px; }
+.nav-group-label { font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 10px 2px; letter-spacing: .3px; }
+.nav-group-label:first-child { padding-top: 2px; }
 .nav-item {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 8px 10px; border-radius: 8px; text-decoration: none;
@@ -248,7 +250,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     </div>
 
     <nav id="nav-quant" class="nav-list">
-      <a class="nav-item" href="#chap-02" data-chap="chap-02"><span class="nav-title">02 · 和差倍比与方程</span><span class="nav-count" data-total="11">0/11</span></a><a class="nav-item" href="#chap-06" data-chap="chap-06"><span class="nav-title">06 · 行程问题</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item" href="#chap-07" data-chap="chap-07"><span class="nav-title">07 · 经济利润问题</span><span class="nav-count" data-total="4">0/4</span></a><a class="nav-item" href="#chap-08" data-chap="chap-08"><span class="nav-title">08 · 工程问题</span><span class="nav-count" data-total="3">0/3</span></a><a class="nav-item" href="#chap-09" data-chap="chap-09"><span class="nav-title">09 · 周期日期与其他</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item" href="#chap-11" data-chap="chap-11"><span class="nav-title">11 · 牛吃草问题（必背补漏）</span><span class="nav-count" data-total="6">0/6</span></a><a class="nav-item" href="#chap-01" data-chap="chap-01"><span class="nav-title">01 · 几何问题</span><span class="nav-count" data-total="12">0/12</span></a><a class="nav-item" href="#chap-03" data-chap="chap-03"><span class="nav-title">03 · 最值与构造</span><span class="nav-count" data-total="7">0/7</span></a><a class="nav-item" href="#chap-04" data-chap="chap-04"><span class="nav-title">04 · 概率问题</span><span class="nav-count" data-total="7">0/7</span></a><a class="nav-item" href="#chap-05" data-chap="chap-05"><span class="nav-title">05 · 排列组合</span><span class="nav-count" data-total="6">0/6</span></a><a class="nav-item" href="#chap-10" data-chap="chap-10"><span class="nav-title">10 · 数字推理（2022–2025）</span><span class="nav-count" data-total="20">0/20</span></a>
+      <div class="nav-group-label">第一梯队 · 必拿基本盘</div><a class="nav-item" href="#chap-02" data-chap="chap-02"><span class="nav-title">01 · 和差倍比与方程</span><span class="nav-count" data-total="11">0/11</span></a><a class="nav-item" href="#chap-06" data-chap="chap-06"><span class="nav-title">02 · 行程问题</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item" href="#chap-07" data-chap="chap-07"><span class="nav-title">03 · 经济利润问题</span><span class="nav-count" data-total="4">0/4</span></a><a class="nav-item" href="#chap-08" data-chap="chap-08"><span class="nav-title">04 · 工程问题</span><span class="nav-count" data-total="3">0/3</span></a><a class="nav-item" href="#chap-09" data-chap="chap-09"><span class="nav-title">05 · 周期日期与其他</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item" href="#chap-11" data-chap="chap-11"><span class="nav-title">06 · 牛吃草问题（必背补漏）</span><span class="nav-count" data-total="6">0/6</span></a><div class="nav-group-label">第二梯队 · 拉分专题</div><a class="nav-item" href="#chap-01" data-chap="chap-01"><span class="nav-title">07 · 几何问题</span><span class="nav-count" data-total="12">0/12</span></a><a class="nav-item" href="#chap-03" data-chap="chap-03"><span class="nav-title">08 · 最值与构造</span><span class="nav-count" data-total="7">0/7</span></a><div class="nav-group-label">第三梯队 · 概率与排列</div><a class="nav-item" href="#chap-04" data-chap="chap-04"><span class="nav-title">09 · 概率问题</span><span class="nav-count" data-total="7">0/7</span></a><a class="nav-item" href="#chap-05" data-chap="chap-05"><span class="nav-title">10 · 排列组合</span><span class="nav-count" data-total="6">0/6</span></a><div class="nav-group-label">数字推理 · 防回马枪</div><a class="nav-item" href="#chap-10" data-chap="chap-10"><span class="nav-title">11 · 数字推理（2022–2025）</span><span class="nav-count" data-total="20">0/20</span></a>
     </nav>
     <nav id="nav-shizheng" class="nav-list hidden">
       <a class="nav-item sz-nav-item" href="#sz-1" data-sztopic="sz-1"><span class="nav-title">专题一 · 党的二十届中央委员会第五次全体会议</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-2" data-sztopic="sz-2"><span class="nav-title">专题二 · “十五五”规划纲要</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-3" data-sztopic="sz-3"><span class="nav-title">专题三 · 红军长征胜利 90 周年</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-4" data-sztopic="sz-4"><span class="nav-title">专题四 · 中国共产党成立 105 周年</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-5" data-sztopic="sz-5"><span class="nav-title">专题五 · 2026 年全国两会与中央经济工作会议</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-6" data-sztopic="sz-6"><span class="nav-title">专题六 · “人工智能+”与新质生产力</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-7" data-sztopic="sz-7"><span class="nav-title">专题七 · 亚太经合组织（APEC）第三十三次领导人非正式会议</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-8" data-sztopic="sz-8"><span class="nav-title">专题八 · 航天重大工程</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-9" data-sztopic="sz-9"><span class="nav-title">专题九 · 孙中山先生诞辰 160 周年与辛亥革命 115 周年</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-10" data-sztopic="sz-10"><span class="nav-title">专题十 · 扩大内需、全国统一大市场与民营经济</span><span class="nav-count" data-total="5">0/5</span></a><a class="nav-item sz-nav-item" href="#sz-11" data-sztopic="sz-11"><span class="nav-title">专题十一 · 2026 乌镇互联网大会</span><span class="nav-count" data-total="5">0/5</span></a>
@@ -298,7 +300,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       <section class="chapter" id="chap-02" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿</span><span class="count-badge">11 题</span></div>
-    <h2>02 · 和差倍比与方程</h2>
+    <h2>01 · 和差倍比与方程</h2>
     <div class="chapter-meta"><strong>题量</strong>：11 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：5/5 年年必考，2026 年更是单卷考到 4 题。题干直接给比例、倍数或人数/水量关系，设未知数列一元或二元一次方程即可稳拿，考场优先做。</div>
   </div>
   <article class="q-card" id="q-2026-Q46" data-qid="2026-Q46" data-year="2026" data-tier="tier1" data-answer="A">
@@ -580,7 +582,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-06" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿</span><span class="count-badge">5 题</span></div>
-    <h2>06 · 行程问题</h2>
+    <h2>02 · 行程问题</h2>
     <div class="chapter-meta"><strong>题量</strong>：5 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：近 4 年年年必考，围绕普通相遇追及、流水行船（2023 Q44、2026 Q55）与匀加速平均速度展开，画线段图或代流水相对速度即可快速解决。</div>
   </div>
   <article class="q-card" id="q-2026-Q48" data-qid="2026-Q48" data-year="2026" data-tier="tier1" data-answer="B">
@@ -709,7 +711,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-07" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿</span><span class="count-badge">4 题</span></div>
-    <h2>07 · 经济利润问题</h2>
+    <h2>03 · 经济利润问题</h2>
     <div class="chapter-meta"><strong>题量</strong>：4 题 ｜ <strong>涉及年份</strong>：2026、2024、2023、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：5 年出现 4 次，主打折扣/套餐利润、进价变化与分段促销对比（仅 2022 Q9 涉及二次函数最值），赋值或列利润方程最稳。</div>
   </div>
   <article class="q-card" id="q-2026-Q56" data-qid="2026-Q56" data-year="2026" data-tier="tier1" data-answer="D">
@@ -816,7 +818,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-08" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿</span><span class="count-badge">3 题</span></div>
-    <h2>08 · 工程问题</h2>
+    <h2>04 · 工程问题</h2>
     <div class="chapter-meta"><strong>题量</strong>：3 题 ｜ <strong>涉及年份</strong>：2025、2024、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：隔年高频考点，考查给定完工时间赋值总量、效率比例及工费统筹，直接套工程赋值法 40 秒内拿分。</div>
   </div>
   <article class="q-card" id="q-2025-Q58" data-qid="2025-Q58" data-year="2025" data-tier="tier1" data-answer="C">
@@ -895,7 +897,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-09" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿</span><span class="count-badge">5 题</span></div>
-    <h2>09 · 周期日期与其他</h2>
+    <h2>05 · 周期日期与其他</h2>
     <div class="chapter-meta"><strong>题量</strong>：5 题 ｜ <strong>涉及年份</strong>：2026、2025、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：汇总星期日期（2025 Q64）、周期余数（2026 Q49）、溶液配比（2026 Q47）、等差数列应用（2022 Q14）与纯年龄问题（2022 Q20），整体计算量小、拿分稳。</div>
   </div>
   <article class="q-card" id="q-2026-Q47" data-qid="2026-Q47" data-year="2026" data-tier="tier1" data-answer="A">
@@ -1029,7 +1031,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-11" data-tier="tier1">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier1">第一梯队 · 必拿补漏</span><span class="count-badge">6 题</span></div>
-    <h2>11 · 牛吃草问题（必背补漏）</h2>
+    <h2>06 · 牛吃草问题（必背补漏）</h2>
     <div class="chapter-meta"><strong>题量</strong>：6 题（2022–2026 浙江 C 卷近 5 年未直接考查，但属浙江省考传统高频母题，考前必补漏洞）<br><strong>命题特点</strong>：核心公式只有一条——<code>原有量 Y = (消耗速度 N − 增长速度 x) × 时间 T</code>。覆盖 <strong>窗口排队（2020 浙江真题原型）</strong>、<strong>抽水机涌水</strong>、<strong>极值可持续开采（2013 国考真题）</strong>、<strong>牧草枯萎（相遇型）</strong>、<strong>不同面积统一单位面积</strong>、<strong>中途增减分段消耗</strong> 6 大经典变式。</div>
   </div>
   <article class="q-card" id="q-NC-Q1" data-qid="NC-Q1" data-year="补漏" data-tier="tier1" data-answer="A">
@@ -1211,7 +1213,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-01" data-tier="tier2">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier2">第二梯队 · 拉分</span><span class="count-badge">12 题</span></div>
-    <h2>01 · 几何问题</h2>
+    <h2>07 · 几何问题</h2>
     <div class="chapter-meta"><strong>题量</strong>：12 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023、2022 ｜ <strong>备考定位</strong>：第二梯队（高性价比拉分项）<br><strong>命题特点</strong>：5/5 年年必考（占数学运算 20%）。高频集中在三角形相似、勾股定理、面积比例，以及 2023–2024 连续出现的“钟表指针弧长”问题；个别立体几何或格点计数可跳过。</div>
   </div>
   <article class="q-card" id="q-2026-Q54" data-qid="2026-Q54" data-year="2026" data-tier="tier2" data-answer="C">
@@ -1530,7 +1532,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-03" data-tier="tier2">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier2">第二梯队 · 拉分</span><span class="count-badge">7 题</span></div>
-    <h2>03 · 最值与构造</h2>
+    <h2>08 · 最值与构造</h2>
     <div class="chapter-meta"><strong>题量</strong>：7 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023 ｜ <strong>备考定位</strong>：第二梯队（高性价比拉分项）<br><strong>命题特点</strong>：近 4 年年年必考，浙江尤其偏爱“年龄 + 构造数列/极值”（2023 Q47、2024 Q58、2026 Q57）与极端思想分配题，套路非常固定。</div>
   </div>
   <article class="q-card" id="q-2026-Q51" data-qid="2026-Q51" data-year="2026" data-tier="tier2" data-answer="C">
@@ -1718,7 +1720,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-04" data-tier="tier3">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier3">第二/三梯队 · 分层</span><span class="count-badge">7 题</span></div>
-    <h2>04 · 概率问题</h2>
+    <h2>09 · 概率问题</h2>
     <div class="chapter-meta"><strong>题量</strong>：7 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2022 ｜ <strong>备考定位</strong>：第二/三梯队（区分模型与枚举）<br><strong>命题特点</strong>：近 3 年连续考查（2025 年单卷 3 题）。其中“几何概型”（2024 Q64 午睡、2025 Q62 喊小明）直接套公式秒杀；多物品枚举类（如 2025 Q63）考场建议果断跳过。</div>
   </div>
   <article class="q-card" id="q-2026-Q59" data-qid="2026-Q59" data-year="2026" data-tier="tier3" data-answer="D">
@@ -1905,7 +1907,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-05" data-tier="tier3">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier3">第三梯队 · 择做</span><span class="count-badge">6 题</span></div>
-    <h2>05 · 排列组合</h2>
+    <h2>10 · 排列组合</h2>
     <div class="chapter-meta"><strong>题量</strong>：6 题 ｜ <strong>涉及年份</strong>：2026、2024、2023、2022 ｜ <strong>备考定位</strong>：第三梯队（择易而做，偏难跳过）<br><strong>命题特点</strong>：5 年出现 4 次，常考插板/分组、条件限制排班与简单计数；若条件约束过多、易漏情况（如 2023 Q50），考场建议放到最后。</div>
   </div>
   <article class="q-card" id="q-2026-Q58" data-qid="2026-Q58" data-year="2026" data-tier="tier3" data-answer="D">
@@ -2096,7 +2098,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <section class="chapter" id="chap-10" data-tier="tier4">
   <div class="chapter-head">
     <div class="chapter-badges"><span class="tier-badge tier4">专项防回马枪（2026已取消）</span><span class="count-badge">20 题</span></div>
-    <h2>10 · 数字推理（2022–2025）</h2>
+    <h2>11 · 数字推理（2022–2025）</h2>
     <div class="chapter-meta"><strong>题量</strong>：20 题（2022–2025 年每年固定 5 题）｜ <strong>重要变化</strong>：<strong>2026 年浙江 C 卷已首次取消数字推理</strong>，15 题全部改为数学运算。<br><strong>备考建议</strong>：快速刷完这 20 道掌握“多级作差、递推、作商、多重分组、分数反约分”五大套路防回马枪即可，不必投入过多时间。</div>
   </div>
   <h3 class="subgroup-title">多级数列（5 题）</h3>
