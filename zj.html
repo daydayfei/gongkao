@@ -41,8 +41,11 @@ body {
   overflow-y: auto;
   z-index: 30;
 }
-.brand h1 { font-size: 16px; margin: 0 0 3px; color: #0f172a; }
-.brand p { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.brand-logo { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; box-shadow: 0 2px 6px rgba(29,78,216,0.22); }
+.brand-text { min-width: 0; }
+.brand h1 { font-size: 16px; margin: 0 0 2px; color: #0f172a; line-height: 1.25; }
+.brand p { font-size: 11.5px; color: var(--muted); margin: 0; }
 .tab-switcher {
   display: flex; flex-wrap: wrap; gap: 4px;
   background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 12px;
@@ -494,8 +497,17 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <div class="layout">
   <aside class="sidebar">
     <div class="brand">
-      <h1>浙江省考备考一体站</h1>
-      <p>离线单文件 · 刷题 + 申论 + 押题</p>
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="zjLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#zjLogoGrad)"/>
+        <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+        <text x="32" y="44" text-anchor="middle" font-size="36" font-weight="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#ffffff">浙</text>
+        <circle cx="51" cy="13" r="4.5" fill="#fbbf24"/>
+      </svg>
+      <div class="brand-text">
+        <h1>浙江省考备考一体站</h1>
+        <p>离线单文件 · 刷题 + 申论 + 押题</p>
+      </div>
     </div>
     <div class="tab-switcher" role="tablist">
       <button type="button" class="tab-btn" data-tab="quant">📐 数量</button>
