@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>浙江省考备考一体站 · 数量(106) &amp; 言语(145) &amp; 判断(201) &amp; 27国考(110) &amp; 时政(33) &amp; 常识(39)</title>
+<title>浙江省考备考一体站 · 数量(106) &amp; 言语(145) &amp; 判断(201) &amp; 申论(5套) &amp; 27国考(110) &amp; 时政(33) &amp; 常识(39)</title>
 <style>
 :root {
   --bg: #f5f7fb;
@@ -442,8 +442,48 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   .q-options { grid-template-columns: 1fr; }
   .kb-card-top { flex-direction: column; }
 }
+.sl-subhead { font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 10px; }
+.sl-table { width: 100%; font-size: 13px; }
+.sl-table th, .sl-table td { padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.sl-rule-list { display: flex; flex-direction: column; gap: 10px; }
+.sl-rule-item { background: #f8fafc; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
+.sl-rule-title { font-weight: 700; color: #0f172a; font-size: 14px; margin-bottom: 4px; }
+.sl-rule-desc { font-size: 13.5px; color: #334155; line-height: 1.7; }
+.sl-forecast-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #1e3a8a; line-height: 1.7; margin-bottom: 14px; }
+.sl-hot-list { display: flex; flex-direction: column; gap: 10px; }
+.sl-hot-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.sl-hot-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.sl-hot-title { font-weight: 700; font-size: 14.5px; color: #0f172a; }
+.sl-hot-meta { font-size: 13.5px; color: #334155; line-height: 1.65; margin-top: 4px; }
+.sl-check-btn { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s; font-family: inherit; }
+.sl-check-btn:hover { border-color: var(--primary); color: var(--primary); }
+.sl-check-btn.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.sl-case-body { font-size: 14px; color: #1e293b; line-height: 1.75; margin: 8px 0; }
+.sl-case-usage { font-size: 13px; color: #475569; background: #f8fafc; border-radius: 8px; padding: 8px 12px; }
+.sl-quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sl-quote-card { margin: 0 !important; padding: 14px 16px !important; }
+.sl-quote-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sl-quote-src { font-size: 11.5px; color: #64748b; }
+.sl-quote-text { font-size: 14.5px; font-weight: 600; color: #0f172a; line-height: 1.65; margin-bottom: 8px; }
+.sl-quote-use { font-size: 12.5px; color: #475569; line-height: 1.55; }
+.sl-fw-title { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+.sl-fw-thesis { font-size: 13.5px; color: #1e40af; background: #eff6ff; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; line-height: 1.6; }
+.sl-fw-points { margin: 0 0 12px 18px; padding: 0; font-size: 13.5px; color: #1e293b; line-height: 1.7; }
+.sl-fw-points li { margin-bottom: 6px; }
+.sl-fw-demo { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #334155; line-height: 1.7; }
+.sl-paper-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sl-paper-btn { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35); color: #fff; }
+.sl-paper-btn:hover { background: rgba(255,255,255,0.24); color: #fff; border-color: #fff; }
+.sl-paper-btn.done { background: #16a34a; border-color: #4ade80; color: #fff; }
+.sl-mat-body { margin-top: 10px; display: flex; flex-direction: column; gap: 14px; }
+.sl-mat-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.sl-mat-item h4 { margin: 0 0 8px; font-size: 14px; color: var(--primary); }
+.sl-mat-item p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.75; color: #1e293b; }
+.sl-mat-item p:last-child { margin-bottom: 0; }
+.sl-q-req { font-size: 13px; color: #64748b; margin-top: 6px; }
+@media (max-width: 900px) { .sl-quote-grid { grid-template-columns: 1fr; } }
 @media print {
-  .sidebar, .toolbar, .top-header-tabs, .kb-master-btn, .sz-guide-master-btn { display: none !important; }
+  .sidebar, .toolbar, .top-header-tabs, .kb-master-btn, .sz-guide-master-btn, .sl-check-btn { display: none !important; }
   .main { margin-left: 0; max-width: 100%; padding: 0; }
   .q-card, .sz-card, .kb-card, .sz-guide-card { break-inside: avoid; }
 }
@@ -454,12 +494,13 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   <aside class="sidebar">
     <div class="brand">
       <h1>浙江省考备考一体站</h1>
-      <p>离线单文件 · 刷题 + 精讲 + 押题</p>
+      <p>离线单文件 · 刷题 + 申论 + 押题</p>
     </div>
     <div class="tab-switcher" role="tablist">
       <button type="button" class="tab-btn" data-tab="quant">📐 数量</button>
       <button type="button" class="tab-btn" data-tab="verbal">📝 言语</button>
       <button type="button" class="tab-btn" data-tab="logic">🧩 判断</button>
+      <button type="button" class="tab-btn" data-tab="shenlun">✍️ 申论</button>
       <button type="button" class="tab-btn" data-tab="guokao">🎯 27国考</button>
       <button type="button" class="tab-btn" data-tab="shizheng">🔥 时政</button>
       <button type="button" class="tab-btn" data-tab="politics">🏛️ 常识</button>
@@ -481,6 +522,12 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       <div class="stats-row"><span>已做题数</span><strong id="stat-l-done">0 / 201</strong></div>
       <div class="stats-row"><span>答对题数</span><strong id="stat-l-correct">0</strong></div>
       <div class="stats-row"><span>当前正确率</span><strong id="stat-l-acc">-</strong></div>
+    </div>
+
+    <div id="stats-shenlun" class="stats-box hidden">
+      <div class="stats-row"><span>已背案例</span><strong id="stat-sl-cases">0 / 12</strong></div>
+      <div class="stats-row"><span>已刷真题</span><strong id="stat-sl-papers">0 / 5</strong></div>
+      <div class="stats-row"><span>备考进度</span><strong id="stat-sl-pct">0%</strong></div>
     </div>
 
     <div id="stats-guokao" class="stats-box hidden">
@@ -525,6 +572,9 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       <div id="nav-logic-topic" class="nav-sublist"><a class="nav-item" href="#l-01" data-chap="l-01"><span class="nav-title">01 · 平面图形推理</span><span class="nav-count" data-total="40">0/40</span></a><a class="nav-item" href="#l-02" data-chap="l-02"><span class="nav-title">02 · 空间图形推理</span><span class="nav-count" data-total="11">0/11</span></a><a class="nav-item" href="#l-03" data-chap="l-03"><span class="nav-title">03 · 定义判断</span><span class="nav-count" data-total="50">0/50</span></a><a class="nav-item" href="#l-04" data-chap="l-04"><span class="nav-title">04 · 类比推理</span><span class="nav-count" data-total="50">0/50</span></a><a class="nav-item" href="#l-05" data-chap="l-05"><span class="nav-title">05 · 论证加强与削弱</span><span class="nav-count" data-total="35">0/35</span></a><a class="nav-item" href="#l-06" data-chap="l-06"><span class="nav-title">06 · 翻译、组合与日常逻辑</span><span class="nav-count" data-total="15">0/15</span></a><div class="nav-group-label">A 卷独有全集（2022–2026）</div><a class="nav-item" href="#l-aonly" data-chap="l-aonly"><span class="nav-title">07 · 浙江 A 卷独有全集（2022–2026）</span><span class="nav-count" data-total="21">0/21</span></a></div>
       <div id="nav-logic-diff" class="nav-sublist hidden"><a class="nav-item diff-nav-item" href="#l-diff-S" data-diff="S"><span class="nav-title">🟢 S级 · 简单必拿</span><span class="nav-count" data-total="20">0/20</span></a><a class="nav-item diff-nav-item" href="#l-diff-A" data-diff="A"><span class="nav-title">🔵 A级 · 适中稳拿</span><span class="nav-count" data-total="63">0/63</span></a><a class="nav-item diff-nav-item" href="#l-diff-B" data-diff="B"><span class="nav-title">🟠 B级 · 易错拉分</span><span class="nav-count" data-total="106">0/106</span></a><a class="nav-item diff-nav-item" href="#l-diff-C" data-diff="C"><span class="nav-title">🔴 C级 · 高难易坑</span><span class="nav-count" data-total="12">0/12</span></a></div>
     </nav>
+    <nav id="nav-shenlun" class="nav-list hidden">
+      <div class="nav-group-title">规律分析与 2027 预测</div><a class="nav-item" href="#sl-patterns"><span class="nav-title">📊 近5年命题规律总览</span><span class="nav-count">5条</span></a><a class="nav-item" href="#sl-forecast"><span class="nav-title">🔮 2027 命题形式与热点</span><span class="nav-count">TOP5</span></a><div class="nav-group-title">大作文与小题素材库</div><a class="nav-item" href="#sl-cases"><span class="nav-title">🏛️ 浙江本土高分案例</span><span class="nav-count" id="nav-sl-cases">0/12</span></a><a class="nav-item" href="#sl-quotes"><span class="nav-title">💬 执法与治理金句库</span><span class="nav-count">14条</span></a><a class="nav-item" href="#sl-frameworks"><span class="nav-title">🧱 大作文与短评模板</span><span class="nav-count">4套</span></a><div class="nav-group-title">近 5 套 C 卷真题与解析</div><a class="nav-item" href="#sl-2026" data-slpaper="sl-2026"><span class="nav-title">2026 浙江C卷 · 人工智能+能源</span><span class="nav-count" data-slstatus="sl-2026">未刷</span></a><a class="nav-item" href="#sl-2025" data-slpaper="sl-2025"><span class="nav-title">2025 浙江C卷 · 新型消费</span><span class="nav-count" data-slstatus="sl-2025">未刷</span></a><a class="nav-item" href="#sl-2024" data-slpaper="sl-2024"><span class="nav-title">2024 浙江C卷 · “千万工程”李祖村 </span><span class="nav-count" data-slstatus="sl-2024">未刷</span></a><a class="nav-item" href="#sl-2023" data-slpaper="sl-2023"><span class="nav-title">2023 浙江C卷 · 全面深化改革</span><span class="nav-count" data-slstatus="sl-2023">未刷</span></a><a class="nav-item" href="#sl-2021" data-slpaper="sl-2021"><span class="nav-title">2021 浙江C卷 · 科技创新与法治保障</span><span class="nav-count" data-slstatus="sl-2021">未刷</span></a>
+    </nav>
     <nav id="nav-guokao" class="nav-list hidden">
       <div class="nav-group-title">政治理论（20 题）</div><a class="nav-item" href="#gk-01" data-chap="gk-01"><span class="nav-title">01 · 政治理论</span><span class="nav-count">0/20</span></a><div class="nav-group-title">常识判断（15 题）</div><a class="nav-item" href="#gk-02" data-chap="gk-02"><span class="nav-title">02 · 常识判断</span><span class="nav-count">0/15</span></a><div class="nav-group-title">言语理解（30 题）</div><a class="nav-item" href="#gk-03" data-chap="gk-03"><span class="nav-title">03 · 言语 · 逻辑填空</span><span class="nav-count">0/15</span></a><a class="nav-item" href="#gk-04" data-chap="gk-04"><span class="nav-title">04 · 言语 · 片段阅读与语句表达</span><span class="nav-count">0/15</span></a><div class="nav-group-title">数量关系（10 题）</div><a class="nav-item" href="#gk-05" data-chap="gk-05"><span class="nav-title">05 · 数量关系</span><span class="nav-count">0/10</span></a><div class="nav-group-title">判断推理（35 题）</div><a class="nav-item" href="#gk-06" data-chap="gk-06"><span class="nav-title">06 · 判断 · 图形推理</span><span class="nav-count">0/10</span></a><a class="nav-item" href="#gk-07" data-chap="gk-07"><span class="nav-title">07 · 判断 · 定义判断</span><span class="nav-count">0/10</span></a><a class="nav-item" href="#gk-08" data-chap="gk-08"><span class="nav-title">08 · 判断 · 类比推理</span><span class="nav-count">0/5</span></a><a class="nav-item" href="#gk-09" data-chap="gk-09"><span class="nav-title">09 · 判断 · 逻辑判断</span><span class="nav-count">0/10</span></a>
     </nav>
@@ -541,6 +591,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       <button type="button" class="tab-btn" data-tab="quant">📐 数量关系(106)</button>
       <button type="button" class="tab-btn" data-tab="verbal">📝 言语理解(145)</button>
       <button type="button" class="tab-btn" data-tab="logic">🧩 判断推理(201)</button>
+      <button type="button" class="tab-btn" data-tab="shenlun">✍️ 浙江申论(5套)</button>
       <button type="button" class="tab-btn" data-tab="guokao">🎯 27国考(110)</button>
       <button type="button" class="tab-btn" data-tab="shizheng">🔥 时政专题(11)</button>
       <button type="button" class="tab-btn" data-tab="politics">🏛️ 政治常识(39)</button>
@@ -13360,6 +13411,854 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 </section>
     </div>
 
+    <div id="panel-shenlun" class="hidden">
+      <div class="toolbar">
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="sl-filter-search" placeholder="搜索申论真题 / 案例 / 金句 / 短评模板...">
+          </div>
+          <div class="seg-group" id="sl-view-seg" role="group" aria-label="申论板块">
+            <button type="button" class="seg-btn active" data-slview="all">全部</button>
+            <button type="button" class="seg-btn" data-slview="analysis">规律预测</button>
+            <button type="button" class="seg-btn" data-slview="material">素材模板</button>
+            <button type="button" class="seg-btn" data-slview="papers">近5年真题</button>
+          </div>
+          <button type="button" class="tb-btn" id="sl-btn-toggle-all">展开全部解析</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="sl-btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="sl-btn-reset">🗑️ 清空申论打卡记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <span class="tb-static-badge">浙江C卷（行政执法）申论专研</span>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="sl-year-chips" role="group" aria-label="真题年份筛选">
+            <span class="chip-label">真题年份</span>
+            <button type="button" class="f-chip" data-slyear="2026">2026</button>
+            <button type="button" class="f-chip" data-slyear="2025">2025</button>
+            <button type="button" class="f-chip" data-slyear="2024">2024</button>
+            <button type="button" class="f-chip" data-slyear="2023">2023</button>
+            <button type="button" class="f-chip" data-slyear="2021">2021</button>
+          </div>
+          <div class="tb-right">
+            <span class="tb-count" id="sl-vis-count">显示全部内容</span>
+            <button type="button" class="tb-reset-btn hidden" id="sl-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
+      </div>
+      <div id="empty-tip-shenlun" class="empty-tip">没有符合当前筛选条件的申论内容。</div>
+      <section class="chapter sl-section" id="sl-patterns" data-slgroup="analysis">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">考情深度复盘</span><span class="count-badge">2021–2026 · 5套真题</span></div>
+    <h2>📊 浙江省考 C 卷（行政执法类）申论近 5 年命题规律</h2>
+    <div class="chapter-meta">注：2022年浙江省考因疫情多次延期至7月，C卷给定材料全网缺卷，本模块以 2026 / 2025 / 2024 / 2023 / 2021 完整 5 套真题交叉复盘。</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="analysis">
+    <h3 class="sl-subhead">一、近 5 套 C 卷真题全景对照表</h3>
+    <div class="table-wrap"><table class="md-table sl-table"><thead><tr><th>年份</th><th>核心主题</th><th>第 1 题（20分）</th><th>第 2 题（30分）</th><th>第 3 题大作文（50分）</th></tr></thead><tbody>
+<tr><td><strong>2026</strong></td><td>AI+能源 / 零碳园区 / 电力出海</td><td>概括零碳园区路径（20分·300字）</td><td>短评：中国电力“扬帆出海”（30分·600字）</td><td>人工智能赋能电力行业高质量发展（50分·1000-1200字）</td></tr>
+<tr><td><strong>2025</strong></td><td>新型消费 × 新质生产力 + 执法护航</td><td>概括新型消费存在问题（20分·300字）</td><td>短评：行政执法护航新型消费（30分·600字）</td><td>新型消费和发展新质生产力良性循环（50分·1000-1200字）</td></tr>
+<tr><td><strong>2024</strong></td><td>千万工程 + 民声一键办 + 枫桥经验</td><td>概括“民声一键办”亮点（20分·300字）</td><td>短评：李祖村“千万工程”（30分·600字）</td><td>理论创新和实践创新良性互动（50分·1000-1200字）</td></tr>
+<tr><td><strong>2023</strong></td><td>全面深化改革 + 数字化改革 + 共享法庭</td><td>概括龙港撤镇设市主要做法（20分·350字）</td><td>谈对“共享法庭”建设的理解（30分·600字）</td><td>把改革重点放到解决实际问题（50分·1000-1200字）</td></tr>
+<tr><td><strong>2021</strong></td><td>科技创新 + 知识产权法治 + 举国体制</td><td>归纳产业创新服务综合体做法（20分·250字）</td><td>理解“宪法与专利法保障创新”（30分·400字）</td><td>以“梦想、创新、实干”为话题（50分·1000-1200字）</td></tr>
+    </tbody></table></div>
+    <h3 class="sl-subhead" style="margin-top:18px;">二、五大核心出题规律（打破备考误区）</h3>
+    <div class="sl-rule-list">
+      <div class="sl-rule-item"><div class="sl-rule-title">1. 题型结构“铁打不动”：3 题 20 / 30 / 50 分，150 分钟节奏极稳</div><div class="sl-rule-desc">近 5 套浙江 C 卷全部固定为 3 道题：Q1 归纳概括（20分，2024–2026连续三年定死 300 字）+ Q2 深度评论/理解（30分，600字）+ Q3 议论文大作文（50分，1000–1200字）。时间分配黄金比例：读材料+Q1（35分钟）→ Q2 短评（40分钟）→ Q3 大作文（70分钟）→ 检查（5分钟）。</div></div>
+      <div class="sl-rule-item"><div class="sl-rule-title">2. 第二题“短评”三连霸（2024–2026），成为浙江 C 卷最大区分度题型</div><div class="sl-rule-desc">从 2021 句子理解 → 2023 概念理解“共享法庭” → 2024/2025/2026 连续三年考 600 字短评！浙江 C 卷短评不是纯材料搬运，而是“迷你议论文”：必须有鲜明标题 + 开篇亮明观点 + 2–3 个带总括句的评析段（做法+意义结合）+ 简短收尾升华，字数压在 520–580 字最稳。</div></div>
+      <div class="sl-rule-item"><div class="sl-rule-title">3. 打破误区：C 卷大作文“去泛执法化”，转向“前沿产业科技 + 治理现代化”双轨</div><div class="sl-rule-desc">很多考生误以为行政执法卷大作文必考“严格规范公正文明执法”，实际近 5 年无一例外全部站在宏观发展与治理全局立意（2021科技强国、2023深化改革、2024理论与实践、2025新质生产力×新型消费、2026 AI+电力）。真正的“行政执法味”藏在某 1–2 则材料及 Q1/Q2 中（如 2023 瓯海大综合一体化执法+共享法庭、2024 民声一键办、2025 L市联合执法+清单式检查），大作文只需在分论点中自然融入“法治保障/包容审慎监管/制度护航”即可拿高分！</div></div>
+      <div class="sl-rule-item"><div class="sl-rule-title">4. 2025–2026 重大转向：“政策文件原文入题” + “科技产业密度飙升”</div><div class="sl-rule-desc">2023–2024 偏重政治哲理（引用总书记金句）与浙江治理金名片；2025–2026 明显转向具体前沿产业（文旅AI、首发经济、低空经济、虚拟电厂、光明电力大模型、零碳园区），2026 年甚至直接把 2025年9月国家发改委/能源局《“人工智能+”能源》文件写入大作文题干。平时必须关注“十五五”规划和“人工智能+”行业政策！</div></div>
+      <div class="sl-rule-item"><div class="sl-rule-title">5. 浙江本土实践必占 40%–60% 篇幅，“一题一地标”特征鲜明</div><div class="sl-rule-desc">每套卷都深度嵌入浙江标杆案例（2026 浙能/宁波虚拟电厂、2025 杭州“杭小忆”/丽水云中大漈/安吉低空经济、2024 义乌李祖村/嘉兴民声一键办/诸暨枫桥/浙江解纷码、2023 龙港撤镇设市/山区26县/温州瓯海/舟山共享法庭、2021 之江实验室/诸暨珍珠/乐清电气）。大作文引用浙江本地案例天然契合阅卷组审美。</div></div>
+    </div>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-forecast" data-slgroup="analysis">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier-sz">2027 命题风向标</span><span class="count-badge">形式 + TOP 5 热点</span></div>
+    <h2>🔮 2027 浙江省考 C 卷申论命题形式与热点预测</h2>
+    <div class="chapter-meta">结合“十五五”开局年国家与浙江最新政策窗口，聚焦最可能入卷的 5 大命题方向。</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="analysis">
+    <div class="sl-forecast-box"><strong>📐 2027 命题形式预测：</strong>预计 2027 年浙江省考 C 卷仍保持 3 题 20/30/50 结构：Q1 单则材料归纳概括（20分，≤300字，大概率考做法/亮点/问题）；Q2 仍以“短评”（≤600字，30分）为最大概率（约75%），次选“概念/句子理解”或“工作经验交流稿”（约25%）；Q3 给定核心话题或政策文件/总书记论述的议论文（50分，1000–1200字）。</div>
+    <div class="sl-hot-list">
+      <div class="sl-hot-item"><div class="sl-hot-head"><span class="prio-badge prio-hot">TOP 1 · 极高概率</span><span class="sl-hot-title">“人工智能+”赋能产业升级 / 数字治理与算法监管（“杭州六小龙”效应延续）</span></div><div class="sl-hot-meta"><strong>命题逻辑：</strong>2026 考了“AI+电力”，2026 年国家与浙江全面推进“人工智能+制造/政务/民生/社会治理”，结合浙江 DeepSeek、宇树科技等科创破圈效应，极易考查“AI赋能高质量发展”或“科技向善与包容审慎监管的平衡”。</div><div class="sl-hot-meta"><strong>立意切入：</strong>大作文可从“技术赋能提效、场景融合落地、法治规范兜底（发展与安全并重）”三维度展开。</div></div>
+      <div class="sl-hot-item"><div class="sl-hot-head"><span class="prio-badge prio-hot">TOP 2 · 高概率</span><span class="sl-hot-title">法治化营商环境与“大综合一体化”行政执法改革（规范涉企检查）</span></div><div class="sl-hot-meta"><strong>命题逻辑：</strong>2025–2026 国家强力整治违规异地执法与趋利性执法，浙江率先推进“综合查一次”“预约式指导服务”“无事不扰、有求必应”及《民营经济促进法》落地，完美贴合 C 卷执法属性，极易出 Q1/Q2 短评或大作文分论点。</div><div class="sl-hot-meta"><strong>立意切入：</strong>紧扣“有温度的柔性执法 + 有力度的精准监管 + 有速度的数字智治”，打造最优法治化营商环境。</div></div>
+      <div class="sl-hot-item"><div class="sl-hot-head"><span class="prio-badge prio-hot">TOP 3 · 高概率</span><span class="sl-hot-title">“十五五”开局 · 城乡融合与共同富裕示范区新跃升</span></div><div class="sl-hot-meta"><strong>命题逻辑：</strong>2026 是“十五五”规划开局之年，浙江聚焦“缩小三大差距”、山区海岛县高质量发展、“千万工程”牵引城乡融合、公共服务均等化（一老一小、托育养老），延续 2023–2024 治理主线。</div><div class="sl-hot-meta"><strong>立意切入：</strong>围绕“产业兴县做大蛋糕、公共服务均等化分好蛋糕、基层善治凝聚合力”立意。</div></div>
+      <div class="sl-hot-item"><div class="sl-hot-head"><span class="prio-badge prio-hot">TOP 4 · 中高概率</span><span class="sl-hot-title">高水平对外开放与“地瓜经济”提能升级（民企出海与涉外法治）</span></div><div class="sl-hot-meta"><strong>命题逻辑：</strong>2026 Q2 已试水“中国电力扬帆出海”，浙江作为外贸与民营经济大省，义乌新一轮国际贸易综合改革、跨境电商、企业抱团出海与涉外知识产权/法治护航都是极具辨识度的命题池。</div><div class="sl-hot-meta"><strong>立意切入：</strong>从“技术/标准硬实力出海、本土化合作共赢、涉外法治与营商服务护航”切入。</div></div>
+      <div class="sl-hot-item"><div class="sl-hot-head"><span class="prio-badge prio-hot">TOP 5 · 备选热点</span><span class="sl-hot-title">绿色低碳转型与生态产品价值实现（“两山”理念深化）</span></div><div class="sl-hot-meta"><strong>命题逻辑：</strong>2026 Q1 考了零碳园区，2027 可进一步延伸至绿色制造、碳足迹体系、新能源消纳与生态环境协同执法。</div><div class="sl-hot-meta"><strong>立意切入：</strong>紧扣“生态颜值转化为经济价值（绿色转型 + 制度创新 + 科技降碳）”。</div></div>
+    </div>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-cases" data-slgroup="material">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier2">大作文高分论据</span><span class="count-badge">12 个浙江王牌案例</span></div>
+    <h2>🏛️ 浙江本土高分案例库（可直接写入大作文与短评）</h2>
+    <div class="chapter-meta">覆盖数字执法、科创 AI、共富治理、开放绿色四大板块；点击右上角按钮可打卡背诵进度。</div>
+  </div>
+  <article class="q-card sl-card sl-case-card" id="sl-case-01" data-slitem="1" data-slgroup="material" data-slcat="数字执法与营商环境" data-slcheck="case-01">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">数字执法与营商环境</span><h3 class="kb-title">浙江“综合查一次”与“大综合一体化”行政执法改革</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-01">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">以温州瓯海、杭州、宁波等地为代表，多部门拿着一张清单联合上门“全身体检”，推行“事前预约指导、事中综合查一次、事后留足整改期”，用“无事不扰、有求必应”破解多头重复检查痛点，让执法既有力度更有温度。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：法治化营商环境、行政执法护航新业态、包容审慎监管、政府职能转变。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-02" data-slitem="1" data-slgroup="material" data-slcat="数字执法与营商环境" data-slcheck="case-02">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">数字执法与营商环境</span><h3 class="kb-title">嘉兴“民声一键办”与“六率”闭环评估机制</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-02">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">打通 110 非警务事项、12345 热线与基层智治平台，建立 7×24 小时流转响应机制，首创签收率、分流率、反馈率、办结率、回流率、投诉率“六率”评估，推动基层治理从“一件事处置”向“一类事预警”、从“即诉即办”向“未诉先办”跨越。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：基层治理现代化、数字赋能民生、服务型政府建设、问题导向。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-03" data-slitem="1" data-slgroup="material" data-slcat="数字执法与营商环境" data-slcheck="case-03">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">数字执法与营商环境</span><h3 class="kb-title">浙江“共享法庭”与“浙江解纷码”</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-03">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">在镇街村社与行业组织架设“不增编、不建房”的数字空间人民法庭，推行“法官讲法理+村干部讲情理”“一般纠纷就地调、复杂纠纷指导调、行业纠纷行业解”，把法治触角延伸至海岛、乡村和行业最末端。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：新时代枫桥经验、法治保障共同富裕、基层多元共治、科技赋能司法。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-04" data-slitem="1" data-slgroup="material" data-slcat="数字执法与营商环境" data-slcheck="case-04">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">数字执法与营商环境</span><h3 class="kb-title">浙江“公权力大数据监督”应用</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-04">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">推动公权力监督从传统靠“人力”转向依托大数据与“算力”，归集海量行权数据实现风险自动预警、源头防微杜渐，以数字技术扎紧制度笼子，提升行政执法公信力与廉洁度。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：依法行政、数字法治政府、制度反腐与权力规范运行。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-05" data-slitem="1" data-slgroup="material" data-slcat="科技创新与新质生产力" data-slcheck="case-05">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">科技创新与新质生产力</span><h3 class="kb-title">“杭州六小龙”与浙江省实验室（之江/良渚/西湖/湖畔）</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-05">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">从政府、高校、民企共建的混合所有制省实验室，到 DeepSeek（大模型）、宇树科技（具身智能机器人）、游戏科学（《黑神话·悟空》）等科创集群破圈，背后是浙江“包容十年不鸣、静待一鸣惊人”的创新生态与“产学研用金”深度融合。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：人工智能+、新质生产力、科技自立自强、创新生态与人才引育。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-06" data-slitem="1" data-slgroup="material" data-slcat="科技创新与新质生产力" data-slcheck="case-06">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">科技创新与新质生产力</span><h3 class="kb-title">浙能与宁波“虚拟电厂”——“比特”管理“瓦特”</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-06">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">不建实体电厂，而是用能源大模型与大数据聚合写字楼空调、储能电站、充电桩等零散负荷，用电高峰秒级响应“削峰填谷”，让每一度电都发挥最大效能，是 AI 赋能传统基础设施的浙江样板。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：人工智能+实体经济、绿色低碳转型、数字技术赋能资源优化配置。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-07" data-slitem="1" data-slgroup="material" data-slcat="科技创新与新质生产力" data-slcheck="case-07">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">科技创新与新质生产力</span><h3 class="kb-title">杭州“杭小忆”文旅智能体 &amp; 丽水《黑神话》联动 &amp; 安吉低空经济</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-07">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">杭州推出全国首个文旅智能体解决“攻略交通票务酒店”分散痛点；丽水云中大漈借力顶级游戏 IP 实现“文旅+数字文创”出圈；湖州安吉开发低空直升机观光、杭州钱塘江无人机送外卖，生动诠释“新质生产力创造新型消费、新型消费反哺产业升级”。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：新型消费、数字经济与文旅融合、低空经济、供需良性循环。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-08" data-slitem="1" data-slgroup="material" data-slcat="共富与基层治理" data-slcheck="case-08">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">共富与基层治理</span><h3 class="kb-title">义乌李祖村“千万工程”——从“水牛角村”到国际文化创客村</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-08">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">二十年久久为功，先治臭水塘搞“小五化”变干净漂亮，再以“微改造、精提升”保留乡愁、引进职业经理人与 200 余名农创客、打造“有礼的祖儿”数字 IP，实现从“要我建”到“我要建”、从“卖风景”到“卖体验”的共富跃升。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：乡村振兴、千万工程、理论与实践互动、人才回流与文化赋能。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-09" data-slitem="1" data-slgroup="material" data-slcat="共富与基层治理" data-slcheck="case-09">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">共富与基层治理</span><h3 class="kb-title">温州龙港“撤镇设市”大部制与扁平化改革</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-09">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">以 40% 的行政资源承接 100% 县级行政职能，探索“不建机构建机制、不坐机关坐社区、不靠编制靠智治”，推行“一枚印章管审批”和“市管社区”，是把改革重点放到解决实际问题上的鲜活范本。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：全面深化改革、行政体制创新、问题导向、基层减负增效。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-10" data-slitem="1" data-slgroup="material" data-slcat="共富与基层治理" data-slcheck="case-10">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">共富与基层治理</span><h3 class="kb-title">诸暨枫桥镇“三上三下”民主公开 &amp; 新时代“枫桥经验”</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-10">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">通过“一上一下收集议题、二上二下民主恳谈、三上三下表决实施”，将群众智慧融入基层决策，并从治安治理拓展到平台经济、涉外调解与安全风险防控，做到“小事不出村、大事不出镇、矛盾不上交”。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：全过程人民民主、社会治理共同体、多元共治、源头化解矛盾。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-11" data-slitem="1" data-slgroup="material" data-slcat="开放合作与绿色发展" data-slcheck="case-11">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">开放合作与绿色发展</span><h3 class="kb-title">浙江“地瓜经济”与义乌国际贸易综合改革</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-11">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">“藤蔓伸向四面八方，块茎扎根浙江本土”，依托中欧班列、跨境电商与全球数贸中心，推动浙江制造从“产品出海”迈向“品牌出海、技术出海、标准出海”，同时以高水平涉外法治服务护航企业行稳致远。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：高水平对外开放、民营经济高质量发展、双循环新发展格局。</div>
+  </article>
+  <article class="q-card sl-card sl-case-card" id="sl-case-12" data-slitem="1" data-slgroup="material" data-slcat="开放合作与绿色发展" data-slcheck="case-12">
+    <div class="kb-card-top">
+      <div class="kb-title-wrap"><span class="q-chap-pill">开放合作与绿色发展</span><h3 class="kb-title">丽水生态产品价值实现（GEP核算）与安吉余村“两山”转化</h3></div>
+      <button type="button" class="sl-check-btn" data-slcheck="case-12">○ 标记已背</button>
+    </div>
+    <p class="sl-case-body">率先探索生态系统生产总值（GEP）核算与“两山合作社”，把好山好水量化为可抵押、可交易的绿色资产；叠加零碳园区、绿色低碳技术，打通“绿水青山”向“金山银山”的转化通道。</p>
+    <div class="sl-case-usage"><strong>🎯 适用主题：</strong>适用于：绿色低碳发展、生态文明建设、山区共同富裕、高质量发展。</div>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-quotes" data-slgroup="material">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier3">破题点睛金句</span><span class="count-badge">14 条高频原话</span></div>
+    <h2>💬 行政执法与治理高分金句库</h2>
+    <div class="chapter-meta">精选习近平法治思想、新质生产力、改革方法论与古语名句，开头破题/段首立论/结尾升华即插即用。</div>
+  </div>
+  <div class="sl-quote-grid">
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="法治与行政执法"><div class="sl-quote-top"><span class="q-chap-pill">法治与行政执法</span><span class="sl-quote-src">习近平总书记重要论述</span></div><div class="sl-quote-text">“法治是最好的营商环境。”</div><div class="sl-quote-use"><strong>用法：</strong>开篇或法治护航分论点点睛，强调稳定、公平、透明、可预期的制度保障。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="法治与行政执法"><div class="sl-quote-top"><span class="q-chap-pill">法治与行政执法</span><span class="sl-quote-src">习近平法治思想</span></div><div class="sl-quote-text">“要坚持严格规范公正文明执法，加大关系群众切身利益的重点领域执法力度，让人民群众在每一项法律制度、每一个执法决定、每一宗司法案件中都感受到公平正义。”</div><div class="sl-quote-use"><strong>用法：</strong>行政执法类短评或法治保障分论点核心论据。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="法治与行政执法"><div class="sl-quote-top"><span class="q-chap-pill">法治与行政执法</span><span class="sl-quote-src">习近平总书记引用古语（明·张居正）</span></div><div class="sl-quote-text">“法律是治国之重器，良法是善治之前提。”“天下之事，不难于立法，而难于法之必行。”</div><div class="sl-quote-use"><strong>用法：</strong>论证制度建设与严格执行并重，避免“纸面法治”。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="法治与行政执法"><div class="sl-quote-top"><span class="q-chap-pill">法治与行政执法</span><span class="sl-quote-src">包容审慎监管高频政策表达</span></div><div class="sl-quote-text">“坚持宽严相济、法理相融，既守牢安全底线，又为新业态新模式留足成长空间，做到‘无事不扰、有求必应’。”</div><div class="sl-quote-use"><strong>用法：</strong>写平台经济、AI、低空经济、涉企规范检查时的黄金对策句。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="科技与新质生产力"><div class="sl-quote-top"><span class="q-chap-pill">科技与新质生产力</span><span class="sl-quote-src">习近平总书记关于新质生产力重要论述</span></div><div class="sl-quote-text">“发展新质生产力是推动高质量发展的内在要求和重要着力点，必须继续做好创新这篇大文章。”</div><div class="sl-quote-use"><strong>用法：</strong>2025–2027 科技/产业/AI 类大作文总起或分论点核心引语。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="科技与新质生产力"><div class="sl-quote-top"><span class="q-chap-pill">科技与新质生产力</span><span class="sl-quote-src">习近平总书记在中央政治局集体学习时强调</span></div><div class="sl-quote-text">“人工智能是引领这一轮科技革命和产业变革的战略性技术，具有溢出带动性很强的‘头雁’效应。”</div><div class="sl-quote-use"><strong>用法：</strong>AI+行业、数字政府、智能治理主题必背金句。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="科技与新质生产力"><div class="sl-quote-top"><span class="q-chap-pill">科技与新质生产力</span><span class="sl-quote-src">党的二十大报告</span></div><div class="sl-quote-text">“科技是第一生产力、人才是第一资源、创新是第一动力。”</div><div class="sl-quote-use"><strong>用法：</strong>串联科技、人才、创新三要素的经典排比句。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="科技与新质生产力"><div class="sl-quote-top"><span class="q-chap-pill">科技与新质生产力</span><span class="sl-quote-src">习近平总书记重要论述</span></div><div class="sl-quote-text">“惟创新者进，惟创新者强，惟创新者胜。”</div><div class="sl-quote-use"><strong>用法：</strong>结尾升华或创新分论点段首破题，简洁有力。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="改革与实干方法论"><div class="sl-quote-top"><span class="q-chap-pill">改革与实干方法论</span><span class="sl-quote-src">2023浙江C卷真题原句</span></div><div class="sl-quote-text">“每个时代总有属于它自己的问题，只要科学地认识，准确地把握，正确地解决这些问题，就能够把我们的社会不断推向前进。”</div><div class="sl-quote-use"><strong>用法：</strong>问题导向、深化改革、基层攻坚主题通用。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="改革与实干方法论"><div class="sl-quote-top"><span class="q-chap-pill">改革与实干方法论</span><span class="sl-quote-src">2024浙江C卷真题原句</span></div><div class="sl-quote-text">“坚持理论指导和实践探索辩证统一，实现理论创新和实践创新良性互动。”</div><div class="sl-quote-use"><strong>用法：</strong>守正创新、因地制宜、政策落地类文章高格调收束。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="改革与实干方法论"><div class="sl-quote-top"><span class="q-chap-pill">改革与实干方法论</span><span class="sl-quote-src">《淮南子》/ 习近平总书记新年贺词</span></div><div class="sl-quote-text">“治国有常，利民为本。”“民之所忧，我必念之；民之所盼，我必行之。”</div><div class="sl-quote-use"><strong>用法：</strong>民生服务、基层治理、共同富裕类开头或结尾点题。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="改革与实干方法论"><div class="sl-quote-top"><span class="q-chap-pill">改革与实干方法论</span><span class="sl-quote-src">曾国藩（2024范文高频引用）</span></div><div class="sl-quote-text">“天下事，在局外呐喊议论，总是无益，必须躬身入局、挺膺负责，乃有成事之可冀。”</div><div class="sl-quote-use"><strong>用法：</strong>强调干部实干担当、深入一线调研破题。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="开放与绿色发展"><div class="sl-quote-top"><span class="q-chap-pill">开放与绿色发展</span><span class="sl-quote-src">习近平总书记重要论述</span></div><div class="sl-quote-text">“绿水青山就是金山银山。”“绿色发展是高质量发展的底色，新质生产力本身就是绿色生产力。”</div><div class="sl-quote-use"><strong>用法：</strong>零碳园区、绿色转型、生态保护与产业升级主题必背。</div></article>
+    <article class="q-card sl-quote-card" data-slitem="1" data-slgroup="material" data-slcat="开放与绿色发展"><div class="sl-quote-top"><span class="q-chap-pill">开放与绿色发展</span><span class="sl-quote-src">《吕氏春秋》</span></div><div class="sl-quote-text">“执一纲而万目张，解一卷而众篇明。”</div><div class="sl-quote-use"><strong>用法：</strong>统筹发展与安全、牵住改革牛鼻子时的经典过渡句。</div></article>
+  </div>
+</section>
+<section class="chapter sl-section" id="sl-frameworks" data-slgroup="material">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier4">考场万能结构</span><span class="count-badge">4 套实战模板</span></div>
+    <h2>🧱 大作文分论点框架 + 300字概括 / 600字短评速成公式</h2>
+    <div class="chapter-meta">针对浙江 C 卷最高频的 3 类大作文母题 + Q1/Q2 提分公式，含可直接套用的开头与结尾示范。</div>
+  </div>
+  <article class="q-card sl-card sl-fw-card" data-slitem="1" data-slgroup="material">
+    <h3 class="sl-fw-title">模板 1 · 科技赋能 / “人工智能+”高质量发展类（2026 真题 &amp; 2027 一号热点）</h3>
+    <div class="sl-fw-thesis"><strong>核心总论点：</strong>以人工智能/数字技术为引擎，推动 XX 行业/治理体系向高效化、智能化、安全化跃升，赋能高质量发展。</div>
+    <ul class="sl-fw-points">
+      <li>分论点一（生产/供给提质）：以技术算法破局，打破传统瓶颈，让供给更高效、更精准。（例：AI大模型精准调度、智能制造、浙能虚拟电厂）</li>
+      <li>分论点二（场景/服务融合）：以场景应用赋能，打通供需堵点，让体验更优质、更普惠。（例：杭州“杭小忆”、低空经济、智慧政务）</li>
+      <li>分论点三（治理/安全兜底）：以法治规范护航，统筹发展与安全，让创新行稳致远。（例：算法监管、包容审慎执法、公权力大数据监督）</li>
+    </ul>
+    <div class="sl-fw-demo"><div><strong>📝 开头示范：</strong>新一轮科技革命和产业变革奔涌向前，人工智能正以“头雁效应”重塑经济社会发展格局。从实验室的算法突破到生产线、治理一线的落地生根，[主题词]已不再是遥远的科幻图景，而是推动高质量发展的澎湃引擎。唯有坚持技术创新、场景融合与法治护航协同发力，方能让[主题词]释放最大效能。</div><div style="margin-top:8px;"><strong>🏁 结尾示范：</strong>潮起之江，智领未来。[主题词]的深度演进，既是技术跃迁的必然，更是时代赋予的使命。面向“十五五”新征程，唯有永葆“惟创新者进”的锐气，守牢“发展与安全并重”的底线，推动科技之智与治理之能同频共振，方能谱写中国式现代化浙江新篇章。</div></div>
+  </article>
+  <article class="q-card sl-card sl-fw-card" data-slitem="1" data-slgroup="material">
+    <h3 class="sl-fw-title">模板 2 · 法治化营商环境 / 行政执法护航发展类（C 卷核心王牌模板）</h3>
+    <div class="sl-fw-thesis"><strong>核心总论点：</strong>法治是最好的营商环境；唯有以规范执法守底线、以柔性服务增温度、以数字智治提效能，方能为高质量发展保驾护航。</div>
+    <ul class="sl-fw-points">
+      <li>分论点一（机制协同·有力度）：打破部门壁垒，深化“大综合一体化”执法与联合监管，精准打击违法乱象，守牢安全与公平底线。</li>
+      <li>分论点二（包容审慎·有温度）：坚持宽严相济、法理相融，推行“综合查一次”、首违不罚与预约式指导，以“无事不扰、有求必应”激发市场活力。</li>
+      <li>分论点三（数字赋能·有速度）：依托大数据监测预警与非现场监管，推动执法从“事后处置”向“事前预警”转变，实现精准化、可视化治理。</li>
+    </ul>
+    <div class="sl-fw-demo"><div><strong>📝 开头示范：</strong>“水深则鱼悦，城强则贾兴。”市场主体活力迸发离不开公平透明的法治环境，新业态新模式茁壮成长更呼唤现代化的执法护航。面对发展中涌现的新课题，行政执法既不能缺位失管，也不能“一刀切”管死，唯有将执法力度、服务温度与智治精度融为一体，才能真正护航经济社会行稳致远。</div><div style="margin-top:8px;"><strong>🏁 结尾示范：</strong>法安天下，德润人心；良法善治，护航发展。站在新的历史起点，行政执法部门唯有始终站稳人民立场，持续擦亮“法治是最好的营商环境”金名片，以高质量执法服务高质量发展，方能让市场活力充分涌流、让公平正义可感可及。</div></div>
+  </article>
+  <article class="q-card sl-card sl-fw-card" data-slitem="1" data-slgroup="material">
+    <h3 class="sl-fw-title">模板 3 · 基层治理 / 共同富裕 / 民生福祉类（2023–2024 真题主线）</h3>
+    <div class="sl-fw-thesis"><strong>核心总论点：</strong>基层强则国家强，民生安则天下安；唯有党建引领聚合力、改革破题解民忧、数字智治提效能，方能绘就共富善治新图景。</div>
+    <ul class="sl-fw-points">
+      <li>分论点一（源头破题·解民忧）：坚持问题导向，聚焦群众急难愁盼，把资源、服务、管理下沉到一线，实现“小事不出村、矛盾不上交”。（例：龙港扁平化改革、嘉兴“民声一键办”）</li>
+      <li>分论点二（多元共治·聚合力）：坚持和发展新时代“枫桥经验”，激发村社干部、乡贤、社会组织与群众主体意识，打造人人尽责的社会治理共同体。（例：诸暨“三上三下”、李祖村“云村民”）</li>
+      <li>分论点三（智治赋能·促共富）：依托数字化平台打破信息孤岛，推动公共服务向山区海岛延伸，以“千万工程”牵引城乡融合与共同富裕。（例：浙江“共享法庭”、“解纷码”、山区26县特色产业）</li>
+    </ul>
+    <div class="sl-fw-demo"><div><strong>📝 开头示范：</strong>“治国有常，利民为本。”基层治理是国家治理的“最后一公里”，更是群众感知获得感、幸福感、安全感的最直接窗口。从“千万工程”造就万千美丽乡村，到新时代“枫桥经验”历久弥新，浙江的生动实践反复证明：唯有把人民放在心中最高位置，以机制创新与数字赋能双轮驱动，才能答好基层善治与共同富裕的时代答卷。</div><div style="margin-top:8px;"><strong>🏁 结尾示范：</strong>民心是最大的政治，善治是最美的风景。新征程上，让我们坚持久久为功、步步为营，把每一件民生小事办实办好，把每一项治理创新落细落实，让改革发展成果更多更公平惠及全体人民。</div></div>
+  </article>
+  <article class="q-card sl-card sl-fw-card" data-slitem="1" data-slgroup="material">
+    <h3 class="sl-fw-title">模板 4 · 浙江 C 卷 Q1（300字概括）&amp; Q2（600字短评）高分速成公式</h3>
+    <div class="sl-fw-thesis"><strong>核心总论点：</strong>小题得高分 = 精准采点 + 分类总括句 + 短评“标题+观点+3段评析+升华”四步法</div>
+    <ul class="sl-fw-points">
+      <li>Q1 归纳概括（20分·300字）三步法：①圈定唯一指定材料（不跨材料）；②按“主体/维度/环节”合并同类项（一般 3–5 条）；③每条用“8–12字总括词+高频原词展开”呈现，宁可短句多词，绝不长篇大论。</li>
+      <li>Q2 短评（30分·600字）四段式：①拟好双元/动宾标题（如《创新执法破新题 护航消费促新机》）；②第一段（70字）背景引入+亮明总观点；③主体 2–3 段（每段 130–160 字）：段首总括观点句 + 材料具体做法/案例高度浓缩 + 提炼深层意义；④结尾段（60字）价值升华。总字数严格控制在 520–580 字！</li>
+      <li>考场避坑清单：①短评切忌写成纯“摘要”——必须有“评”（意义/价值/启示）；②大作文切忌套话空谈——至少自然融入 2 个给定材料案例 + 1 个浙江本土/时政新例；③字数严守红线：Q1≤300字、Q2≤600字、Q3 写满 1050–1150 字（写不满1000字直接降档扣分！）。</li>
+    </ul>
+    <div class="sl-fw-demo"><div><strong>📝 开头示范：</strong>【短评万能破题句】近年来，[背景/新趋势]蓬勃兴起，既带来新机遇，也伴生新课题。面对[具体痛点/要求]，[主体/地区]以[核心抓手]破题开路，为[目标/高质量发展]交出了一份可复制、可推广的精彩答卷。</div><div style="margin-top:8px;"><strong>🏁 结尾示范：</strong>【短评万能收尾句】风正时济，自当破浪前行。[主体]的探索实践证明，唯有坚持问题导向与守正创新相统一，方能在破解难题中赢得先机，为[宏观目标]注入源源不断的澎湃动能。</div></div>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-2026" data-slgroup="papers" data-slyear="2026">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">2026 浙江 C 卷真题</span><span class="count-badge">7 则材料 · 3 题（100分）</span></div>
+    <div class="sl-paper-head-row"><h2>2026 年浙江省考《申论》（C 卷·行政执法类）</h2><button type="button" class="sl-check-btn sl-paper-btn" data-slpapercheck="sl-2026">○ 标记本卷已刷</button></div>
+    <div class="chapter-meta">考试时间：2025年12月7日 ｜ 核心主题：人工智能+能源 / 新型电力系统 / 零碳园区 / 中国电力出海</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="papers" data-slyear="2026">
+    <details class="q-details sl-mat-details">
+      <summary>📖 展开阅读 2026 年全部给定材料（共 7 则）</summary>
+      <div class="sl-mat-body">
+        <div class="sl-mat-item"><h4>材料 1</h4><p>2025年7月，在高温和经济发展等多重因素推动下，我国单月用电量首次突破1万亿千瓦时，这在全球也属首次。“1万亿千瓦时”，相当于东盟国家全年的用电量总和。面对屡创新高、体量巨大的负荷考验，今夏为何不必担心缺电？</p>
+<p>浙江宁波北仑区，我国最大火电厂新机组投产，单台年发电量60亿千瓦时；青藏高原，我国高海拔地区单机容量最大风电项目并网，年上网电量预计接近14亿千瓦时；金沙江上游，华电金上巴塘水电站全容量投产发电，年平均发电量可供175万个家庭使用一年……截至7月底，全国累计发电装机容量36.7亿千瓦，相当于160多个三峡电站的装机容量。电力供应“含绿量”也在不断提升，全社会用电量中“每3度电就有1度绿电”。我国构建起了全球最大、发展最快的可再生能源体系，2024年风电、光伏新增装机占到全球的六成以上。</p>
+<p>用电感受的变化，离不开一条跨越山河的“能源动脉”。我国主导制定了世界上超过八成的特高压技术规范，建成了世界上规模最大、最复杂的输变电工程，创造了电压等级最高、输送容量最大、输电距离最远等多个“世界之最”。通过特高压输电工程，只需约0.01秒，就能将西部的水电、风电、光电等清洁能源，瞬间送到2000多公里外的东部沿海省份。截至目前，我国已建成44条特高压输电线路，西电东送年送电量9200亿千瓦时，能够满足全国超过一半的家庭用电需求。</p>
+<p>“迎峰度夏期间，新型储能充分发挥‘超级充电宝’功效，为顶峰时段电力保供贡献了关键力量。”国家能源局相关负责人说。电力供需不平衡是常态，储能设备在用电低谷时存电、高峰时放电，保障电网安全稳定运行。在江苏，93座新型储能电站在晚间用电高峰集中向电网放电，实际最大调用规模相当于超过7000万盏100瓦的灯泡同时点亮。截至9月底，我国新型储能装机规模超过1亿千瓦，与“十三五”末相比增长超30倍。</p></div>
+        <div class="sl-mat-item"><h4>材料 2</h4><p>在央视《对话》节目中，有专家指出：“AI的尽头是能源，能源的尽头就是AI”“电力加算力等于未来的生产力”。某资深技术专家表示，“比特”管理“瓦特”的时代已经来临。</p>
+<p>7月的一天，午后两点，最热的时候，用电负荷即将迎来峰值考验。浙能集团“虚拟电厂”调度中心内，工程师轻点鼠标发出协同指令。几秒钟，YL科创中心办公大楼中央空调温度升高1℃，HF公司储能电站开启放电模式，萧山城厢智能充电站降低输出功率……数百个分散能源瞬间凝成一股合力，将峰值负荷拉回“安全区”。当天浙能“虚拟电厂”共聚合了26家企业客户的可调节能源，在用电高峰时段增加供应3.3万千瓦时电量，成为区域电力系统稳定运行的重要支撑。</p>
+<p>8月初，高温不退，宁波用电负荷持续攀升，个别时段出现用电高峰。宁波“虚拟电厂”随即向WH公司等多家签约企业发出调节负荷的邀约。收到邀约后，短短1小时内，WH公司等企业便通过降低生产负荷、调节储能设备放电等方式，共削峰11.84万千瓦时电量。</p>
+<p>“虚拟电厂”本身不发电，只是电力的“搬运工”——用大数据技术聚合、调度零散的光伏、充电桩、储能等资源，在用电高峰时段少用电、多放电，实现“削峰填谷”。企业参与“削峰填谷”可通过调节用电负荷获得相应的补贴收益。</p>
+<p>“随着光电、风电等绿色能源的普及，‘虚拟电厂’作为能源稳定器的作用进一步凸显。”XN能源公司钱总说，“更重要的是，我们建设了能源大模型，基于时序模型，结合历史曲线、天气等因素不断优化能源曲线，结合电力市场供需关系，不断参与电力市场现货交易、需求响应、电力辅助服务。大模型每天处理的数据量相当于10万页A4纸，每一次调度决策都是万亿级参数计算的结果。”目前，XN公司的“虚拟电厂”全国可调容量已近100万千瓦。</p></div>
+        <div class="sl-mat-item"><h4>材料 3</h4><p>7月正值汛期，大渡河流域刚经历了一场强降雨，流域水电站的水库调度面临预测难题。水电站不仅要发电，还要调峰蓄洪。大渡河流域水电开发公司的杨工程师和同事们经常要做一道极端复杂的“数学题”——“怎样在降雨到来之前，对流域上的各座电站实现精准调度，使其既能保障防汛安全，又能发出尽可能多的电？”AI大模型7天前就预测到了暴雨洪水过程。“它根据实时水位、未来来水情况自动预测判别下游群众面临的防洪风险，调度水库降水位运行，腾出库容，准备迎接洪水。最后，迅速决策出每座水库什么时候拦蓄洪水、什么时候开闸泄洪、每个闸门泄洪量是多少。”杨工解释说，“大模型能推演未来15分钟水电坝上水位、出库流量，从而建议相关发电机组调整参数。”</p>
+<p>在内蒙古库布齐沙漠腹地，近19.6万块光伏板与金黄的沙海、低矮的绿色植被，勾勒出一匹奔腾的骏马图案，这是全球最大光伏板图形电站——“骏马电站”。走进“骏马电站”集控中心，巨型屏幕上跳动着智能光伏管理系统上传的实时数据，类似“CT扫描”一样，电站所有健康问题都能在运维中心的大屏幕上“一键可视”，精准定位组串故障并自动输出诊断报告、及时提供发电量损失评估及修复建议，助力提升运维效率和发电量。光伏板像“向日葵”般精准地“追光”，在同等条件下捕捉更多太阳能。“光照追踪支架能根据太阳角度自动调整朝向，精准优化组件倾角，日均发电量比固定支架提高15%。”专家介绍说。</p>
+<p>在新疆某风力发电场，过去经常能看到这样的场景：明明风刮得很大，可风力发电机的叶片却转得慢悠悠；有时候风向突然变了，叶片半天没调整过来，白白浪费了风能；甚至遇到大风天气，叶片因为没及时调整角度，还会被吹得晃动，影响安全——“风能抓不住”“发电不稳定”，这些一直是风力发电的难题。</p>
+<p>如今，发电厂给风力发电机装上“AI大脑”，通过风力发电机上的“传感器”，24小时监测周围的风向、风速。AI借助这些数据进行分析，判断出“最佳风向”，让叶片始终对准“最佳风向”，把风能利用得更充分。</p>
+<p>实际应用数据显示，装上“AI大脑”后，气象预测精度提升至百米级，准确率提升15%，风电功率预测准确率提升10%，大大提高发电效率和电网的稳定性。以前，一台风力发电机可能只能利用50%的风能，现在能利用到70%以上。</p>
+<p>随着大量波动性的新能源并网，新型储能、虚拟电厂等接入电力系统，电力系统变得越来越复杂。2024年12月19日，国家电网发布千亿级多模态行业大模型——光明电力大模型，融合了气象、电网等多领域全量数据。今年初，长沙的雨雪冰冻天气导致电网负荷陡升，长沙供电公司运用大模型进行调度运算：一方面根据气象预测数据估算全省风力、光伏的发电总量；一方面根据历史数据，对雨雪天气带来的负荷波动提前预测。10分钟后，一个大型保供方案就编制完成了。“以前负荷转供策略制定繁琐且耗时，极度依赖调度人员个人能力和经验，有了‘光明’后，即使在特殊复杂条件下，也能切实保障电网安全稳定运行。”</p></div>
+        <div class="sl-mat-item"><h4>材料 4</h4><p>国家电网光明电力大模型让安全运维从“事后抢险”迈入“事前预测”时代。在电网运维中，核心的换流变压器的零部件有1000多个，要快速准确研判缺陷类型并精准定位难度极大，而大模型可以解析人类感官无法捕捉的次声波频段信号和0.1℃级别的温度梯度变化。“以前我们组织设备研发、试验测试和运维检修联合专家团队到现场评估，至少耗时一周，现在只要点下鼠标就能得到诊断结论。”国网山东电力运维人员小孙介绍。</p>
+<p>面对台风预警，大模型的风险推演系统可在5分钟内模拟出不同风速下电厂设备的应力分布，并给出诸如“提前降低3号机组负荷15%”的具体建议。这种风险推演和动态预判能力，使某沿海电厂在去年台风期间避免了价值千万的设备损伤。</p>
+<p>如今，在电力系统中，AI算法可提前预测线路故障，大幅缩短停电时间；核电站中，AI设备诊断系统可实时精准识别水温、温度、电流等细微异常，为核安全加上关键“保险”……正如光明电力大模型研发人员所说：“AI预警和我们人工决策结合起来，或许正是工业安全的最优解，既保留人对复杂系统的掌控力，又赋予机器超越感官的洞察力。”</p>
+<p>1万伏的高压配网线路上，一台亮黄色的具身智能机器人正在替人类干活。它是国内首批真正走入实际高危作业场景的具身智能机器人之一，它不怕触电、不惧高空、不畏严寒酷暑，可以在不断电的前提下独立完成架空线路运维检修作业中的搭线、断线、附件安装、设备加装等复杂精细操作。过去，完成一次作业需要四个技术工人配合，耗费数小时。如今，只需两位工作人员在地面操控配合具身智能机器人，就能完成同等甚至更高质量的工作。带电作业效率、稳定性、安全性都在以肉眼可见的方式被改写。</p></div>
+        <div class="sl-mat-item"><h4>材料 5</h4><p>2025年7月，国家发展改革委等部委联合印发《关于开展零碳园区建设的通知》，提出“支持有条件的地区率先建成一批零碳园区”。</p>
+<p>什么是零碳园区？国家发展改革委相关负责人解释，零碳园区是指通过规划、设计、技术应用、管理优化等方式，使园区内生产、生活活动产生的二氧化碳排放降至“近零”水平，并具备进一步达到“净零”条件的园区。</p>
+<p>在位于内蒙古鄂尔多斯市的“风光氢储能”零碳产业园里，一排排光伏板鳞次栉比，远处的大型风力发电机随风转动，光伏、光热、氢能、储能等领域企业，正源源不断地生产绿电，输送到各家企业。园区企业绿电使用比例接近70%。</p>
+<p>园区内新建了一个独立于原有电网的配电网和变电站，还有一张看不见的“微电网”——智能互动控制系统。“这个系统一头连着上游发电设备，可毫秒级精准预测发电量；一头连着企业，可实时掌握工厂用电需求。波动的发电侧，就可以更好匹配随机的需求侧。”鄂尔多斯YJ能源公司王经理介绍。</p>
+<p>走进贵州首个零碳园区，空气中混合着草木清香，远处传来阵阵鸟鸣，让人觉得这里更像一座山体公园。在这座充满科技感的“零碳建筑”内部，工程师们运用60项低碳技术，让老建筑穿上“保温衣”，给实验室换上“智慧窗”，改造后的它不仅简约而时尚，年碳排放量较改造前下降12.5%，连原本渗水的管道都改成了雨水收集系统的“毛细血管”，实现了建筑节能降耗目标。</p>
+<p>贵州建科院采用“光伏发电减排、生态固碳吸收”措施，通过“碳抵消”方式实现零碳排放。园区内3528平方米的光伏矩阵让屋顶变身发电站，连露天休闲长椅都藏着光伏玻璃。这套总投资400万的光伏系统，完全能够满足园区自身使用需求。1600平方米湿地公园成为生态净化器，6059.17平方米透水路面、1657.97平方米绿地化作天然碳捕手。最终，年碳减排和年碳吸收两者抵消了园区250.08吨的年碳排放量，还形成负52.9吨的碳抵消盈余，实现零碳排放。</p>
+<p>“追踪碳排放，我们有个聪明助手，能算精账、巧管理。”建科院研发中心李主任说，通过智能表计和光伏系统，对园区水、电等能源分项分区监测，并通过预测分析和智能调控，达到“用能平衡”。60块智能表计如同园区“碳神经”，实时监测着每度电的绿色基因。这个会算账的“碳账本”，不仅让园区实现100%能源自给，更把降碳效率提升30%。“哪怕是用一度电、一滴水，我们都可以实时监管。”李主任解释。</p>
+<p>在江苏兴化的零碳园区内，KF公司建设了4000多平方米的新厂房，工厂屋顶铺设光伏板，为工厂生产供能。邻近的豆制品企业KY公司，把生产过程中产生的废弃物豆渣提供给KF公司，后者通过生物发酵技术生产有机肥料，发酵产生的二氧化碳用气囊储存后提供给工厂旁的温室，用作供给植物生长的气肥，帮助整个生产流程减碳。“一方面，将工厂按照零碳标准建设，符合公司主要客户对供应链降碳的要求；另一方面，碳足迹更少的有机肥料在出口销售时更有竞争优势，可获得产品溢价。”KF公司负责人表示。</p></div>
+        <div class="sl-mat-item"><h4>材料 6</h4><p>2013年3月，习近平总书记提出构建人类命运共同体理念，随后又提出共建“一带一路”倡议，为世界各国铺就共同发展繁荣之路。</p>
+<p>中国电力行业在技术创新、产业链、供应链体系等方面形成了独特的竞争优势。在各国加快能源转型的背景下，中国电力“扬帆出海”，为全球贡献了中国智慧和中国方案。2024年，中国主要电力企业新签境外工程承包项目涉及46个国家和地区；中国风力发电机组出口增长71.9%；光伏产品连续4年出口额超过2000亿元。</p>
+<p>在幅员辽阔的巴西，南部的里约州和圣保罗州面临电力负荷快速增加的压力，而发电中心则位于北部亚马孙河流域，南北跨度超过2000公里。中国国家电网公司独立投资、建设、运营的美丽山水电特高压直流送出二期工程项目，输电线路达2550公里，跨越巴西5个州、81座城市，把北部的电能源源不断输送到南部，满足了巴西最重要的经济中心的用电需求，受益人口达2200万人。</p>
+<p>在距离中秘共建“一带一路”标志性项目钱凯港约半小时车程的阿斯普罗丹社区，中国南方电网控股的秘鲁BL公司的“万家灯火”工程已初见成果。“今年年初，我在家门口装上电灯、架起锅灶，开始卖炒饭、汉堡之类的食品，生意格外红火。”阿斯普罗丹社区居民肯诺说，通电之前，由于照明不佳，社区治安堪忧，肯诺晚上只能紧闭房门，以防偷盗、抢劫等事件。如今，生意顺遂的肯诺先后在家中添置了洗衣机、电视、冰箱等电器，还“破天荒”购买了手机，接通了网络。“我现在天天看新闻和球赛，生活也有了色彩。”肯诺高兴地说，下一步，他计划把房子的二楼改建为餐馆，摆上桌椅，提供堂食服务，招呼街坊邻居到店里拉家常、喝啤酒、看比赛。</p>
+<p>在距离苏里南首都帕拉马里博200多公里的波埃凯蒂村，村民们围坐在村头广场的路灯下，聊着由中企承建的微电网光伏项目，孩子们则在家里明亮的灯光下做着功课。以前，这个位置偏远、交通闭塞的热带雨林村落，用电只能靠几台柴油发电机。微电网光伏项目的投入使用，不仅改善了当地生活环境，也给波埃凯蒂村的旅游业带来了发展机遇。“我们这里自然环境优美，就是因为经常没电，让想来这里旅游的人望而却步。”当地一家旅馆负责人贝卡兴奋地说，“自从有了稳定供电，来的游客越来越多，旅馆的生意也日益红火起来。”</p>
+<p>在柬埔寨，中国华电投资建设的额勒赛下游水电站已连续安全生产10余年，年均发电量约10亿千瓦时，为柬埔寨贡献了年均10%以上安全稳定可靠的电能。作为“一带一路”建设的参与者，柬埔寨经济快速发展，电力需求猛增，中资在柬电力基础设施的投入，大大缓解了柬各地电力紧缺问题。世界银行报告显示，近年来柬埔寨电力供应水平得到巨大提升，停电次数和时长明显减少和缩短，企业对成本高昂的柴油发电依赖度大幅降低，电力已不再是制约柬埔寨经济发展的因素。</p>
+<p>在2022年世界杯举办地卡塔尔，灼热的阳光被转化成绿色电能输送到球场，照亮绿茵场的每一缕灯光都散发着“中国元素”。由中国电建总承包的卡塔尔首座非化石燃料发电站——阿尔卡萨光伏电站，为卡塔尔“碳平衡”世界杯贡献源源不断的绿色电能。该项目可以满足其全国峰值电力需求的10%，大幅提升可再生能源在卡塔尔能源消耗中的比重，减少碳排放，有力支撑了卡塔尔举办“碳平衡”世界杯的承诺，对卡塔尔的能源结构调整产生了深远的影响。</p></div>
+        <div class="sl-mat-item"><h4>材料 7</h4><p>非洲南部的莱索托素有“高山王国”之称，太阳能、水力和风能资源丰富，但该国工业基础较为薄弱，约40%的电力供应依赖进口。莱索托政府将发展新能源产业作为实现能源自给的重要方向。马费腾光伏电站项目是莱索托第一个大型光伏电站项目，截至2025年2月底，项目已累计发电超1亿千瓦时。</p>
+<p>“我参与了办公区房屋修建、电力设备安装等工作。”曾经参与光伏电站建设的村民玛丽表示，这份工作让她获得了收入，改善了家里的经济状况，“我学会了砌墙手艺，还能进行简单的电工维修。我可以凭借这些技术继续找工作，为两个孩子支付学费。”</p>
+<p>“这是我参与的第一个大型新能源项目，这份工作让我深感自豪。光伏电站投运以来，满足了全国约16.6%的电力需求，让我们的生活有了更多光亮。”运维工程师莫哈利说，“在施工建设阶段，中方工程师教会了我如何安装光伏面板、调试电力设备等；进入运营维护阶段后，中方团队严谨细致的管理方法更让我受益匪浅。”光伏发电技术在莱索托是新鲜事物，“学习光伏电站的运营维护技能，让我有了一技之长”。</p>
+<p>2023年4月并网发电后，马费腾光伏电站进入为期3年的运营维护服务期。中方团队正与莱索托发电公司合作，培训本土光伏工程师，帮助他们未来可以独立运营并维护光伏电站。目前莱方团队已经有10名本土光伏工程师，还有两名处于见习阶段。莱索托发电公司公共关系负责人玛梅洛说：“中方团队在光伏电站维护方面有着丰富的经验，愿意耐心、细致地帮助我们成长。”</p>
+<p>“中国的特高压技术与装备让人印象深刻，这是一次让人难忘的学习旅程。”谈起在中国的12天“低碳之旅”，来自俄罗斯某电力系统运营商的伊万连声赞叹。这次“低碳之旅”，是由国网技术学院与西安交通大学、香港理工大学和香港电灯有限公司联合发起的2024“一带一路”电力及能源高级研讨项目。来自俄罗斯、智利、葡萄牙、菲律宾、津巴布韦等国家和地区的26名电力能源专业人士，先后在济南、西安、香港开展学习交流。国网技术学院依托专业实训场所，邀请相关专业骨干培训师共开展讲座5次，内容涵盖新型电力系统、大规模清洁能源并网、特高压带电作业、配网运检以及高级智能量测等；安排学员前往山东电工电气特高压装备基地、国网智能科技生产基地等进行实地参观。</p>
+<p>2018年以来，“一带一路”电力及能源高级研讨项目已连续举办7年，共有来自44个国家和地区的830名政府官员、企业高管、专家学者和技术骨干参与，打造了国际能源电力合作新平台。</p></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2026-1" data-slitem="1" data-slgroup="papers" data-slyear="2026">
+    <div class="q-header">
+      <span class="q-title">2026 浙江 C 卷 · 第 1 题</span>
+      <span class="q-chap-pill">归纳概括（路径）</span>
+      <span class="q-tag">20 分 · 不超过300字</span>
+      <span class="q-tag">依据：资料5</span>
+    </div>
+    <div class="q-stem"><p><strong>根据资料5，概括零碳园区实现“零碳”的路径。（20分）</strong></p><p class="sl-q-req">作答要求：全面、准确、有条理，字数不超过300字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2026 浙江 C 卷第 1 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>1.优化能源供给。完善绿电相关产业布局，提升绿电使用比例；打造智能互动控制系统，配套建设独立配电网、变电站，实现发电与用电需求精准匹配。</p>
+<p>2.实现建筑节能。采用低碳技术，对既有建筑进行绿色化改造，实现节能降耗。</p>
+<p>3.实施碳抵消方式。建设光伏发电系统，满足自身使用需求，减少碳排放；利用湿地、绿地、透水路面，进行固碳吸收，抵消碳排放。</p>
+<p>4.实施智能管理。部署智能设备，对能源消耗分项分区实时监测，追踪碳排放；通过预测分析和智能调控，达到“用能平衡”，提升降碳效率。</p>
+<p>5.构建循环体系。通过产业链企业间协同，推动废弃物资源化利用，实现全生产流程减碳。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：本参考答案从“优化能源供给”“实现建筑节能”“实施碳抵消方式”“实施智能管理”“构建循环体系”五个方面展开，各条答案要点之间在内容上相互并列，没有交叉。</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2026-2" data-slitem="1" data-slgroup="papers" data-slyear="2026">
+    <div class="q-header">
+      <span class="q-title">2026 浙江 C 卷 · 第 2 题</span>
+      <span class="q-chap-pill">应用文（短评）</span>
+      <span class="q-tag">30 分 · 不超过600字</span>
+      <span class="q-tag">依据：资料6、7</span>
+    </div>
+    <div class="q-stem"><p><strong>根据资料6、7，围绕“中国电力‘扬帆出海’”话题，写一则短评。（30分）</strong></p><p class="sl-q-req">作答要求：<br>（1）题目自拟，观点鲜明，论述深刻；<br>（2）结构完整，条理清晰，语言流畅；<br>（3）字数不超过600字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2026 浙江 C 卷第 2 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>电力“扬帆出海” 点亮“一带一路”</p>
+<p>中国电力行业凭借独特的竞争优势，正加速“扬帆出海”，践行着习近平总书记提出的人类命运共同体理念和共建“一带一路”倡议，为世界铺就共同繁荣之路。</p>
+<p>中国电力“扬帆出海”，为人类点亮民生福祉。国家电网负责的巴西美丽山水电特高压直流送出项目，把北部的电能输送到南部，满足经济中心用电需求，2200万人受益；南方电网控股的秘鲁“万家灯火”工程，解决当地社区照明问题的同时，还便利经营、改善治安、丰富生活。</p>
+<p>中国电力“扬帆出海”，为世界创造发展机遇。中企承建的苏里南微电网光伏项目，提供稳定供电，在改善当地生活环境的同时推动旅游业发展；中资在柬埔寨的电力基础设施投入，缓解柬各地电力紧缺问题，提升电力供应水平，降低用电成本，打破电力对经济发展的制约。</p>
+<p>中国电力“扬帆出海”，为全球驱动绿色转型。中国电建总承包的卡塔尔阿尔卡萨光伏电站，为“碳平衡”世界杯贡献绿色电能，大幅提升可再生能源在卡塔尔能源消耗中的比重，深远影响卡塔尔的能源结构。</p>
+<p>中国电力“扬帆出海”，与伙伴共享技术经验。中方团队参与的莱索托马费腾光伏电站项目，让当地居民获得工作和技能，输出严谨细致的管理方法，让当地有能力独立运营并维护电站；“一带一路”电力及能源高级研讨项目，邀请各国人士前来学习交流，打造合作新平台。</p>
+<p>中国电力出海，为人类命运共同体画卷添上重彩！</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明：</strong>（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分：一方面从内容来看，围绕“中国电力‘扬帆出海’”这一主题，本参考答案的开头部分先介绍了中国电力出海的概况及总体评价；接着，主体部分从“为人类点亮民生福祉”“为世界创造发展机遇”“为全球驱动绿色转型”“与伙伴共享技术经验”这四个方面介绍了中国电力出海的典型案例及成效；最后，结尾部分进行了简单总结。另一方面从形式来看，本参考答案做到了分段、分层撰写，整体上条理较为清晰。</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2026-3" data-slitem="1" data-slgroup="papers" data-slyear="2026">
+    <div class="q-header">
+      <span class="q-title">2026 浙江 C 卷 · 第 3 题</span>
+      <span class="q-chap-pill">议论文（大作文）</span>
+      <span class="q-tag">50 分 · 1000–1200字</span>
+      <span class="q-tag">依据：全部给定资料</span>
+    </div>
+    <div class="q-stem"><p><strong>2025年9月，国家发展改革委、国家能源局印发《关于推进“人工智能+”能源高质量发展的实施意见》，提出到2030年，能源领域人工智能专用技术与应用总体达到世界领先水平。结合给定资料，围绕“人工智能赋能电力行业高质量发展”话题，联系实际，自选角度，自拟题目，写一篇议论性文章。（50分）</strong></p><p class="sl-q-req">作答要求：<br>（1）主旨明确，结构完整，思路清晰；<br>（2）论述深刻，内容充实，语言流畅；<br>（3）不拘泥于给定资料；<br>（4）字数1000-1200字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2026 浙江 C 卷第 3 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p><strong>智赋电力</strong> <strong>筑就高质量发展新引擎</strong></p>
+<p>电力行业作为能源体系的核心支柱，其高质量发展直接关系到能源安全、绿色转型与经济社会进步。当人工智能与电力行业深度融合，“比特”管理“瓦特”的时代已然来临。人工智能以数据驱动优化调度、以算法创新破解发电难题、以智能预判筑牢运维防线，为电力行业高质量发展注入了强劲动能。</p>
+<p><strong>人工智能强化管理调度，以“数据驱动”提高资源聚合利用效率</strong>。电力系统的高效运行，离不开对海量分散资源的精准整合与科学调度。传统调度模式依赖人工经验，难以应对复杂多变的供需形势，而人工智能的介入，让资源聚合利用实现从“被动响应”到“主动调控”的跨越。上海虚拟电厂平台聚合楼宇空调、储能等资源，实现高峰时段50秒内降低负荷约300千瓦；国家电网浙江电力调度AI系统整合电源数据、优化调度，提升资源利用率。人工智能的应用，使分散的电力资源形成合力，最大化提升资源利用效率，让每一度电都发挥最大价值。</p>
+<p><strong>人工智能提高发电效率，以“算法优化”破解绿色能源发电难题</strong>。当前，我国已构建起全球最大、发展最快的可再生能源体系，绿电生产已取得显著成就。然而，风电、光伏等能源的波动性、不稳定性成为制约其发展的关键瓶颈。人工智能通过算法优化，实现精准识别并自动调整，让发电效率实现质的提升。无论是光伏发电站通过智能管理系统优化支架角度，实现精准“追光”，还是风力发电场借助“AI大脑”实时监测气象变化、调整风机运行状态，破解“风能抓不住”的难题，都体现了大模型的重要价值。人工智能让绿色能源从“靠天吃饭”变为“精准可控”，为能源结构转型提供了有力支撑。</p>
+<p><strong>人工智能助力电网运维，以“AI预判+精准定位”筑牢安全防线</strong>。传统运维模式多为“事后抢险”，不仅效率低下，还可能造成重大损失。人工智能则通过准确研判与精准定位，推动运维模式向“事前预测”转变。同时，带电作业的效率、稳定性、安全性等也得到显著提升。江苏常州供电公司的配电变压器重过载AI预警系统，可预判设备负载趋势，提前规避设备故障风险；青海西宁供电公司的电缆隧道智能巡检机器人，可替代人工完成巡检任务，精准监测设备状态并自动生成报告……人工智能正在以肉眼可见的速度改写着电网运维的传统格局，为电力系统安全稳定运行筑牢坚实屏障。</p>
+<p>科技兴则能源兴，创新强则能源强。人工智能赋能电力行业，不仅破解了调度、发电、运维中的诸多难题，更契合了能源高质量发展的时代要求。未来，需持续深化人工智能与电力行业的融合，推动算力与电力形成相互支撑、协同发展的态势，进一步吹响能源强国的号角。</p>
+<p><strong>解析</strong></p>
+<p><strong>文章分析</strong></p>
+<p><strong>智赋电力</strong> <strong>筑就高质量发展新引擎</strong></p>
+<p>【<strong>标题的优点</strong>：首先，范文的标题突出了“人工智能赋能电力行业高质量发展”这一主题，做到了文章主题突出、清晰；其次，标题采用比喻的修辞手法，使表达更加形象生动，有吸引力。】</p>
+<p>（1）电力行业作为能源体系的核心支柱，其高质量发展直接关系到能源安全、绿色转型与经济社会进步。当人工智能与电力行业深度融合，“比特”管理“瓦特”的时代已然来临。（2）人工智能以数据驱动优化调度、以算法创新破解发电难题、以智能预判筑牢运维防线，为电力行业高质量发展注入了强劲动能。</p>
+<p>【<strong>开头的优点：</strong>★内容方面。范文的开头是紧扣“人工智能赋能电力行业高质量发展”这个主题展开的。首先，开头点出主题，做到了主题明确。其次，对“人工智能赋能电力行业高质量发展”这一主题进行了分析阐述，（1）电力行业高质量发展重要性；（2）人工智能赋能电力行业高质量发展的实现路径。★文字表达方面。长短句配合使用，使语言表达有节奏感，同时，使用了排比等修辞手法，使文字表达更加形象、有力。】</p>
+<p><strong>人工智能强化管理调度，以“数据驱动”提高资源聚合利用效率。</strong>（1）电力系统的高效运行，离不开对海量分散资源的精准整合与科学调度。（2）传统调度模式依赖人工经验，难以应对复杂多变的供需形势，而人工智能的介入，让资源聚合利用实现从“被动响应”到“主动调控”的跨越。上海虚拟电厂平台聚合楼宇空调、储能等资源，实现高峰时段50秒内降低负荷约300千瓦；国家电网浙江电力调度AI系统整合电源数据、优化调度，提升资源利用率。（3）人工智能的应用，使分散的电力资源形成合力，最大化提升资源利用效率，让每一度电都发挥最大价值。</p>
+<p>【<strong>论述段1的优点：</strong>★观点句：范文的观点句是紧扣“人工智能赋能电力行业高质量发展”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“资源调度”。★论述内容：（1）电力调度的重要性；（2）传统调度模式的缺点、智能调度的优势；（3）智能调度提升资源利用率。注意：以上三个方面的内容都是紧扣“人工智能强化管理调度，以‘数据驱动’提高资源聚合利用效率”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理、举例子相结合的方式，论证内容充实、合理。】</p>
+<p><strong>人工智能提高发电效率，以“算法优化”破解绿色能源发电难题。</strong>（1）当前，我国已构建起全球最大、发展最快的可再生能源体系，绿电生产已取得显著成就。（2）然而，风电、光伏等能源的波动性、不稳定性成为制约其发展的关键瓶颈。（3）人工智能通过算法优化，实现精准识别并自动调整，让发电效率实现质的提升。无论是光伏发电站通过智能管理系统优化支架角度，实现精准“追光”，还是风力发电场借助“AI大脑”实时监测气象变化、调整风机运行状态，破解“风能抓不住”的难题，都体现了大模型的重要价值。（4）人工智能让绿色能源从“靠天吃饭”变为“精准可控”，为能源结构转型提供了有力支撑。</p>
+<p>【<strong>论述段2的优点：</strong>★观点句：范文的观点句是紧扣“人工智能赋能电力行业高质量发展”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“高效绿电”。★论述内容：（1）我国绿色能源发电所取得的成就；（2）传统绿电发展的瓶颈；（3）人工智能助推绿电提质增效；（4）人工智能助推绿电结构转型。注意：以上四个方面的内容都是紧扣“人工智能提高发电效率，以‘算法优化’破解绿色能源发电难题”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理、举例子相结合的方式，论证内容充实、合理。】</p>
+<p><strong>人工智能助力电网运维，以“AI预判+精准定位”筑牢安全防线。</strong>（1）传统运维模式多为“事后抢险”，不仅效率低下，还可能造成重大损失。（2）人工智能则通过准确研判与精准定位，推动运维模式向“事前预测”转变。同时，带电作业的效率、稳定性、安全性等也得到显著提升。江苏常州供电公司的配电变压器重过载AI预警系统，可预判设备负载趋势，提前规避设备故障风险；青海西宁供电公司的电缆隧道智能巡检机器人，可替代人工完成巡检任务，精准监测设备状态并自动生成报告……（3）人工智能正在以肉眼可见的速度改写着电网运维的传统格局，为电力系统安全稳定运行筑牢坚实屏障。</p>
+<p>【<strong>论述段3的优点：</strong>★观点句：范文的观点句是紧扣“人工智能赋能电力行业高质量发展”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“安全运维”。★论述内容：（1）传统电网运维模式的缺点；（2）人工智能运维模式的优点；（3）人工智能助力电网运维稳定安全。注意：以上三个方面的内容都是紧扣“人工智能助力电网运维，以‘AI预判+精准定位’筑牢安全防线”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理、举例子相结合的方式，论证内容充实、合理。】</p>
+<p>【<strong>论述段之间的关系</strong>：★内容的内在逻辑：范文的论述段之间是依照并列的逻辑展开的。论述段1-3分别从“资源调度”“高效绿电”“安全运维”这三个层面论述了人工智能赋能电力行业高质量发展的路径，三个论述段层次分明、逻辑严密、论据充实。】</p>
+<p>科技兴则能源兴，创新强则能源强。人工智能赋能电力行业，不仅破解了调度、发电、运维中的诸多难题，更契合了能源高质量发展的时代要求。未来，需持续深化人工智能与电力行业的融合，推动算力与电力形成相互支撑、协同发展的态势，进一步吹响能源强国的号角。</p>
+<p>【<strong>结尾的优点</strong>：范文的结尾回扣了“人工智能赋能电力行业高质量发展”这个主题，并对未来人工智能与电力行业的融合发展进行了展望。】</p></div>
+    </details>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-2025" data-slgroup="papers" data-slyear="2025">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">2025 浙江 C 卷真题</span><span class="count-badge">6 则材料 · 3 题（100分）</span></div>
+    <div class="sl-paper-head-row"><h2>2025 年浙江省考《申论》（C 卷·行政执法类）</h2><button type="button" class="sl-check-btn sl-paper-btn" data-slpapercheck="sl-2025">○ 标记本卷已刷</button></div>
+    <div class="chapter-meta">考试时间：2024年12月8日 ｜ 核心主题：新型消费（文旅AI/首发/低空经济）× 新质生产力良性循环 + 行政执法护航</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="papers" data-slyear="2025">
+    <details class="q-details sl-mat-details">
+      <summary>📖 展开阅读 2025 年全部给定材料（共 6 则）</summary>
+      <div class="sl-mat-body">
+        <div class="sl-mat-item"><h4>材料 1</h4><p>从游人如织的旅游景点到“烟火气”十足的餐饮门店，人气旺盛的消费场景折射出我国消费市场的巨大潜力。2023年，消费带动经济增长主引擎作用更加凸显。国家统计局数据显示，全年社会消费品零售总额471495亿元，比上年增长7.2%，最终消费支出拉动经济增长4.3个百分点，对经济增长的贡献率达82.5%。</p>
+<p>习近平总书记强调：“消费日益成为拉动经济增长的基础性力量。要增强消费能力，改善消费条件，创新消费场景，使消费潜力充分释放出来。”近年来，在科技赋能和消费需求升级共同驱动下，旅游经济、首发经济、低空经济等蓬勃发展，对满足居民生活需要、释放消费潜力、推动经济回升向好发挥了重要作用。</p>
+<p>新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，具有高科技、高效能、高质量特征，符合新发展理念的先进生产力质态。要将培育和发展新质生产力与壮大新型消费有机结合起来，形成供需更高水平的动态平衡和国民经济的良性循环，从而推动经济高质量发展。</p></div>
+        <div class="sl-mat-item"><h4>材料 2</h4><p>“第一次来杭州玩，虽有了大致的出游想法，但不知道具体怎么安排行程，也不知道杭州最近有什么好玩的。这些问题，我的‘AI搭子’都给我搞定了，简直太爽了！”游客小钱所说的“AI搭子”，就是杭州新推出的一款运用人工智能、虚拟现实等新技术打造的全国首个文旅智能体“杭小忆”——一位身着湖绿色旗袍、热情好客的城市数字人。她依托语音识别等技术，通过AI分析匹配相关服务场景进行决策，为游客提供实时出行攻略、景区客流查询、AI伴游等智能化服务，让游客享受到更加贴心的旅游体验。</p>
+<p>在传统出游模式中，最核心的“攻略、交通、票务、酒店”四项服务分散，消耗了游客的许多精力，让一些人对旅游“望而却步”。如今，一个“AI搭子”就可满足旅途中多种需求。AI大模型与文旅服务的结合，让出游更简单，进一步带动文旅消费。</p>
+<p>今年8月发售的《黑神话：悟空》“引爆”互联网，登顶全球热销榜单，仅几天时间就销售超过1000万套。《黑神话：悟空》游戏制作团队运用先进的空间计算-定位捕捉技术，通过扫描真实寺庙、佛像、森林、岩石等，制作出逼真的景观图形，结合世界前沿的光线追踪技术，打造出真人级别的画面，创造出将中国传统文化与现代游戏科技相结合的“神话中国”。“这个游戏画面特别逼真，把许多现实里的景点都呈现在我们眼前。”游戏玩家小陈说，“玩了这个游戏以后，我真想去实地‘打卡’看看。”</p>
+<p>丽水景宁畲族自治县的云中大漈景区是该游戏取景地之一。这个国庆假期，丽水与《黑神话：悟空》“硬连接”，推出“江南秘境·遇见丽水”实景游国庆主题系列活动，以“文旅+游戏IP”的融合模式带动当地人气提升，吸引了许多旅游消费，也为文旅融合深度发展提供了新的可能。“云中大漈景区与《黑神话：悟空》的联动对我们很有启发。”某地文旅局负责人表示，“我们也在思考如何让本地的文旅资源‘出圈’。”</p>
+<p>随着5G、人工智能、大数据、虚拟现实等新技术在文旅领域加速应用，数字化、网络化、智能化发展为旅游经济带来新需求、注入新活力，科技赋能旅游经济高质量发展正不断展现出生机勃勃、潜力无限的广阔前景。</p></div>
+        <div class="sl-mat-item"><h4>材料 3</h4><p>“这次的Mate 70实在是太难抢了，我还没反应过来，就被抢光了！”</p>
+<p>“我看了评测视频，用Mate 70玩大型手游也丝滑流畅，一点都不卡。”</p>
+<p>“麒麟9100芯片确实给力，我已经预约成功了！”</p>
+<p>2024年11月26日，华为发布最新的Mate 70系列旗舰手机，首销1小时预约量就超过100万台。业内专家表示：“这就是‘首发经济’的典型表现，将推动整个行业向前发展。”</p>
+<p>首发经济是企业发布新产品，推出新业态、新模式、新服务、新技术，开设首店等经济活动的总称。首发经济带来的新潮新品，往往能迅速吸引消费者目光，满足人们对新鲜事物、高品质生活的追求，再通过社交平台传播，带来持续的流量，为消费增添新动能。首发经济不局限于单一门店或环节，它既涵盖了企业从创意研发到推广运营的“链式发展”，也是多条产业链的交叉融合。</p>
+<p>2024年3月28日，小米发布首款新能源汽车SU7，短短4分钟，预定量就已经破万，7分钟破2万，27分钟破5万。与SU7这个小米造车“三年磨一剑”的成果同样备受关注的，还有其背后的供应链。从动力系统到底盘部件，从热管理系统到内外饰，小米SU7的主要零部件均来源于国内供应商。根据公开信息梳理发现，已经有超过40家产业链企业成为小米汽车的合作方。例如，SU7的电芯来自宁德时代和比亚迪旗下的襄阳弗迪，电机则来源于国内汽车电机头部企业汇川技术……小米SU7只是中国汽车向世界工业顶峰攀登的一个缩影，一同前行的还有比亚迪、吉利、长安、长城等中国车企以及背后数以万计的供应链企业。</p>
+<p>“一款产品、一项技术或服务，首发首秀的背后是一条产业链的更新，它的核心驱动力是创新，不仅为企业带来了更多商业机会和更大利润空间，更重要的是推动了产业转型升级。”浙江省商务研究院消费与流通研究中心陈研究员认为，通过推动消费升级，首发经济引导着人才、资金、技术等资源由低端产业向战略性新兴产业转移。而在这一过程中，消费者多样化的需求也对前端生产提出了更高要求，驱动企业通过技术创新形成新的竞争优势，进一步促进产业创新向中高端演化。</p></div>
+        <div class="sl-mat-item"><h4>材料 4</h4><p>你是否曾在科幻电影中看到过这样的场景：在未来城市，低空交通轨道链接千家万户，人们驾驶家用航空器便可轻松出行；无人机有序地穿梭于城市之间，在需要它的地方“使命必达”……如今，从外卖配送、观光旅游到电力巡检、应急管理，科幻场景正在走进现实。</p>
+<p>去年11月，在第二届全球数字贸易博览会期间，一台载着外卖的小型无人机，穿过高楼大厦，飞越钱塘江，从3公里外的杭州钱江新城市民中心，将两杯热腾腾的奶茶“空投”至杭州国际博览中心投放点内，耗时仅6分钟就送到了消费者手中。</p>
+<p>“以前要爬上山顶才能拍到的照片，现在借助无人机就能快速拍摄，而且视角更加开阔。”在摄影爱好者小安看来，无人机产品日益成熟，降低了航拍的设备成本和技术门槛，吸引了越来越多年轻人成为摄影迷。“买了无人机之后，每到周末我就想出去玩，这两年把浙江大大小小的景点几乎转了个遍。”</p>
+<p>俯仰、加速、侧倾，跟随机长口令“花式”飞行……在宁波某航空飞行营地内，伴随着水陆两栖飞机螺旋桨的高速转动，一位年轻游客体验了俯视蓝海的“飞驰人生”，大呼过瘾：“以前一直想体验低空飞行，但找不到合适的地方，这个飞行营地圆了我的飞行梦！”</p>
+<p>“我们新开发了直升机入住接送服务，从山脚乘坐直升机直达1168米山巅，以完全不同的视角俯瞰整个高山草场，一切美景尽收眼底，令人心旷神怡。”湖州安吉某酒店负责人表示，直升机接送方式增加了酒店入住率，吸引不少游客前来体验。</p>
+<p>低空经济是以低空飞行活动为核心，以无人驾驶飞行、低空智联网等技术组成的新质生产力与空域、市场等要素相互作用，带动低空基础设施、低空飞行器制造、低空运营服务和低空飞行保障等领域发展的综合性经济形态。2023年，中国低空经济规模已达5059.5亿元，增速高达33.8%。小到蜂鸟般大小的消费级无人机，大到飞行汽车，从东海之滨的海鲜无人机快递航线，到名山脚下代替“挑山工”运送新鲜食物，低空经济正在成为新质生产力发展的代表性产业。</p>
+<p>今年，浙江发布了《关于高水平建设民航强省 打造低空经济发展高地的若干意见》，提出要积极拓展低空应用场景，推动低空飞行器在交通、公安、应急、医疗、农业、水利、海事、电力等公共服务领域应用，支持杭州、嘉兴、绍兴等地率先推广“低空+城市治理”场景应用，大力发展“低空+物流”，打造无人机电商物流服务品牌，探索新型航空器在城际交通和山区、海岛短驳运输等场景的应用；要培育低空新兴消费业态，建设一批通用航空旅游基地，培育一批低空旅游精品航线，发展“低空+体育”新兴消费。</p>
+<p>可以预见，在不远的将来，叫个“飞手”送货、打个“飞的”出门，将成为人们日常生活中的普通小事。</p></div>
+        <div class="sl-mat-item"><h4>材料 5</h4><p>“大哥，如果不是牌子上写着‘新疆’，我还以为你在我家楼下。”今年暑假，大学生小胡到新疆旅游，在社交平台上晒出了自己在“我在新疆很想你”网红打卡点的照片，却遭到了大家的吐槽。“这种现象很普遍，很多地方都没什么新意，翻来覆去就是那套东西。”小胡解释道，“我去过的几个旅游小镇，就像是一个模子刻出来的，所谓的文创纪念品也如出一辙，连广告语都差不多。我现在甚至记不太清去的是哪几个小镇。”</p>
+<p>室友小刘吸取了小胡的教训，特意避开了“网红小镇”，没想到还是中了招。“我对历史文化特别感兴趣，这个小镇是有名的‘千年古镇’，我特地过来想体验原汁原味的江南文化，没想到古镇里面还是生搬硬套的大杂烩。”小刘苦笑道，“绣球招亲、手工银器、折扇文玩，我闭着眼睛都能背出这套古镇‘节目单’。似古非古，不伦不类。”</p>
+<p>近年来，W市大力发展“演艺经济”，许多演唱会在这里举行。“我是专门从外地驱车两个多小时赶过来看这个演唱会的，没想到因为交通拥堵，开场半个小时后才进场。从高速路口到演唱会场地，没有任何交通指引，又碰到下班高峰期，开车就像乌龟爬一样。”小张沮丧地说，“观演体验也让人开心不起来，现场组织混乱，观众随意站起来走动。好不容易拍个照片想分享给朋友，但信号实在太差了，聊天界面一直‘转圈圈’。”</p>
+<p>同样从外地赶来观演的小宋是第一次到W市，听说这里有几个景点值得一去，专门提前一天到达，打算先在周边好好转转。“几个热门景点都爆满，买不到票，排不上队，想吃饭都找不到地方。”小宋失望地说，“而且演唱会附近的酒店又贵又破，下次我肯定不做冤大头了。”对于这种事，在W市经营一家餐馆的周老板表示：“这已经不是第一次了，每次开演唱会的时候，游客就会从四面八方涌过来。可惜我的餐馆就这么大，本来想扩大店面，又担心以后生意没有那么好，只能眼看着他们一次次来了又走。”</p>
+<p>2023年，第19届亚运会在杭州举办，许多周边文创产品受到追捧，销售火爆。但是，也有一些商家趁机“蹭热度”。2023年6月，某茶叶店擅自销售印有杭州亚运会“潮涌”近似图案的茶叶外包装封签，被市场监管部门依法处罚。“这只是体育赛事背后侵权现象的冰山一角，更普遍的是擅自销售吉祥物周边产品、违规转播比赛内容等行为。”市场监管部门相关负责人表示，“有些商家是缺乏知识产权意识，有的则是明知故犯。”</p>
+<p>“好球！中国队取得1：0的领先！”某短视频平台上，博主小曾正绘声绘色地直播解说一场亚运会比赛。然而，在比赛来到高潮的时候，直播间突然被封停了。“我很不理解。”小曾抱怨道，“体育比赛是电视上公开播出的，我们凭什么不能解说？”许多粉丝留言表示对小曾的支持，甚至还有人期待他“东山再起”：“建议博主换个号重新开播，我们还来给你捧场！”“大家可以去隔壁直播间，那里还能继续看！”</p>
+<p>对此，市场监管部门相关工作人员表示：“短视频越来越火爆，亚运会又是大家都很关注的体育盛会，违规转播、上传相关视频的行为屡禁不止。我们反复要求短视频平台加强内容审核，但他们响应并不积极。”短视频平台相关负责人也很无奈：“一方面我们只是一家企业，没有执法权，技术上也很难判断直播行为是否‘越界’；另一方面近期赛事主题的视频内容爆发式增长，有时候违规的直播间太多，封都封不过来。”</p></div>
+        <div class="sl-mat-item"><h4>材料 6</h4><p>近年来，新型消费迅速发展，成为经济增长的重要推动力，也给行政执法工作带来了新困难、新挑战。对此，L市深化条抓块统、多跨协同，梳理发生频率高、与群众生产生活密切相关的多个领域执法事项，提升执法工作效能，为新型消费的健康发展保驾护航。</p>
+<p>L市拥有得天独厚的滨海旅游资源，近年来又开发了潜水项目，许多游客慕名而来。然而，潜水消费中的“潜规则”却成为了游客投诉的重灾区。“如果我不购买额外的拍照服务，他们就不带我好好玩。”游客小王投诉说，“明明事前谈好了每人300元，临时又要加500元，不给的话，茫茫大海，真怕他们把我丢下不管。后来才知道，他们连营业资质都没有。”</p>
+<p>2024年，L市综合行政执法局将潜水市场列为了重点整治的领域之一。“水面执法和地面执法不同，突发情况多，处理难度大。”L市综合行政执法局相关负责人表示，“这就要求执法人员具备相应的专业技能。”为此，综合行政执法局联合公安局、文旅局及相关职能部门组建了“1+1+1+N”联合执法队伍，并针对执法过程中的高频高发问题，开展专门培训，着重强化水面执法能力和应急处突能力。这支队伍还配备了新型摩托艇，构建起重点海域“15分钟巡逻圈”。</p>
+<p>L市联合执法队伍每天在重点海域进行巡查和蹲守，严查、处置非法潜水、虚假宣传、诱导消费等行为。与此同时，L市还注重运用“非常规手段”，先后多次组织人员对潜水市场进行暗访，深挖细查违法违规行为线索，为执法行为做好“情报工作”。执法大队某工作人员表示：“今年以来，我们受理的潜水相关投诉同比下降86%，整治活动取得明显成效。”</p>
+<p>距离潜水重点海域不远处的一片沙滩上，许多无人机正在空中盘旋。“这里每天都有很多人在飞无人机，特别是早上和傍晚，他们说在这里航拍日出和日落都特别漂亮。”附近的渔民小李说，“但是飞的人太多了，有的无人机横冲直撞，我们走路都要小心翼翼。前几天就有人被无人机撞伤了，想索赔都找不到人。”对于这种说法，也有游客很不服气：“我们好不容易来玩一趟，自然想用无人机留下美好的风景和记忆，这不很正常吗？”</p>
+<p>“除了海滩，甚至还有人在机场附近放飞无人机，造成航班延误，影响很恶劣。”L市公安局孙警官说，“过去我们很难处理这种行为，无人机本身具有一定的隐蔽性、灵活性，即便捕获了无人机，也很难找到操控者。”如今，L市引进了最新的便携式无人机侦测反制设备，可以探测一公里范围内的无人机，并迫使其降落。“我们还专门培训了一批‘无人机反制员’，熟悉这种设备的性能和工作方式，能有效反制在重点空域乱飞的无人机。当然，除了治标，更重要的是治本。”孙警官介绍，“我们一方面创新推出无人机登记备案制度，明确无人机飞行事故的责任人，合理规划禁飞区域和禁飞时段；另一方面，对于首次、轻微违法的飞行行为，我们以劝导和教育为主，让大家认识到违法飞行的危害，和我们一起共同守护L市的一片蓝天。”</p>
+<p>在L市X街道的某休闲旅游慢生活街区，沿街餐饮店主小黄心情很好，这几天，店里生意兴隆。看着前台摆放的检查记录，他突然意识到，距离上一次有关部门来执法检查，已经有好几个月了。在他的印象中，以前哪怕是针对同一件事，都是今天这个部门来，明天那个部门来，今天市里来，明天区里来，有时一天就来好几拨人。刚按前一个检查组的要求完成整改，后一个检查组又提出了新要求，让人无所适从。现在完全不一样了，几个部门组成了一个联合检查组，拿着一张清单一起来，从排水、生活垃圾分类到消防、市容等，一次性帮店里做了“全身体检”，省时省力。“要求清晰又明了，即便有哪里不达标，也会给我们留足整改的时间，不搞‘一刀切’。”小黄说，“这样一次就完成了全部检查，大大减少了对我们正常经营的影响！”</p></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2025-1" data-slitem="1" data-slgroup="papers" data-slyear="2025">
+    <div class="q-header">
+      <span class="q-title">2025 浙江 C 卷 · 第 1 题</span>
+      <span class="q-chap-pill">归纳概括（问题）</span>
+      <span class="q-tag">20 分 · 不超过300字</span>
+      <span class="q-tag">依据：资料5</span>
+    </div>
+    <div class="q-stem"><p><strong>根据给定资料5，概括新型消费领域存在的问题。（20分）</strong></p><p class="sl-q-req">作答要求：全面、准确，有条理；字数不超过300字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2025 浙江 C 卷第 1 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>1.旅游经济同质化。网红景点未彰显地域特色，缺乏新意，外观、文创纪念品、广告语等项目雷同；历史文化景点缺乏底蕴，活动生搬硬套，过度商业化，体验欠佳。</p>
+<p>2.演艺经济服务差。演唱会时段规划不合理，没有交通引导，交通拥堵；现场组织混乱，未做好通信保障、信号差，观演体验差；政府产业规划和引导不到位，配套资源供给不足，旅游承载力弱，酒店设施陈旧，定价高，餐饮业发展信心不足。</p>
+<p>3.体育经济侵权多。部分商家、主播和观众缺乏知识产权意识，甚至明知故犯，文创产品商标侵权，擅自销售周边，违规转播、观看比赛内容；短视频平台企业缺乏执法权，监管技术跟不上，赛事视频内容爆发式增长，违规多发，难以审核把关。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：本参考答案分别从“旅游经济同质化”“演艺经济服务差”和“体育经济侵权多”这三个方面进行了分条撰写，各条要点之间在内容上相互并列，没有交叉。</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2025-2" data-slitem="1" data-slgroup="papers" data-slyear="2025">
+    <div class="q-header">
+      <span class="q-title">2025 浙江 C 卷 · 第 2 题</span>
+      <span class="q-chap-pill">应用文（短评）</span>
+      <span class="q-tag">30 分 · 不超过600字</span>
+      <span class="q-tag">依据：资料6</span>
+    </div>
+    <div class="q-stem"><p><strong>根据给定资料6，围绕“行政执法护航新型消费”话题，写一则短评。（30分）</strong></p><p class="sl-q-req">作答要求：<br>（1）题目自拟，观点鲜明，论述深刻；<br>（2）结构完整，条理清晰，语言流畅；<br>（3）字数不超过600字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2025 浙江 C 卷第 2 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>行政执法护航 新型消费无忧</p>
+<p>近年来，L市的新型消费迅速发展，在推动经济增长的同时，也暴露出了一些新问题。对此，L市梳理出高频且与群众生产生活密切相关的执法事项，提升执法效能，为新型消费保驾护航。</p>
+<p>有效规范潜水市场发展秩序。针对潜水项目存在的强制消费、随意加价等“潜规则”，L市开展重点整治。联合多部门组建“1+1+1+N”联合执法队伍，针对高频高发问题开展专门培训，强化专业技能，并配备新型摩托艇构建“15分钟巡逻圈”。同时，巡查、蹲守和暗访结合，严厉打击各类违法违规行为，深挖线索，使相关投诉大幅下降。</p>
+<p>创新完善无人机飞行管理。无人机在景区和机场附近乱飞，既威胁公众安全和民航秩序，又带来监管难题。对此，L市引进最新侦测反制设备，培训专业“无人机反制员”，实现对重点空域的有效管控。此外，还推出登记备案制度，明确事故责任人，合理划定禁飞区域和时段；对轻微违法行为以劝导教育为主，从源头上减少违法飞行。</p>
+<p>减少涉企检查，优化营商环境。以往，多头执法、重复检查给商家带来诸多困扰。如今多部门组成联合检查组，一张清单一次检查，省时省力，清晰明了，为商家留足整改时间，减少对正常经营的干扰，体现了执法的温度。</p>
+<p>新型消费带来的新问题，对执法工作而言，既是挑战也是机遇。若能抓住契机，与时俱进，就能实现经济发展和执法工作的双赢。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明：</strong>（1）格式方面，本参考答案写到了“标题+正文”两个部分。（2）正文部分，从内容上来看，本参考答案的开头部分先介绍了L市新型消费的发展情况及其通过行政执法护航新型消费的总体举措；接着，主体部分从“有效规范潜水市场发展秩序”“创新完善无人机飞行管理”“减少涉企检查，优化营商环境”三个方面介绍了L市新型消费方面存在的问题及行政执法护航新型消费的做法、成效等；最后，结尾部分进行了简要总结。从形式来看，本参考答案做到了分段、分条撰写，整体上条理较为清晰。</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2025-3" data-slitem="1" data-slgroup="papers" data-slyear="2025">
+    <div class="q-header">
+      <span class="q-title">2025 浙江 C 卷 · 第 3 题</span>
+      <span class="q-chap-pill">议论文（大作文）</span>
+      <span class="q-tag">50 分 · 1000–1200字</span>
+      <span class="q-tag">依据：全部给定资料</span>
+    </div>
+    <div class="q-stem"><p><strong>结合给定资料，以“拓展新型消费和发展新质生产力的良性循环”为话题，自选角度，自拟题目，写一篇议论性文章。（50分）</strong></p><p class="sl-q-req">作答要求：<br>（1）主旨明确，结构完整，思路清晰；<br>（2）内容充实，论述深刻，语言流畅；<br>（3）不拘泥于给定资料；<br>（4）字数1000-1200字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2025 浙江 C 卷第 3 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p><strong>新型消费与新质生产力的双向赋能</strong></p>
+<p>当经济发展步入数字化时代，新型消费与新质生产力成为驱动经济增长的双引擎。新型消费以数字化、智能化以及个性化为显著特征，为新质生产力提供了源源不断的内驱力。新质生产力以科技创新为核心，能够促使消费市场不断释放潜力。两者在探索发展中相互融合、相互赋能，形成良性循环，为经济高质量发展注入强劲有力的新动能。</p>
+<p><strong>大力拓展新型消费，促进其与新质生产力良性循环，要以技术创新为支点，创造多样化的消费形态，为消费者提供高品质体验，为发展新质生产力提供生生不息的永动力</strong>。当前，人工智能、5G、虚拟现实等技术迅猛发展，为消费市场带来前所未有的变革。例如，AI赋能旅游市场，一个简单的指令，一次简短的交互，便能为用户生成一份个性化旅游方案，有效解决了“驴友们”制作旅行攻略的痛点。此外，元宇宙技术催生虚拟购物体验，直播电商借助大数据精准匹配需求等。这些技术的创新不仅丰富了消费形态，让消费者享受到独特的优质服务，更推动产业链向集约化、高端化升级，为新质生产力的发展提供持久动能。</p>
+<p><strong>积极发展新质生产力，促进其与新型消费良性循环，要在科技创新的加持下，不断优化生产方式，提高生产效率，让新型消费市场不断释放潜在的能量</strong>。积极发展新质生产力，必须以科技创新为引擎，推动生产方式实现质的飞跃。比如通过人工智能、工业互联网等数字技术的深度应用，企业能够构建智能化的生产体系，实现生产流程的精准控制与资源的高效配置。这种生产方式，不仅降低了生产成本，更提升了供给质量，使企业能以更快的响应速度和更优的产品品质满足不断升级的消费需求。当新质生产力与新型消费需求形成正向循环时，就能让消费市场的巨大能量得以充分释放。</p>
+<p>可见，新型消费与新质生产力的良性循环，对于经济的可持续、高质量发展至关重要。然而，在生产和消费环节及其循环的过程中，还存在着一些痛点与堵点，这就需要全社会勠力同心、携手共进。</p>
+<p><strong>把拓展新型消费与发展新质生产力有机结合起来，政府应加大政策扶持力度，企业也需协同发力，共同把握发展机遇，实现拓展新型消费与发展新质生产力的双向赋能</strong>。政府应不遗余力地在政策层面为新型消费与新质生产力提供支撑，加速出台新型消费领域的行业标准与法律法规，并为企业的生产发展提供政策指引。与此同时，企业应把握机遇、无惧挑战，敏锐捕捉新型消费领域的动态，遵守市场经济秩序与法律法规，大力培育和引进科技创新人才，不断寻求前沿科技领域的创新突破。</p>
+<p>在这场双向奔赴的变革中，新型消费和新质生产力所带来的既是经济的高质量发展，更是人类创造力的不断解放，它们正共同开启一个充满无限可能的发展新纪元！</p>
+<p><strong>解析</strong></p>
+<p><strong>文章分析</strong></p>
+<p><strong>新型消费与新质生产力的双向赋能</strong></p>
+<p>【<strong>标题的优点</strong>：标题中含有主题词，清晰地突出了文章主题。】</p>
+<p>（1）当经济发展步入数字化时代，新型消费与新质生产力成为驱动经济增长的双引擎。（2）新型消费以数字化、智能化以及个性化为显著特征，为新质生产力提供了源源不断的内驱力。新质生产力以科技创新为核心，能够促使消费市场不断释放潜力。（3）两者在探索发展中相互融合、相互赋能，形成良性循环，为经济高质量发展注入强劲有力的新动能。</p>
+<p>【<strong>开头的优点</strong>：★内容方面。范文的开头是紧扣“拓展新型消费和发展新质生产力的良性循环”这一主题展开的。（1）首先指出了当前数字经济的时代背景。（2）接着阐释了新型消费以及新质生产力的概念与意义。（3）最后精要论述了新型消费与新质生产力的关系。★文字表达方面。使用了“双引擎”等喻体，增强了语言表达的生动性。】</p>
+<p><strong>大力拓展新型消费，促进其与新质生产力良性循环，要以技术创新为支点，创造多样化的消费形态，为消费者提供高品质体验，为发展新质生产力提供生生不息的永动力。</strong>（1）当前，人工智能、5G、虚拟现实等技术迅猛发展，为消费市场带来前所未有的变革。例如，AI赋能旅游市场，一个简单的指令，一次简短的交互，便能为用户生成一份个性化旅游方案，有效解决了“驴友们”制作旅行攻略的痛点。此外，元宇宙技术催生虚拟购物体验，直播电商借助大数据精准匹配需求等。（2）这些技术的创新不仅丰富了消费形态，让消费者享受到独特的优质服务，更推动产业链向集约化、高端化升级，为新质生产力的发展提供持久动能。</p>
+<p>【<strong>论述段1的优点</strong>：★观点句：范文的观点句是紧扣“拓展新型消费和发展新质生产力的良性循环”这一主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“大力拓展新型消费”。★论述内容：（1）主要介绍了当前新技术对新型消费的改变；（2）主要介绍了新型消费对新质生产力的影响。以上两个方面的内容都是紧扣“大力拓展新型消费，促进其与新质生产力良性循环，要以技术创新为支点，创造多样化的消费形态，为消费者提供高品质体验，为发展新质生产力提供生生不息的永动力”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上既有道理论证，也有举例论证，做到了有理有据。】</p>
+<p><strong>积极发展新质生产力，促进其与新型消费良性循环，要在科技创新的加持下，不断优化生产方式，提高生产效率，让新型消费市场不断释放潜在的能量。</strong>（1）积极发展新质生产力，必须以科技创新为引擎，推动生产方式实现质的飞跃。比如通过人工智能、工业互联网等数字技术的深度应用，企业能够构建智能化的生产体系，实现生产流程的精准控制与资源的高效配置。这种生产方式，不仅降低了生产成本，更提升了供给质量，使企业能以更快的响应速度和更优的产品品质满足不断升级的消费需求。（2）当新质生产力与新型消费需求形成正向循环时，就能让消费市场的巨大能量得以充分释放。</p>
+<p>【<strong>论述段2的优点</strong>：★观点句：范文的观点句是紧扣“拓展新型消费和发展新质生产力的良性循环”这一主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“积极发展新质生产力”。★论述内容：（1）主要介绍了以科技创新带动新质生产力发展；（2）主要介绍了发展新质生产力对消费市场的影响。以上两个方面的内容都是紧扣“积极发展新质生产力，促进其与新型消费良性循环，要在科技创新的加持下，不断优化生产方式，提高生产效率，让新型消费市场不断释放潜在的能量”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上既有道理论证，也有举例论证，做到了有理有据。】</p>
+<p>可见，新型消费与新质生产力的良性循环，对于经济的可持续、高质量发展至关重要。然而，在生产和消费环节及其循环的过程中，还存在着一些痛点与堵点，这就需要全社会勠力同心、携手共进。</p>
+<p>【<strong>过渡段的优点</strong>：本段承接上文，说明拓展新型消费与发展新质生产力，对高质量发展至关重要；同时引起下文，说明要采取一些措施保障拓展新型消费与发展新质生产力良性循环。总体来说，本段起到了承上启下的作用。】</p>
+<p><strong>把拓展新型消费与发展新质生产力有机结合起来，政府应加大政策扶持力度，企业也需协同发力，共同把握发展机遇，实现拓展新型消费与发展新质生产力的双向赋能。</strong>（1）政府应不遗余力地在政策层面为新型消费与新质生产力提供支撑，加速出台新型消费领域的行业标准与法律法规，并为企业的生产发展提供政策指引。（2）与此同时，企业应把握机遇、无惧挑战，敏锐捕捉新型消费领域的动态，遵守市场经济秩序与法律法规，大力培育和引进科技创新人才，不断寻求前沿科技领域的创新突破。</p>
+<p>【<strong>论述段3的优点</strong>：★观点句：范文的观点句是紧扣“拓展新型消费和发展新质生产力的良性循环”这一主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“政府企业携手合作”。★论述内容：（1）主要介绍了政府保障新型消费与新质生产力良性循环的措施；（2）主要介绍了企业促进新型消费与新质生产力良性循环的措施。以上两个方面的内容都是紧扣“政府应加大政策扶持力度，企业也需协同发力，共同把握发展机遇，实现拓展新型消费与发展新质生产力的双向赋能”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上以讲道理为主，分析深入，条理清晰。】</p>
+<p>【<strong>论述段之间的关系</strong>：★内在逻辑上：文章先论述“大力拓展新型消费”，再论述“积极发展新质生产力”，最后论述“政府与企业保障新型消费与新质生产力良性循环的措施”，三个论述段呈现出并列逻辑，彼此不交叉、不重复。】</p>
+<p>在这场双向奔赴的变革中，新型消费和新质生产力所带来的既是经济的高质量发展，更是人类创造力的不断解放，它们正共同开启一个充满无限可能的发展新纪元！</p>
+<p>【<strong>结尾的优点</strong>：范文的结尾回扣了“拓展新型消费和发展新质生产力的良性循环”这个主题，并且进行了展望，发出了号召。】</p></div>
+    </details>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-2024" data-slgroup="papers" data-slyear="2024">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">2024 浙江 C 卷真题</span><span class="count-badge">6 则材料 · 3 题（100分）</span></div>
+    <div class="sl-paper-head-row"><h2>2024 年浙江省考《申论》（C 卷·行政执法类）</h2><button type="button" class="sl-check-btn sl-paper-btn" data-slpapercheck="sl-2024">○ 标记本卷已刷</button></div>
+    <div class="chapter-meta">考试时间：2023年12月10日 ｜ 核心主题：“千万工程”李祖村 + “民声一键办” + 新时代“枫桥经验” + 理论与实践创新</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="papers" data-slyear="2024">
+    <details class="q-details sl-mat-details">
+      <summary>📖 展开阅读 2024 年全部给定材料（共 6 则）</summary>
+      <div class="sl-mat-body">
+        <div class="sl-mat-item"><h4>材料 1</h4><p>四方天井，琴韵书声。在李祖村一座有着近百年历史的四合院内，孩子们正在乡恋学堂主理人小梦的带领下，读线装书，体验活字印刷和古法造纸技艺。2018年，来到李祖村的小梦被村里的田园风光和淳朴乡风所吸引。“看到村民们的恬静生活，我很受触动，当时便萌生了在村里办阅读空间的想法。”小梦说。有了想法，还要解决场地问题。在村干部帮助下，小梦联系到了这座百年四合院。然而，“这里长期作为堆放物品的仓库，外立面斑驳，墙体也发生了倾斜。”小梦回忆。发愁之时，后宅街道及时伸出援手。“当时，街道组织对墙体进行修缮，帮了我们大忙。”小梦说。不同于一些村子的大拆大建，李祖村对传统古建进行“微改造、精提升”，在保持整体结构不变的基础上，让村子“不变味、展新韵”。</p>
+<p>阅读空间的建设是李祖村在“千万工程”推动下实现整体更新改造的典型案例。谁能想到，如今在大家眼中文明有礼、美丽整洁的李祖村，曾经被当地人称为位置偏远、缺乏活力的“水牛角村”（意为看不到发展希望的穷村庄）。</p>
+<p>“20年前，出门走的是烂泥路，房前屋后杂草丛生，喝水得从井里打，池塘又黑又臭。”村民老杨回忆，“村里人出门都不好意思说自己是李祖村人。”2004年，在“千万工程”政策的带动下，李祖村以整治村口“臭水塘”为突破口开展水体治理，改善农村人居环境，提高村民生活质量。在专项资金支持下，村里一边逐个清理池塘底部的污泥，让池水恢复清澈；一边铺设供水管线，让村民家里能用上干净安全的自来水。经过一年多整治，村民们惊喜地发现池塘里的水变干净了。“住在池塘边成了一种享受。”池塘附近的居民说。</p>
+<p>水质变好只是第一步。2005年，李祖村启动包括道路硬化、路灯亮化、卫生洁化、家庭美化、环境优化等在内的“小五化”建设，为连通城区的道路铺上水泥，开展管线综合治理，增容布点近10台变压器。沿着村路安上的路灯，不仅让村庄亮了起来，也让村民的心里更加敞亮。</p>
+<p>随着“乡村变美了、生活变好了”成为村民们的共同感受，大家的心态也从“要我建设美丽乡村”向“我要建设美丽乡村”转变。在村民的共同努力下，令人头疼的垃圾分类，通过村规民约的制定与执行，有了显著改善；住房困难户、危旧房拆迁户们搬进了舒适的小高层，他们曾居住的危旧房地基上，造起了全村共享的公共空间；历史悠久的老宅旧屋，则由村里精心修缮和改造，打造成年轻创客的创业空间。现如今，走进李祖村，家家户户房前屋后繁花似锦、绿植遍地，让人心旷神怡。在“千万工程”的引领下，李祖村获评“全国文明村”“浙江省第二批未来乡村”等荣誉称号。</p></div>
+        <div class="sl-mat-item"><h4>材料 2</h4><p>穿过共富广场，走上一段石阶，生机盎然的栀子树下，藏着一家人气颇高的糖水铺。“咱们家的糖水都是现煮现熬，这是我们店里的招牌——南瓜挞。”店主小红正向到店的客人热情介绍。</p>
+<p>去广东佛山打过工，也在义乌市区开过店，谈到为什么最后选择李祖村？出生在湖南的小红回答得干脆：“第一次来李祖村，我就被山坡上金灿灿的油菜花吸引。”吸引她的不只是山间的美景，更有村里无处不在的温情。与李祖村初识之后，小红的身影便常常出现在村里，挑选衣物、学习扎染、感受活字印刷……“慢慢地，我和村里的创业者们成了好朋友。”小红说，“他们对于乡村的情怀感染了我。”2021年3月，小红又一次来到了李祖村，不过这次她并不是以游客身份出现，而是要为新店选址。“村里的生活，温暖而有趣。成为‘新村民’后，大家都会主动为村里想点子、出主意。”小红说。</p>
+<p>为了让年轻人愿意来、留得住，李祖村没少下气力。外出调研，吸收外地的既有经验；寻找团队，持续培育孵化乡村创业者；制定政策，出台免房屋租金、给予项目启动资金等优惠条件……“村子要想有活力，就需要一群对农村有情怀的年轻人。”李祖村党支部书记说。</p>
+<p>日益浓厚的创业氛围，也激发了本村人干事创业的热情，小锋便是其中之一。2023年2月，在电商领域打拼多年的小锋回到李祖村，路过村口的生机花园农场时，里面的果蔬、鲜花和观景树让他无法挪开脚步……“没想到村里有了染坊、咖啡馆，还有这么多年轻人。”小锋感慨。于是他有了回乡创业的念头：在村子里开办一家生态农场。联系沟通、选择地点、签订协议……从创意到生意，他只用了4个多月。2023年7月，在村里流转的75亩坡地上，小锋开始了新农人生活。每天凌晨5点起床，一直得干到晚上8点才回家休息，他的皮肤被晒得黝黑。收获时，他还联系村民帮忙采收，并支付报酬。“希望通过我的努力带动乡亲们一同致富。”小锋说。</p>
+<p>目前，李祖村已经有200余名青年在此创新创业。</p></div>
+        <div class="sl-mat-item"><h4>材料 3</h4><p>策划演唱会、举办共富“村晚”、组织共富市集……一段时间以来，李祖村内各类精彩活动轮番上演，赢得了人气、获得了好评，而这些活动的成功举办，离不开职业经理人小谢的出谋划策。</p>
+<p>小谢与李祖村的牵手，源自一场双向奔赴。2020年，Z省深化“千万工程”建设新时代美丽乡村现场会召开前夕，李祖村原村主任主动找到小谢，邀请她来李祖村当乡村运营职业经理人，而当时已经策划了“大陈小集”等文创区域品牌的小谢，也希望能够为李祖村的发展贡献力量。</p>
+<p>2020年7月，小谢以职业经理人的身份来到李祖村。团队沉下心来，从招商、创业者管理、宣传推广、活动运营等环节入手，深度挖掘乡村潜力，带动发展了“十亩时光露营基地”“妈妈的味道美食街”等一批文旅项目。</p>
+<p>在进村的路上，有一个卡通人物形象引人注目。它以梨为形，笑脸盈盈，仿佛在跟每位进村的人展现着李祖村的热情与活力。作为李祖村的品牌文化形象，它有个特别的名字——“有礼的祖儿”。谈起这一品牌文化形象的诞生，李祖村的乡村策划师小李直言“不易”。“最初，村民并不理解为什么要打造品牌文化形象。”小李介绍。2021年，“有礼的祖儿”在文博会上精彩亮相，提升了村子的知名度，这一做法才慢慢被村民接受。</p>
+<p>在“有礼的祖儿”小程序里，村里56家农创客品牌正在陆续入驻，点开“创客之家”，各家店铺的详细介绍、联系方式一目了然。注册登录的游客，都可获得李祖村“云村民”的专属身份，和原乡人、归乡人同享积分兑换商品折扣的优惠服务。“后续，我们还会为各个品牌制作二维码标牌，张贴在实体商铺门前，将游客导流到线上，吸引更多‘云村民’共同参与李祖村的乡村建设。”小谢说。</p>
+<p>如今，线下，“有礼的祖儿”融入村子的文创周边产品、指示标识等，使村庄更年轻；线上，“有礼的祖儿”不仅为创客、访客服务，还推动着乡村治理的进程。打开小程序“有礼的祖儿”，村民不仅可以表达诉求、提供建议，解决邻里纠纷、事故灾害、公共卫生等问题，还能够对涉及公共利益的事项进行投票等。</p></div>
+        <div class="sl-mat-item"><h4>材料 4</h4><p>Z省有700多条风景线，2000多个特色精品村，走在其中，“一户一处景，一村一幅画，一线一风光”。农村“30分钟公共服务圈”“20分钟医疗卫生服务圈”，等级公路比例100%……Z省乡村的今日之景，与2003年习近平同志在Z省工作时亲自谋划、亲自部署、亲自推动的“千村示范、万村整治”工程密不可分。</p>
+<p>20年间，“千万工程”持续深化，Z省历届省委、省政府久久为功。2003-2010年，“千村示范、万村整治”示范引领，主要以村庄环境综合整治为重点，推动广大乡村更加整洁有序；2011-2020年，“千村精品、万村美丽”深化提升，主要以美丽乡村建设为重点，推动广大乡村更加美丽宜居；2021年起，“千万工程”步入“千村未来、万村共富”迭代升级新阶段，重点是提升乡村产业匹配度、基础设施完备度、公共服务便利度、城乡发展融合度；2023年，Z省提出新型城镇化和乡村振兴“双轮驱动”，把提高县城承载能力与深化“千万工程”结合起来。</p>
+<p>在不同的阶段，“千万工程”的恒久使命就是“破题”，为乡村发展寻找最适合的答案。而越来越多的乡村，也正在重新定义乡村的价值。松阳，长三角区域传统村落最集中的地区之一，他们不急着把农村变得像城市，而是实施传统村落保护项目与“拯救老屋”行动，大批老屋被修复改造成精品民宿、艺术家工作室、乡村博物馆。义乌，当地人有着活络的经商头脑，农创客、乡村职业经理人出现在乡村，他们在村里的老旧厂房和闲置农房里创业，村民因此有了房租新分红、就业新机会……</p>
+<p>在第17届中国—东盟社会发展与减贫论坛上，缙云县壶镇镇联丰村党总支书记概括了“千万工程”给村里带来的三重变化：“第一步变干净，第二步变漂亮，第三步有特色。”特色由何而来？村口的烂泥塘变成了荷花塘、沿线开发卡丁车项目，带动村集体经济由负转正，连年分红；村里每季度评选美丽家庭，村民们踊跃参与、暗自较劲的过程，也是共建共享家园的过程。</p></div>
+        <div class="sl-mat-item"><h4>材料 5</h4><p>键盘敲击声此起彼伏，一条条指令从指尖发出……走进J市南湖区社会治理综合指挥服务中心，宽敞明亮的大厅内，“民声一键办”专席上的工作人员正在井然有序地“派单”。</p>
+<p>“我们将110报警平台接到的非警务类事项，12345政务服务便民热线接到的投诉类、求助类电话，基层网格员、社区干部等上报的疑难矛盾纠纷线索等都汇总在基层智治综合应用平台，并通过该平台向各镇、街道分发指令。”南湖区社会治理综合指挥服务中心工作人员介绍。</p>
+<p>6月7日凌晨2时许，有群众称经开区塘汇街道鸣阳路茶香坊某烧烤店声音太吵，影响参加高考的学生休息，接报后塘汇街道民声服务队赶到现场劝说，并跟老板沟通高考期间提醒食客尽量降低声音。上午，队员结合夏季治安打击整治行动，对附近深夜营业的夜宵场所逐一开展走访宣传，提醒经营者和食客在此特殊时间段积极配合。J市公安局情报指挥中心有关负责人介绍，以前碰到这类事件，群众不知道找谁能尽快解决问题，“民声一键办”改革以来，以公安110接处警体系为样本，参照公安机关110指挥中心、派出所综合指挥室模式，对“市、县、镇（街道）”三级社会治理中心进行改造提升，健全7×24小时值班值守机制，全时全域全量接收、流转“民声”事项。</p>
+<p>没有打错的热线，只有顺畅的对接。群众无论打哪个电话，内部都能无障碍流转，诉求一一得到解决。7月6日晚，J市独山港镇民声服务队接到一条指令：独山港镇三兴大酒店路口有很多人摆摊，影响群众出行。民声服务队队员小陈前往处理，他来自J市综合执法局独山港中队，熟悉该类占道经营的情况及处理流程，抵达现场后，即刻处理完该事项，现场秩序得以恢复。</p>
+<p>“专业力量的合成，可以让处置更快，效率更高，做到有的放矢。”J市独山港派出所所长说。J市全市已建立72支即时响应、协同处置的民声服务队伍，拥有各类人员1341人。针对专职队伍组建之初现场应变能力不足、处置流程不熟等问题，由属地派出所通过“双处警”“跟班作业”等形式进行传帮带。建立前后方一体化支撑机制，打造“警云达”远程应用，当民声服务队遇到“疑难杂症”，民警可全程线上指挥，远程指导服务队开展各项工作。在此基础上，吸收“红船义警”“蓝天救援队”“老娘舅”“民声大姐”等具有专业技能的社会力量，协同开展群众受困施救矛盾纠纷化解、心理健康疏导。针对流转事项中86.33%是矛盾纠纷的特点，J市将有较强专业能力和调解能力、较高群众认可度的民声服务队队员培养成人民调解员，亮证上岗，可以出具有法律效力的《人民调解书》，提高了调解的权威性和效率，也调动了队员的积极性。</p>
+<p>流转只是起点，解决才是终点。J市建立受理流转、提级盯办等一整套监督机制，并在全省首创签收率、分流率、反馈率、办结率、回流率、投诉率等“六率”质效评估机制，纳入平安考核。同时，“民声一键办”机制使职能部门与群众的关系更加紧密，为群众办事解难更有针对性，增强了社情民意感知能力，使“一件事处置”向“一类事预警”转变。</p>
+<p>嘉善县万洋工业园，入驻企业110家，常态用工8000余人。为快速处置园区内涉企纠纷，嘉善县自主研发“E企快”小程序，指令职能部门和园区物业企业负责人同步开展处置。工作人员通过小程序接受指令，在小程序内一键确认“签收”，到达现场后确认“到达”，处置完毕时反馈处置信息，系统也会一直跟进，直到彻底化解。</p>
+<p>自“民声一键办”改革以来，J市全市12345、110与基层智治综合应用平台流转事项7.82万件，12345受理诉求类事项同比下降21.3%，各类“民声”事项办结率达98.1%，其中营商环境事项一次性化解率达99.08%，占比较高的劳资类、消费类纠纷事项办理时限分别从10个、7个工作日都缩短为24小时，“民声”诉求得到了更快、更好、更精准的回应。据第三方机构测评，群众满意度达99.1%。</p>
+<p>“‘民声一键办’的深入推进，有效将各类‘民声’事项解决在基层、处置在源头，走出了警源治理的J市路径。”J市公安局相关负责人说。</p></div>
+        <div class="sl-mat-item"><h4>材料 6</h4><p>党的二十大报告指出，在社会基层坚持和发展新时代“枫桥经验”，及时把矛盾纠纷化解在基层、化解在萌芽状态。“枫桥经验”从涓涓枫溪流淌至全国各地，走过半个多世纪而历久弥新，久经检验依然生机勃勃，它不因循守旧、故步自封，而是在实践中不断守正创新、与时俱进。</p>
+<p>走进Z省诸暨市枫桥镇枫源村，村委会办公室“三上三下，民主公开”的标语格外醒目。“一上一下”为收集议题，村两委会从群众中收集议题，通过上门下访征求意见；“二上二下”为酝酿方案，通过召开民主恳谈会，对方案进行深入讨论完善；“三上三下”为审议决策，经村民代表会议表决通过后组织实施。通过“三上三下”的环节，村民的意见得以充分表达并最终体现在决策中，不仅有效提升了决策的科学性，还从源头化解了矛盾。共同参与、群策群力，新时代“枫桥经验”调动人民群众自主自治的积极性，打造人人有责、人人尽责的社会治理共同体。</p>
+<p>14.6万常住流动人口、7000多家企业、规上工业产值超千亿元……S市高新区枫桥街道，迅速发展的经济体量和人口规模，与基层治理能力、公共服务体系之间的矛盾十分突出。2021年，S市高新区首个新市民公安志愿者队伍——“新枫景”志愿服务联盟通过民政部门备案，成为合法社会组织法人，活跃在护校安园、邻里守望、矛盾化解等社区工作一线，累计服务时长超过22万小时。“党组织把握大方向的同时，给他们留出足够的发展空间。”S市公安局高新区分局有关负责人说，“通过培育多元主体来完善公共服务和公共产品供给，增强社会组织活力和成长性，使之成为基层治理的有益补充和生力军。”从社会治安领域拓展至各类安全风险预警、防控机制和能力建设；从传统行业拓展至寄递物流、平台经济等新业态；从立足国内拓展至服务对外开放，创新开展涉外纠纷人民调解……</p>
+<p>2021年7月8日，Z省解纷码正式上线。因为不同意楼上邻居加装电梯，杭州居民高阿姨扫了扫二维码，上传了她的“烦心事”。接下来，她的难题移交给了平台和杭州市上城区矛调中心，直至她和邻居握手言和。</p>
+<p>高阿姨的便利，是Z省打破信息孤岛，推动跨部门、跨领域、跨层级的数据、资源流通，推动矛盾纠纷排查调处化解全链条推进、全系统治理的一个缩影。立足基层治理，更多数字化探索迸发活力——政法一体化、数智枫桥省平台、“大综合一体化”、全域数字法院、检察数据大监督等一批重大应用出台，解决了不少过去想解决却一直无法解决的难题，从源头捕捉风险、发布预警，真正实现“防未然，治未病”有了更坚固的保障。</p></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2024-1" data-slitem="1" data-slgroup="papers" data-slyear="2024">
+    <div class="q-header">
+      <span class="q-title">2024 浙江 C 卷 · 第 1 题</span>
+      <span class="q-chap-pill">归纳概括（亮点）</span>
+      <span class="q-tag">20 分 · 不超过300字</span>
+      <span class="q-tag">依据：资料5</span>
+    </div>
+    <div class="q-stem"><p><strong>根据资料5，概括“民声一键办”工作的亮点。（20分）</strong></p><p class="sl-q-req">作答要求：全面、准确，有条理，字数不超过300字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2024 浙江 C 卷第 1 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>1.优化治理模式。建立基层智治综合应用平台，汇总多平台民声事项，并向各镇、街道分发指令。</p>
+<p>2.快速响应推进。参照公安机关接警、指挥模式，改造提升三级社会治理中心，健全值班值守机制，全时全域全量接收、流转、处理“民声”事项。</p>
+<p>3.专业力量协同。吸纳社会各类专业人员，组建民声服务队；属地派出所进行传帮带，强化前后方一体化支撑，打造远程应用，线上指挥、指导；培养人民调解员，亮证上岗，与专业社会力量开展心理疏导和矛盾化解。</p>
+<p>4.创新监督评估。建立整套监督机制，首创“六率”质效评估机制，纳入平安考核，向一类事预警转变。</p>
+<p>5.智能化应用支持。自主研发小程序，优化指令分发和反馈流程，责任主体同步开展处置，提升处置速度。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：本参考答案从“优化治理模式”“快速响应推进”“专业力量协同”“创新监督评估”“智能化应用支持”五个方面展开，各条答案要点之间在内容上相互并列，没有交叉。</p>
+<p><strong>考点</strong>：特点类</p>
+<p><strong>来源</strong>：2024年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2024-2" data-slitem="1" data-slgroup="papers" data-slyear="2024">
+    <div class="q-header">
+      <span class="q-title">2024 浙江 C 卷 · 第 2 题</span>
+      <span class="q-chap-pill">应用文（短评）</span>
+      <span class="q-tag">30 分 · 不超过600字</span>
+      <span class="q-tag">依据：资料1、2、3</span>
+    </div>
+    <div class="q-stem"><p><strong>资料1、2、3是李祖村实施“千万工程”的相关报道，请你根据这三则材料，自拟标题，写一篇短评。（30分）</strong></p><p class="sl-q-req">作答要求：观点鲜明，论述深刻，结构完整。字数不超过600字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2024 浙江 C 卷第 2 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>千万工程引领乡村振兴</p>
+<p>李祖村，一个曾经被当地人视为“水牛角村”的偏远村落，在“千万工程”的引领下，实现了文明有礼、美丽整洁的华丽转身，获评“全国文明村”等荣誉称号，成为了乡村振兴的典范。</p>
+<p>李祖村对乡村进行整体更新改造，改善村居环境。在保持整体结构不变的基础上，对传统古建进行“微改造、精提升”，留住乡愁，展现新貌。同时，在专项资金的支持下，李祖村开展水体治理和“小五化”建设，改善人居环境和生活质量，村民心态也从“要我建”转变为“我要建”，共同缔造美丽乡村。</p>
+<p>李祖村着力吸引青年返乡创业，为乡村注入新的活力。通过吸收外地既有经验，提供优惠政策、培育孵化创业者等措施，李祖村成功吸引了一批有情怀、有能力的年轻人，带来了新的创意和项目，也激发了本村人干事创业的热情，实现共同富裕。</p>
+<p>李祖村打造品牌文化，提升村庄知名度。村里引进职业经理人，专业化运作，发展文旅项目；同时，打造品牌文化形象，融入村庄文创产品等，开发小程序，入驻农创客品牌，方便游客了解信息，享受优惠服务，村民可以表达诉求建议，还能对涉及公共利益事项投票，实现线上线下融合发展。</p>
+<p>李祖村的“千万工程”实践，是乡村振兴道路上的一盏明灯，将为更多乡村的振兴提供有益的参考和借鉴。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面从内容上来看，围绕着“李祖村实施‘千万工程’”这一主题，本参考答案的开头先写到了李祖村的基本情况和对实施“千万工程”的评价；接着主体部分从“对乡村进行整体更新改造，改善村居环境”“吸引青年返乡创业，为乡村注入新的活力”“打造品牌文化，提升村庄知名度”这三个方面展开，最后，结尾部分进行了总结。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。</p>
+<p><strong>考点</strong>：评论类</p>
+<p><strong>来源</strong>：2024年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2024-3" data-slitem="1" data-slgroup="papers" data-slyear="2024">
+    <div class="q-header">
+      <span class="q-title">2024 浙江 C 卷 · 第 3 题</span>
+      <span class="q-chap-pill">议论文（大作文）</span>
+      <span class="q-tag">50 分 · 1000–1200字</span>
+      <span class="q-tag">依据：全部给定资料</span>
+    </div>
+    <div class="q-stem"><p><strong>习近平总书记指出，“我们要根据时代变化和实践发展，不断深化认识，不断总结经验，不断进行理论创新，坚持理论指导和实践探索辩证统一，实现理论创新和实践创新良性互动。”根据你对这句话的理解，结合给定资料，自选角度，自拟题目，写一篇议论性文章。（50分）</strong></p><p class="sl-q-req">作答要求：<br>（1）主旨明确，结构完整，思路清晰；<br>（2）内容充实，论述深刻，语言流畅；<br>（3）不拘泥于给定资料；<br>（4）字数1000-1200字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2024 浙江 C 卷第 3 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p><strong>理论与实践共融，描绘基层治理新篇</strong></p>
+<p>在波澜壮阔的时代洪流中，理论与实践始终是推动社会前进的双桨。习近平总书记深刻指出：“我们要根据时代变化和实践发展，不断深化认识，不断总结经验，不断进行理论创新，坚持理论指导和实践探索辩证统一，实现理论创新和实践创新良性互动。”这一思想在基层治理的伟大实践中得到了生动的体现。我们要不断进行理论创新，并在实践中检验和发展这些理论，实现理论创新与实践探索的良性互动，才能够在新的历史起点上，以更加坚定的步伐推进全面振兴。</p>
+<p><strong>在基层治理的道路上，我们需要不断进行理论创新，适应新时代的发展要求。要深化理解基层治理的战略内涵，准确把握发展规律，构建系统性、特色化的治理思路</strong>。理论创新不仅仅是对传统治理理念的简单修正，更是一场深刻的变革，我们要站在历史与现实的交汇点上，审视基层社会的多元需求和复杂变化，从而提炼出符合时代特征的新理念、新观点。这意味着，我们不能盲目照搬其他地区的经验，而是要结合本地的实际情况，打造独具特色的治理模式。例如，在农村地区，可以探索“乡村振兴”与基层治理相结合的新模式；在城市社区，可以研究如何通过智能化、信息化手段提升治理效率。唯有如此，才能更好地回应人民群众的新期待。</p>
+<p><strong>实践是检验真理的唯一标准，也是推动理论发展的重要途径。我们要不断发现并解决问题，在总结经验中持续改进和创新基层治理工作模式，完善公共服务及产品供给，提升治理能力</strong>。古人云：“读万卷书，行万里路”。在基层治理的广阔天地里，唯有脚踏实地的操作，才能真切地验证治理理论的真实效用与适用性。每一次的尝试与实践，都是我们与问题的正面交锋，都是我们为提升治理能力而付出的努力。通过实践中的反馈，我们可以更好地了解居民的需求和意见，从而不断完善和优化公共服务及产品的供给。只有这样，我们的治理模式才能不断适应社会的变化，更好地服务于人民群众，实现社会的和谐稳定。</p>
+<p><strong>理论创新和实践探索不是孤立的，而是需要相互促进、相互补充。在基层治理的过程中，理论创新为实践提供了指导和方向，同时实践探索又不断验证和丰富理论内容，实现彼此之间的良性互动</strong>。没有理论的指导，实践可能会迷失方向。通过深入研究社会治理的规律，我们可以形成更加科学、合理的治理方案，从而在实践中减少盲目性，提高治理效率。同时，没有实践探索的验证，理论也只能是空中楼阁。在实践中遇到的问题和挑战，往往能够为我们提供宝贵的经验，反哺理论的发展，使其更加贴近实际，更具可操作性。在基层治理的道路上，我们要坚持理论与实践相结合的原则，不断创新和完善治理模式和手段，推动社会的和谐稳定与发展繁荣。</p>
+<p>在新的历史征程上，让我们继续深化理论创新，勇于实践探索，以更加昂扬的姿态、更加坚定的步伐，推进基层治理能力现代化，共同绘制出全面振兴的壮丽画卷。</p>
+<p><strong>解析</strong></p>
+<p><strong>文章分析</strong></p>
+<p><strong>理论与实践共融，描绘基层治理新篇</strong></p>
+<p>【<strong>标题的优点</strong>：首先，范文的标题突出了“理论与实践”这一主题；其次，形式上采用对称式结构，使标题更加美观、饱满。】</p>
+<p>（1）在波澜壮阔的时代洪流中，理论与实践始终是推动社会前进的双桨。（2）习近平总书记深刻指出：“我们要根据时代变化和实践发展，不断深化认识，不断总结经验，不断进行理论创新，坚持理论指导和实践探索辩证统一，实现理论创新和实践创新良性互动。”这一思想在基层治理的伟大实践中得到了生动的体现。（3）我们要不断进行理论创新，并在实践中检验和发展这些理论，实现理论创新与实践探索的良性互动，才能够在新的历史起点上，以更加坚定的步伐推进全面振兴。</p>
+<p>【<strong>开头的优点：</strong>★内容方面：范文的开头是紧扣题目给定的“理论与实践”这一主题展开的。首先，开头点出主题，做到了主题明确。其次，对“理论与实践”这一主题进行了分析阐述，指出了（1）理论与实践的时代意义；（2）理论与实践的现实意义；（3）理论与实践的总体对策。★文字表达方面：引用了领导人讲话，增强了论述内容的权威性；使用了“要……才能”等关联词，使语言表达有逻辑性。】</p>
+<p><strong>在基层治理的道路上，我们需要不断进行理论创新，适应新时代的发展要求。要深化理解基层治理的战略内涵，准确把握发展规律，构建系统性、特色化的治理思路。</strong>（1）理论创新不仅仅是对传统治理理念的简单修正，更是一场深刻的变革，我们要站在历史与现实的交汇点上，审视基层社会的多元需求和复杂变化，从而提炼出符合时代特征的新理念、新观点。（2）这意味着，我们不能盲目照搬其他地区的经验，而是要结合本地的实际情况，打造独具特色的治理模式。例如，在农村地区，可以探索“乡村振兴”与基层治理相结合的新模式；在城市社区，可以研究如何通过智能化、信息化手段提升治理效率。（3）唯有如此，才能更好地回应人民群众的新期待。</p>
+<p>【<strong>论述段1的优点：</strong>★观点句：范文的观点句是紧扣“理论与实践”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“不断进行理论创新，适应新时代的发展要求”方面的内容。★论述内容：（1）理论创新的含义；（2）理论创新的具体做法；（3）理论创新的意义。注意：以上三个方面的内容都是紧扣“在基层治理的道路上，我们需要不断进行理论创新，适应新时代的发展要求。要深化理解基层治理的战略内涵，准确把握发展规律，构建系统性、特色化的治理思路”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理和举例子的方式，论述充实透彻、清晰有力。】</p>
+<p><strong>实践是检验真理的唯一标准，也是推动理论发展的重要途径。我们要不断发现并解决问题，在总结经验中持续改进和创新基层治理工作模式，完善公共服务及产品供给，提升治理能力。</strong>（1）古人云：“读万卷书，行万里路”。在基层治理的广阔天地里，唯有脚踏实地的操作，才能真切地验证治理理论的真实效用与适用性。（2）每一次的尝试与实践，都是我们与问题的正面交锋，都是我们为提升治理能力而付出的努力。（3）通过实践中的反馈，我们可以更好地了解居民的需求和意见，从而不断完善和优化公共服务及产品的供给。只有这样，我们的治理模式才能不断适应社会的变化，更好地服务于人民群众，实现社会的和谐稳定。</p>
+<p>【<strong>论述段2的优点：</strong>★观点句：范文的观点句是紧扣“理论与实践”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“实践是检验真理的唯一标准，也是推动理论发展的重要途径”方面的内容。★论述内容：（1）实践的重要性；（2）实践的具体做法；（3）实践的意义。注意：以上三个方面的内容都是紧扣“实践是检验真理的唯一标准，也是推动理论发展的重要途径。我们要不断发现并解决问题，在总结经验中持续改进和创新基层治理工作模式，完善公共服务及产品供给，提升治理能力”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理的方式，论述清晰透彻。】</p>
+<p><strong>理论创新和实践探索不是孤立的，而是需要相互促进、相互补充。在基层治理的过程中，理论创新为实践提供了指导和方向，同时实践探索又不断验证和丰富理论内容，实现彼此之间的良性互动。</strong>（1）没有理论的指导，实践可能会迷失方向。通过深入研究社会治理的规律，我们可以形成更加科学、合理的治理方案，从而在实践中减少盲目性，提高治理效率。（2）同时，没有实践探索的验证，理论也只能是空中楼阁。在实践中遇到的问题和挑战，往往能够为我们提供宝贵的经验，反哺理论的发展，使其更加贴近实际，更具可操作性。（3）在基层治理的道路上，我们要坚持理论与实践相结合的原则，不断创新和完善治理模式和手段，推动社会的和谐稳定与发展繁荣。</p>
+<p>【<strong>论述段3的优点：</strong>★观点句：范文的观点句是紧扣“理论与实践”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出主要论述“理论创新和实践探索不是孤立的，而是需要相互促进、相互补充”方面的内容。★论述内容：（1）理论对于实践的重要性；（2）实践对于理论的重要性；（3）坚持理论与实践相结合。注意：以上三个方面的内容都是紧扣“理论创新和实践探索不是孤立的，而是需要相互促进、相互补充。在基层治理的过程中，理论创新为实践提供了指导和方向，同时实践探索又不断验证和丰富理论内容，实现彼此之间的良性互动”这个观点句进行分析论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理的方式，论述清晰透彻。】</p>
+<p>【<strong>论述段之间的关系</strong>：★内容的内在逻辑：范文的论述段之间是依照并列的逻辑展开的。论述段1先写了“不断进行理论创新，适应新时代的发展要求”，强调“理论创新”；论述段2再写了“实践是检验真理的唯一标准，也是推动理论发展的重要途径”，强调“实践探索”；论述段3最后写了“理论创新和实践探索不是孤立的，而是需要相互促进、相互补充”，强调“理论与实践的关系”。论述层层递进，逻辑清晰。】</p>
+<p>在新的历史征程上，让我们继续深化理论创新，勇于实践探索，以更加昂扬的姿态、更加坚定的步伐，推进基层治理能力现代化，共同绘制出全面振兴的壮丽画卷。</p>
+<p>【<strong>结尾的优点</strong>：范文的结尾回扣了“理论与实践”这个主题，并且进行了总结升华。】</p>
+<p><strong>考点</strong>：文章写作题</p>
+<p><strong>来源</strong>：2024年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-2023" data-slgroup="papers" data-slyear="2023">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">2023 浙江 C 卷真题</span><span class="count-badge">4 则材料 · 3 题（100分）</span></div>
+    <div class="sl-paper-head-row"><h2>2023 年浙江省考《申论》（C 卷·行政执法类）</h2><button type="button" class="sl-check-btn sl-paper-btn" data-slpapercheck="sl-2023">○ 标记本卷已刷</button></div>
+    <div class="chapter-meta">考试时间：2022年12月17日 ｜ 核心主题：全面深化改革（龙港撤镇设市 / 山区26县 / 数字化改革 / 共享法庭）</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="papers" data-slyear="2023">
+    <details class="q-details sl-mat-details">
+      <summary>📖 展开阅读 2023 年全部给定材料（共 4 则）</summary>
+      <div class="sl-mat-body">
+        <div class="sl-mat-item"><h4>材料 1</h4><p>2019年，浙江龙港撤镇设市，实现从“中国第一座农民城”到“全国首个镇改市”的历史性跨越。龙港改革的难点，是要以40%的行政资源，承接100%的行政管理职能，服务好48.5万常住人口。对此，龙港的解法是：“不建机构建机制、不坐机关坐社区、不靠编制靠智治。”怎么建机制？龙港持续深化大部制改革。对体制机制、组织架构进行系统性深层次重塑，构建一类事项原则上由一个部门统筹、一件事情原则上由一个部门负责的县域行政运行体系。比如“一枚印章管审批”改革，就把涉及7个部门的1146项行政审批事项，统一划转至龙港市行政审批局，推出“一窗通办”新模式，让老百姓“只进一扇门、只盖一枚章”。怎么坐社区？那就是“市管社区”扁平化改革。社区书记直接向市委书记汇报工作，社工“零距离”对接市局。2022年以来，龙港通过社区联合党委“党建统领”，市领导和部门捆绑社区“组团服务”，社会组织、企业、乡贤、志愿者等社会力量“多元共治”，实现了80%以上的基层问题和群众需要的服务在社区得到解决。怎么靠智治？龙港把数字化作为破解“人少事多”“乡镇缺层”等难题的“船”和“桥”。实行“一网统管”，广泛拓展信息来源，打通各类监督议政平台，率先实行110与12345话务并轨，确保市级指令直达社区、贯通网格，形成闭环联动处置机制。</p>
+<p>火热夏日，龙港JT有限公司的生产车间一派热火朝天的景象，一款名为BOPE的同质可回收材料正在数字化生产线上有节奏地流动着。“该产品原材料由我们研究院首席科学家杨院士团队牵头，与中石化北化院联合开发。”龙港高分子产业研究院徐副院长介绍，该材料已经在生产线上规模化生产，不仅实现原材料替代，为下游减少加工工序，进而为生产链上的企业降低生产成本，而且转型升级成功原生产线，突破原先生产范围。撤镇设市后，龙港一手抓传统产业升级，继续做强做优印刷包装、新型材料、绿色纺织等三大百亿级产业集群；一手积极布局“高精尖”，大力发展数字经济、智能装备、生命健康、新能源、新材料等战略性新兴产业，力求“换道冲刺”抢滩占先。全市规上企业数量翻了一番；工业技改投资增长54.5%；企业研发机构、高新技术企业、省科技型企业数量实现倍增；国家级专精特新“小巨人”企业实现零的突破。</p>
+<p>龙港从渔村发展而来，城市建设起步晚，基础设施历史欠账较多。有网友曾嘲讽道：“农民城特色，粗放发展，没有品质。”撤镇设市以来龙港引进顶尖团队以百年大计理念抓规划建设，着力构建世纪大道景观轴、滨海都市风情带和龙港新城的“一轴一带一新城”拥江面海发展格局。眼下，龙港紧锣密鼓地开展“老城复兴”“新城崛起”行动，一座崭新的“未来之城”轮廓显现。9月1日，承载龙港推动老城复兴、提升城市品位的滨江核心区综合开发项目举行开工仪式。当天共有高端商业、高端住宅、休闲公园、市政道路等15个子项目同步启动建设，整个区域面积达67公顷，项目总投资56亿元。该区块建成后，将成为地标性的生态居住综合社区。</p>
+<p>在家门口享受优质医疗服务，是龙港设市后呼声最高的民生需求之一，龙港市委市政府坚持以人民为中心，把加快补齐龙港医疗卫生短板作为优先事项全力推进，2020年与温医大附一院达成智联合作。根据协议，温医大附一院对龙港市人民医院全面运营管理。依托“全托管”这一强大技术后盾，患急性心肌梗死的砖瓦社区居民老王在龙港市人民医院介入中心获得了有效救治。为让更多市民切身感受到生活在这座城市的幸福感，龙港在广泛征询意见建议的基础上，聚焦群众急难愁盼问题，梳理形成10件民生实事候选项目，逐项分解落实责任，主动接受各界监督，确保高质量办好民生实事。</p></div>
+        <div class="sl-mat-item"><h4>材料 2</h4><p>党的二十大报告强调，“扎实推进共同富裕”。报告中的“扎实”两字，透露出实现共同富裕是一个长期的历史过程，而且是个难度系数很高的过程。通过高质量发展做大蛋糕，是实现共同富裕的基础。当下，中国经济面临需求收缩、供给冲击、预期转弱“三重压力”，叠加百年变局和世纪疫情“两大变量”，做大蛋糕面临前所未有的难度。即便是经济社会发展走在全国前列的浙江，也感受到与预期目标的差距。面对挑战，浙江作出积极回应。以经济发展为例，过去一年，浙江的创新体系和产业培育体系进一步明确，目标是培育4个万亿级世界级先进产业群，若干高成长性百亿级“新星”产业群，这些都是浙江立足共同富裕的长期性，眼光放远，面向未来，对经济发展作出的部署。</p>
+<p>党的二十大报告提到，“促进区域协调发展。深入实施区域协调发展战略、区域重大战略、主体功能区战略、新型城镇化战略，优化重大生产力布局，构建优势互补、高质量发展的区域经济布局和国土空间体系”。过去一年，浙江“山区26县”大多经济指标增幅超过全省平均，有个问题却很难忽视：山区县发展确实更快了，但实际上由于基数差异较大，区域间的绝对差距仍在拉大。这个问题怎么解决？浙江省经信厅课题组曾对山区工业摸过一次“家底”，通过梳理每个县的基础和特色，引导各地壮大主导产业、培育新兴产业。特色、高新、低碳，成为山区26县产业发展的关键词。遂昌金属制品、天台汽车零部件、青田不锈钢、龙游特种纸、永嘉泵阀、淳安水饮料、缙云机械装备等7个超百亿产业已经出现，另外还有3个超70亿产业，山区26县的生态工业正在“使劲”。</p>
+<p>浙江城乡协调水平在全国首屈一指，2021年，浙江城乡居民收入比已经降低到1.94，全国的数据是2.50。有不少专家认为，从居民收入、公共服务、基础设施建设等方面看，浙江进入了城乡协调的瓶颈期。也因此，浙江在缩小城乡差距方面，想了不少新办法。“千村示范、万村整治”工程始于2003年，获得过联合国最高环保荣誉“地球卫士奖”。2021年，“千村示范、万村整治”工程迎来又一轮迭代，开始转向全城创建新时代美丽乡村。这次提升，将乡村数字化改革、未来乡村试点、新时代乡村集成改革、推进乡村治理体系和治理能力现代化等内容纳入“千村示范、万村整治”工程。同时，浙江迈入农村改革的深水区，逐渐从富农增收、村容村貌整治转向体制机制创新。比如，作为国家城乡融合发展11个试验区之一，浙江嘉湖片区实施方案正式获批，在建立进城落户农民依法自愿有偿转让退出农村权益制度、建立农村集体经营性建设用地入市制度、建立生态产品价值实现机制等方面进行率先探索。</p>
+<p>党的二十大报告提出，增进民生福祉，提高人民生活品质，重要路径是“增加低收入者收入，扩大中等收入群体”。高质量发展建设共同富裕示范区，浙江有个重大使命——率先基本形成以中等收入群体为主体的橄榄型社会结构。2022年上半年出台的浙江“扩中”“提低”行动方案，明确了“扩中”“提低”基本原则、主要目标、实施路径等，有不少创新点。比如在全国率先划定中等收入群体的“底线”——家庭年可支配收入10万元；画出“橄榄型社会”的基本轮廓——到2025年，家庭年可支配收入10万元至50万元群体比例达80%，20万元至60万元群体比例达45%。</p></div>
+        <div class="sl-mat-item"><h4>材料 3</h4><p>作为浙江全面深化改革的总抓手，数字化改革依托先发优势，向深度和广度进军，推进中国式现代化在浙江生动实践。2022年，浙江确定了94项重大改革、143个重大应用建设、21项牵一发动全身重大改革。这些重大改革和重大应用，重点围绕浙江经济社会发展中面临的一些重大机制障碍和瓶颈制约。抓好这些关键改革，来引领撬动各方面各领域改革，是浙江全面深化改革的推进路径，也是数字化改革能持续取得实效的关键所在。比如，建立健全公权力大数据监督机制，是浙江在省域层面坚持和完善党和国家监督体系的有益实践。通过数字化改革，公权力监督从过去的靠“人力”，正逐步转变为依托大数据监督。基于海量数据，高级算法，“公权力大数据监督”应用对“算力”进行深度挖掘运用，以数字化进一步推动正风肃纪反腐，提升监督效能。截至8月，“公权力大数据监督”应用已归集行权数据9600万条，产生红色预警3.7万条，挽回直接损失9500万元。</p>
+<p>迈向现代化不能凭赤手空拳，需要有更宽广的视野，来找到与之相适应的工具手段方法。10月18日18时许，温州市瓯海区大综合一体化执法监管数智应用平台发出AI预警，系统识别到潘桥街道上汇路大象城映象厂场附近有流动摊贩聚集。群众通过“浙里办App”上的“温州智慧城管”应用反映的线索也被调出。值班人员锁定问题后迅速远程打开事发地的智能设备启动“空中喊话”进行劝导，并通过指挥平台向潘桥街道综合行政执法队发出指令。15分钟后，执法人员到达现场开始集中整治劝导流动摊贩规范经营并通过执法记录仪将执法现场实时传回指挥大厅，执法情况实现全过程监督……半小时不到，上汇路恢复畅通。</p>
+<p>数字化改革行稳致远，必须进一步建立健全有效推进机制。目前，从各地各部门看，都形成了“一把手”亲自抓改革的机制；从大系统看，浙江数字化改革有了一体化智能化公共数据平台，党建统领整体智治、数字政府、数字经济、数字社会、数字文化、数字法治、基层治理等“6+1”系统以及理论体系和制度体系构成的数字化改革话语体系。以浙江省市场监管局为例，至今年上半年已上线14个重大应用，实现核心业务数字化全覆盖，不仅在全省数字化改革中领跑，更重要的是破解了在平台经济规范运行、外卖行业管理、冷链管理等160多个行业中的痛点难点问题。避免碎片化和低水平重复建设，是确保改革不走偏的关键，这也是浙江此前在改革中一直强调的。一方面，各地各部门要抓住国家所需、群众所盼、未来所向，突出问题导向，不断谋划推进重大改革；另一方面，“一地创新、全省共享”机制要迭代完善，推动各地部门的应用，使之能在更大范围内复制推广，调动起社会各界和基层参与改革的积极性、主动性和创造性。值得一提的是，10月29日公布的2022年数字化改革“最系列”成果中，15项最佳规则和15项最响话语，已将前期数字化改革的经验进行了固化，形成了长效机制。比如《浙江省公共数据条例》，对公共数据的管理和应用创新、保障数字化改革、推进深化数字浙江建设等在法律层面进行了明确。</p></div>
+        <div class="sl-mat-item"><h4>材料 4</h4><p>“本来海岛之间要倒两班船，来回路上就要花费大半天时间，好在有了‘共享法庭’让我们在家门口就能解决纠纷。”2021年11月30日，家住浙江省岱山县衢山岛的被告毛某与舟山市普陀区的原告贝阿婆，通过就近的“共享法庭”视频连线，顺利达成调解协议。</p>
+<p>“一条热线管诉求，一键调解化纠纷。”2021年10月12日，诸暨市人民法院“共享法庭治理端”在东盛社区“共享法庭”投入使用，充分利用大数据、区块链、人工智能语音机器人、云呼中心等技术，实现服务事项全程无纸、一键申请、实时分配、即诉即办。</p>
+<p>人民群众对司法服务有现实需求，但基层网格人员力量不足，不少群众不会用、不愿用网络进行纠纷调解。针对近年来基层治理中的难点问题，杭州丽水等地法院积极探索运用数字化手段，通过在镇街村社设立“共享法庭”，将工作触角延伸到社会治理的最末端，参与和融入基层治理。2021年以来，浙江法院以“共享法庭”建设为抓手，为高质量发展建设共同富裕示范区提供了有力的法治保障。</p>
+<p>“‘共享法庭’打破传统人民法庭服务乡村振兴在时间和空间上的制约，是架构在数字空间、虚拟在群众身边的人民法庭。”浙江省高级人民法院主要负责人表示。</p>
+<p>杭州市临安区人民法院“共享法庭”驻矛调中心工作室联合板桥镇上田“共享法庭”，通过“法官讲法理+村干部讲情理”，合力促成一起侵权责任纠纷当事人达成调解协议，并在线进行了司法确认。浙江高级人民法院相关负责人介绍，浙江法院坚持“一般纠纷就地调”，发挥党员、村社干部熟悉社情民意、群众工作能力强的优势，就地调处化解纠纷；落实“复杂纠纷指导调”，对于村社内的疑难复杂纠纷，积极通过“共享法庭”提供线上指导或线下支持；强化“涉诉纠纷邀请调”，对于涉及镇街、村社辖区内的案件，视情邀请当地调解力量参与调解，做到“纠纷哪里来，调解哪里去”。针对纠纷行业特征明显、类型化纠纷多的特点，浙江法院依托婚姻家庭、金融保险、物业、房产、消费等行业调解组织，整合各方调解力量共同推进建立特设“共享法庭”，实现“行业纠纷行业解”。</p>
+<p>“通过今天的旁听、让我们对这起纠纷有了更清晰的法律认知。”2021年12月13日,在衢州市柯城区人民法院设在新新街道金桂社区的“共享法庭”，10余名业主代表在线旁听了柯城区法院花园人民法庭的一起物业纠纷庭审。因疫情影响，庭审旁听等司法活动受到限制，但这类群体性纠纷牵涉广，组织群众旁听有其必要性，而“共享法庭”就很好地解决了这个后顾之忧。</p>
+<p>在舟山，“东海渔嫂”是基层社会治理一道“温柔而有力量”的防线。调解“家长里短”光靠“苦口婆心”远远不够，渔嫂们通过定期参加各区县法院依托“共享法庭”开设的法律专业知识培训，提高了参与社会治理的战斗力。</p>
+<p>温州市鹿城区人民法院则聚焦执行工作中查人找物难、联动渠道不畅、案多人少等难点痛点，依托“共享法庭”场地同步建设“执行e站”，将执行工作触角延伸至街镇、村社等社会治理末端，为加强执行网格化管理、从源头“切实解决执行难”问题作出了有益探索。</p></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2023-1" data-slitem="1" data-slgroup="papers" data-slyear="2023">
+    <div class="q-header">
+      <span class="q-title">2023 浙江 C 卷 · 第 1 题</span>
+      <span class="q-chap-pill">归纳概括（做法）</span>
+      <span class="q-tag">20 分 · 不超过350字</span>
+      <span class="q-tag">依据：资料1</span>
+    </div>
+    <div class="q-stem"><p><strong>“资料1”介绍了龙港撤镇设市三年来的改革创新实践，请你概括其主要做法。（20分）</strong></p><p class="sl-q-req">作答要求：<br>（1）全面、准确、有条理；<br>（2）不超过350字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2023 浙江 C 卷第 1 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>1.推进行政改革。不建机构建机制，持续深化大部制改革；不坐机关坐社区，进行“市管社区”扁平化改革；不靠编制靠智治，实行“一网统管”。</p>
+<p>2.推进产业发展。推动传统产业升级，继续做强做优三大百亿级产业集群；布局“高精尖”，大力发展战略性新兴产业，抢占产业转型发展先机。</p>
+<p>3.优化城市建设。引进顶尖团队，长远规划，构建“一轴一带一新城”拥江面海发展格局；开展“老城复兴”“新城崛起”行动，建设未来之城。</p>
+<p>4.办好民生实事。优先补齐医疗卫生短板；广泛征询意见建议，聚焦急难愁盼问题，梳理民生实事候选项目，逐项分解落实责任，主动接受监督。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：本参考答案围绕“推进行政改革”“推进产业发展”“优化城市建设”“办好民生实事”这四个方面的做法分条撰写，各条具体要点之间在内容上相互并列，没有交叉。</p>
+<p><strong>考点</strong>：概括措施类</p>
+<p><strong>来源</strong>：2023年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2023-2" data-slitem="1" data-slgroup="papers" data-slyear="2023">
+    <div class="q-header">
+      <span class="q-title">2023 浙江 C 卷 · 第 2 题</span>
+      <span class="q-chap-pill">综合分析（概念理解）</span>
+      <span class="q-tag">30 分 · 不超过600字</span>
+      <span class="q-tag">依据：资料4</span>
+    </div>
+    <div class="q-stem"><p><strong>根据“资料4”，谈谈你对“共享法庭”建设的理解。（30分）</strong></p><p class="sl-q-req">作答要求：<br>（1）理解准确，观点鲜明；<br>（2）论述深刻，内容全面；<br>（3）不超过600字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2023 浙江 C 卷第 2 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p>“共享法庭”是指利用大数据、区块链、人工智能语音机器人、云呼中心等技术，以线上的形式实现司法服务事项全程无纸、一键申请、实时分配、即诉即办。这种模式不仅打破传统法庭在服务时间、空间上的限制，满足群众的司法服务需求，还有效协调多元力量参与服务，更促进执行难题的解决。</p>
+<p>具体来说：</p>
+<p>1.更便捷解决矛盾纠纷。针对基层治理中的难点问题，运用数字化手段，通过在镇街村社设立“共享法庭”，将工作触角延伸到社会治理的最末端，参与、融入基层治理，就近线上解决纠纷，节约群众时间精力，为高质量发展建设共同富裕示范区提供有力的法治保障。</p>
+<p>2.整合多方调解力量。发挥党员、村社干部的优势，就地调处化解纠纷；针对疑难复杂纠纷，提供线上指导或线下支持；针对涉及镇街、村社辖区内的案件，邀请当地调解力量参与；针对涉及行业的纠纷，依托各行业调解组织共同推进建立“共享法庭”；针对牵涉广的群体性纠纷，在线组织群众代表旁听，增强群众法律认知；开设法律专业知识培训，提高群众参与社会治理的能力。</p>
+<p>3.助力解决执行难问题。聚焦法院执行工作中查人找物难、联动渠道不畅、案多人少等难点痛点，依托“共享法庭”场地同步建设“执行e站”，将执行工作触角延伸至社会治理末端，加强执行网格化管理。</p>
+<p>因此，未来要继续发挥“共享法庭”的作用，切实为群众解决问题，提高群众幸福感、获得感。</p>
+<p><strong>解析</strong></p>
+<p><strong>参考答案说明</strong>：（1）从内容上来看，围绕“‘共享法庭’建设”这一主题，先对“共享法庭”进行解释说明，接着表达了肯定的态度。展开解释部分从“更便捷解决矛盾纠纷”“整合多方调解力量”“助力解决执行难问题”这三个方面进行了解释；结尾部分添加了结束语，表达了对“共享法庭”的期待和展望。（2）形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。</p>
+<p><strong>考点</strong>：词句解释类</p>
+<p><strong>来源</strong>：2023年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2023-3" data-slitem="1" data-slgroup="papers" data-slyear="2023">
+    <div class="q-header">
+      <span class="q-title">2023 浙江 C 卷 · 第 3 题</span>
+      <span class="q-chap-pill">议论文（大作文）</span>
+      <span class="q-tag">50 分 · 1000–1200字</span>
+      <span class="q-tag">依据：全部给定资料</span>
+    </div>
+    <div class="q-stem"><p><strong>习近平书记指出：“每个时代总有属于它自己的问题，只要科学地认识，准确地把握，正确地解决这些问题，就能够把我们的社会不断推向前进”。结合给定资料，以“把改革重点放到解决实际问题”为主题，自选角度，自拟题目，写一篇议论性文章。（50分）</strong></p><p class="sl-q-req">作答要求：<br>（1）主旨明确，结构完整，思路清晰；<br>（2）内容充实，论述深刻，语言流畅；<br>（3）不拘泥于给定资料；<br>（4）字数1000-1200字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2023 浙江 C 卷第 3 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p><strong>参考答案（粉笔题库参考内容）</strong></p>
+<p><strong>坚持问题导向</strong> <strong>助推改革前行</strong></p>
+<p>在实干争先、与时俱进的精神引领下，浙江在经济社会发展方面走在了全国前列。但在全面深化改革的过程中，浙江依然面临着区域发展不平衡、不充分、行政服务效能有待提升、司法服务无法满足群众诉求等改革难题。因此，必须要坚持问题导向，敢啃“硬骨头”，才能助推浙江发展迈上新台阶！</p>
+<p><strong>当下的改革重点，首先要解决发展不平衡、不充分的难题，这需做大经济蛋糕，促进协调发展，实现共同富裕</strong>。浙江用约占全国4%的人口总量，在全国1%的土地上，创造了全国7%的经济总量。然而，在“共同富裕”的长期目标下，浙江虽然整体经济蓬勃发展，却也面临着区域、城乡间发展基数差异较大、绝对差距仍在扩大的瓶颈。因此，在协调区域发展中，需要调研梳理地方基础、特色，构建优势互补、高质量发展的区域经济布局，引导各地壮大主导产业、培育新兴产业，将农村改革转向体制机制创新，进而优化收入结构，实现“扩中”“提低”目标，提高人民生活品质。</p>
+<p><strong>改革还要聚焦行政领域，解决现代管理中人员、工具、手段不足等问题，这需以数字化改革为抓手，提升行政服务效能</strong>。针对跨部门、跨层级、跨区域事项多、环节繁、多次跑、效率低等堵点难点问题，国务院特印发《关于加强数字政府建设的指导意见》，就主动顺应数字化转型趋势，充分释放数字化发展红利，全面开创数字政府建设新局面作出部署。浙江省为贯彻《意见》精神，依托互联网信息技术，构建了全方位、多层次、立体化的数字服务体系，如推出“浙里办”APP，推进“网上办”“掌上办”；通过“互联网+监管”平台建设，形成横向到边、纵向到底的执法监管格局；积极巩固和拓展“最多跑一次”改革成果，实现“一网通办”……这些数字化探索，不仅破解了人少事多、效率低下等困境，也全面提高了政务服务智慧化水平。</p>
+<p><strong>司法改革中的公共法律服务也是要关注的重点。当下的司法服务难以满足基层治理和群众需求，这需打破时间、空间制约，利用技术手段，协调更多主体参与</strong>。长期以来基层网格人员力量不足，群众法制观念薄弱，司法服务不充分，成为建设法治中国的制约瓶颈。为了让群众在家门口就能享受到全方位的司法服务，浙江各地法庭充分利用在线服务平台，加载移动微法院、庭审直播等信息化应用程序，同时协调基层党员干部、热心群众、法律志愿者、行业调解组织等力量充分参与，将司法服务送达老百姓“家门口”“指尖上”。尤其是“共享法庭”的设立，主动延伸司法触角，有效解决了各地之间因山高水远、交通不便带来的时空限制，打通基层司法服务的“最后一公里”，让司法为民成色更足、底色更亮。</p>
+<p>问题是时代的声音，新时代新征程，改革所面临问题的复杂程度、解决问题的艰巨程度明显加大，只有聆听时代声音，聚焦改革中的问题，才能真正推动改革稳步向前！</p>
+<p><strong>解析</strong></p>
+<p><strong>文章分析</strong></p>
+<p><strong>坚持问题导向 助推改革前行</strong></p>
+<p>【<strong>标题的优点</strong>：首先，范文的标题突出了“把改革重点放到解决实际问题”这一主题。其次，它在形式上采用对称式结构，使标题更加完整、饱满。】</p>
+<p>（1）在实干争先、与时俱进的精神引领下，浙江在经济社会发展方面走在了全国前列。（2）但在全面深化改革的过程中，浙江依然面临着区域发展不平衡、不充分、行政服务效能有待提升、司法服务无法满足群众诉求等改革难题。（3）因此，必须要坚持问题导向，敢啃“硬骨头”，才能助推浙江发展迈上新台阶！</p>
+<p>【<strong>开头的优点：</strong>★内容方面。范文的开头是紧扣“把改革重点放到解决实际问题”这一主题展开的。首先，指出了浙江取得的成就；其次，指出了浙江在全面深化改革过程中存在的问题；最后，引出核心观点，指出必须要坚持问题导向。★文字表达方面。使用了“但”“因此”等连接词，使语言表达有逻辑性。】</p>
+<p><strong>当下的改革重点，首先要解决发展不平衡、不充分的难题，这需做大经济蛋糕，促进协调发展，实现共同富裕。</strong>（1）浙江用约占全国4%的人口总量，在全国1%的土地上，创造了全国7%的经济总量。（2）然而，在“共同富裕”的长期目标下，浙江虽然整体经济蓬勃发展，却也面临着区域、城乡间发展基数差异较大、绝对差距仍在扩大的瓶颈。（3）因此，在协调区域发展中，需要调研梳理地方基础、特色，构建优势互补、高质量发展的区域经济布局，引导各地壮大主导产业、培育新兴产业，将农村改革转向体制机制创新，进而优化收入结构，实现“扩中”“提低”目标，提高人民生活品质。</p>
+<p>【<strong>论述段1的优点：</strong>★观点句：范文的观点句是紧扣“把改革重点放到解决实际问题”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出他是从“经济领域”入手，指出了当下改革的重点是解决区域间经济发展不均衡的问题。★论述内容：（1）首先指出了浙江取得的经济成绩；（2）然后指出了浙江面临着经济发展不平衡的问题；（3）最后指出了促进区域协调发展方面的对策。注意：以上三个方面的内容都是紧扣“当下的改革重点，首先要解决发展不平衡、不充分的难题，这需做大经济蛋糕，促进协调发展，实现共同富裕”这个观点句论述的，论述的针对性强，内容层次丰富。在论述方法上主要采用了讲道理的方式，论述清晰透彻。】</p>
+<p><strong>改革还要聚焦行政领域，解决现代管理中人员、工具、手段不足等问题，这需以数字化改革为抓手，提升行政服务效能。</strong>（1）针对跨部门、跨层级、跨区域事项多、环节繁、多次跑、效率低等堵点难点问题，国务院特印发《关于加强数字政府建设的指导意见》，就主动顺应数字化转型趋势，充分释放数字化发展红利，全面开创数字政府建设新局面作出部署。（2）浙江省为贯彻《意见》精神，依托互联网信息技术，构建了全方位、多层次、立体化的数字服务体系，如推出“浙里办”APP，推进“网上办”“掌上办”；通过“互联网+监管”平台建设，形成横向到边、纵向到底的执法监管格局；积极巩固和拓展“最多跑一次”改革成果，实现“一网通办”……（3）这些数字化探索，不仅破解了人少事多、效率低下等困境，也全面提高了政务服务智慧化水平。</p>
+<p>【<strong>论述段2的优点：</strong>★观点句：范文的观点句是紧扣“把改革重点放到解决实际问题”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出他是从“行政领域”入手，指出了当下改革的重点是解决行政管理服务的问题。★论述内容：（1）首先从中央层面指出国家出台了数字政府建设意见；（2）然后从地方层面指出浙江积极贯彻中央政策，构建数字服务体系；（3）最后指出了建设数字政府的意义。注意：以上三个方面的内容都是紧扣“改革还要聚焦行政领域，解决现代管理中人员、工具、手段不足等问题，这需以数字化改革为抓手，提升行政服务效能”这个观点句论述的，论述的针对性强，内容层次丰富。在论述方法上采用了讲道理、举例子相结合，做到了丰富多样。】</p>
+<p><strong>司法改革中的公共法律服务也是要关注的重点。当下的司法服务难以满足基层治理和群众需求，这需打破时间、空间制约，利用技术手段，协调更多主体参与。</strong>（1）长期以来基层网格人员力量不足，群众法制观念薄弱，司法服务不充分，成为建设法治中国的制约瓶颈。（2）为了让群众在家门口就能享受到全方位的司法服务，浙江各地法庭充分利用在线服务平台，加载移动微法院、庭审直播等信息化应用程序，同时协调基层党员干部、热心群众、法律志愿者、行业调解组织等力量充分参与，将司法服务送达老百姓“家门口”“指尖上”。（3）尤其是“共享法庭”的设立，主动延伸司法触角，有效解决了各地之间因山高水远、交通不便带来的时空限制，打通基层司法服务的“最后一公里”，让司法为民成色更足、底色更亮。</p>
+<p>【<strong>论述段3的优点：</strong>★观点句：范文的观点句是紧扣“把改革重点放到解决实际问题”这一文章主题提出的。形式上，它在段首处直接写出，位置突出，容易发现。内容上，关键词突出，内容要点明确，可以明显看出他是从“司法领域”入手，指出了当下改革的重点是解决公共法律服务问题。★论述内容：（1）首先指出了建设法治中国过程中面临的问题；（2）然后指出了浙江让群众在家门口就能享受到全方位的司法服务的对策；（3）最后以“共享法庭”为例，指出了优化司法服务的意义。注意：以上三个方面的内容都是紧扣“司法改革中的公共法律服务也是要关注的重点。当下的司法服务难以满足基层治理和群众需求，这需打破时间、空间制约，利用技术手段，协调更多主体参与”这个观点句论述的，论述的针对性强，内容层次丰富。在论述方法上采用了讲道理、举例子相结合，做到了丰富多样。】</p>
+<p>【<strong>论述段之间的关系：</strong>★内容的内在逻辑：论述段1-3分别从“经济”“行政”“司法”的角度展开，论述了当下改革重点要解决的实际问题以及相应的对策。★段与段的外在衔接：在语言表达方面运用“首先”“还要”“也是”进行了衔接，使得论述段之间相互并列，逻辑清晰。】</p>
+<p>问题是时代的声音，新时代新征程，改革所面临问题的复杂程度、解决问题的艰巨程度明显加大，只有聆听时代声音，聚焦改革中的问题，才能真正推动改革稳步向前！</p>
+<p>【<strong>结尾的优点</strong>：范文的结尾回扣了“把改革重点放到解决实际问题”这个主题，并且进行了总结提升。】</p>
+<p><strong>考点</strong>：文章写作题</p>
+<p><strong>来源</strong>：2023年浙江省公考《申论》题（C卷）</p></div>
+    </details>
+  </article>
+</section>
+<section class="chapter sl-section" id="sl-2021" data-slgroup="papers" data-slyear="2021">
+  <div class="chapter-head">
+    <div class="chapter-badges"><span class="tier-badge tier1">2021 浙江 C 卷真题</span><span class="count-badge">9 则材料 · 3 题（100分）</span></div>
+    <div class="sl-paper-head-row"><h2>2021 年浙江省考《申论》（C 卷·行政执法类）</h2><button type="button" class="sl-check-btn sl-paper-btn" data-slpapercheck="sl-2021">○ 标记本卷已刷</button></div>
+    <div class="chapter-meta">考试时间：2021年1月17日（注：2022年因疫情延期，C卷给定材料全网缺卷，以2021补足5套） ｜ 核心主题：科技创新与法治保障（浙江产业创新服务综合体 / 新型举国体制 / 省实验室 / 嫦娥五号）</div>
+  </div>
+  <article class="q-card sl-card" data-slitem="1" data-slgroup="papers" data-slyear="2021">
+    <details class="q-details sl-mat-details">
+      <summary>📖 展开阅读 2021 年全部给定材料（共 9 则）</summary>
+      <div class="sl-mat-body">
+        <div class="sl-mat-item"><h4>材料一</h4><p>我国科技事业取得的历史性成就，是一代又一代矢志报国的科学家前赴后继、接续奋斗的结果。从李四光、钱学森、钱三强、邓稼先等一大批老一辈科学家，到陈景润、黄大年、南仁东等一大批新中国成立后成长起来的杰出科学家，都是爱国科学家的典范。希望广大科技工作者不忘初心、牢记使命，秉持国家利益和人民利益至上，继承和发扬老一辈科学家胸怀祖国、服务人民的优秀品质，弘扬“两弹一星”精神，主动肩负起历史重任，把自己的科学追求融入建设社会主义现代化国家的伟大事业中去。</p>
+<p>——2020年9月11日，中共中央总书记、国家主席、中央军委主席习近平在科学家座谈会上的讲话</p></div>
+        <div class="sl-mat-item"><h4>材料二</h4><p>2020年9月，浙江省委书记袁家军在省委党校秋季学期开学典礼上强调，忠实践行“八八战略”、奋力打造“重要窗口”，必须结合新阶段新形势，认真思考和回答10 大新课题，其中一项是：步入高质量发展轨道后，如何依靠创新驱动、技术进步、高素质人才激发强大内生动力。在《浙江日报》的访谈中，省政府相关部门负责人就此阐述了自己的思路与见解。</p>
+<p>从全省来看，原始创新能力的提升应从增加基础研究投入、完善实验室体系建设、提升高校科研水平等方面集中发力。2019年，浙江省在基础研究领域投入近50亿元；与国家自然科学基金委建立联合基金，总投入达10.5亿元；重点围绕数字经济和生命健康等相关领域发展需求，开展基础研究和应用基础研究，解决区域发展重要科学问题。未来，浙江省将围绕战略性新兴产业和未来产业培育，加快技术创新中心和省级重点企业研究院建设，争取在2025年建成50家技术创新中心、100家省级重点企业研究院；支持领军企业联合产业链上下游企业和高校、科研院所组建技术创新联盟，推动重点产业进入全球价值链中高端。</p>
+<p>政策引才、平台聚才、服务留才是浙江打造人才蓄水池的3个主要方面。当前，浙江正着力打造一批世界一流的科研平台，通过实验室、技术创新中心、研究院以及院校等，提升蓄水池的虹吸效应。</p></div>
+        <div class="sl-mat-item"><h4>材料三</h4><p>科技创新能力是一个国家持续发展之根，是一个民族兴旺发达的不竭动力，是决定大国崛起的基石。近代以来，英国、德国、美国、日本这些先后崛起的有世界性影响的大国，无不是以强大的科技创新能力专做执法只做执法为支撑的。在历史上，葡萄牙、西班牙、荷兰都曾经是占有大量殖民地的“大国”，但由于缺乏科技创新的支撑，只能“昙花一现”。英国在第一次工业革命中迅速崛起为“日不落”帝国，但后来随着科技创新能力的减弱，一战后逐步沦为二流国家。美国之所以能够成为当今世界超级大国，关键因素正是其持续不断的创新能力。</p>
+<p>审视历史上大国崛起的科技创新因素，归根到底是这些国家较早建立了一套比较完善的激励创新的制度，包括知识产权制度、教育制度、反垄断制度、投融资制度等，以及在全社会形成了尊重知识、尊重科学、尊重人才、崇尚成功、宽容失败的文化氛围。正如有的学者所指出的，如果没有宪法和专利法的保障就不会出现爱迪生这样伟大的发明家；如果没有专利制度，像福特这样的人也就没有动力了。因此，推进科技创新，关键在于建立有利于充分激励创新的制度环境和社会文化。</p></div>
+        <div class="sl-mat-item"><h4>材料四</h4><p>40 多年来，中国改革开放的成就不只是建设了一个开放活跃的市场，或者说不只是把先进科技和管理办法引入这个市场，而是同时建设了一个有利于市场不断发展壮大、科技不断进步并有效投放于市场的可持续的法治保障体系。40 多年来，中国法治建设不断完善，特别是有利于科技和市场发展的法治保障建设得到同步发展。</p>
+<p>第一次工业革命发生在英国的原因值得深思。表面上看，蒸汽机等近代工业科技发明的应用，改变了英国的小作坊，带来了规模化的近代工厂。但是仔细想，让蒸汽机这些工业科技成果在英国出现并发挥作用的只是发明本身吗？显然不是这样。中国古代也有四大发明，但怎么就没有触发工业革命呢？因为英国当时及时建立了有利于科技创新的法律制度即专利权制度，以及有利于工业科技发挥最佳作用的工商业组织法律制度即公司制度。这些近代法律制度的促进和保障，使得科技进步与市场应用有效结合进而使得工业革命得以发生和发展，近现代文明演进才有质的飞跃。</p>
+<p>中国改革开放决策者审视历史、放眼世界，不仅深刻认识到科技是第一生产力以及搞活市场才能搞活经济的道理，而且也深切体悟到科技和市场经济发展需要法治的保障。所以，在万法待兴之际，中国首先进行了外资法和知识产权法两大重点法律保障建设。1982年商标法、1984年专利法、1986年民法通则、1990年著作权法、1993年科技进步法等，都是保障科技支持市场发展的及时雨和催化剂。除了这些重点的、直接的法律保障之外，科技发展和应用还需要更加完整的法治体系的全面保障。从这个意义上说，40 多年来中国科技的突飞猛进及其对于经济社会发展的支撑作用，都得益于相关法律的同步发展。当然，科技本身是有代际的，法律本身也应该是有代际的，二者只有不断同向迭进，才能正向互动。否则，法律不仅不能成为保障，反而可能成为障碍。</p></div>
+        <div class="sl-mat-item"><h4>材料五</h4><p>专做执法只做执法创新是引领发展的第一动力。面对复杂的外部经济形势，浙江民营企业抓住新一轮科技革命和产业变革机遇，以创新推进产业转型升级，提升核心竞争力，助力浙江加快构建现代化经济体系。依靠科技创新，浙江涌现出数量众多的隐形冠军企业。它们规模不大，却在某些细分领域成为绝对的领先者，甚至占领全球50%以上的市场份额；另一方面，这些企业像纽带一样，成为稳定全产业链优势的中流砥柱。</p>
+<p>嘉善XSK 电机有限公司作为一家专业从事微型自动聚焦音圈马达和压电马达研发、制造和销售的高新技术企业，是国内最大的微型自动对焦马达生产基地。2020年公司抓住全球部分制造业产业链重塑的机遇，加速关键零部件国产化进程，成功研发并迅速量产6400万超高像素摄像头对焦马达、1.08亿像素光学防抖自动对焦马达等，逐步进入中高端手机市场。公司副总经理感慨地说：“消费电子是一个更新迭代速度飞快的行业，企业必须牢牢掌握创新话语权，才能不被下游企业牵着鼻子走。”</p>
+<p>浙江的ZT 集团从一家作坊式小厂起步，发展到今天服务全球140个国家和地区的国际化集团，依靠创新获得可持续竞争力，走出了一条自我迭代式的发展道路。“基于物联网与能效管理的用户端电器设备数字化车间”帮助ZT 集团实现了低压电器产品生产全制程自动化，推动低压电器制造进入智能化时代，被评为“2019 中国智能制造十大科技进展”之一。ZT 集团已经建成并投入运行的两个数字化车间，不仅实现了设计、生产、销售全价值链数字化，而且能有效缩短研发周期、提升生产效率。值得一提的是，该项目所涉及的系统软件、硬件设备，包括改进产品设计、每道工序实现“机器代人”以及企业统一数据平台和车间级工业通讯网络等，全部由ZT 集团自主研发。集团董事长自豪地说：“这是一个典型的工业化与智能化深度融合的例子，让我们看到了未来更多的发展空间与潜力。”</p></div>
+        <div class="sl-mat-item"><h4>材料六</h4><p>“八八战略”是引领浙江发展的总纲，其中重要一条就是“进一步发挥浙江的块状特色产业优势”。2006年3月20日，时任浙江省委书记习近平在全省自主创新大会上指出：“加快创新平台建设，使之成为服务中小企业、提升块状经济和特色产业的重要支撑。”当前，浙江正在大力发展的产业创新服务综合体，正是创新平台建设迭代升级的新形态，体现了浙江与时俱进忠实践行“八八战略”的使命担当。</p>
+<p>产业创新服务综合体，是在整合提升科技创新服务平台等基础上，由政府引导，企业、高校院所及专业机构等共同参与，面向特定块状经济、现代产业集群，集聚科技、人才、金融、数据等资源要素的新型创新载体。自2017年浙江省第十四次党代会提出建设产业创新服务综合体以来，全省已创建培育超过200家省、市、县三级产业创新服务综合体，建设成效也已逐步显现：创新服务机构不断聚集，大量共性技术难题得到破解，实验室创新成果迅速找到“婆家”……</p>
+<p>产业创新服务综合体建设在各地党委政府的领导下，科技、发改、经信、财政等部门协同推进，有效整合孤立、分散的科技创新公共服务资源，形成了服务产业发展的“大合唱”。省里制订出台了《浙江省专做执法只做执法产业创新服务综合体建设行动计划（2017-2020年）》《浙江省产业创新服务综合体建设导则》和《产业创新服务综合体建设财政专项激励资金竞争性分配方案（试行）》，给予综合体最高每年5000万元、连续3年财政资金支持。各地也纷纷出台配套政策，加强组织领导、顶层设计、统一规划和政策整合，形成强大工作合力。与此同时，综合体营运主体大多注册了实体公司，实行市场化运作，凭“真本事”立足。对创新服务机构，多数综合体实行“亩均论英雄”和服务排名为主的考核制度，建立有进有出的动态管理机制，实现“充分竞争、优胜劣汰”，激发了成长活力。</p>
+<p>根据省里提出的2022年实现“块状经济、现代产业集群产业创新服务综合体全覆盖”的目标，各地政府着眼于补齐产业链、做强产业链、优化产业链，按照“产业培育的重点在哪里，综合体建设就跟进到哪里”的思路，努力把产业创新服务综合体建成地方优势产业、特色产业、主导产业裂变发展的“反应堆”。浙江诸暨的珍珠产业闻名遐迩。针对珍珠企业在养殖生态化、定制个性化、销售网络化等方面的短板，政府以珍珠创新服务综合体为载体，加强与科研院所合作，抓好珍珠研究院和珠宝创意设计、网红直播基地等建设，接连攻克珍珠养殖水体生态循环治理、珍珠粉3D 打印等共性难题，引进国内外知名珠宝设计师和百余名高流量网红，大大增强了诸暨珍珠在国内国际的潮流引领力、行业影响力和市场竞争力。</p>
+<p>当前，创新发展的竞争已经从单个企业的竞争发展到创新体系和创新生态的竞争。产业创新服务综合体最重要的功能就是集聚整合产业创新要素，促进政府、企业、高校院所、金融和中介机构紧密合作，形成联合开发、优势互补、成果共享、风险共担的创新创业生态系统。温州乐清聚焦千亿级电气产业，以强化电气产业服务创新为突破口，以整合智能装备各类科创平台为抓手，举全市之力构建电气产业创新服务综合体，为培育世界级先进电气产业集群提供强力支撑。杭州钱塘新区在杭州医药港核心区块启动建设生物医药产业创新服务综合体，聚焦生物制药、医疗器械、生命医学工程、医疗大数据等核心领域，推进人才链、创新链、生态链、服务链、金融链、产业链“六链”融合，打造“产学研用金、才政介美云”十联动的创业创新生态系统。</p>
+<p>在建设产业创新服务综合体的过程中，各地政府树立利民为本、法治为基、整体智治、高效协同的理念，运用数字赋能、改革破题、创新制胜的手段，大力提升公共服务的及时性、精准性、专业性，构建亲清新型政商关系，打造最优营商环境。一方面，运用互联网、大数据、云计算等手段，提升招商、科技、经济、人才等政府部门的协同服务能力，构建从源头到末端、从共性到个性的全链条服务体系，为综合体提供集成化公共服务；另一方面，通过在综合体内设立企业一站式服务窗口，提供贯穿产业发展全链条、企业发展全生命周期的标准化公共服务，同时方便企业与政府部门的对接联系，第一时间满足企业在专利申报、产品推介、质量检测、消费维权等方面的个性化需求。</p></div>
+        <div class="sl-mat-item"><h4>材料七</h4><p>专做执法只做执法党的十九届四中全会提出，要“构建社会主义市场经济条件下关键核心技术攻关新型举国体制”；五中全会进一步指出，要“健全社会主义市场经济条件下新型举国体制，打好关键核心技术攻坚战，提高创新链整体效能”。这些重大决策充分显示了新型举国体制在我国攻克关键核心技术、建设科技强国进程中的重要性。</p>
+<p>所谓举国体制，就是国家利用各种行政和政策手段，举全国、全社会之力去达成某一特定目标的工作体系和运行机制，其实践在古今中外都有成功的案例。发达国家在国防安全领域、事关国家发展全局和战略高技术领域，从未中断过举国体制的做法。比如，美国的“曼哈顿”计划、“信息高速公路”计划、半导体制造技术战略联盟、日本的超大规模集成电路计划、欧洲的“尤里卡”计划等，都是通过举国体制的推动取得成功的。</p>
+<p>新中国成立之后，在经济发展水平极为低下、科研基础极为薄弱的条件下，我国的科研系统按照“集中力量，形成拳头，进行突破”的原则，由政府全盘负责科技规划、计划的制订和实施，并直接组建和管理科研机构，其人力、经费、物资等完全由政府按计划统一调配。在国际封锁、国内科技资源稀缺的条件下，这一体制能够将有限的资源向战略目标领域进行动员和集中。正是在这种体制下，中国才能够在“一五”计划期间展开以“156项工程”为核心的694个大中型建设项目，奠定社会主义工业化初步基础；才能够取得“两弹一星”等重大科技成就，铸就国防安全的战略基石。改革开放以来，我国进一步发挥社会主义制度能够集中力量办大事的优势，取得了三峡工程、青藏铁路、高铁项目、南水北调、西气东输、“神舟”飞天、“嫦娥”奔月、“蛟龙”入海等举世瞩目的科技成就。同计划经济体制下的举国体制相比，新型举国体制是面向国家重大需求，通过政府力量和市场力量协同发力，凝聚和集成国家战略科技力量、社会资源共同攻克重大科技难题的组织模式和运行机制。</p>
+<p>在这次抗击新冠肺炎疫情阻击战中，我国再次发挥新型举国体制在应急科研攻关方面的重要作用，将制度优势转化为治理效能。疫情发生后，科技部门迅速组织由多个领域顶级专家组成的科研攻关组，确定临床救治和药物、疫苗研发、检测技术和产品、病毒病原学和流行病学、动物模型构建等五大主攻方向，组织跨学科、跨领域的科研团队，科研、临床、防控一线相互协同，产学研各方紧密配合，短时间内就取得积极进展，为统筹推进疫情防控和经济社会发展提供了有力支撑、作出了重大贡献。放眼未来，不论是加快提高疫病防控和公共卫生领域战略科技力量和战略储备能力，还是完善平战结合的疫病防控和公共卫生科研攻关体系，都更加需要我们不断用好和完善新型举国体制这个独特优势。</p></div>
+        <div class="sl-mat-item"><h4>材料八</h4><p>作为新时代全面展示中国特色社会主义制度优越性的重要窗口，浙江在打造高水平创新型省份和科技强省的新征程中，自觉强化国家使命导向，从国家急切需要和长远需求出发，凝练科技问题，布局战略力专做执法只做执法量，配置创新资源。为此，浙江提出要构建具有国际竞争力的全域创新体系和彰显中国特色社会主义制度优越性的创新体制，着力推动“互联网+”、生命健康、新材料三大科创高地建设，全力打造全球创新策源地。正是在这样的背景下，“浙江省实验室”这一新名词应运而生。</p>
+<p>“浙江省实验室”的提出和建设，鲜明地展现出浙江以超常规力度建设世界级科创高地的决心和魄力。首批4家省实验室的建设目标十分明确：之江实验室和湖畔实验室聚焦“互联网+”领域，良渚实验室和西湖实验室聚焦生命健康领域。每家省实验室平均5年100亿元左右的总投资，换来的将是源源不断的创新动能。“建设省实验室，是浙江构建全域创新体系、提升创新效能的重要一环，是构建社会主义市场经济条件下关键核心技术攻关新型举国体制的一次生动实践。”省政府相关部门负责人说。</p>
+<p>新型举国体制催生新型研发机构，从这4家省实验室的牵头建设单位来看，之江实验室由浙江省政府、浙江大学和阿里巴巴共同举办，是混合所有制事业单位性质的新型研发机构；良渚实验室由公办的综合型、研究型、创新型大学浙江大学举办；西湖实验室由西湖大学这样一所社会力量举办、国家重点支持的新型高等学校牵头建设；湖畔实验室的举办单位阿里巴巴集团则是一家民营企业。</p>
+<p>为更好地利用体制优势攻关核心技术，之江实验室创造性地提出了“高原造峰”工作机制，采取“大兵团作战”，突破学科界限、按需组织顶尖科研力量协同攻关。实验室的“先进工业互联网安全平台”项目，由两位院士牵头，联合了国内10家优势科研单位的力量，较短时间内成功研制出内生安全文件存储系统、内生安全云管平台等多款核心装备。</p>
+<p>支撑创新型产业集群发展是省实验室的使命之一，为此需要探索高效的成果转化模式。西湖大学自主研发的新型红细胞治疗技术日前完成近亿元融资，即将进入临床试验。相比制药行业新药研发动辄10年的转化周期，这一成果用很短的时间就迈出了从实验室走向市场的第一步。这得益于灵活的成果转化机制。从专利申请、法律咨询到投资人谈判，专业的成果转化团队全程参与，不但大大加快了项目落地的速度，还能让科学家更加专注于科研。浙江省实验室未来的许多创新成果也都将受益于这种“深度孵化”模式，从而加快产业化进程。</p></div>
+        <div class="sl-mat-item"><h4>材料九</h4><p>2020年12月17日1 时59 分，嫦娥五号返回器携带月球样品在内蒙古四子王旗预定区域安全着陆，探月工程嫦娥五号任务取得圆满成功，标志着我国探月工程“绕、落、回”三步走战略规划圆满收官。习近平总书记指出，嫦娥五号任务作为我国复杂度最高、技术跨度最大的航天系统工程，首次实现了我国地外天体采样返回，这是发挥新型举国体制优势攻坚克难取得的又一重大成就。</p>
+<p>对于中国来说，嫦娥五号任务不仅是一项重大科技成就，更是体制优势和精神力量的伟大胜利。在23天的时间里，嫦娥五号完成了一次对接、六次分离，两种方式采样、五次样品转移，经历了11个重大阶段专做执法只做执法和关键步骤，环环相连、丝丝入扣。实现了我国首次月面采样与封装、月面起飞、月球轨道交会对接、携带样品再入返回等多项重大突破，是我国航天事业发展中里程碑式的新跨越，为我国未来月球与行星探测奠定了坚实基础。</p>
+<p>更令人瞩目的是，中国探月工程自2004年批准立项以来，聚焦“自主创新、重点跨越、支撑发展、引领未来”的目标，坚持系统观念、系统方法。“一张蓝图绘到底”，“一条龙”攻关攻坚，“一盘棋”协同推进，“一体化”迭代提升，实现了“六战六捷”“积力之所举，则无不胜也；众智之所为，则无不成也。”探月工程汇聚全国数千家单位、数万名科技工作者，技术的每一次突破、工程的每一步跨越，都是团结协作的结果，传承弘扬了中国航天攻坚克难、勇攀高峰的优良传统和创新精神，形成了“追逐梦想、勇于探索、协同攻坚、合作共赢”的伟大探月精神。这是党的光荣传统和优良作风在科技创新战线上的又一次体现，是民族精神、时代精神与科技创新实践相结合铸就的又一座丰碑，对我国坚持创新驱动发展，打好关键核心技术攻坚战，提高创新链整体效能，走好科技自立自强之路具有重大而深远的意义。</p></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2021-1" data-slitem="1" data-slgroup="papers" data-slyear="2021">
+    <div class="q-header">
+      <span class="q-title">2021 浙江 C 卷 · 第 1 题</span>
+      <span class="q-chap-pill">归纳概括</span>
+      <span class="q-tag">20 分 · 不超过250字</span>
+      <span class="q-tag">依据：材料六</span>
+    </div>
+    <div class="q-stem"><p><strong>根据资料6，简要归纳浙江产业创新服务综合体建设的主要做法。（20 分）</strong></p><p class="sl-q-req">要求：（1）全面、准确，有条理；（2）字数不超过250 字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2021 浙江 C 卷第 1 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p>1.加强组织领导。党委政府领导，多部门协同推进，整合科技创新服务资源；出台配套政策，给予财政支持。2.进行市场化运作。注册实体公司，建立综合考核制度，进行动态管理，激发竞争活力。3.聚焦优势产业。补齐、做强、优化产业链；聚焦发展核心，培育地方优势、特色和主导产业。4.打造创新生态体系。集聚整合创新要素，促进多方合作，形成联合开发、优势互补、成果共享、风险共担的生态系统。5.优化营商环境。运用科技手段，提升多部门协同服务能力，构建全链条服务体系；设立一站式服务窗口，提供标准化公共服务，及时满足个性化需求。（249 字）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2021-2" data-slitem="1" data-slgroup="papers" data-slyear="2021">
+    <div class="q-header">
+      <span class="q-title">2021 浙江 C 卷 · 第 2 题</span>
+      <span class="q-chap-pill">综合分析（词句理解）</span>
+      <span class="q-tag">30 分 · 不超过400字</span>
+      <span class="q-tag">依据：材料三、四</span>
+    </div>
+    <div class="q-stem"><p><strong>资料3 中说：“如果没有宪法和专利法的保障，就不会出现爱迪生这样伟大的发明家；如果没有专利制度，像福特这样的人也就没有动力了。”结合资料3、4，谈谈你对这句话的理解。（30 分）</strong></p><p class="sl-q-req">要求：（1）理解正确，观点鲜明；（2）分析深刻，逻辑清晰；（3）字数不超过400 字。</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2021 浙江 C 卷第 2 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p>这句话是正确的、有道理的。科技创新能力是国家发展的动力和基础，而要推进科技创新，关键在于建立有利于充分激励创新的制度环境和社会文化。</p>
+<p>一、从历史上大国崛起的角度看，它们之所以强大，是因为：1.建立起完善的激励创新制度。包括知识产权制度、教育制度、反垄断制度、投融资制度等，保障创新者的利益。2.培育了崇尚创新的文化氛围。如尊重知识、尊重科学、尊重人才、崇尚成功、宽容失败等。</p>
+<p>二、对于中国目前的发展而言，除了要吸收以上经验，还要提供法治保障，促进科技进步与市场应用有效结合：1.针对发展的重点领域，提供及时的、针对性的法律保障；2.建设完整的法治体系，全面支撑科技发展；3.保持法律的与时俱进，根据科技发展同向迭进。（301 字·不含段落格式空格）</p></div>
+    </details>
+  </article>
+  <article class="q-card sl-card" id="q-sl-2021-3" data-slitem="1" data-slgroup="papers" data-slyear="2021">
+    <div class="q-header">
+      <span class="q-title">2021 浙江 C 卷 · 第 3 题</span>
+      <span class="q-chap-pill">议论文（大作文）</span>
+      <span class="q-tag">50 分 · 1000–1200字</span>
+      <span class="q-tag">依据：全部给定材料</span>
+    </div>
+    <div class="q-stem"><p><strong>习近平总书记曾指出，伟大事业都始于梦想，伟大事业都基于创新，伟大事业都成于实干。结合给定资料，以“梦想、创新、实干”为话题，自选角度，自拟题目，写一篇议论性文章。（50 分）</strong></p><p class="sl-q-req">要求：（1）主旨明确，结构完整，思路清晰；（2）内容充实，论述深刻，语言流畅；（3）不拘泥于给定资料；（4）字数1000~1200 字。专做执法只做执法</p></div>
+    <details class="q-details sl-ans-details">
+      <summary>2021 浙江 C 卷第 3 题 · 参考答案与范文解析</summary>
+      <div class="q-analysis"><p>创新实干，实现梦想伟业习近平总书记曾深刻指出：“伟大事业都始于梦想，伟大事业都基于创新，伟大事业都成于实干。”这一重要论述，不仅揭示了事业成功的内在逻辑，更为新时代奋斗者指明了前进方向。梦想是启航的灯塔，创新是发展的引擎，实干是成就的基石。三者相辅相成，共同构成了推动中华民族伟大复兴的强大动力。</p>
+<p>梦想是事业的起点，为奋斗提供方向指引。中华民族是勇于追梦的民族，探索浩瀚宇宙、发展航天事业、建设航天强国，是我们不懈追求的航天梦。从“两弹一星”到载人航天，从月球探测到火星着陆，一代代航天人接续奋斗，将飞天揽月的古老梦想变为现实。实践告诉我们，梦想是激发活力的源泉。没有坚定的理想和信念，失去奋斗的动力，在前进中就会迷失方向。新时代青年应自觉把个人的理想信念与民族的命运紧密相连，让青春在创新创造中闪光，以梦想为指引，在实现中华民族伟大复兴的道路上挥洒热血。</p>
+<p>创新是事业的支撑，为发展注入强劲动力。创新决定未来，建设世界科技强国，唯有创新才能抢占先机。航天科技是科技进步和创新的重要领域，航天科技成就是国家科技水平和科技能力的重要标志。从长征系列运载火箭的不断突破，到先进天基太阳天文台卫星的成功发射，每一次技术的跨越都离不开创新的勇气。我们要深刻把握世界科技发展大势，弘扬科学精神，瞄准战略性、基础性、前沿性领域，努力实现关键核心技术重大突破。只有不断创新，中华民族才能更好走向未来，为全社会创新创造提供强大激励。</p>
+<p>实干是事业的保障，为梦想成就坚实基础。新时代是奋斗者的时代，伟大事业都成于实干。老一代航天人的功勋已经牢牢铭刻在新中国史册上，不管条件如何变化，自力更生、艰苦奋斗的志气不能丢。新时代的航天工作者要以老一代航天人为榜样，大力弘扬“两弹一星”精神，敢于战胜一切艰难险阻，勇于攀登航天科技高峰。实干创造业绩，实干成就伟业。我们要激励更多科学大家、领军人才、青年才俊和创新团队勇立潮头、锐意进取，以实干创造新业绩，在推进伟大事业中实现人生价值。</p>
+<p>梦想、创新、实干三者有机统一，共同推动伟大事业向前发展。梦想激发活力，创新抢占先机，实干成就伟业。每一个行业、每一个人都心怀梦想、勇于创新、埋头实干，我们的事业将一往无前，我们的未来将无限光明。身处大有可为的新时代，我们更加懂得梦想的价值、创新的重要、实干的意义。让我们携手以最美青春执笔，奋力谱写新篇章，为实现中华民族伟大复兴的中国梦作出新的更大贡献。</p>
+<p>伟大事业呼唤伟大梦想，伟大梦想需要伟大创新，伟大创新必须依靠伟大实干。让我们坚定理想信念，勇于砥砺奋斗，练就过硬本领，以梦为马、守正创新、实干担当，在新时代的广阔天地中绽放青春光芒，让中国人探索太空的脚步迈得更稳更远，早日实现建设航天强国的伟大梦想，为实现中华民族伟大复兴的中国梦奠定更为坚实的基础。</p></div>
+    </details>
+  </article>
+</section>
+    </div>
+
     <div id="panel-guokao" class="hidden">
       <div class="toolbar">
         <div class="tb-row">
@@ -18031,6 +18930,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     quant: document.getElementById('panel-quant'),
     verbal: document.getElementById('panel-verbal'),
     logic: document.getElementById('panel-logic'),
+    shenlun: document.getElementById('panel-shenlun'),
     guokao: document.getElementById('panel-guokao'),
     shizheng: document.getElementById('panel-shizheng'),
     politics: document.getElementById('panel-politics'),
@@ -18039,6 +18939,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     quant: document.getElementById('nav-quant'),
     verbal: document.getElementById('nav-verbal'),
     logic: document.getElementById('nav-logic'),
+    shenlun: document.getElementById('nav-shenlun'),
     guokao: document.getElementById('nav-guokao'),
     shizheng: document.getElementById('nav-shizheng'),
     politics: document.getElementById('nav-politics'),
@@ -18047,6 +18948,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     quant: document.getElementById('stats-quant'),
     verbal: document.getElementById('stats-verbal'),
     logic: document.getElementById('stats-logic'),
+    shenlun: document.getElementById('stats-shenlun'),
     guokao: document.getElementById('stats-guokao'),
     shizheng: document.getElementById('stats-shizheng'),
     politics: document.getElementById('stats-politics'),
@@ -18056,6 +18958,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     const h = (location.hash || '').toLowerCase();
     if (h.includes('tab=verbal') || h.startsWith('#v-') || h.startsWith('#q-v-')) return 'verbal';
     if (h.includes('tab=logic') || h.startsWith('#l-') || h.startsWith('#q-l-')) return 'logic';
+    if (h.includes('tab=shenlun') || h.startsWith('#sl-') || h.startsWith('#q-sl-')) return 'shenlun';
     if (h.includes('tab=guokao') || h.startsWith('#gk-') || h.startsWith('#q-gk27-')) return 'guokao';
     if (h.includes('tab=shizheng') || h.startsWith('#sz-') || h.startsWith('#guide-')) return 'shizheng';
     if (h.includes('tab=politics') || h.startsWith('#kb-')) return 'politics';
@@ -19257,6 +20160,130 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     });
     document.getElementById('gk-btn-print').addEventListener('click', () => window.print());
     syncChipUI();
+    updateStats();
+    applyFilters();
+  })();
+
+  // -------- Tab 7: Zhejiang C Shenlun --------
+  (function initShenlun() {
+    const SL_KEY = 'zj_shenlun_study_v1';
+    const panelEl = document.getElementById('panel-shenlun');
+    if (!panelEl) return;
+    let state = { cases: {}, papers: {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(SL_KEY) || '{}');
+      state = { cases: raw.cases || {}, papers: raw.papers || {} };
+    } catch (e) {}
+
+    const sections = Array.from(panelEl.querySelectorAll('.sl-section'));
+    const items = Array.from(panelEl.querySelectorAll('[data-slitem="1"]'));
+    const caseBtns = Array.from(panelEl.querySelectorAll('button[data-slcheck]'));
+    const paperBtns = Array.from(panelEl.querySelectorAll('button[data-slpapercheck]'));
+    const viewSeg = document.getElementById('sl-view-seg');
+    const yrWrap = document.getElementById('sl-year-chips');
+    const sInp = document.getElementById('sl-filter-search');
+    const visEl = document.getElementById('sl-vis-count');
+    const clearBtn = document.getElementById('sl-btn-clear-filters');
+    const emptyEl = document.getElementById('empty-tip-shenlun');
+    const statCasesEl = document.getElementById('stat-sl-cases');
+    const statPapersEl = document.getElementById('stat-sl-papers');
+    const statPctEl = document.getElementById('stat-sl-pct');
+    const navCasesEl = document.getElementById('nav-sl-cases');
+    const selYears = new Set();
+    let curView = 'all';
+
+    function saveState() { try { localStorage.setItem(SL_KEY, JSON.stringify(state)); } catch (e) {} }
+    function updateStats() {
+      const cDone = caseBtns.filter(b => state.cases[b.dataset.slcheck]).length;
+      const pDone = paperBtns.filter(b => state.papers[b.dataset.slpapercheck]).length;
+      const tot = caseBtns.length + paperBtns.length;
+      if (statCasesEl) statCasesEl.textContent = cDone + ' / ' + caseBtns.length;
+      if (statPapersEl) statPapersEl.textContent = pDone + ' / ' + paperBtns.length;
+      if (statPctEl) statPctEl.textContent = tot ? Math.round(((cDone + pDone) / tot) * 100) + '%' : '0%';
+      if (navCasesEl) navCasesEl.textContent = cDone + '/' + caseBtns.length;
+      caseBtns.forEach(b => {
+        const on = !!state.cases[b.dataset.slcheck];
+        b.classList.toggle('done', on);
+        b.textContent = on ? '✓ 已背会' : '○ 标记已背';
+      });
+      paperBtns.forEach(b => {
+        const pid = b.dataset.slpapercheck, on = !!state.papers[pid];
+        b.classList.toggle('done', on);
+        b.textContent = on ? '✓ 本卷已刷' : '○ 标记本卷已刷';
+        const nb = document.querySelector('#nav-shenlun [data-slstatus="' + pid + '"]');
+        if (nb) nb.textContent = on ? '已刷' : '未刷';
+      });
+    }
+    function syncUI() {
+      if (viewSeg) viewSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.slview === curView));
+      if (yrWrap) yrWrap.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', selYears.has(b.dataset.slyear)));
+    }
+    function applyFilters() {
+      const kw = sInp.value.trim().toLowerCase();
+      let vis = 0;
+      items.forEach(el => {
+        let show = true;
+        if (curView !== 'all' && el.dataset.slgroup !== curView) show = false;
+        if (show && selYears.size > 0) {
+          show = el.dataset.slgroup === 'papers' && selYears.has(el.dataset.slyear);
+        }
+        if (show && kw && !el.textContent.toLowerCase().includes(kw)) show = false;
+        el.style.display = show ? '' : 'none';
+        if (show) vis++;
+      });
+      sections.forEach(sec => {
+        const has = Array.from(sec.querySelectorAll('[data-slitem="1"]')).some(el => el.style.display !== 'none');
+        sec.classList.toggle('hidden', !has);
+      });
+      if (visEl) visEl.textContent = '显示 ' + vis + ' / ' + items.length + ' 项';
+      if (clearBtn) {
+        const hasF = curView !== 'all' || selYears.size > 0 || kw.length > 0;
+        clearBtn.classList.toggle('hidden', !hasF);
+      }
+      emptyEl.style.display = vis === 0 ? 'block' : 'none';
+    }
+
+    caseBtns.forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.slcheck;
+      if (state.cases[id]) delete state.cases[id]; else state.cases[id] = true;
+      saveState(); updateStats();
+    }));
+    paperBtns.forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.slpapercheck;
+      if (state.papers[id]) delete state.papers[id]; else state.papers[id] = true;
+      saveState(); updateStats();
+    }));
+    if (viewSeg) viewSeg.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      curView = b.dataset.slview;
+      if (curView !== 'all' && curView !== 'papers') selYears.clear();
+      syncUI(); applyFilters();
+    }));
+    if (yrWrap) yrWrap.querySelectorAll('.f-chip').forEach(b => b.addEventListener('click', () => {
+      const yr = b.dataset.slyear;
+      if (selYears.has(yr)) selYears.delete(yr); else selYears.add(yr);
+      if (selYears.size > 0 && curView !== 'all' && curView !== 'papers') curView = 'papers';
+      syncUI(); applyFilters();
+    }));
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      curView = 'all'; selYears.clear(); sInp.value = ''; syncUI(); applyFilters();
+    });
+    sInp.addEventListener('input', applyFilters);
+
+    let allOpen = false;
+    const togBtn = document.getElementById('sl-btn-toggle-all');
+    togBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      panelEl.querySelectorAll('.sl-ans-details').forEach(d => { d.open = allOpen; });
+      togBtn.textContent = allOpen ? '折叠全部解析' : '展开全部解析';
+      togBtn.classList.toggle('active', allOpen);
+    });
+    document.getElementById('sl-btn-reset').addEventListener('click', () => {
+      if (confirm('确定清空申论案例背诵与刷卷打卡记录吗？')) {
+        state = { cases: {}, papers: {} }; saveState(); updateStats();
+      }
+    });
+    document.getElementById('sl-btn-print').addEventListener('click', () => window.print());
+    syncUI();
     updateStats();
     applyFilters();
   })();
