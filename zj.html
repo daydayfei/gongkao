@@ -75,22 +75,103 @@ body {
 .main { margin-left: var(--sidebar-w); flex: 1; padding: 16px 28px 60px; max-width: calc(100% - var(--sidebar-w)); }
 .top-header-tabs { display: none; gap: 6px; margin-bottom: 10px; }
 .toolbar {
-  position: sticky; top: 0; z-index: 20;
-  background: rgba(245, 247, 251, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 0; margin-bottom: 16px;
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  position: sticky; top: 10px; z-index: 20;
+  max-width: 940px; margin: 0 auto 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  display: flex; flex-direction: column; gap: 8px;
 }
-.toolbar select, .toolbar input[type="search"], .toolbar button {
-  height: 34px; border: 1px solid var(--border); border-radius: 8px;
-  background: #fff; color: var(--text); padding: 0 10px; font-size: 13px;
-  font-family: inherit;
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tb-row-sub { padding-top: 8px; border-top: 1px dashed #e2e8f0; gap: 6px; }
+.tb-search-wrap { flex: 1 1 200px; min-width: 150px; position: relative; }
+.tb-search-ico {
+  position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+  font-size: 12.5px; color: var(--muted); pointer-events: none; line-height: 1;
 }
-.toolbar input[type="search"] { width: 195px; }
-.toolbar button { cursor: pointer; font-weight: 500; }
-.toolbar button:hover { background: #f8fafc; border-color: #cbd5e1; }
-.toolbar button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.toolbar input.tb-search {
+  width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 8px;
+  background: #f8fafc; color: var(--text); padding: 0 10px 0 28px; font-size: 12.5px;
+  font-family: inherit; transition: border-color .15s, background .15s;
+}
+.toolbar input.tb-search:focus { outline: none; border-color: var(--primary); background: #fff; }
+.toolbar select.tb-select {
+  height: 28px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fff; color: var(--text); padding: 0 8px; font-size: 12.5px;
+  font-family: inherit; max-width: 240px;
+}
+.toolbar .tb-btn {
+  height: 32px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fff; color: var(--text); padding: 0 11px; font-size: 12.5px;
+  font-weight: 600; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.toolbar .tb-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+.toolbar .tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.seg-group {
+  display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 8px; gap: 2px;
+}
+.seg-btn {
+  height: 28px; border: 0; background: transparent; color: #475569;
+  font-size: 12.5px; font-weight: 600; padding: 0 9px; border-radius: 6px;
+  cursor: pointer; font-family: inherit; white-space: nowrap; transition: all .12s;
+}
+.seg-btn:hover { color: #0f172a; }
+.seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+.chip-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.chip-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+.tb-sep { width: 1px; height: 16px; background: #e2e8f0; margin: 0 2px; flex-shrink: 0; }
+.f-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 26px; padding: 0 8px; border-radius: 999px;
+  border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+  font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer;
+  white-space: nowrap; transition: all .12s;
+}
+.f-chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+.f-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.f-chip.diff-chip-S.active { background: #15803d; border-color: #15803d; color: #fff; }
+.f-chip.diff-chip-A.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+.f-chip.diff-chip-B.active { background: #d97706; border-color: #d97706; color: #fff; }
+.f-chip.diff-chip-C.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.chip-dot-S { background: #16a34a; }
+.chip-dot-A { background: #2563eb; }
+.chip-dot-B { background: #d97706; }
+.chip-dot-C { background: #dc2626; }
+.f-chip.active .chip-dot { background: rgba(255,255,255,0.9); }
+.chip-num { font-size: 11px; opacity: 0.78; font-weight: 500; }
+.tb-right { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.tb-count { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.tb-reset-btn {
+  height: 24px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid #fecaca; background: #fef2f2; color: #dc2626;
+  font-size: 11.5px; font-weight: 600; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.tb-reset-btn:hover { background: #fee2e2; }
+.more-wrap { position: relative; }
+.more-btn {
+  height: 32px; width: 32px; padding: 0; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; color: #475569;
+  font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.more-btn:hover { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+.more-menu {
+  position: absolute; right: 0; top: 36px; min-width: 150px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 4px; box-shadow: 0 10px 24px rgba(15,23,42,0.12);
+  z-index: 40; display: flex; flex-direction: column; gap: 2px;
+}
+.more-item {
+  border: 0; background: transparent; color: var(--text); text-align: left;
+  padding: 7px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.more-item:hover { background: #f1f5f9; }
+.more-item.danger { color: #dc2626; }
+.more-item.danger:hover { background: #fef2f2; }
 .mobile-toggle { display: none; }
 .hidden { display: none !important; }
 .chapter, .diff-section, .a-only-section, .sz-topic, .kb-module, .avoid-box { max-width: 940px; margin: 0 auto 30px; }
@@ -122,8 +203,9 @@ body {
   background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe;
 }
 .toolbar .toggle-a-btn {
-  font-weight: 600; color: #5b21b6; background: #f5f3ff; border-color: #ddd6fe;
-  transition: all .15s;
+  height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #ddd6fe;
+  font-size: 12px; font-weight: 600; color: #5b21b6; background: #f5f3ff;
+  font-family: inherit; cursor: pointer; white-space: nowrap; transition: all .15s;
 }
 .toolbar .toggle-a-btn:hover { background: #ede9fe; border-color: #c4b5fd; }
 .toolbar .toggle-a-btn.active { background: #6d28d9; color: #fff; border-color: #6d28d9; }
@@ -159,8 +241,9 @@ body {
   background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;
 }
 .info-pill {
-  display: inline-flex; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px;
-  font-size: 12.5px; font-weight: 600; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;
+  white-space: nowrap;
 }
 .material-box {
   background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7;
@@ -351,8 +434,11 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   .sidebar { transform: translateX(-100%); transition: transform .2s; }
   .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,.15); }
   .main { margin-left: 0; max-width: 100%; padding: 12px 14px 48px; }
+  .toolbar { top: 0; padding: 8px 10px; }
+  .tb-sep { display: none; }
+  .tb-right { margin-left: 0; }
   .mobile-toggle { display: inline-flex; align-items: center; }
-  .top-header-tabs { display: grid; }
+  .top-header-tabs { display: flex; }
   .q-options { grid-template-columns: 1fr; }
   .kb-card-top { flex-direction: column; }
 }
@@ -451,34 +537,53 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 
     <div id="panel-quant">
       <div class="toolbar">
-        <button type="button" class="mobile-toggle">☰ 目录</button>
-        <button type="button" id="btn-toggle-a" class="toggle-a-btn active" aria-pressed="true">✓ 含 A 卷独有(20)</button>
-        <select id="filter-diff" aria-label="按难度筛选">
-          <option value="all">全部难度（106题）</option>
-          <option value="S">🟢 S级 · 必做送分（50题）</option>
-          <option value="A">🔵 A级 · 常规拉分（35题）</option>
-          <option value="B">🟠 B级 · 易坑进阶（17题）</option>
-          <option value="C">🔴 C级 · 建议跳过（4题）</option>
-        </select>
-        <select id="filter-year" aria-label="按年份筛选">
-          <option value="all">全部来源（2022–2026 + 补漏/A卷）</option>
-          <option value="补漏">补漏专题 · 牛吃草（6题）</option>
-          <option value="only-a">仅看 A 卷独有（20题）</option>
-          <option value="2026">2026 年</option>
-          <option value="2025">2025 年</option>
-          <option value="2024">2024 年</option>
-          <option value="2023">2023 年</option>
-          <option value="2022">2022 年（20题）</option>
-        </select>
-        <select id="filter-mode" aria-label="按作答状态筛选">
-          <option value="all">全部题目</option>
-          <option value="todo">只看未做</option>
-          <option value="wrong">只看错题</option>
-        </select>
-        <input type="search" id="filter-search" placeholder="搜索题干/考点关键词...">
-        <button type="button" id="btn-toggle-all">展开全部解析</button>
-        <button type="button" id="btn-reset">清空记录</button>
-        <button type="button" id="btn-print">打印</button>
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="filter-search" placeholder="搜索题干 / 考点关键词...">
+          </div>
+          <div class="seg-group" id="q-mode-seg" role="group" aria-label="作答状态">
+            <button type="button" class="seg-btn active" data-mode="all">全部</button>
+            <button type="button" class="seg-btn" data-mode="todo">未做</button>
+            <button type="button" class="seg-btn" data-mode="wrong">错题</button>
+            <button type="button" class="seg-btn" data-mode="hastip" title="共 80 题含考场速解">⚡速解</button>
+          </div>
+          <button type="button" class="tb-btn" id="btn-toggle-all">展开解析</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="btn-reset">🗑️ 清空数量记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <button type="button" id="btn-toggle-a" class="toggle-a-btn active" aria-pressed="true">✓ 含A卷(20)</button>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="q-diff-chips" role="group" aria-label="难度多选">
+            <span class="chip-label">难度</span>
+            <button type="button" class="f-chip diff-chip-S" data-diff="S" title="S级 · 必做送分"><span class="chip-dot chip-dot-S"></span>S<span class="chip-num">50</span></button>
+            <button type="button" class="f-chip diff-chip-A" data-diff="A" title="A级 · 常规拉分"><span class="chip-dot chip-dot-A"></span>A<span class="chip-num">35</span></button>
+            <button type="button" class="f-chip diff-chip-B" data-diff="B" title="B级 · 易坑进阶"><span class="chip-dot chip-dot-B"></span>B<span class="chip-num">17</span></button>
+            <button type="button" class="f-chip diff-chip-C" data-diff="C" title="C级 · 建议跳过"><span class="chip-dot chip-dot-C"></span>C<span class="chip-num">4</span></button>
+          </div>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="q-year-chips" role="group" aria-label="年份多选">
+            <span class="chip-label">年份</span>
+            <button type="button" class="f-chip" data-year="recent5" title="只看2022–2026近5年真题">近5年</button>
+            <button type="button" class="f-chip" data-year="2026">2026</button>
+            <button type="button" class="f-chip" data-year="2025">2025</button>
+            <button type="button" class="f-chip" data-year="2024">2024</button>
+            <button type="button" class="f-chip" data-year="2023">2023</button>
+            <button type="button" class="f-chip" data-year="2022">2022</button>
+            <button type="button" class="f-chip" data-year="补漏">牛吃草</button>
+          </div>
+          <div class="tb-right">
+            <span class="tb-count" id="q-vis-count">显示 106 / 106 题</span>
+            <button type="button" class="tb-reset-btn hidden" id="q-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
       </div>
       <div id="empty-tip-quant" class="empty-tip">没有符合当前筛选条件的题目。</div>
       <section class="diff-section" id="diff-S" data-diff="S">
@@ -520,7 +625,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：11 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：5/5 年年必考，2026 年更是单卷考到 4 题。题干直接给比例、倍数或人数/水量关系，设未知数列一元或二元一次方程即可稳拿，考场优先做。</div>
   </div>
   <div class="q-group" id="chap-02-g0">
-  <article class="q-card" id="q-2026-Q46" data-qid="2026-Q46" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="0" data-answer="A">
+  <article class="q-card" id="q-2026-Q46" data-qid="2026-Q46" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="0" data-answer="A">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 46 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -546,7 +651,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第46题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q50" data-qid="2026-Q50" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="1" data-answer="C">
+  <article class="q-card" id="q-2026-Q50" data-qid="2026-Q50" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="1" data-answer="C">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 50 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -575,7 +680,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第50题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q52" data-qid="2026-Q52" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="2" data-answer="A">
+  <article class="q-card" id="q-2026-Q52" data-qid="2026-Q52" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="2" data-answer="A">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 52 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -602,7 +707,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第52题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q53" data-qid="2026-Q53" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="3" data-answer="C">
+  <article class="q-card" id="q-2026-Q53" data-qid="2026-Q53" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="3" data-answer="C">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 53 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -631,7 +736,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第53题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q56" data-qid="2025-Q56" data-year="2025" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="4" data-answer="A">
+  <article class="q-card" id="q-2025-Q56" data-qid="2025-Q56" data-year="2025" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="4" data-answer="A">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 56 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -657,7 +762,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第56题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q60" data-qid="2025-Q60" data-year="2025" data-source="c" data-tier="tier1" data-diff="B" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="5" data-answer="B">
+  <article class="q-card" id="q-2025-Q60" data-qid="2025-Q60" data-year="2025" data-source="c" data-tier="tier1" data-diff="B" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="5" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 60 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -683,7 +788,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第60题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q61" data-qid="2024-Q61" data-year="2024" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="6" data-answer="C">
+  <article class="q-card" id="q-2024-Q61" data-qid="2024-Q61" data-year="2024" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="6" data-answer="C">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 61 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -710,7 +815,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第64题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q49" data-qid="2023-Q49" data-year="2023" data-source="c" data-tier="tier1" data-diff="B" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="7" data-answer="A">
+  <article class="q-card" id="q-2023-Q49" data-qid="2023-Q49" data-year="2023" data-source="c" data-tier="tier1" data-diff="B" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="7" data-answer="A">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 49 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -736,7 +841,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第49题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-A63" data-qid="2023-A63" data-year="2023" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="8" data-a-grp="chap-12-y2023" data-a-idx="16" data-answer="D">
+  <article class="q-card" id="q-2023-A63" data-qid="2023-A63" data-year="2023" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="8" data-a-grp="chap-12-y2023" data-a-idx="16" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 A · 第 63 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -763,7 +868,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第43题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q7" data-qid="2022-Q7" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="9" data-answer="A">
+  <article class="q-card" id="q-2022-Q7" data-qid="2022-Q7" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="9" data-answer="A">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 7 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -790,7 +895,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第7题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q13" data-qid="2022-Q13" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="10" data-answer="B">
+  <article class="q-card" id="q-2022-Q13" data-qid="2022-Q13" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="10" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 13 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -816,7 +921,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第13题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q17" data-qid="2022-Q17" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="11" data-answer="C">
+  <article class="q-card" id="q-2022-Q17" data-qid="2022-Q17" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-02" data-orig-grp="chap-02-g0" data-orig-idx="11" data-answer="C">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 17 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -853,7 +958,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：5 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：近 4 年年年必考，围绕普通相遇追及、流水行船（2023 Q44、2026 Q55）与匀加速平均速度展开，画线段图或代流水相对速度即可快速解决。</div>
   </div>
   <div class="q-group" id="chap-06-g0">
-  <article class="q-card" id="q-2026-Q48" data-qid="2026-Q48" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="12" data-answer="B">
+  <article class="q-card" id="q-2026-Q48" data-qid="2026-Q48" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="12" data-answer="B">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 48 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -879,7 +984,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第48题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q55" data-qid="2026-Q55" data-year="2026" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="13" data-answer="D">
+  <article class="q-card" id="q-2026-Q55" data-qid="2026-Q55" data-year="2026" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="13" data-answer="D">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 55 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -906,7 +1011,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第55题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q59" data-qid="2025-Q59" data-year="2025" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="14" data-answer="A">
+  <article class="q-card" id="q-2025-Q59" data-qid="2025-Q59" data-year="2025" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="14" data-answer="A">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 59 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -932,7 +1037,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第59题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q60" data-qid="2024-Q60" data-year="2024" data-source="c" data-tier="tier1" data-diff="B" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="15" data-answer="C">
+  <article class="q-card" id="q-2024-Q60" data-qid="2024-Q60" data-year="2024" data-source="c" data-tier="tier1" data-diff="B" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="15" data-answer="C">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 60 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -958,7 +1063,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第61题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q44" data-qid="2023-Q44" data-year="2023" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="16" data-answer="C">
+  <article class="q-card" id="q-2023-Q44" data-qid="2023-Q44" data-year="2023" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="16" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 44 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -985,7 +1090,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第44题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-A67" data-qid="2023-A67" data-year="2023" data-source="a" data-tier="tier1" data-diff="A" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="17" data-a-grp="chap-12-y2023" data-a-idx="18" data-answer="B">
+  <article class="q-card" id="q-2023-A67" data-qid="2023-A67" data-year="2023" data-source="a" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-06" data-orig-grp="chap-06-g0" data-orig-idx="17" data-a-grp="chap-12-y2023" data-a-idx="18" data-answer="B">
     <div class="q-header">
       <span class="q-title">2023 浙江 A · 第 67 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1023,7 +1128,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：4 题 ｜ <strong>涉及年份</strong>：2026、2024、2023、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：5 年出现 4 次，主打折扣/套餐利润、进价变化与分段促销对比（仅 2022 Q9 涉及二次函数最值），赋值或列利润方程最稳。</div>
   </div>
   <div class="q-group" id="chap-07-g0">
-  <article class="q-card" id="q-2026-Q56" data-qid="2026-Q56" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="18" data-answer="D">
+  <article class="q-card" id="q-2026-Q56" data-qid="2026-Q56" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="18" data-answer="D">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 56 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1049,7 +1154,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第56题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q59" data-qid="2024-Q59" data-year="2024" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="19" data-answer="C">
+  <article class="q-card" id="q-2024-Q59" data-qid="2024-Q59" data-year="2024" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="19" data-answer="C">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 59 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1079,7 +1184,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第59题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q43" data-qid="2023-Q43" data-year="2023" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="20" data-answer="C">
+  <article class="q-card" id="q-2023-Q43" data-qid="2023-Q43" data-year="2023" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="20" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 43 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1105,7 +1210,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第43题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q9" data-qid="2022-Q9" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="21" data-answer="D">
+  <article class="q-card" id="q-2022-Q9" data-qid="2022-Q9" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-07" data-orig-grp="chap-07-g0" data-orig-idx="21" data-answer="D">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 9 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1140,7 +1245,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：3 题 ｜ <strong>涉及年份</strong>：2025、2024、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：隔年高频考点，考查给定完工时间赋值总量、效率比例及工费统筹，直接套工程赋值法 40 秒内拿分。</div>
   </div>
   <div class="q-group" id="chap-08-g0">
-  <article class="q-card" id="q-2026-A56" data-qid="2026-A56" data-year="2026" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="22" data-a-grp="chap-12-y2026" data-a-idx="1" data-answer="B">
+  <article class="q-card" id="q-2026-A56" data-qid="2026-A56" data-year="2026" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="22" data-a-grp="chap-12-y2026" data-a-idx="1" data-answer="B">
     <div class="q-header">
       <span class="q-title">2026 浙江 A · 第 56 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1169,7 +1274,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第56题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q58" data-qid="2025-Q58" data-year="2025" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="23" data-answer="C">
+  <article class="q-card" id="q-2025-Q58" data-qid="2025-Q58" data-year="2025" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="23" data-answer="C">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 58 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -1195,7 +1300,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第58题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-A59" data-qid="2025-A59" data-year="2025" data-source="a" data-tier="tier1" data-diff="A" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="24" data-a-grp="chap-12-y2025" data-a-idx="5" data-answer="A">
+  <article class="q-card" id="q-2025-A59" data-qid="2025-A59" data-year="2025" data-source="a" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="24" data-a-grp="chap-12-y2025" data-a-idx="5" data-answer="A">
     <div class="q-header">
       <span class="q-title">2025 浙江 A · 第 59 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1224,7 +1329,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（<span class="math-frac"><span class="num">A</span><span class="den">B</span></span>类）（网友回忆版）第59题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q57" data-qid="2024-Q57" data-year="2024" data-source="c" data-tier="tier1" data-diff="B" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="25" data-answer="A">
+  <article class="q-card" id="q-2024-Q57" data-qid="2024-Q57" data-year="2024" data-source="c" data-tier="tier1" data-diff="B" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="25" data-answer="A">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 57 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -1250,7 +1355,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第57题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-A60" data-qid="2024-A60" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="26" data-a-grp="chap-12-y2024" data-a-idx="10" data-answer="D">
+  <article class="q-card" id="q-2024-A60" data-qid="2024-A60" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="26" data-a-grp="chap-12-y2024" data-a-idx="10" data-answer="D">
     <div class="q-header">
       <span class="q-title">2024 浙江 A · 第 60 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1278,7 +1383,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第60题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-A64" data-qid="2023-A64" data-year="2023" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="27" data-a-grp="chap-12-y2023" data-a-idx="17" data-answer="C">
+  <article class="q-card" id="q-2023-A64" data-qid="2023-A64" data-year="2023" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="27" data-a-grp="chap-12-y2023" data-a-idx="17" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 A · 第 64 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1305,7 +1410,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第44题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q8" data-qid="2022-Q8" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="28" data-answer="B">
+  <article class="q-card" id="q-2022-Q8" data-qid="2022-Q8" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-08" data-orig-grp="chap-08-g0" data-orig-idx="28" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 8 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1340,7 +1445,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：5 题 ｜ <strong>涉及年份</strong>：2026、2025、2022 ｜ <strong>备考定位</strong>：第一梯队（必拿基本盘）<br><strong>命题特点</strong>：汇总星期日期（2025 Q64）、周期余数（2026 Q49）、溶液配比（2026 Q47）、等差数列应用（2022 Q14）与纯年龄问题（2022 Q20），整体计算量小、拿分稳。</div>
   </div>
   <div class="q-group" id="chap-09-g0">
-  <article class="q-card" id="q-2026-Q47" data-qid="2026-Q47" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="29" data-answer="A">
+  <article class="q-card" id="q-2026-Q47" data-qid="2026-Q47" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="29" data-answer="A">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 47 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1365,7 +1470,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第47题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q49" data-qid="2026-Q49" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="30" data-answer="D">
+  <article class="q-card" id="q-2026-Q49" data-qid="2026-Q49" data-year="2026" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="30" data-answer="D">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 49 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1395,7 +1500,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第49题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-A65" data-qid="2026-A65" data-year="2026" data-source="a" data-tier="tier1" data-diff="B" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="31" data-a-grp="chap-12-y2026" data-a-idx="4" data-answer="A">
+  <article class="q-card" id="q-2026-A65" data-qid="2026-A65" data-year="2026" data-source="a" data-tier="tier1" data-diff="B" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="31" data-a-grp="chap-12-y2026" data-a-idx="4" data-answer="A">
     <div class="q-header">
       <span class="q-title">2026 浙江 A · 第 65 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1425,7 +1530,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第65题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q64" data-qid="2025-Q64" data-year="2025" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="32" data-answer="D">
+  <article class="q-card" id="q-2025-Q64" data-qid="2025-Q64" data-year="2025" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="32" data-answer="D">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 64 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1455,7 +1560,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第64题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-A60" data-qid="2025-A60" data-year="2025" data-source="a" data-tier="tier1" data-diff="A" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="33" data-a-grp="chap-12-y2025" data-a-idx="6" data-answer="B">
+  <article class="q-card" id="q-2025-A60" data-qid="2025-A60" data-year="2025" data-source="a" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="33" data-a-grp="chap-12-y2025" data-a-idx="6" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 A · 第 60 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1482,7 +1587,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（<span class="math-frac"><span class="num">A</span><span class="den">B</span></span>类）（网友回忆版）第60题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-A63" data-qid="2024-A63" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="34" data-a-grp="chap-12-y2024" data-a-idx="12" data-answer="B">
+  <article class="q-card" id="q-2024-A63" data-qid="2024-A63" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="34" data-a-grp="chap-12-y2024" data-a-idx="12" data-answer="B">
     <div class="q-header">
       <span class="q-title">2024 浙江 A · 第 63 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1512,7 +1617,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第63题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-A66" data-qid="2024-A66" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="35" data-a-grp="chap-12-y2024" data-a-idx="13" data-answer="C">
+  <article class="q-card" id="q-2024-A66" data-qid="2024-A66" data-year="2024" data-source="a" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="35" data-a-grp="chap-12-y2024" data-a-idx="13" data-answer="C">
     <div class="q-header">
       <span class="q-title">2024 浙江 A · 第 66 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1544,7 +1649,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第66题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q14" data-qid="2022-Q14" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="36" data-answer="B">
+  <article class="q-card" id="q-2022-Q14" data-qid="2022-Q14" data-year="2022" data-source="c" data-tier="tier1" data-diff="S" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="36" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 14 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1570,7 +1675,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第14题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q20" data-qid="2022-Q20" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="37" data-answer="C">
+  <article class="q-card" id="q-2022-Q20" data-qid="2022-Q20" data-year="2022" data-source="c" data-tier="tier1" data-diff="A" data-hastip="1" data-orig-chap="chap-09" data-orig-grp="chap-09-g0" data-orig-idx="37" data-answer="C">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 20 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -1605,7 +1710,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：6 题（2022–2026 浙江 C 卷近 5 年未直接考查，但属浙江省考传统高频母题，考前必补漏洞）<br><strong>命题特点</strong>：核心公式只有一条——<code>原有量 Y = (消耗速度 N − 增长速度 x) × 时间 T</code>。覆盖 <strong>窗口排队（2020 浙江真题原型）</strong>、<strong>抽水机涌水</strong>、<strong>极值可持续开采（2013 国考真题）</strong>、<strong>牧草枯萎（相遇型）</strong>、<strong>不同面积统一单位面积</strong>、<strong>中途增减分段消耗</strong> 6 大经典变式。</div>
   </div>
   <div class="q-group" id="chap-11-g0">
-  <article class="q-card" id="q-NC-Q1" data-qid="NC-Q1" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="38" data-answer="A">
+  <article class="q-card" id="q-NC-Q1" data-qid="NC-Q1" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="38" data-answer="A">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 1 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1636,7 +1741,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p>故正确答案为 <strong>A</strong>。</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-NC-Q2" data-qid="NC-Q2" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="39" data-answer="A">
+  <article class="q-card" id="q-NC-Q2" data-qid="NC-Q2" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="39" data-answer="A">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 2 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1665,7 +1770,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p>故正确答案为 <strong>A</strong>。</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-NC-Q3" data-qid="NC-Q3" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="40" data-answer="B">
+  <article class="q-card" id="q-NC-Q3" data-qid="NC-Q3" data-year="补漏" data-source="c" data-tier="tier1" data-diff="S" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="40" data-answer="B">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 3 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1696,7 +1801,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p>故正确答案为 <strong>B</strong>。</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-NC-Q4" data-qid="NC-Q4" data-year="补漏" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="41" data-answer="B">
+  <article class="q-card" id="q-NC-Q4" data-qid="NC-Q4" data-year="补漏" data-source="c" data-tier="tier1" data-diff="A" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="41" data-answer="B">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 4 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -1726,7 +1831,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p>故正确答案为 <strong>B</strong>。</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-NC-Q5" data-qid="NC-Q5" data-year="补漏" data-source="c" data-tier="tier1" data-diff="A" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="42" data-answer="C">
+  <article class="q-card" id="q-NC-Q5" data-qid="NC-Q5" data-year="补漏" data-source="c" data-tier="tier1" data-diff="A" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="42" data-answer="C">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 5 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -1760,7 +1865,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p>故正确答案为 <strong>C</strong>。</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-NC-Q6" data-qid="NC-Q6" data-year="补漏" data-source="c" data-tier="tier1" data-diff="B" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="43" data-answer="C">
+  <article class="q-card" id="q-NC-Q6" data-qid="NC-Q6" data-year="补漏" data-source="c" data-tier="tier1" data-diff="B" data-hastip="0" data-orig-chap="chap-11" data-orig-grp="chap-11-g0" data-orig-idx="43" data-answer="C">
     <div class="q-header">
       <span class="q-title">补漏经典 · 第 6 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -1801,7 +1906,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：12 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023、2022 ｜ <strong>备考定位</strong>：第二梯队（高性价比拉分项）<br><strong>命题特点</strong>：5/5 年年必考（占数学运算 20%）。高频集中在三角形相似、勾股定理、面积比例，以及 2023–2024 连续出现的“钟表指针弧长”问题；个别立体几何或格点计数可跳过。</div>
   </div>
   <div class="q-group" id="chap-01-g0">
-  <article class="q-card" id="q-2026-Q54" data-qid="2026-Q54" data-year="2026" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="44" data-answer="C">
+  <article class="q-card" id="q-2026-Q54" data-qid="2026-Q54" data-year="2026" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="44" data-answer="C">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 54 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1828,7 +1933,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第54题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q60" data-qid="2026-Q60" data-year="2026" data-source="c" data-tier="tier2" data-diff="B" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="45" data-answer="A">
+  <article class="q-card" id="q-2026-Q60" data-qid="2026-Q60" data-year="2026" data-source="c" data-tier="tier2" data-diff="B" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="45" data-answer="A">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 60 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -1854,7 +1959,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第60题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-A59" data-qid="2026-A59" data-year="2026" data-source="a" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="46" data-a-grp="chap-12-y2026" data-a-idx="2" data-answer="B">
+  <article class="q-card" id="q-2026-A59" data-qid="2026-A59" data-year="2026" data-source="a" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="46" data-a-grp="chap-12-y2026" data-a-idx="2" data-answer="B">
     <div class="q-header">
       <span class="q-title">2026 浙江 A · 第 59 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1882,7 +1987,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第59题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q65" data-qid="2025-Q65" data-year="2025" data-source="c" data-tier="tier2" data-diff="B" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="47" data-answer="B">
+  <article class="q-card" id="q-2025-Q65" data-qid="2025-Q65" data-year="2025" data-source="c" data-tier="tier2" data-diff="B" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="47" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 65 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -1910,7 +2015,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第65题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-A66" data-qid="2025-A66" data-year="2025" data-source="a" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="48" data-a-grp="chap-12-y2025" data-a-idx="8" data-answer="C">
+  <article class="q-card" id="q-2025-A66" data-qid="2025-A66" data-year="2025" data-source="a" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="48" data-a-grp="chap-12-y2025" data-a-idx="8" data-answer="C">
     <div class="q-header">
       <span class="q-title">2025 浙江 A · 第 66 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -1938,7 +2043,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（<span class="math-frac"><span class="num">A</span><span class="den">B</span></span>类）（网友回忆版）第66题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q56" data-qid="2024-Q56" data-year="2024" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="49" data-answer="B">
+  <article class="q-card" id="q-2024-Q56" data-qid="2024-Q56" data-year="2024" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="49" data-answer="B">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 56 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -1964,7 +2069,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第56题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q62" data-qid="2024-Q62" data-year="2024" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="50" data-answer="A">
+  <article class="q-card" id="q-2024-Q62" data-qid="2024-Q62" data-year="2024" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="50" data-answer="A">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 62 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -1991,7 +2096,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第65题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q63" data-qid="2024-Q63" data-year="2024" data-source="c" data-tier="tier2" data-diff="C" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="51" data-answer="D">
+  <article class="q-card" id="q-2024-Q63" data-qid="2024-Q63" data-year="2024" data-source="c" data-tier="tier2" data-diff="C" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="51" data-answer="D">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 63 题</span>
       <span class="diff-badge diff-C">C级 · 建议跳过</span>
@@ -2025,7 +2130,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第67题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q46" data-qid="2023-Q46" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="52" data-answer="A">
+  <article class="q-card" id="q-2023-Q46" data-qid="2023-Q46" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="52" data-answer="A">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 46 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2053,7 +2158,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第46题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q48" data-qid="2023-Q48" data-year="2023" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="53" data-answer="B">
+  <article class="q-card" id="q-2023-Q48" data-qid="2023-Q48" data-year="2023" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="53" data-answer="B">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 48 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2079,7 +2184,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第48题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q6" data-qid="2022-Q6" data-year="2022" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="54" data-answer="B">
+  <article class="q-card" id="q-2022-Q6" data-qid="2022-Q6" data-year="2022" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="54" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 6 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2108,7 +2213,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第6题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q11" data-qid="2022-Q11" data-year="2022" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="55" data-answer="D">
+  <article class="q-card" id="q-2022-Q11" data-qid="2022-Q11" data-year="2022" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="55" data-answer="D">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 11 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2136,7 +2241,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第11题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q18" data-qid="2022-Q18" data-year="2022" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="56" data-answer="B">
+  <article class="q-card" id="q-2022-Q18" data-qid="2022-Q18" data-year="2022" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="56" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 18 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2165,7 +2270,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第18题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q19" data-qid="2022-Q19" data-year="2022" data-source="c" data-tier="tier2" data-diff="C" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="57" data-answer="C">
+  <article class="q-card" id="q-2022-Q19" data-qid="2022-Q19" data-year="2022" data-source="c" data-tier="tier2" data-diff="C" data-hastip="1" data-orig-chap="chap-01" data-orig-grp="chap-01-g0" data-orig-idx="57" data-answer="C">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 19 题</span>
       <span class="diff-badge diff-C">C级 · 建议跳过</span>
@@ -2202,7 +2307,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：7 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2023 ｜ <strong>备考定位</strong>：第二梯队（高性价比拉分项）<br><strong>命题特点</strong>：近 4 年年年必考，浙江尤其偏爱“年龄 + 构造数列/极值”（2023 Q47、2024 Q58、2026 Q57）与极端思想分配题，套路非常固定。</div>
   </div>
   <div class="q-group" id="chap-03-g0">
-  <article class="q-card" id="q-2026-Q51" data-qid="2026-Q51" data-year="2026" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="58" data-answer="C">
+  <article class="q-card" id="q-2026-Q51" data-qid="2026-Q51" data-year="2026" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="58" data-answer="C">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 51 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2228,7 +2333,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第51题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-Q57" data-qid="2026-Q57" data-year="2026" data-source="c" data-tier="tier2" data-diff="B" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="59" data-answer="C">
+  <article class="q-card" id="q-2026-Q57" data-qid="2026-Q57" data-year="2026" data-source="c" data-tier="tier2" data-diff="B" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="59" data-answer="C">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 57 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -2263,7 +2368,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第57题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q57" data-qid="2025-Q57" data-year="2025" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="60" data-answer="B">
+  <article class="q-card" id="q-2025-Q57" data-qid="2025-Q57" data-year="2025" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="60" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 57 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2292,7 +2397,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第57题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-A63" data-qid="2025-A63" data-year="2025" data-source="a" data-tier="tier2" data-diff="S" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="61" data-a-grp="chap-12-y2025" data-a-idx="7" data-answer="A">
+  <article class="q-card" id="q-2025-A63" data-qid="2025-A63" data-year="2025" data-source="a" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="61" data-a-grp="chap-12-y2025" data-a-idx="7" data-answer="A">
     <div class="q-header">
       <span class="q-title">2025 浙江 A · 第 63 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2320,7 +2425,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（<span class="math-frac"><span class="num">A</span><span class="den">B</span></span>类）（网友回忆版）第63题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q58" data-qid="2024-Q58" data-year="2024" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="62" data-answer="A">
+  <article class="q-card" id="q-2024-Q58" data-qid="2024-Q58" data-year="2024" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="62" data-answer="A">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 58 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2346,7 +2451,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第58题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q41" data-qid="2023-Q41" data-year="2023" data-source="c" data-tier="tier2" data-diff="S" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="63" data-answer="A">
+  <article class="q-card" id="q-2023-Q41" data-qid="2023-Q41" data-year="2023" data-source="c" data-tier="tier2" data-diff="S" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="63" data-answer="A">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 41 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2372,7 +2477,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第41题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q42" data-qid="2023-Q42" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="64" data-answer="D">
+  <article class="q-card" id="q-2023-Q42" data-qid="2023-Q42" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="64" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 42 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2399,7 +2504,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第42题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q47" data-qid="2023-Q47" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="65" data-answer="C">
+  <article class="q-card" id="q-2023-Q47" data-qid="2023-Q47" data-year="2023" data-source="c" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="65" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 47 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2425,7 +2530,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第47题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-A69" data-qid="2023-A69" data-year="2023" data-source="a" data-tier="tier2" data-diff="A" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="66" data-a-grp="chap-12-y2023" data-a-idx="19" data-answer="D">
+  <article class="q-card" id="q-2023-A69" data-qid="2023-A69" data-year="2023" data-source="a" data-tier="tier2" data-diff="A" data-hastip="1" data-orig-chap="chap-03" data-orig-grp="chap-03-g0" data-orig-idx="66" data-a-grp="chap-12-y2023" data-a-idx="19" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 A · 第 69 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2462,7 +2567,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：7 题 ｜ <strong>涉及年份</strong>：2026、2025、2024、2022 ｜ <strong>备考定位</strong>：第二/三梯队（区分模型与枚举）<br><strong>命题特点</strong>：近 3 年连续考查（2025 年单卷 3 题）。其中“几何概型”（2024 Q64 午睡、2025 Q62 喊小明）直接套公式秒杀；多物品枚举类（如 2025 Q63）考场建议果断跳过。</div>
   </div>
   <div class="q-group" id="chap-04-g0">
-  <article class="q-card" id="q-2026-Q59" data-qid="2026-Q59" data-year="2026" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="67" data-answer="D">
+  <article class="q-card" id="q-2026-Q59" data-qid="2026-Q59" data-year="2026" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="67" data-answer="D">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 59 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2490,7 +2595,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第59题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-A63" data-qid="2026-A63" data-year="2026" data-source="a" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="68" data-a-grp="chap-12-y2026" data-a-idx="3" data-answer="B">
+  <article class="q-card" id="q-2026-A63" data-qid="2026-A63" data-year="2026" data-source="a" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="68" data-a-grp="chap-12-y2026" data-a-idx="3" data-answer="B">
     <div class="q-header">
       <span class="q-title">2026 浙江 A · 第 63 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2521,7 +2626,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第63题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q61" data-qid="2025-Q61" data-year="2025" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="69" data-answer="B">
+  <article class="q-card" id="q-2025-Q61" data-qid="2025-Q61" data-year="2025" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="69" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 61 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2550,7 +2655,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第61题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q62" data-qid="2025-Q62" data-year="2025" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="70" data-answer="C">
+  <article class="q-card" id="q-2025-Q62" data-qid="2025-Q62" data-year="2025" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="70" data-answer="C">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 62 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2578,7 +2683,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第62题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q63" data-qid="2025-Q63" data-year="2025" data-source="c" data-tier="tier3" data-diff="C" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="71" data-answer="D">
+  <article class="q-card" id="q-2025-Q63" data-qid="2025-Q63" data-year="2025" data-source="c" data-tier="tier3" data-diff="C" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="71" data-answer="D">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 63 题</span>
       <span class="diff-badge diff-C">C级 · 建议跳过</span>
@@ -2606,7 +2711,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第63题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-A70" data-qid="2025-A70" data-year="2025" data-source="a" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="72" data-a-grp="chap-12-y2025" data-a-idx="9" data-answer="D">
+  <article class="q-card" id="q-2025-A70" data-qid="2025-A70" data-year="2025" data-source="a" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="72" data-a-grp="chap-12-y2025" data-a-idx="9" data-answer="D">
     <div class="q-header">
       <span class="q-title">2025 浙江 A · 第 70 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2639,7 +2744,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（<span class="math-frac"><span class="num">A</span><span class="den">B</span></span>类）（网友回忆版）第70题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q64" data-qid="2024-Q64" data-year="2024" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="73" data-answer="B">
+  <article class="q-card" id="q-2024-Q64" data-qid="2024-Q64" data-year="2024" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="73" data-answer="B">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 64 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2666,7 +2771,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第68题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-A62" data-qid="2024-A62" data-year="2024" data-source="a" data-tier="tier3" data-diff="S" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="74" data-a-grp="chap-12-y2024" data-a-idx="11" data-answer="A">
+  <article class="q-card" id="q-2024-A62" data-qid="2024-A62" data-year="2024" data-source="a" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="74" data-a-grp="chap-12-y2024" data-a-idx="11" data-answer="A">
     <div class="q-header">
       <span class="q-title">2024 浙江 A · 第 62 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2693,7 +2798,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第62题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-A60" data-qid="2023-A60" data-year="2023" data-source="a" data-tier="tier3" data-diff="S" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="75" data-a-grp="chap-12-y2023" data-a-idx="15" data-answer="B">
+  <article class="q-card" id="q-2023-A60" data-qid="2023-A60" data-year="2023" data-source="a" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="75" data-a-grp="chap-12-y2023" data-a-idx="15" data-answer="B">
     <div class="q-header">
       <span class="q-title">2023 浙江 A · 第 60 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2720,7 +2825,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第40题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q10" data-qid="2022-Q10" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="76" data-answer="C">
+  <article class="q-card" id="q-2022-Q10" data-qid="2022-Q10" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="76" data-answer="C">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 10 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2748,7 +2853,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第10题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q15" data-qid="2022-Q15" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="77" data-answer="D">
+  <article class="q-card" id="q-2022-Q15" data-qid="2022-Q15" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-04" data-orig-grp="chap-04-g0" data-orig-idx="77" data-answer="D">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 15 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -2783,7 +2888,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     <div class="chapter-meta"><strong>题量</strong>：6 题 ｜ <strong>涉及年份</strong>：2026、2024、2023、2022 ｜ <strong>备考定位</strong>：第三梯队（择易而做，偏难跳过）<br><strong>命题特点</strong>：5 年出现 4 次，常考插板/分组、条件限制排班与简单计数；若条件约束过多、易漏情况（如 2023 Q50），考场建议放到最后。</div>
   </div>
   <div class="q-group" id="chap-05-g0">
-  <article class="q-card" id="q-2026-Q58" data-qid="2026-Q58" data-year="2026" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="78" data-answer="D">
+  <article class="q-card" id="q-2026-Q58" data-qid="2026-Q58" data-year="2026" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="78" data-answer="D">
     <div class="q-header">
       <span class="q-title">2026 浙江 C · 第 58 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2813,7 +2918,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第58题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2026-A51" data-qid="2026-A51" data-year="2026" data-source="a" data-tier="tier3" data-diff="S" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="79" data-a-grp="chap-12-y2026" data-a-idx="0" data-answer="B">
+  <article class="q-card" id="q-2026-A51" data-qid="2026-A51" data-year="2026" data-source="a" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="79" data-a-grp="chap-12-y2026" data-a-idx="0" data-answer="B">
     <div class="q-header">
       <span class="q-title">2026 浙江 A · 第 51 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2842,7 +2947,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第51题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q65" data-qid="2024-Q65" data-year="2024" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="80" data-answer="D">
+  <article class="q-card" id="q-2024-Q65" data-qid="2024-Q65" data-year="2024" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="80" data-answer="D">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 65 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -2888,7 +2993,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第70题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-A69" data-qid="2024-A69" data-year="2024" data-source="a" data-tier="tier3" data-diff="B" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="81" data-a-grp="chap-12-y2024" data-a-idx="14" data-answer="B">
+  <article class="q-card" id="q-2024-A69" data-qid="2024-A69" data-year="2024" data-source="a" data-tier="tier3" data-diff="B" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="81" data-a-grp="chap-12-y2024" data-a-idx="14" data-answer="B">
     <div class="q-header">
       <span class="q-title">2024 浙江 A · 第 69 题</span>
       <span class="a-uniq-badge">A卷独有</span>
@@ -2922,7 +3027,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第69题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q45" data-qid="2023-Q45" data-year="2023" data-source="c" data-tier="tier3" data-diff="B" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="82" data-answer="D">
+  <article class="q-card" id="q-2023-Q45" data-qid="2023-Q45" data-year="2023" data-source="c" data-tier="tier3" data-diff="B" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="82" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 45 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -2951,7 +3056,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第45题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q50" data-qid="2023-Q50" data-year="2023" data-source="c" data-tier="tier3" data-diff="B" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="83" data-answer="C">
+  <article class="q-card" id="q-2023-Q50" data-qid="2023-Q50" data-year="2023" data-source="c" data-tier="tier3" data-diff="B" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="83" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 50 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -2979,7 +3084,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第50题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q12" data-qid="2022-Q12" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="84" data-answer="A">
+  <article class="q-card" id="q-2022-Q12" data-qid="2022-Q12" data-year="2022" data-source="c" data-tier="tier3" data-diff="S" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="84" data-answer="A">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 12 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3010,7 +3115,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第12题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q16" data-qid="2022-Q16" data-year="2022" data-source="c" data-tier="tier3" data-diff="A" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="85" data-answer="A">
+  <article class="q-card" id="q-2022-Q16" data-qid="2022-Q16" data-year="2022" data-source="c" data-tier="tier3" data-diff="A" data-hastip="1" data-orig-chap="chap-05" data-orig-grp="chap-05-g0" data-orig-idx="85" data-answer="A">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 16 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3052,7 +3157,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g0">
     <h3 class="subgroup-title">多级数列（5 题）</h3>
-  <article class="q-card" id="q-2025-Q51" data-qid="2025-Q51" data-year="2025" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="86" data-answer="A">
+  <article class="q-card" id="q-2025-Q51" data-qid="2025-Q51" data-year="2025" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="86" data-answer="A">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 51 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3078,7 +3183,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第51题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q53" data-qid="2025-Q53" data-year="2025" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="87" data-answer="C">
+  <article class="q-card" id="q-2025-Q53" data-qid="2025-Q53" data-year="2025" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="87" data-answer="C">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 53 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3105,7 +3210,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第53题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2025-Q54" data-qid="2025-Q54" data-year="2025" data-source="c" data-tier="tier4" data-diff="B" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="88" data-answer="C">
+  <article class="q-card" id="q-2025-Q54" data-qid="2025-Q54" data-year="2025" data-source="c" data-tier="tier4" data-diff="B" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="88" data-answer="C">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 54 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -3131,7 +3236,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第54题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q36" data-qid="2023-Q36" data-year="2023" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="89" data-answer="C">
+  <article class="q-card" id="q-2023-Q36" data-qid="2023-Q36" data-year="2023" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="89" data-answer="C">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 36 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3157,7 +3262,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第36题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q5" data-qid="2022-Q5" data-year="2022" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="90" data-answer="D">
+  <article class="q-card" id="q-2022-Q5" data-qid="2022-Q5" data-year="2022" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g0" data-orig-idx="90" data-answer="D">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 5 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3186,7 +3291,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g1">
     <h3 class="subgroup-title">递推数列（4 题）</h3>
-  <article class="q-card" id="q-2024-Q52" data-qid="2024-Q52" data-year="2024" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="91" data-answer="D">
+  <article class="q-card" id="q-2024-Q52" data-qid="2024-Q52" data-year="2024" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="91" data-answer="D">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 52 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3212,7 +3317,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第52题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q38" data-qid="2023-Q38" data-year="2023" data-source="c" data-tier="tier4" data-diff="B" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="92" data-answer="A">
+  <article class="q-card" id="q-2023-Q38" data-qid="2023-Q38" data-year="2023" data-source="c" data-tier="tier4" data-diff="B" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="92" data-answer="A">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 38 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -3238,7 +3343,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第38题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q3" data-qid="2022-Q3" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="93" data-answer="C">
+  <article class="q-card" id="q-2022-Q3" data-qid="2022-Q3" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="93" data-answer="C">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 3 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3264,7 +3369,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2022年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第3题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q4" data-qid="2022-Q4" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="94" data-answer="A">
+  <article class="q-card" id="q-2022-Q4" data-qid="2022-Q4" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g1" data-orig-idx="94" data-answer="A">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 4 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3293,7 +3398,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g2">
     <h3 class="subgroup-title">作商数列（3 题）</h3>
-  <article class="q-card" id="q-2025-Q52" data-qid="2025-Q52" data-year="2025" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="95" data-answer="D">
+  <article class="q-card" id="q-2025-Q52" data-qid="2025-Q52" data-year="2025" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="95" data-answer="D">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 52 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3319,7 +3424,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第52题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q55" data-qid="2024-Q55" data-year="2024" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="96" data-answer="C">
+  <article class="q-card" id="q-2024-Q55" data-qid="2024-Q55" data-year="2024" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="96" data-answer="C">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 55 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3345,7 +3450,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第55题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q1" data-qid="2022-Q1" data-year="2022" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="97" data-answer="A">
+  <article class="q-card" id="q-2022-Q1" data-qid="2022-Q1" data-year="2022" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g2" data-orig-idx="97" data-answer="A">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 1 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3374,7 +3479,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g3">
     <h3 class="subgroup-title">多重数列（3 题）</h3>
-  <article class="q-card" id="q-2025-Q55" data-qid="2025-Q55" data-year="2025" data-source="c" data-tier="tier4" data-diff="B" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="98" data-answer="B">
+  <article class="q-card" id="q-2025-Q55" data-qid="2025-Q55" data-year="2025" data-source="c" data-tier="tier4" data-diff="B" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="98" data-answer="B">
     <div class="q-header">
       <span class="q-title">2025 浙江 C · 第 55 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -3400,7 +3505,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2025年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第55题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2024-Q51" data-qid="2024-Q51" data-year="2024" data-source="c" data-tier="tier4" data-diff="S" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="99" data-answer="B">
+  <article class="q-card" id="q-2024-Q51" data-qid="2024-Q51" data-year="2024" data-source="c" data-tier="tier4" data-diff="S" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="99" data-answer="B">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 51 题</span>
       <span class="diff-badge diff-S">S级 · 必做送分</span>
@@ -3426,7 +3531,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第51题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q40" data-qid="2023-Q40" data-year="2023" data-source="c" data-tier="tier4" data-diff="B" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="100" data-answer="D">
+  <article class="q-card" id="q-2023-Q40" data-qid="2023-Q40" data-year="2023" data-source="c" data-tier="tier4" data-diff="B" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g3" data-orig-idx="100" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 40 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -3455,7 +3560,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g4">
     <h3 class="subgroup-title">作和作积数列（2 题）</h3>
-  <article class="q-card" id="q-2023-Q37" data-qid="2023-Q37" data-year="2023" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g4" data-orig-idx="101" data-answer="B">
+  <article class="q-card" id="q-2023-Q37" data-qid="2023-Q37" data-year="2023" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g4" data-orig-idx="101" data-answer="B">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 37 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3481,7 +3586,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2023年浙江省公务员录用考试《行测》题（C类）（网友回忆版）第37题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2022-Q2" data-qid="2022-Q2" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g4" data-orig-idx="102" data-answer="B">
+  <article class="q-card" id="q-2022-Q2" data-qid="2022-Q2" data-year="2022" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g4" data-orig-idx="102" data-answer="B">
     <div class="q-header">
       <span class="q-title">2022 浙江 C · 第 2 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3510,7 +3615,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g5">
     <h3 class="subgroup-title">分数数列（2 题）</h3>
-  <article class="q-card" id="q-2024-Q54" data-qid="2024-Q54" data-year="2024" data-source="c" data-tier="tier4" data-diff="B" data-orig-chap="chap-10" data-orig-grp="chap-10-g5" data-orig-idx="103" data-answer="D">
+  <article class="q-card" id="q-2024-Q54" data-qid="2024-Q54" data-year="2024" data-source="c" data-tier="tier4" data-diff="B" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g5" data-orig-idx="103" data-answer="D">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 54 题</span>
       <span class="diff-badge diff-B">B级 · 易坑进阶</span>
@@ -3536,7 +3641,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <p><strong>来源</strong>：2024年浙江省公务员录用考试《行测》题（A类）（网友回忆版）第54题</p></div>
     </details>
   </article>
-  <article class="q-card" id="q-2023-Q39" data-qid="2023-Q39" data-year="2023" data-source="c" data-tier="tier4" data-diff="A" data-orig-chap="chap-10" data-orig-grp="chap-10-g5" data-orig-idx="104" data-answer="D">
+  <article class="q-card" id="q-2023-Q39" data-qid="2023-Q39" data-year="2023" data-source="c" data-tier="tier4" data-diff="A" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g5" data-orig-idx="104" data-answer="D">
     <div class="q-header">
       <span class="q-title">2023 浙江 C · 第 39 题</span>
       <span class="diff-badge diff-A">A级 · 常规拉分</span>
@@ -3565,7 +3670,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   </div>
   <div class="q-group" id="chap-10-g6">
     <h3 class="subgroup-title">幂次数列（1 题）</h3>
-  <article class="q-card" id="q-2024-Q53" data-qid="2024-Q53" data-year="2024" data-source="c" data-tier="tier4" data-diff="C" data-orig-chap="chap-10" data-orig-grp="chap-10-g6" data-orig-idx="105" data-answer="A">
+  <article class="q-card" id="q-2024-Q53" data-qid="2024-Q53" data-year="2024" data-source="c" data-tier="tier4" data-diff="C" data-hastip="0" data-orig-chap="chap-10" data-orig-grp="chap-10-g6" data-orig-idx="105" data-answer="A">
     <div class="q-header">
       <span class="q-title">2024 浙江 C · 第 53 题</span>
       <span class="diff-badge diff-C">C级 · 建议跳过</span>
@@ -3621,28 +3726,44 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 
     <div id="panel-verbal" class="hidden">
       <div class="toolbar">
-        <button type="button" class="mobile-toggle">☰ 目录</button>
-        <span class="info-pill">2022–2026 A/C卷一致</span>
-        <select id="v-filter-diff" aria-label="按难度筛选">
-          <option value="all">全部难度（145题）</option>
-          <option value="S">🟢 S级 · 简单必拿（23题）</option>
-          <option value="A">🔵 A级 · 适中稳拿（91题）</option>
-          <option value="B">🟠 B级 · 易错拉分（27题）</option>
-          <option value="C">🔴 C级 · 高难易坑（4题）</option>
-        </select>
-        <select id="v-filter-year" aria-label="按年份筛选">
-          <option value="all">全部年份（2022–2026）</option><option value="2026">2026 年（25题）</option><option value="2025">2025 年（30题）</option><option value="2024">2024 年（30题）</option><option value="2023">2023 年（30题）</option><option value="2022">2022 年（30题）</option>
-        </select>
-        <select id="v-filter-mode" aria-label="按作答状态筛选">
-          <option value="all">全部题目</option>
-          <option value="todo">只看未做</option>
-          <option value="wrong">只看错题</option>
-          <option value="hastip">⚡ 只看含秒杀技巧（119题）</option>
-        </select>
-        <input type="search" id="v-filter-search" placeholder="搜索题干/考点关键词...">
-        <button type="button" id="v-btn-toggle-all">展开全部解析</button>
-        <button type="button" id="v-btn-reset">清空记录</button>
-        <button type="button" id="v-btn-print">打印</button>
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="v-filter-search" placeholder="搜索题干 / 考点关键词...">
+          </div>
+          <div class="seg-group" id="v-mode-seg" role="group" aria-label="作答状态">
+            <button type="button" class="seg-btn active" data-mode="all">全部</button>
+            <button type="button" class="seg-btn" data-mode="todo">未做</button>
+            <button type="button" class="seg-btn" data-mode="wrong">错题</button>
+            <button type="button" class="seg-btn" data-mode="hastip" title="共 119 题含考场速解">⚡速解</button>
+          </div>
+          <button type="button" class="tb-btn" id="v-btn-toggle-all">展开解析</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="v-btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="v-btn-reset">🗑️ 清空言语理解记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <span class="info-pill">A/C卷一致</span>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="v-diff-chips" role="group" aria-label="难度多选">
+            <span class="chip-label">难度</span>
+            <button type="button" class="f-chip diff-chip-S" data-diff="S" title="S级 · 简单必拿"><span class="chip-dot chip-dot-S"></span>S<span class="chip-num">23</span></button><button type="button" class="f-chip diff-chip-A" data-diff="A" title="A级 · 适中稳拿"><span class="chip-dot chip-dot-A"></span>A<span class="chip-num">91</span></button><button type="button" class="f-chip diff-chip-B" data-diff="B" title="B级 · 易错拉分"><span class="chip-dot chip-dot-B"></span>B<span class="chip-num">27</span></button><button type="button" class="f-chip diff-chip-C" data-diff="C" title="C级 · 高难易坑"><span class="chip-dot chip-dot-C"></span>C<span class="chip-num">4</span></button>
+          </div>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="v-year-chips" role="group" aria-label="年份多选">
+            <span class="chip-label">年份</span>
+            <button type="button" class="f-chip active" data-year="recent5" title="2022–2026 近5年全部">近5年</button><button type="button" class="f-chip" data-year="2026">2026</button><button type="button" class="f-chip" data-year="2025">2025</button><button type="button" class="f-chip" data-year="2024">2024</button><button type="button" class="f-chip" data-year="2023">2023</button><button type="button" class="f-chip" data-year="2022">2022</button>
+          </div>
+          <div class="tb-right">
+            <span class="tb-count" id="v-vis-count">显示 145 / 145 题</span>
+            <button type="button" class="tb-reset-btn hidden" id="v-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
       </div>
       <div id="empty-tip-verbal" class="empty-tip">没有符合当前筛选条件的题目。</div>
       <section class="diff-section hidden" id="v-diff-S" data-diff="S">
@@ -7549,28 +7670,44 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 
     <div id="panel-logic" class="hidden">
       <div class="toolbar">
-        <button type="button" class="mobile-toggle">☰ 目录</button>
-        <button type="button" id="l-btn-toggle-a" class="toggle-a-btn active" aria-pressed="true">✓ 含 A 卷独有(21)</button>
-        <select id="l-filter-diff" aria-label="按难度筛选">
-          <option value="all">全部难度（201题）</option>
-          <option value="S">🟢 S级 · 简单必拿（20题）</option>
-          <option value="A">🔵 A级 · 适中稳拿（63题）</option>
-          <option value="B">🟠 B级 · 易错拉分（106题）</option>
-          <option value="C">🔴 C级 · 高难易坑（12题）</option>
-        </select>
-        <select id="l-filter-year" aria-label="按年份筛选">
-          <option value="all">全部来源（2022–2026 C卷 + A卷）</option><option value="only-a">仅看 A 卷独有（21题）</option><option value="2026">2026 年（40题）</option><option value="2025">2025 年（40题）</option><option value="2024">2024 年（40题）</option><option value="2023">2023 年（40题）</option><option value="2022">2022 年（41题）</option>
-        </select>
-        <select id="l-filter-mode" aria-label="按作答状态筛选">
-          <option value="all">全部题目</option>
-          <option value="todo">只看未做</option>
-          <option value="wrong">只看错题</option>
-          <option value="hastip">⚡ 只看含秒杀技巧（169题）</option>
-        </select>
-        <input type="search" id="l-filter-search" placeholder="搜索题干/考点关键词...">
-        <button type="button" id="l-btn-toggle-all">展开全部解析</button>
-        <button type="button" id="l-btn-reset">清空记录</button>
-        <button type="button" id="l-btn-print">打印</button>
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="l-filter-search" placeholder="搜索题干 / 考点关键词...">
+          </div>
+          <div class="seg-group" id="l-mode-seg" role="group" aria-label="作答状态">
+            <button type="button" class="seg-btn active" data-mode="all">全部</button>
+            <button type="button" class="seg-btn" data-mode="todo">未做</button>
+            <button type="button" class="seg-btn" data-mode="wrong">错题</button>
+            <button type="button" class="seg-btn" data-mode="hastip" title="共 169 题含考场速解">⚡速解</button>
+          </div>
+          <button type="button" class="tb-btn" id="l-btn-toggle-all">展开解析</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="l-btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="l-btn-reset">🗑️ 清空判断推理记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <button type="button" id="l-btn-toggle-a" class="toggle-a-btn active" aria-pressed="true">✓ 含A卷(21)</button>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="l-diff-chips" role="group" aria-label="难度多选">
+            <span class="chip-label">难度</span>
+            <button type="button" class="f-chip diff-chip-S" data-diff="S" title="S级 · 简单必拿"><span class="chip-dot chip-dot-S"></span>S<span class="chip-num">20</span></button><button type="button" class="f-chip diff-chip-A" data-diff="A" title="A级 · 适中稳拿"><span class="chip-dot chip-dot-A"></span>A<span class="chip-num">63</span></button><button type="button" class="f-chip diff-chip-B" data-diff="B" title="B级 · 易错拉分"><span class="chip-dot chip-dot-B"></span>B<span class="chip-num">106</span></button><button type="button" class="f-chip diff-chip-C" data-diff="C" title="C级 · 高难易坑"><span class="chip-dot chip-dot-C"></span>C<span class="chip-num">12</span></button>
+          </div>
+          <span class="tb-sep"></span>
+          <div class="chip-group" id="l-year-chips" role="group" aria-label="年份多选">
+            <span class="chip-label">年份</span>
+            <button type="button" class="f-chip active" data-year="recent5" title="2022–2026 近5年全部">近5年</button><button type="button" class="f-chip" data-year="2026">2026</button><button type="button" class="f-chip" data-year="2025">2025</button><button type="button" class="f-chip" data-year="2024">2024</button><button type="button" class="f-chip" data-year="2023">2023</button><button type="button" class="f-chip" data-year="2022">2022</button>
+          </div>
+          <div class="tb-right">
+            <span class="tb-count" id="l-vis-count">显示 201 / 201 题</span>
+            <button type="button" class="tb-reset-btn hidden" id="l-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
       </div>
       <div id="empty-tip-logic" class="empty-tip">没有符合当前筛选条件的题目。</div>
       <section class="diff-section hidden" id="l-diff-S" data-diff="S">
@@ -13214,15 +13351,37 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 
     <div id="panel-shizheng" class="hidden">
       <div class="toolbar">
-        <button type="button" class="mobile-toggle">☰ 目录</button>
-        <select id="sz-filter-view" aria-label="显示模式">
-          <option value="both">精讲 + 刷题（全部显示）</option>
-          <option value="guide">仅看 11 专题系统精讲（纯背诵）</option>
-          <option value="questions">仅看 33 道精选押题（纯刷题）</option>
-        </select>
-        <select id="sz-filter-topic" aria-label="按专题筛选">
-          <option value="all">全部专题（11专题）</option>
-          <option value="sz-1">专题一 · 党的二十届中央委员会第五次全体会议（精讲+2题）</option>
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="sz-filter-search" placeholder="搜索五中全会 / 十五五 / 乌镇...">
+          </div>
+          <div class="seg-group" id="sz-view-seg" role="group" aria-label="显示模式">
+            <button type="button" class="seg-btn active" data-view="both">精讲+押题</button>
+            <button type="button" class="seg-btn" data-view="guide">仅精讲</button>
+            <button type="button" class="seg-btn" data-view="questions">仅押题</button>
+          </div>
+          <button type="button" class="tb-btn" id="sz-btn-toggle-all">展开题解</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="sz-btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="sz-btn-reset">🗑️ 清空时政记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <div class="chip-group" id="sz-mode-chips" role="group" aria-label="状态筛选">
+            <span class="chip-label">状态</span>
+            <button type="button" class="f-chip active" data-mode="all">全部</button>
+            <button type="button" class="f-chip" data-mode="todo">未做/未背</button>
+            <button type="button" class="f-chip" data-mode="wrong">错题</button>
+          </div>
+          <span class="tb-sep"></span>
+          <select class="tb-select" id="sz-filter-topic" aria-label="按专题筛选">
+            <option value="all">全部 11 专题</option>
+            <option value="sz-1">专题一 · 党的二十届中央委员会第五次全体会议（精讲+2题）</option>
 <option value="sz-2">专题二 · “十五五”规划纲要（精讲+3题）</option>
 <option value="sz-3">专题三 · 红军长征胜利 90 周年（精讲+3题）</option>
 <option value="sz-4">专题四 · 中国共产党成立 105 周年（精讲+1题）</option>
@@ -13233,16 +13392,12 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 <option value="sz-9">专题九 · 孙中山先生诞辰 160 周年与辛亥革命 115 周年（精讲+3题）</option>
 <option value="sz-10">专题十 · 扩大内需、全国统一大市场与民营经济（精讲+4题）</option>
 <option value="sz-11">专题十一 · 2026 乌镇互联网大会（精讲+2题）</option>
-        </select>
-        <select id="sz-filter-mode" aria-label="按作答状态筛选">
-          <option value="all">全部内容</option>
-          <option value="todo">只看未做/未背</option>
-          <option value="wrong">只看错题</option>
-        </select>
-        <input type="search" id="sz-filter-search" placeholder="搜索五中全会/十五五/乌镇...">
-        <button type="button" id="sz-btn-toggle-all">展开全部题解</button>
-        <button type="button" id="sz-btn-reset">清空记录</button>
-        <button type="button" id="sz-btn-print">打印</button>
+          </select>
+          <div class="tb-right">
+            <span class="tb-count" id="sz-vis-count">显示 44 项</span>
+            <button type="button" class="tb-reset-btn hidden" id="sz-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
       </div>
       <div id="empty-tip-shizheng" class="empty-tip">没有符合当前筛选条件的内容。</div>
       <section class="sz-topic" id="sz-1" data-topic="sz-1">
@@ -14152,22 +14307,38 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 
     <div id="panel-politics" class="hidden">
       <div class="toolbar">
-        <button type="button" class="mobile-toggle">☰ 目录</button>
-        <select id="kb-filter-prio" aria-label="按优先级筛选">
-          <option value="all">全部优先级（39条）</option>
-          <option value="hot">必考新热点</option>
-          <option value="core">高频核心</option>
-          <option value="base">基础兜底</option>
-        </select>
-        <select id="kb-filter-mode" aria-label="按掌握状态筛选">
-          <option value="all">全部考点</option>
-          <option value="todo">只看未掌握</option>
-          <option value="mastered">只看已掌握</option>
-        </select>
-        <input type="search" id="kb-filter-search" placeholder="搜索新法/浙江地市/会议...">
-        <button type="button" id="kb-btn-toggle-all">收起全部详解</button>
-        <button type="button" id="kb-btn-reset">清空记录</button>
-        <button type="button" id="kb-btn-print">打印</button>
+        <div class="tb-row">
+          <button type="button" class="tb-btn mobile-toggle">☰ 目录</button>
+          <div class="tb-search-wrap">
+            <span class="tb-search-ico">🔍</span>
+            <input type="search" class="tb-search" id="kb-filter-search" placeholder="搜索新法 / 浙江地市 / 会议...">
+          </div>
+          <div class="seg-group" id="kb-mode-seg" role="group" aria-label="掌握状态">
+            <button type="button" class="seg-btn active" data-mode="all">全部</button>
+            <button type="button" class="seg-btn" data-mode="todo">未掌握</button>
+            <button type="button" class="seg-btn" data-mode="mastered">已掌握</button>
+          </div>
+          <button type="button" class="tb-btn" id="kb-btn-toggle-all">收起详解</button>
+          <div class="more-wrap">
+            <button type="button" class="more-btn" aria-label="更多操作" aria-expanded="false">⋯</button>
+            <div class="more-menu hidden">
+              <button type="button" class="more-item" id="kb-btn-print">🖨️ 打印当前页</button>
+              <button type="button" class="more-item danger" id="kb-btn-reset">🗑️ 清空常识记录</button>
+            </div>
+          </div>
+        </div>
+        <div class="tb-row tb-row-sub">
+          <div class="chip-group" id="kb-prio-chips" role="group" aria-label="优先级多选">
+            <span class="chip-label">优先级</span>
+            <button type="button" class="f-chip" data-prio="hot">🔥 必考新热点</button>
+            <button type="button" class="f-chip" data-prio="core">📘 高频核心</button>
+            <button type="button" class="f-chip" data-prio="base">⚪ 基础兜底</button>
+          </div>
+          <div class="tb-right">
+            <span class="tb-count" id="kb-vis-count">显示 39 / 39 条</span>
+            <button type="button" class="tb-reset-btn hidden" id="kb-btn-clear-filters">↺ 重置</button>
+          </div>
+        </div>
       </div>
       <div id="empty-tip-kb" class="empty-tip">没有符合当前筛选条件的知识点。</div>
       <section class="avoid-box">
@@ -15087,6 +15258,30 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     });
   });
 
+  // -------- Overflow "⋯" menus --------
+  function closeAllMenus() {
+    document.querySelectorAll('.more-menu').forEach(m => m.classList.add('hidden'));
+    document.querySelectorAll('.more-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+  document.querySelectorAll('.more-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const menu = btn.nextElementSibling;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllMenus();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.querySelectorAll('.more-menu').forEach(m => m.addEventListener('click', e => {
+    if (e.target.closest('.more-item')) closeAllMenus();
+    e.stopPropagation();
+  }));
+  document.addEventListener('click', closeAllMenus);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllMenus(); });
+
   // -------- Tab 1: Quant --------
   const QVIEW_KEY = 'zj_quant_view_v1';
   const INC_A_KEY = 'zj_quant_inc_a_v1';
@@ -15112,17 +15307,23 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   const backTopicsBtn = document.getElementById('btn-back-topics');
   const toggleABtn = document.getElementById('btn-toggle-a');
   const topQuantTabBtn = document.querySelector('.top-header-tabs .tab-btn[data-tab="quant"]');
-  const diffSel = document.getElementById('filter-diff');
-  const yearSel = document.getElementById('filter-year');
-  const modeSel = document.getElementById('filter-mode');
+  const qModeSeg = document.getElementById('q-mode-seg');
+  const qDiffWrap = document.getElementById('q-diff-chips');
+  const qYearWrap = document.getElementById('q-year-chips');
+  const qVisEl = document.getElementById('q-vis-count');
+  const qClearBtn = document.getElementById('q-btn-clear-filters');
   const searchInp = document.getElementById('filter-search');
   const emptyTipQ = document.getElementById('empty-tip-quant');
+  const RECENT5 = ['2026', '2025', '2024', '2023', '2022'];
+  const selectedDiffs = new Set();
+  const selectedYears = new Set();
+  let qMode = 'all';
 
   function renderToggleABtn() {
     if (!toggleABtn) return;
     toggleABtn.classList.toggle('active', includeA);
     toggleABtn.setAttribute('aria-pressed', includeA ? 'true' : 'false');
-    toggleABtn.textContent = includeA ? '✓ 含 A 卷独有(20)' : '✕ 已排除 A 卷';
+    toggleABtn.textContent = includeA ? '✓ 含A卷(20)' : '✕ 已排除A卷';
   }
 
   function saveQuant() {
@@ -15205,17 +15406,18 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       const b = document.querySelector('#nav-quant-diff .nav-item[data-diff="' + df + '"] .nav-count');
       if (b) b.textContent = (diffDone[df] || 0) + '/' + diffTotal[df];
     });
-    if (diffSel) {
-      const optAll = diffSel.querySelector('option[value="all"]');
-      if (optAll) optAll.textContent = '全部难度（' + statTotal + '题）';
+    if (qDiffWrap) {
       Object.keys(DIFF_OPT_LABELS).forEach(df => {
-        const opt = diffSel.querySelector('option[value="' + df + '"]');
-        if (opt) opt.textContent = DIFF_OPT_LABELS[df] + '（' + selDiffTotal[df] + '题）';
+        const num = qDiffWrap.querySelector('.f-chip[data-diff="' + df + '"] .chip-num');
+        if (num) num.textContent = selDiffTotal[df];
       });
     }
-    if (yearSel) {
-      const optYAll = yearSel.querySelector('option[value="all"]');
-      if (optYAll) optYAll.textContent = includeA ? '全部来源（2022–2026 + 补漏/A卷）' : '全部来源（2022–2026 C卷 + 补漏）';
+    if (qModeSeg) {
+      const tipBtn = qModeSeg.querySelector('.seg-btn[data-mode="hastip"]');
+      if (tipBtn) {
+        const tipPool = isAOnly ? aCards : activeCards;
+        tipBtn.title = '共 ' + tipPool.filter(c => c.dataset.hastip === '1').length + ' 题含考场速解';
+      }
     }
     qChapters.forEach(ch => {
       const cb = ch.querySelector('.chapter-head .count-badge');
@@ -15249,23 +15451,41 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   renderToggleABtn();
   updateQStats();
 
+  function syncQChipUI() {
+    if (qModeSeg) qModeSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === qMode));
+    if (qDiffWrap) qDiffWrap.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', selectedDiffs.has(b.dataset.diff)));
+    if (qYearWrap) {
+      const all5 = RECENT5.every(y => selectedYears.has(y)) && !selectedYears.has('补漏');
+      qYearWrap.querySelectorAll('.f-chip').forEach(b => {
+        const y = b.dataset.year;
+        b.classList.toggle('active', y === 'recent5' ? all5 : selectedYears.has(y));
+      });
+    }
+  }
+
   function applyQFilters() {
-    const df = diffSel.value, y = yearSel.value, m = modeSel.value;
     const kw = searchInp.value.trim().toLowerCase();
     const isAOnly = quantView === 'aonly';
-    let vis = 0;
+    let vis = 0, poolTotal = 0;
     qCards.forEach(c => {
+      const inPool = isAOnly ? (c.dataset.source === 'a') : (includeA || c.dataset.source !== 'a');
+      if (inPool) poolTotal++;
       const qid = c.dataset.qid, chosen = quantState[qid], ans = c.dataset.answer;
-      let show = isAOnly ? (c.dataset.source === 'a') : (includeA || c.dataset.source !== 'a');
-      if (show && df !== 'all' && c.dataset.diff !== df) show = false;
-      if (show && y === 'only-a' && c.dataset.source !== 'a') show = false;
-      else if (show && y !== 'all' && y !== 'only-a' && c.dataset.year !== y) show = false;
-      if (show && m === 'todo' && chosen) show = false;
-      if (show && m === 'wrong' && (!chosen || chosen === ans)) show = false;
+      let show = inPool;
+      if (show && selectedDiffs.size > 0 && !selectedDiffs.has(c.dataset.diff)) show = false;
+      if (show && selectedYears.size > 0 && !selectedYears.has(c.dataset.year)) show = false;
+      if (show && qMode === 'todo' && chosen) show = false;
+      if (show && qMode === 'wrong' && (!chosen || chosen === ans)) show = false;
+      if (show && qMode === 'hastip' && c.dataset.hastip !== '1') show = false;
       if (show && kw && !c.textContent.toLowerCase().includes(kw)) show = false;
       c.style.display = show ? '' : 'none';
       if (show) vis++;
     });
+    if (qVisEl) qVisEl.textContent = '显示 ' + vis + ' / ' + poolTotal + ' 题';
+    if (qClearBtn) {
+      const hasF = selectedDiffs.size > 0 || selectedYears.size > 0 || qMode !== 'all' || kw.length > 0;
+      qClearBtn.classList.toggle('hidden', !hasF);
+    }
     if (isAOnly && aOnlySection) {
       aOnlySection.querySelectorAll('.q-group').forEach(grp => {
         const gHas = Array.from(grp.querySelectorAll('.q-card')).some(c => c.style.display !== 'none');
@@ -15367,7 +15587,6 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     toggleABtn.addEventListener('click', () => {
       includeA = !includeA;
       try { localStorage.setItem(INC_A_KEY, includeA ? '1' : '0'); } catch (e) {}
-      if (!includeA && yearSel.value === 'only-a') yearSel.value = 'all';
       renderToggleABtn();
       if (!includeA && quantView === 'aonly') {
         setQuantView('topic', true);
@@ -15377,16 +15596,43 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       }
     });
   }
-  yearSel.addEventListener('change', () => {
-    if (yearSel.value === 'only-a' && !includeA) {
-      includeA = true;
-      try { localStorage.setItem(INC_A_KEY, '1'); } catch (e) {}
-      renderToggleABtn();
-      updateQStats();
-    }
-    applyQFilters();
-  });
-  [diffSel, modeSel].forEach(el => el.addEventListener('change', applyQFilters));
+  if (qModeSeg) {
+    qModeSeg.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => { qMode = b.dataset.mode; syncQChipUI(); applyQFilters(); });
+    });
+  }
+  if (qDiffWrap) {
+    qDiffWrap.querySelectorAll('.f-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        const df = b.dataset.diff;
+        if (selectedDiffs.has(df)) selectedDiffs.delete(df);
+        else selectedDiffs.add(df);
+        syncQChipUI(); applyQFilters();
+      });
+    });
+  }
+  if (qYearWrap) {
+    qYearWrap.querySelectorAll('.f-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        const yr = b.dataset.year;
+        if (yr === 'recent5') {
+          const all5 = RECENT5.every(y => selectedYears.has(y)) && !selectedYears.has('补漏');
+          selectedYears.clear();
+          if (!all5) RECENT5.forEach(y => selectedYears.add(y));
+        } else {
+          if (selectedYears.has(yr)) selectedYears.delete(yr);
+          else selectedYears.add(yr);
+        }
+        syncQChipUI(); applyQFilters();
+      });
+    });
+  }
+  if (qClearBtn) {
+    qClearBtn.addEventListener('click', () => {
+      selectedDiffs.clear(); selectedYears.clear(); qMode = 'all'; searchInp.value = '';
+      syncQChipUI(); applyQFilters();
+    });
+  }
   searchInp.addEventListener('input', applyQFilters);
 
   let qAllOpen = false;
@@ -15394,7 +15640,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   qToggleBtn.addEventListener('click', () => {
     qAllOpen = !qAllOpen;
     qPanel.querySelectorAll('.q-details').forEach(d => { d.open = qAllOpen; });
-    qToggleBtn.textContent = qAllOpen ? '折叠全部解析' : '展开全部解析';
+    qToggleBtn.textContent = qAllOpen ? '折叠解析' : '展开解析';
     qToggleBtn.classList.toggle('active', qAllOpen);
   });
 
@@ -15430,22 +15676,36 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     const topTabBtn = document.querySelector('.top-header-tabs .tab-btn[data-tab="' + cfg.tabName + '"]');
     const toggleABtn = cfg.hasA ? document.getElementById(cfg.toggleAId) : null;
     const backBtn = cfg.hasA ? document.getElementById(cfg.backId) : null;
-    const dSel = document.getElementById(cfg.diffSelId);
-    const ySel = document.getElementById(cfg.yearSelId);
-    const mSel = document.getElementById(cfg.modeSelId);
+    const modeSeg = document.getElementById(cfg.modeSegId);
+    const diffWrap = document.getElementById(cfg.diffWrapId);
+    const yearWrap = document.getElementById(cfg.yearWrapId);
+    const visEl = document.getElementById(cfg.visId);
+    const clearBtn = document.getElementById(cfg.clearId);
     const sInp = document.getElementById(cfg.searchId);
     const emptyEl = document.getElementById(cfg.emptyId);
     const statDoneEl = document.getElementById(cfg.statDoneId);
     const statCorEl = document.getElementById(cfg.statCorId);
     const statAccEl = document.getElementById(cfg.statAccId);
-    const DIFF_OPTS = { S: '🟢 S级 · 简单必拿', A: '🔵 A级 · 适中稳拿', B: '🟠 B级 · 易错拉分', C: '🔴 C级 · 高难易坑' };
+    const selDiffs = new Set();
+    const selYears = new Set();
+    let curMode = 'all';
 
     function saveState() { try { localStorage.setItem(cfg.stateKey, JSON.stringify(state)); } catch (e) {} }
     function renderToggleA() {
       if (!toggleABtn) return;
       toggleABtn.classList.toggle('active', incA);
       toggleABtn.setAttribute('aria-pressed', incA ? 'true' : 'false');
-      toggleABtn.textContent = incA ? ('✓ 含 A 卷独有(' + aOnlyCards.length + ')') : '✕ 已排除 A 卷';
+      toggleABtn.textContent = incA ? ('✓ 含A卷(' + aOnlyCards.length + ')') : '✕ 已排除A卷';
+    }
+    function syncChipUI() {
+      if (modeSeg) modeSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === curMode));
+      if (diffWrap) diffWrap.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', selDiffs.has(b.dataset.diff)));
+      if (yearWrap) {
+        yearWrap.querySelectorAll('.f-chip').forEach(b => {
+          const y = b.dataset.year;
+          b.classList.toggle('active', y === 'recent5' ? selYears.size === 0 : selYears.has(y));
+        });
+      }
     }
     function renderCard(card) {
       const qid = card.dataset.qid, ans = card.dataset.answer, chosen = state[qid];
@@ -15500,19 +15760,17 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
         const b = navDiff.querySelector('.nav-item[data-diff="' + df + '"] .nav-count');
         if (b) b.textContent = (dDone[df] || 0) + '/' + dTot[df];
       });
-      if (dSel) {
-        const oa = dSel.querySelector('option[value="all"]');
-        if (oa) oa.textContent = '全部难度（' + sTot + '题）';
-        Object.keys(DIFF_OPTS).forEach(df => {
-          const o = dSel.querySelector('option[value="' + df + '"]');
-          if (o) o.textContent = DIFF_OPTS[df] + '（' + selDT[df] + '题）';
+      if (diffWrap) {
+        Object.keys(selDT).forEach(df => {
+          const num = diffWrap.querySelector('.f-chip[data-diff="' + df + '"] .chip-num');
+          if (num) num.textContent = selDT[df];
         });
       }
-      if (mSel) {
-        const ot = mSel.querySelector('option[value="hastip"]');
-        if (ot) {
+      if (modeSeg) {
+        const tb = modeSeg.querySelector('.seg-btn[data-mode="hastip"]');
+        if (tb) {
           const tipPool = isAO ? aOnlyCards : active;
-          ot.textContent = '⚡ 只看含秒杀技巧（' + tipPool.filter(c => c.dataset.hastip === '1').length + '题）';
+          tb.title = '共 ' + tipPool.filter(c => c.dataset.hastip === '1').length + ' 题含考场速解';
         }
       }
       chaps.forEach(ch => {
@@ -15528,21 +15786,27 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       });
     }
     function applyFilters() {
-      const df = dSel.value, y = ySel.value, m = mSel.value, kw = sInp.value.trim().toLowerCase(), isAO = view === 'aonly';
-      let vis = 0;
+      const kw = sInp.value.trim().toLowerCase(), isAO = view === 'aonly';
+      let vis = 0, poolTotal = 0;
       cards.forEach(c => {
+        const inPool = isAO ? (c.dataset.source === 'a') : (incA || c.dataset.source !== 'a');
+        if (inPool) poolTotal++;
         const qid = c.dataset.qid, chosen = state[qid], ans = c.dataset.answer;
-        let show = isAO ? (c.dataset.source === 'a') : (incA || c.dataset.source !== 'a');
-        if (show && df !== 'all' && c.dataset.diff !== df) show = false;
-        if (show && y === 'only-a' && c.dataset.source !== 'a') show = false;
-        else if (show && y !== 'all' && y !== 'only-a' && c.dataset.year !== y) show = false;
-        if (show && m === 'todo' && chosen) show = false;
-        if (show && m === 'wrong' && (!chosen || chosen === ans)) show = false;
-        if (show && m === 'hastip' && c.dataset.hastip !== '1') show = false;
+        let show = inPool;
+        if (show && selDiffs.size > 0 && !selDiffs.has(c.dataset.diff)) show = false;
+        if (show && selYears.size > 0 && !selYears.has(c.dataset.year)) show = false;
+        if (show && curMode === 'todo' && chosen) show = false;
+        if (show && curMode === 'wrong' && (!chosen || chosen === ans)) show = false;
+        if (show && curMode === 'hastip' && c.dataset.hastip !== '1') show = false;
         if (show && kw && !c.textContent.toLowerCase().includes(kw)) show = false;
         c.style.display = show ? '' : 'none';
         if (show) vis++;
       });
+      if (visEl) visEl.textContent = '显示 ' + vis + ' / ' + poolTotal + ' 题';
+      if (clearBtn) {
+        const hasF = selDiffs.size > 0 || selYears.size > 0 || curMode !== 'all' || kw.length > 0;
+        clearBtn.classList.toggle('hidden', !hasF);
+      }
       if (isAO && aOnlySec) {
         aOnlySec.querySelectorAll('.q-group').forEach(g => {
           g.style.display = Array.from(g.querySelectorAll('.q-card')).some(c => c.style.display !== 'none') ? '' : 'none';
@@ -15637,29 +15901,56 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       toggleABtn.addEventListener('click', () => {
         incA = !incA;
         try { localStorage.setItem(cfg.incAKey, incA ? '1' : '0'); } catch (e) {}
-        if (!incA && ySel.value === 'only-a') ySel.value = 'all';
         renderToggleA();
         if (!incA && view === 'aonly') setView('topic', true);
         else { updateStats(); applyFilters(); }
       });
     }
-    ySel.addEventListener('change', () => {
-      if (cfg.hasA && ySel.value === 'only-a' && !incA) {
-        incA = true;
-        try { localStorage.setItem(cfg.incAKey, '1'); } catch (e) {}
-        renderToggleA();
-        updateStats();
-      }
-      applyFilters();
-    });
-    [dSel, mSel].forEach(el => el.addEventListener('change', applyFilters));
+    if (modeSeg) {
+      modeSeg.querySelectorAll('.seg-btn').forEach(b => {
+        b.addEventListener('click', () => { curMode = b.dataset.mode; syncChipUI(); applyFilters(); });
+      });
+    }
+    if (diffWrap) {
+      diffWrap.querySelectorAll('.f-chip').forEach(b => {
+        b.addEventListener('click', () => {
+          const df = b.dataset.diff;
+          if (selDiffs.has(df)) selDiffs.delete(df);
+          else selDiffs.add(df);
+          syncChipUI(); applyFilters();
+        });
+      });
+    }
+    if (yearWrap) {
+      yearWrap.querySelectorAll('.f-chip').forEach(b => {
+        b.addEventListener('click', () => {
+          const yr = b.dataset.year;
+          if (yr === 'recent5') {
+            selYears.clear();
+          } else {
+            if (selYears.has(yr)) selYears.delete(yr);
+            else selYears.add(yr);
+            if (selYears.size === yearWrap.querySelectorAll('.f-chip[data-year]:not([data-year="recent5"])').length) {
+              selYears.clear();
+            }
+          }
+          syncChipUI(); applyFilters();
+        });
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        selDiffs.clear(); selYears.clear(); curMode = 'all'; sInp.value = '';
+        syncChipUI(); applyFilters();
+      });
+    }
     sInp.addEventListener('input', applyFilters);
     let allOpen = false;
     const tAllBtn = document.getElementById(cfg.toggleAllId);
     tAllBtn.addEventListener('click', () => {
       allOpen = !allOpen;
       panelEl.querySelectorAll('.q-details').forEach(d => { d.open = allOpen; });
-      tAllBtn.textContent = allOpen ? '折叠全部解析' : '展开全部解析';
+      tAllBtn.textContent = allOpen ? '折叠解析' : '展开解析';
       tAllBtn.classList.toggle('active', allOpen);
     });
     document.getElementById(cfg.resetId).addEventListener('click', () => {
@@ -15675,7 +15966,8 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     tabName: 'verbal', label: '言语理解', prefix: 'v', topPrefix: '📝 言语理解',
     panelId: 'panel-verbal', stateKey: 'zj_verbal_2022_2026_v1', viewKey: 'zj_verbal_view_v1',
     hasA: false, navRootId: 'nav-verbal', navDiffId: 'nav-verbal-diff', navTopicId: 'nav-verbal-topic',
-    diffSelId: 'v-filter-diff', yearSelId: 'v-filter-year', modeSelId: 'v-filter-mode', searchId: 'v-filter-search',
+    modeSegId: 'v-mode-seg', diffWrapId: 'v-diff-chips', yearWrapId: 'v-year-chips',
+    visId: 'v-vis-count', clearId: 'v-btn-clear-filters', searchId: 'v-filter-search',
     emptyId: 'empty-tip-verbal', toggleAllId: 'v-btn-toggle-all', resetId: 'v-btn-reset', printId: 'v-btn-print',
     statDoneId: 'stat-v-done', statCorId: 'stat-v-correct', statAccId: 'stat-v-acc',
   });
@@ -15684,7 +15976,8 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
     panelId: 'panel-logic', stateKey: 'zj_logic_2022_2026_v1', viewKey: 'zj_logic_view_v1', incAKey: 'zj_logic_inc_a_v1',
     hasA: true, aOnlyId: 'l-aonly', toggleAId: 'l-btn-toggle-a', backId: 'l-btn-back-topics',
     navRootId: 'nav-logic', navDiffId: 'nav-logic-diff', navTopicId: 'nav-logic-topic',
-    diffSelId: 'l-filter-diff', yearSelId: 'l-filter-year', modeSelId: 'l-filter-mode', searchId: 'l-filter-search',
+    modeSegId: 'l-mode-seg', diffWrapId: 'l-diff-chips', yearWrapId: 'l-year-chips',
+    visId: 'l-vis-count', clearId: 'l-btn-clear-filters', searchId: 'l-filter-search',
     emptyId: 'empty-tip-logic', toggleAllId: 'l-btn-toggle-all', resetId: 'l-btn-reset', printId: 'l-btn-print',
     statDoneId: 'stat-l-done', statCorId: 'stat-l-correct', statAccId: 'stat-l-acc',
   });
@@ -15786,14 +16079,22 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   });
   updateSzStats();
 
-  const szViewSel = document.getElementById('sz-filter-view');
+  const szViewSeg = document.getElementById('sz-view-seg');
+  const szModeWrap = document.getElementById('sz-mode-chips');
   const szTopicSel = document.getElementById('sz-filter-topic');
-  const szModeSel = document.getElementById('sz-filter-mode');
+  const szVisEl = document.getElementById('sz-vis-count');
+  const szClearBtn = document.getElementById('sz-btn-clear-filters');
   const szSearchInp = document.getElementById('sz-filter-search');
   const emptyTipSz = document.getElementById('empty-tip-shizheng');
+  let szViewVal = 'both', szModeVal = 'all';
+
+  function syncSzUI() {
+    if (szViewSeg) szViewSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.view === szViewVal));
+    if (szModeWrap) szModeWrap.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', b.dataset.mode === szModeVal));
+  }
 
   function applySzFilters() {
-    const v = szViewSel.value, t = szTopicSel.value, m = szModeSel.value;
+    const v = szViewVal, t = szTopicSel.value, m = szModeVal;
     const kw = szSearchInp.value.trim().toLowerCase();
     let vis = 0;
     szTopics.forEach(tp => {
@@ -15812,17 +16113,37 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
         let show = tpOk && (v === 'both' || v === 'questions');
         if (show && m === 'todo' && chosen) show = false;
         if (show && m === 'wrong' && (!chosen || chosen === ans)) show = false;
-        if (show && m === 'hastip' && c.dataset.hastip !== '1') show = false;
         if (show && kw && !c.textContent.toLowerCase().includes(kw)) show = false;
         c.style.display = show ? '' : 'none';
         if (show) { tpVis++; vis++; }
       });
       tp.style.display = tpVis > 0 ? '' : 'none';
     });
+    if (szVisEl) szVisEl.textContent = '显示 ' + vis + ' 项';
+    if (szClearBtn) {
+      const hasF = szViewVal !== 'both' || szModeVal !== 'all' || t !== 'all' || kw.length > 0;
+      szClearBtn.classList.toggle('hidden', !hasF);
+    }
     emptyTipSz.style.display = vis === 0 ? 'block' : 'none';
   }
 
-  [szViewSel, szTopicSel, szModeSel].forEach(el => el.addEventListener('change', applySzFilters));
+  if (szViewSeg) {
+    szViewSeg.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => { szViewVal = b.dataset.view; syncSzUI(); applySzFilters(); });
+    });
+  }
+  if (szModeWrap) {
+    szModeWrap.querySelectorAll('.f-chip').forEach(b => {
+      b.addEventListener('click', () => { szModeVal = b.dataset.mode; syncSzUI(); applySzFilters(); });
+    });
+  }
+  szTopicSel.addEventListener('change', applySzFilters);
+  if (szClearBtn) {
+    szClearBtn.addEventListener('click', () => {
+      szViewVal = 'both'; szModeVal = 'all'; szTopicSel.value = 'all'; szSearchInp.value = '';
+      syncSzUI(); applySzFilters();
+    });
+  }
   szSearchInp.addEventListener('input', applySzFilters);
 
   let szAllOpen = false;
@@ -15830,7 +16151,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   szToggleBtn.addEventListener('click', () => {
     szAllOpen = !szAllOpen;
     document.querySelectorAll('.sz-details').forEach(d => { d.open = szAllOpen; });
-    szToggleBtn.textContent = szAllOpen ? '折叠全部题解' : '展开全部题解';
+    szToggleBtn.textContent = szAllOpen ? '折叠题解' : '展开题解';
     szToggleBtn.classList.toggle('active', szAllOpen);
   });
 
@@ -15894,20 +16215,28 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   });
   updateKbStats();
 
-  const kbPrioSel = document.getElementById('kb-filter-prio');
-  const kbModeSel = document.getElementById('kb-filter-mode');
+  const kbModeSeg = document.getElementById('kb-mode-seg');
+  const kbPrioWrap = document.getElementById('kb-prio-chips');
+  const kbVisEl = document.getElementById('kb-vis-count');
+  const kbClearBtn = document.getElementById('kb-btn-clear-filters');
   const kbSearchInp = document.getElementById('kb-filter-search');
   const emptyTipKb = document.getElementById('empty-tip-kb');
+  const kbSelectedPrios = new Set();
+  let kbModeVal = 'all';
+
+  function syncKbUI() {
+    if (kbModeSeg) kbModeSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === kbModeVal));
+    if (kbPrioWrap) kbPrioWrap.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', kbSelectedPrios.has(b.dataset.prio)));
+  }
 
   function applyKbFilters() {
-    const p = kbPrioSel.value, m = kbModeSel.value;
-    const kw = kbSearchInp.value.trim().toLowerCase();
+    const m = kbModeVal, kw = kbSearchInp.value.trim().toLowerCase();
     let vis = 0;
     kbModules.forEach(mod => {
       let modVis = 0;
       mod.querySelectorAll('.kb-card').forEach(c => {
         const mastered = !!kbState[c.dataset.kbid];
-        let show = (p === 'all' || c.dataset.priority === p);
+        let show = (kbSelectedPrios.size === 0 || kbSelectedPrios.has(c.dataset.priority));
         if (show && m === 'todo' && mastered) show = false;
         if (show && m === 'mastered' && !mastered) show = false;
         if (show && kw && !c.textContent.toLowerCase().includes(kw)) show = false;
@@ -15916,10 +16245,35 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
       });
       mod.style.display = modVis > 0 ? '' : 'none';
     });
+    if (kbVisEl) kbVisEl.textContent = '显示 ' + vis + ' / ' + kbCards.length + ' 条';
+    if (kbClearBtn) {
+      const hasF = kbSelectedPrios.size > 0 || kbModeVal !== 'all' || kw.length > 0;
+      kbClearBtn.classList.toggle('hidden', !hasF);
+    }
     emptyTipKb.style.display = vis === 0 ? 'block' : 'none';
   }
 
-  [kbPrioSel, kbModeSel].forEach(el => el.addEventListener('change', applyKbFilters));
+  if (kbModeSeg) {
+    kbModeSeg.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => { kbModeVal = b.dataset.mode; syncKbUI(); applyKbFilters(); });
+    });
+  }
+  if (kbPrioWrap) {
+    kbPrioWrap.querySelectorAll('.f-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        const p = b.dataset.prio;
+        if (kbSelectedPrios.has(p)) kbSelectedPrios.delete(p);
+        else kbSelectedPrios.add(p);
+        syncKbUI(); applyKbFilters();
+      });
+    });
+  }
+  if (kbClearBtn) {
+    kbClearBtn.addEventListener('click', () => {
+      kbSelectedPrios.clear(); kbModeVal = 'all'; kbSearchInp.value = '';
+      syncKbUI(); applyKbFilters();
+    });
+  }
   kbSearchInp.addEventListener('input', applyKbFilters);
 
   let kbAllOpen = true;
@@ -15927,7 +16281,7 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   kbToggleBtn.addEventListener('click', () => {
     kbAllOpen = !kbAllOpen;
     document.querySelectorAll('.kb-details').forEach(d => { d.open = kbAllOpen; });
-    kbToggleBtn.textContent = kbAllOpen ? '收起全部详解' : '展开全部详解';
+    kbToggleBtn.textContent = kbAllOpen ? '收起详解' : '展开详解';
     kbToggleBtn.classList.toggle('active', !kbAllOpen);
   });
 
