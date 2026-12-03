@@ -498,8 +498,9 @@ body.tb-is-pinned .da-mat-col { top: 118px; max-height: calc(100vh - 134px); max
 .da-mat-col img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 .da-mat-col .md-table { font-size: 12.5px; }
 .da-q-col { min-width: 0; }
-html, body { overscroll-behavior-y: none; }
-.sidebar { overscroll-behavior: contain; }
+html, body { overscroll-behavior-y: none; touch-action: pan-y; }
+.sidebar, .da-mat-col { overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+button, .opt-btn, summary, .tab-btn, .f-chip, .seg-btn, .nav-item { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 /* Unpinned toolbar scrolls naturally with page (ZERO layout shift so Android Edge won't pop its top bar!) */
 body:not(.tb-is-pinned) .toolbar { position: relative; top: auto; }
 body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
@@ -22594,6 +22595,46 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
   if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('./zj-sw.js').catch(() => {});
   }
+
+  // -------- Stylus / Pen Smooth Scroll Fix for Android Tablet Edge --------
+  (function initStylusScrollFix() {
+    let penDown = false, penMoved = false, startY = 0, lastY = 0, scrollTarget = null;
+    function findScrollable(el) {
+      let cur = el;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        const st = getComputedStyle(cur);
+        if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && cur.scrollHeight > cur.clientHeight + 4) {
+          return cur;
+        }
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'pen') return;
+      if (e.target.closest('input, textarea, select')) return;
+      penDown = true;
+      penMoved = false;
+      startY = lastY = e.clientY;
+      scrollTarget = findScrollable(e.target);
+    }, { passive: true });
+    document.addEventListener('pointermove', (e) => {
+      if (!penDown || e.pointerType !== 'pen') return;
+      const dy = lastY - e.clientY;
+      if (!penMoved && Math.abs(e.clientY - startY) > 8) {
+        penMoved = true;
+        try { window.getSelection && window.getSelection().removeAllRanges(); } catch (err) {}
+      }
+      if (penMoved) {
+        if (scrollTarget) scrollTarget.scrollTop += dy;
+        else window.scrollBy(0, dy);
+        lastY = e.clientY;
+      }
+    }, { passive: true });
+    function endPen() { penDown = false; penMoved = false; scrollTarget = null; }
+    document.addEventListener('pointerup', endPen, { passive: true });
+    document.addEventListener('pointercancel', endPen, { passive: true });
+  })();
 
   switchTab(getInitialTab(), false);
 })();
