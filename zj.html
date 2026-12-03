@@ -22590,6 +22590,10 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
     syncToolbars();
   })();
 
+  if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./zj-sw.js').catch(() => {});
+  }
+
   switchTab(getInitialTab(), false);
 })();
 </script>
