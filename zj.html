@@ -493,6 +493,30 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
 .da-mat-col img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 .da-mat-col .md-table { font-size: 12.5px; }
 .da-q-col { min-width: 0; }
+.tb-pin-btn, .tb-fold-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 9px;
+  border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #475569;
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
+  transition: all .15s;
+}
+.tb-pin-btn:hover, .tb-fold-btn:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+.tb-pin-btn.active { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+.tb-fab {
+  display: none; align-items: center; gap: 6px; border: 0; background: transparent;
+  color: #1e293b; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  padding: 2px 4px; white-space: nowrap;
+}
+.tb-fab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); display: none; }
+.tb-fab.has-filter .tb-fab-dot { display: inline-block; }
+.toolbar.tb-collapsed {
+  width: fit-content; max-width: none; margin-left: auto; margin-right: 0;
+  padding: 6px 14px; border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  border-color: #cbd5e1;
+}
+.toolbar.tb-collapsed .tb-row { display: none; }
+.toolbar.tb-collapsed .tb-fab { display: inline-flex; }
+body.tb-is-collapsed .da-mat-col { top: 64px; max-height: calc(100vh - 80px); }
 @media (max-width: 1140px) {
   .da-split { grid-template-columns: 1fr; }
   .da-mat-col { position: static; max-height: none; overflow-y: visible; padding-right: 0; }
@@ -22453,6 +22477,108 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #94a3b8; b
   document.querySelectorAll('.nav-item').forEach(a => {
     a.addEventListener('click', () => document.querySelector('.sidebar').classList.remove('open'));
   });
+
+  // -------- Collapsible + Auto-Shrink on Scroll + Pin Toolbar (all 8 tabs) --------
+  (function initToolbarCollapse() {
+    const PIN_KEY = 'zj_tb_pinned_v1';
+    let pinned = false;
+    try { pinned = localStorage.getItem(PIN_KEY) === '1'; } catch (e) {}
+    let manualExpanded = false;
+    let manualCollapsed = false;
+    let lastExpandScrollY = 0;
+    const toolbars = Array.from(document.querySelectorAll('.toolbar'));
+
+    toolbars.forEach(tb => {
+      const fab = document.createElement('button');
+      fab.type = 'button';
+      fab.className = 'tb-fab';
+      fab.innerHTML = '<span>🔍 筛选</span><span class="tb-fab-dot" aria-hidden="true"></span>';
+      fab.title = '点击展开顶部筛选栏';
+      fab.addEventListener('click', () => {
+        manualExpanded = true;
+        manualCollapsed = false;
+        lastExpandScrollY = window.scrollY;
+        syncToolbars();
+      });
+      tb.insertBefore(fab, tb.firstChild);
+
+      const firstRow = tb.querySelector('.tb-row');
+      const moreWrap = firstRow ? firstRow.querySelector('.more-wrap') : null;
+      if (firstRow) {
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'tb-pin-btn';
+        pinBtn.title = '固定后下滑时保持展开，不自动折叠';
+        pinBtn.addEventListener('click', () => {
+          pinned = !pinned;
+          manualExpanded = false;
+          manualCollapsed = false;
+          try { localStorage.setItem(PIN_KEY, pinned ? '1' : '0'); } catch (e) {}
+          syncToolbars();
+        });
+
+        const foldBtn = document.createElement('button');
+        foldBtn.type = 'button';
+        foldBtn.className = 'tb-fold-btn';
+        foldBtn.textContent = '▲';
+        foldBtn.title = '收起筛选栏';
+        foldBtn.addEventListener('click', () => {
+          if (pinned) {
+            pinned = false;
+            try { localStorage.setItem(PIN_KEY, '0'); } catch (e) {}
+          }
+          manualExpanded = false;
+          manualCollapsed = true;
+          syncToolbars();
+        });
+
+        if (moreWrap) {
+          firstRow.insertBefore(pinBtn, moreWrap);
+          firstRow.insertBefore(foldBtn, moreWrap);
+        } else {
+          firstRow.appendChild(pinBtn);
+          firstRow.appendChild(foldBtn);
+        }
+      }
+    });
+
+    function syncToolbars() {
+      const y = window.scrollY || 0;
+      const shouldCollapse = !pinned && (manualCollapsed || (y >= 80 && !manualExpanded));
+      document.body.classList.toggle('tb-is-collapsed', shouldCollapse);
+      toolbars.forEach(tb => {
+        tb.classList.toggle('tb-collapsed', shouldCollapse);
+        const pinBtn = tb.querySelector('.tb-pin-btn');
+        if (pinBtn) {
+          pinBtn.classList.toggle('active', pinned);
+          pinBtn.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+          pinBtn.textContent = pinned ? '📌 已固定' : '📌 固定';
+        }
+        const fab = tb.querySelector('.tb-fab');
+        const resetBtn = tb.querySelector('.tb-reset-btn');
+        if (fab && resetBtn) {
+          fab.classList.toggle('has-filter', !resetBtn.classList.contains('hidden'));
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      if (y < 60) {
+        manualExpanded = false;
+        manualCollapsed = false;
+      } else if (manualExpanded && Math.abs(y - lastExpandScrollY) > 160) {
+        // After expanding mid-page, scrolling further auto-shrinks again cleanly
+        manualExpanded = false;
+      }
+      syncToolbars();
+    }, { passive: true });
+
+    // Keep active-filter dot in sync when chips/search change
+    document.addEventListener('click', () => setTimeout(syncToolbars, 0));
+    document.addEventListener('input', () => setTimeout(syncToolbars, 0));
+    syncToolbars();
+  })();
 
   switchTab(getInitialTab(), false);
 })();
