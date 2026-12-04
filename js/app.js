@@ -1235,6 +1235,9 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                 </svg>
                             </button>
                         </div>
+                        <button type="button" class="btn-q-copy" onclick="event.stopPropagation(); copyQuestionForAI(${s}, this)" title="复制题目给AI解析">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        </button>
                         <button type="button" class="btn-q-note ${hasNoteForQ ? 'has-note' : ''}" onclick="event.stopPropagation(); toggleQuestionNotePanel(${s})" title="做题复盘与错因记录">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                             ${hasNoteForQ ? '<span class="note-dot"></span>' : ''}
@@ -2368,6 +2371,127 @@ function toggleFlagCurrentQuestion() {
     if (q) {
         toggleFlagQuestion(q.serialNumber);
     }
+}
+
+function buildQuestionTextForAI(q) {
+    if (!q) return '';
+    const pid = getOriginPaperId(q);
+    const origSerial = getOriginSerial(q);
+    const paperName = (allPapers[pid] && allPapers[pid].name) ? allPapers[pid].name : '';
+    const typeLabel = q.type_label || (q.is_multi ? '多选题' : '单选题');
+    const lines = [`【${paperName ? paperName + ' · ' : ''}第${origSerial}题 · ${typeLabel}】`];
+
+    if (q.materialName && String(q.materialName).trim()) {
+        lines.push(`\n【背景材料】\n${String(q.materialName).trim()}`);
+    }
+
+    lines.push(`\n【题干】\n${String(q.name || '').trim()}`);
+
+    if (q.tableData && Array.isArray(q.tableData.headers) && Array.isArray(q.tableData.rows)) {
+        const headers = q.tableData.headers.map(h => String(h));
+        const sep = headers.map(() => '---');
+        const rows = q.tableData.rows.map(r => `| ${r.map(c => String(c)).join(' | ')} |`);
+        lines.push(`\n| ${headers.join(' | ')} |\n| ${sep.join(' | ')} |\n${rows.join('\n')}`);
+    }
+
+    if (Array.isArray(q.options) && q.options.length > 0) {
+        const optText = q.options.map(o => `${o.option}. ${o.content}`).join('\n');
+        lines.push(`\n【选项】\n${optText}`);
+    }
+
+    if (q.pictureUrl || q.local_picture_path || q.materialImgUrl) {
+        lines.push('\n（注：本题含配图，如需看图请配合截图发给 AI）');
+    }
+
+    const userAns = getEffectiveAnsForQuestion(q) || [];
+    const isMultiSub = !!(multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][q.serialNumber]);
+    const isRevealed = (currentMode === 'browse' || currentMode === 'wrong')
+        || (currentMode === 'exam' && !!examSubmitted[currentPaperId])
+        || (userAns.length > 0 && (!q.is_multi || isMultiSub));
+
+    if (isRevealed) {
+        const ans = q.official_answer || q.correctOptions || '';
+        if (ans) lines.push(`\n【参考答案】${ans}`);
+        if (userAns.length > 0) lines.push(`【我的作答】${userAns.join('')}`);
+        lines.push('\n请详细解析这道题，逐项分析每个选项的对错原因及核心考点。');
+    } else {
+        lines.push('\n请详细解析这道题，给出正确答案并逐项分析每个选项的对错原因及核心考点。');
+    }
+
+    return lines.join('\n');
+}
+
+function copyTextToClipboard(text) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    }
+    return fallbackCopyText(text);
+}
+
+function fallbackCopyText(text) {
+    return new Promise((resolve, reject) => {
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error('execCommand copy failed'));
+        } catch (err) {
+            reject(err);
+        }
+    });
+}
+
+function flashCopyButtonSuccess(btn) {
+    if (!btn) return;
+    if (!btn.dataset.origHtml) {
+        btn.dataset.origHtml = btn.innerHTML;
+    }
+    if (btn._copyTimer) {
+        clearTimeout(btn._copyTimer);
+    }
+    btn.classList.add('copied');
+    const sz = btn.id === 'm-btn-copy' ? 19 : 13;
+    btn.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    btn._copyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        if (btn.dataset.origHtml) {
+            btn.innerHTML = btn.dataset.origHtml;
+        }
+        btn._copyTimer = null;
+    }, 1600);
+}
+
+function copyQuestionForAI(serialNumber, btn) {
+    const q = getQuestionBySerialInCurrentView(serialNumber);
+    if (!q) return;
+    const text = buildQuestionTextForAI(q);
+    copyTextToClipboard(text).then(() => {
+        flashCopyButtonSuccess(btn);
+    }).catch(err => {
+        console.error('复制失败:', err);
+    });
+}
+
+function copyCurrentQuestionForAI(btn) {
+    const questions = getQuestions();
+    if (!questions || questions.length === 0) return;
+    const q = questions[currentQuestionIndex - 1];
+    if (!q) return;
+    const text = buildQuestionTextForAI(q);
+    copyTextToClipboard(text).then(() => {
+        flashCopyButtonSuccess(btn);
+    }).catch(err => {
+        console.error('复制失败:', err);
+    });
 }
 
 // 触摸手势左右滑动切题已由 initTouchSwipe 接管

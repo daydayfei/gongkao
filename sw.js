@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gongkaotong-cache-v50';
+const CACHE_NAME = 'gongkaotong-cache-v51';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './review.html',
-  './css/desktop.css',
+  './css/desktop.css?v=51',
   './css/mobile.css',
   './js/papers-data.js?v=50',
-  './js/app.js?v=50',
+  './js/app.js?v=51',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',

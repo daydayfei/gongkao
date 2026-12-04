@@ -13,7 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>公考通 · 政治理论与公安专业智能备考系统</title>
-    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/desktop.css?v=51">
     <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
@@ -151,6 +151,13 @@
             </div>
         </div>
         <div class="m-header-right">
+            <!-- 0. 复制题目给 AI 解析 -->
+            <button class="m-icon-btn" id="m-btn-copy" onclick="copyCurrentQuestionForAI(this)" title="复制题目给AI解析">
+                <svg id="m-copy-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
             <!-- 1. 收藏 / 存疑 (Star) -->
             <button class="m-icon-btn" id="m-btn-flag" onclick="toggleFlagCurrentQuestion()" title="收藏存疑">
                 <svg id="m-star-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -545,6 +552,6 @@
 
 
 <script src="js/papers-data.js?v=50"></script>
-<script src="js/app.js?v=50"></script>
+<script src="js/app.js?v=51"></script>
 </body>
 </html>

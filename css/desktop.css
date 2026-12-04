@@ -1310,6 +1310,7 @@
     .top-navbar,
     .sidebar,
     .btn,
+    .btn-q-copy,
     .btn-flag,
     .btn-reset-timer,
     .q-tools,
@@ -2301,7 +2302,8 @@
     color: #2563eb;
 }
 
-/* 2. 复盘按钮与存疑按钮：统一高度 30px、圆角 8px、同色边框 */
+/* 2. 复制、复盘与存疑按钮：统一高度 30px、圆角 8px、同色边框 */
+.btn-q-copy,
 .btn-q-note,
 .btn-flag {
     display: inline-flex;
@@ -2323,11 +2325,17 @@
     line-height: 1;
     position: relative;
 }
+.btn-q-copy:hover,
 .btn-q-note:hover,
 .btn-flag:hover {
     background: #f1f5f9;
     border-color: #cbd5e1;
     color: #1e293b;
+}
+.btn-q-copy.copied {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #059669;
 }
 .btn-q-note.has-note {
     background: #eef2ff;
