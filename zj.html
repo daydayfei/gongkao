@@ -510,14 +510,32 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18) !important;
 }
 #panel-data .toolbar.tb-float-open { max-width: 1320px; }
-.tb-pin-btn, .tb-fold-btn {
+.tb-pin-btn, .tb-fold-btn, .tb-ans-btn {
   display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 9px;
   border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #475569;
   font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
   transition: all .15s;
 }
-.tb-pin-btn:hover, .tb-fold-btn:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+.tb-pin-btn:hover, .tb-fold-btn:hover, .tb-ans-btn:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
 .tb-pin-btn.active { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+.tb-ans-btn.active { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
+/* Hide-answers mode: hide previous highlights, status & answer boxes without wiping saved progress */
+body.hide-answers .opt-btn.correct,
+body.hide-answers .opt-btn.wrong {
+  background: #f8fafc !important;
+  border-color: var(--border) !important;
+}
+body.hide-answers .opt-btn.correct .opt-key,
+body.hide-answers .opt-btn.wrong .opt-key {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+}
+body.hide-answers .q-status { display: none !important; }
+body.hide-answers .q-card .q-details,
+body.hide-answers .sz-card .sz-details { display: none !important; }
+body.hide-answers #da-cheatsheet .q-details,
+body.hide-answers .cs-wrap .q-details,
+body.hide-answers .sl-mat-details { display: block !important; }
 .tb-fab-global {
   position: fixed; right: 22px; bottom: 24px; z-index: 45;
   display: none; align-items: center; gap: 6px;
@@ -22505,11 +22523,14 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
     a.addEventListener('click', () => document.querySelector('.sidebar').classList.remove('open'));
   });
 
-  // -------- Collapsible + Zero-Jump Floating Pill + Pin Toolbar (all 8 tabs) --------
+  // -------- Collapsible + Zero-Jump Floating Pill + Pin Toolbar + Show/Hide Answers (all tabs) --------
   (function initToolbarCollapse() {
     const PIN_KEY = 'zj_tb_pinned_v1';
+    const ANS_KEY = 'zj_hide_ans_v1';
     let pinned = false;
+    let hideAns = false;
     try { pinned = localStorage.getItem(PIN_KEY) === '1'; } catch (e) {}
+    try { hideAns = localStorage.getItem(ANS_KEY) === '1'; } catch (e) {}
     let floatOpen = false;
     const toolbars = Array.from(document.querySelectorAll('.toolbar'));
 
@@ -22528,7 +22549,22 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
     toolbars.forEach(tb => {
       const firstRow = tb.querySelector('.tb-row');
       const moreWrap = firstRow ? firstRow.querySelector('.more-wrap') : null;
+      const panelEl = tb.closest('[id^="panel-"]');
+      const hasQuizAns = !(panelEl && panelEl.id === 'panel-politics');
       if (firstRow) {
+        let ansBtn = null;
+        if (hasQuizAns) {
+          ansBtn = document.createElement('button');
+          ansBtn.type = 'button';
+          ansBtn.className = 'tb-ans-btn';
+          ansBtn.title = '切换显示或隐藏所有答案与解析（不清空做题记录，适合无剧透二刷）';
+          ansBtn.addEventListener('click', () => {
+            hideAns = !hideAns;
+            try { localStorage.setItem(ANS_KEY, hideAns ? '1' : '0'); } catch (e) {}
+            syncToolbars();
+          });
+        }
+
         const pinBtn = document.createElement('button');
         pinBtn.type = 'button';
         pinBtn.className = 'tb-pin-btn';
@@ -22555,9 +22591,11 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
         });
 
         if (moreWrap) {
+          if (ansBtn) firstRow.insertBefore(ansBtn, moreWrap);
           firstRow.insertBefore(pinBtn, moreWrap);
           firstRow.insertBefore(foldBtn, moreWrap);
         } else {
+          if (ansBtn) firstRow.appendChild(ansBtn);
           firstRow.appendChild(pinBtn);
           firstRow.appendChild(foldBtn);
         }
@@ -22571,10 +22609,17 @@ body.tb-is-pinned .toolbar { position: sticky; top: 10px; }
     function syncToolbars() {
       const y = window.scrollY || 0;
       document.body.classList.toggle('tb-is-pinned', pinned);
+      document.body.classList.toggle('hide-answers', hideAns);
       const activeTb = getActiveToolbar();
       toolbars.forEach(tb => {
         const isFloat = !pinned && floatOpen && tb === activeTb && y >= 110;
         tb.classList.toggle('tb-float-open', isFloat);
+        const ansBtn = tb.querySelector('.tb-ans-btn');
+        if (ansBtn) {
+          ansBtn.classList.toggle('active', hideAns);
+          ansBtn.setAttribute('aria-pressed', hideAns ? 'true' : 'false');
+          ansBtn.textContent = hideAns ? '🙈 隐藏答案' : '👁️ 显示答案';
+        }
         const pinBtn = tb.querySelector('.tb-pin-btn');
         if (pinBtn) {
           pinBtn.classList.toggle('active', pinned);
