@@ -1,0 +1,16 @@
+[
+  {
+    "id": "teacher_xiaohei",
+    "name": "政治 · 小黑",
+    "domain": "xingce",
+    "module": "政治理论",
+    "desc": "小黑老师政治理论精讲题库，涵盖国省考历年精选、《求是》重要文章、“十五五”规划纲要与专项规划、新思想马原 5 套共 500 题，附名师逐字稿与板书讲义。",
+    "paperIds": [
+      "paper_gsk100",
+      "paper_qs100",
+      "paper_sww100",
+      "paper_xsx100",
+      "paper_swwzx100"
+    ]
+  }
+]

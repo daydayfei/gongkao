@@ -1,0 +1,3454 @@
+{
+  "id": "paper_zj2026",
+  "name": "2026年浙江省考公安专业科目真题",
+  "domain": "police",
+  "module": "综合",
+  "paperType": "real",
+  "teacherId": null,
+  "region": "浙江",
+  "year": 2026,
+  "total": 80,
+  "dataFile": "data/police/paper_zj2026.json",
+  "questions": [
+    {
+      "id": "paper_zj2026_1",
+      "serialNumber": 1,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "公安时政与外交重大倡议"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年9 月1 日，国家主席习近平在\"上海合作组织+\"会议上发表重要讲话，提出了：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "全球安全倡议"
+        },
+        {
+          "key": "B",
+          "text": "全球治理倡议"
+        },
+        {
+          "key": "C",
+          "text": "全球文明倡议"
+        },
+        {
+          "key": "D",
+          "text": "全球发展倡议"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查公安时政与外交重大倡议。2025年9月1日，国家主席习近平在天津“上海合作组织+”会议上发表重要讲话，首次正式提出“全球治理倡议”（奉行主权平等、遵守国际法治、践行多边主义、倡导以人为本、注重行动导向）。A全球安全倡议（2022年博鳌亚洲论坛提出）、C全球文明倡议（2023年中国共产党与世界政党高层对话会提出）、D全球发展倡议（2021年第76届联合国大会提出），均非本次会议提出，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_2",
+      "serialNumber": 2,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "习近平法治思想与时政文件"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年11 月1 日，习近平总书记在致信祝贺首个\"中国传统法律文化\"论坛时强调，要挖掘中华优秀传统法律文化精华，推动社会主义法治文化建设，让中华优秀传统______与社会主义法治理念相融合：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "法治思想"
+        },
+        {
+          "key": "B",
+          "text": "法治成果"
+        },
+        {
+          "key": "C",
+          "text": "法律文化"
+        },
+        {
+          "key": "D",
+          "text": "法律体系"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查习近平法治思想与时政文件。2025年11月1日，习近平总书记在致信祝贺首个“中国传统法律文化”论坛时指出，要挖掘中华优秀传统法律文化精华，推动社会主义法治文化建设，让中华优秀传统“法律文化”与社会主义法治理念相融合。A法治思想、B法治成果、D法律体系均不符合原信固定表述，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_3",
+      "serialNumber": 3,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "2025年经济与公安护航高质量发展政策"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年7 月，国务院印发《关于服务\"两新\"进一步促进消费的实施方案》，主要涉及制造业、生产性服务业和______领域：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "消费品领域"
+        },
+        {
+          "key": "B",
+          "text": "养老康养业"
+        },
+        {
+          "key": "C",
+          "text": "旅游服务业"
+        },
+        {
+          "key": "D",
+          "text": "电商直播领域"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查2025年经济与公安护航高质量发展政策。2025年7月国务院部署服务“两新”（大规模设备更新和消费品以旧换新）进一步促进消费相关实施方案，围绕制造业、生产性服务业和“消费品领域”发力，激发终端消费潜力、护航现代化产业体系建设，故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_4",
+      "serialNumber": 4,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "人民警察必须具备的素质"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "公安工作的成败，公安队伍战斗力的强弱，取决于人民警察素质的高低。这属于人民警察必须具备的：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "政治素质"
+        },
+        {
+          "key": "B",
+          "text": "心理素质"
+        },
+        {
+          "key": "C",
+          "text": "法律素质"
+        },
+        {
+          "key": "D",
+          "text": "业务素质"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查人民警察必须具备的素质。人民警察的业务素质，是指人民警察在完成公安专业任务中必须具备的专业知识、实战技能和执法执勤本领，直接决定了公安工作的开展效果与公安队伍战斗力的强弱。A政治素质是政治灵魂和根本保证，B心理素质侧重高压下的情绪调控与抗挫能力，C法律素质侧重依法履职与法律适用能力，题干强调战斗力与工作成败的实操基础对应D业务素质，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_5",
+      "serialNumber": 5,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "人民警察职业道德规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "交警老姜从警三十余年，始终坚守在交通管理一线，节假日主动加班执勤，积劳成疾仍默默奉献。老姜的优秀表现，体现的人民警察职业道德规范是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "忠诚可靠"
+        },
+        {
+          "key": "B",
+          "text": "清正廉洁"
+        },
+        {
+          "key": "C",
+          "text": "甘于奉献"
+        },
+        {
+          "key": "D",
+          "text": "严守纪律"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查人民警察职业道德规范。人民警察职业道德规范包括忠诚可靠、秉公执法、英勇善战、热诚服务、文明理性、严守纪律、爱岗敬业、甘于奉献、清正廉洁、团结协作。交警老姜三十余年扎根一线、节假日主动加班、积劳成疾仍默默奉献，集中体现了“甘于奉献”的职业道德规范，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_6",
+      "serialNumber": 6,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "社会治安综合治理机制创新"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某地派出所依托\"治理通\"APP，建立\"党政办吹哨、各部门报到\"的联动机制，有效解决了辖区内多起跨部门治理难题。这充分体现了：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "公安工作现代化的改革成效"
+        },
+        {
+          "key": "B",
+          "text": "新时代公安工作的使命任务"
+        },
+        {
+          "key": "C",
+          "text": "公安机关法定职责的有效实现"
+        },
+        {
+          "key": "D",
+          "text": "社会治安综合治理的创新成效"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查社会治安综合治理机制创新。派出所依托数字化平台推动建立“党政办吹哨、各部门报到”的跨部门协同联动机制，打破条块分割，把公安工作融入党委政府统筹的社会治理体系中共同解决辖区治理难题，这充分体现了共建共治共享的社会治安综合治理创新成效。A仅侧重公安内部现代化，B、C未能准确概括跨部门联动治理的核心，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_7",
+      "serialNumber": 7,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安改革与新型警务运行模式"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2019 年全国公安工作会议提出，要坚定信心、乘势而上，把新时代公安改革向纵深推进，完善新型警务运行模式。下列选项属于新型警务运行模式的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "体制+机制+大数据"
+        },
+        {
+          "key": "B",
+          "text": "专业+机制+大数据"
+        },
+        {
+          "key": "C",
+          "text": "技术+机制+大数据"
+        },
+        {
+          "key": "D",
+          "text": "专业+体制+大数据"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查公安改革与新型警务运行模式。把新时代公安改革向纵深推进、加快形成和提升新质公安战斗力，必须建立完善“专业+机制+大数据”新型警务运行模式：以专业警种和专业能力为支撑、以合成实战机制为牵引、以大数据赋能为驱动。A、C、D组合均不准确，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_8",
+      "serialNumber": 8,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "《公安机关人民警察内务条令》窗口单位服务"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "《公安机关人民警察内务条令》对窗口单位服务规范作出了明确规定。下列说法符合条令规定的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "窗口单位工作人员应当实行微笑服务，使用文明用语"
+        },
+        {
+          "key": "B",
+          "text": "民警乘坐警车时，对路边群众的现场求助可不予理会"
+        },
+        {
+          "key": "C",
+          "text": "公安机关窗口单位实行首问（接）责任制、接报案登记制和分流移交机制"
+        },
+        {
+          "key": "D",
+          "text": "群众的报警或者求助不属于公安机关职责范围内的，民警应当拒绝并告知其他部门"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查《公安机关人民警察内务条令》窗口单位服务规范。根据《公安机关人民警察内务条令》规定，公安机关窗口单位实行群众报警、求助、咨询和办证、办事首问（接）责任制、接报案登记制和分流移交机制，C完全符合规定。A“微笑服务”并非条令强制规范表述（条令要求热情服务、使用文明规范用语）；B民警乘坐警车除执行特定押解等紧急任务外，遇群众现场报警或紧急求助应及时受理处置，不可一律不予理会；D对不属于公安机关职责范围的报警求助，应当说明情况并引导至有关部门，紧急危难仍应先行救助，不可生硬“拒绝”，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_9",
+      "serialNumber": 9,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安专业工作的特点"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "公安机关保卫国家安全、维护社会治安秩序的任务，主要是通过公安专业工作来完成的。公安专业工作面临着复杂的政治形势和社会环境，这体现的是公安专业工作的：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "风险性"
+        },
+        {
+          "key": "B",
+          "text": "艰苦性"
+        },
+        {
+          "key": "C",
+          "text": "复杂性"
+        },
+        {
+          "key": "D",
+          "text": "危险性"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查公安专业工作的特点。公安专业工作的特点主要包括复杂性、艰苦性、危险性等。公安机关面临着复杂的政治形势和社会环境，斗争对象多样、社情民意多变、跨界交织问题突出，这体现的正是公安专业工作的“复杂性”。A风险性、D危险性主要体现伤亡与安全威胁，B艰苦性主要体现环境与劳作强度，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_10",
+      "serialNumber": 10,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "《公安机关人民警察纪律条令》"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "《公安机关人民警察纪律条令》规定了人民警察的违法违纪行为及其处分。下列行为中，可以直接给予开除处分的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "民警王某下班后和朋友到KTV 唱歌娱乐"
+        },
+        {
+          "key": "B",
+          "text": "民警李某对不服从管理的群众严厉呵斥"
+        },
+        {
+          "key": "C",
+          "text": "民警张某违规查询其所雇保姆的个人信息"
+        },
+        {
+          "key": "D",
+          "text": "民警赵某随身携带警棍击打物业工作人员"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查《公安机关人民警察纪律条令》。根据《人民警察法》及《公安机关人民警察纪律条令》规定，违法使用武器警械或体罚、殴打他人造成严重后果或违反禁令殴打群众的，可依法给予撤职直至开除处分；民警赵某非因法定履职需要，随身携带警棍击打物业工作人员，性质恶劣且违法使用警械伤害群众，可直接给予开除处分。A下班休假自费到普通KTV未涉黄赌毒等禁止情形、B语言呵斥、C违规查询个人信息（未达到谋利出售等特别严重情节一般先予记过、记大过或降级撤职），均不当然直接开除，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_11",
+      "serialNumber": 11,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安工作的根本宗旨"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某地公安机关主动整合业务流程，简化办事环节，推行\"最多跑一次\"改革，切实为群众提供便捷高效的服务。这体现的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "公安工作的根本宗旨"
+        },
+        {
+          "key": "B",
+          "text": "公安工作的基本方针"
+        },
+        {
+          "key": "C",
+          "text": "公安工作的根本原则"
+        },
+        {
+          "key": "D",
+          "text": "公安工作的基本政策"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查公安工作的根本宗旨。公安工作的根本宗旨是全心全意为人民服务。公安机关主动整合业务流程、简化审批环节、推进“最多跑一次”便民改革，出发点和落脚点都是方便群众、服务人民，直接体现了“全心全意为人民服务”的根本宗旨，故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_12",
+      "serialNumber": 12,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "《公安机关督察条例》"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "督察制度是为完善公安机关自我约束机制而依法建立的一种内部监督制度。下列关于督察制度的说法，正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "督察机构属于执法勤务机构，实行队建制"
+        },
+        {
+          "key": "B",
+          "text": "各级公安机关督察机构设督察长，由公安机关行政首长担任"
+        },
+        {
+          "key": "C",
+          "text": "督察机构有权决定对违纪民警采取停止执行职务、禁闭措施"
+        },
+        {
+          "key": "D",
+          "text": "督察人员应当具有5 年以上工作经历和一定的组织管理能力"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查《公安机关督察条例》。根据《公安机关督察条例》第2条规定，县级以上地方各级人民政府公安机关的督察机构为执法勤务机构，由专职人员组成，实行队建制，故A正确。B错误，公安部督察委员会设督察长，由公安部一名副部长担任，并非“各级”均由行政首长担任（且基层派出所不设独立督察机构）；C错误，对违纪民警采取停止执行职务、禁闭措施，须报本级公安机关行政首长或督察长批准，督察机构无权自行直接决定；D错误，督察人员应当具有“3年以上”公安工作经历，而非5年，故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_13",
+      "serialNumber": 13,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "新时代公安工作导向"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "公安部党委提出要提升公安工作效能，坚持\"派出所主防\"理念，强化______导向、效果导向和：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "主防导向"
+        },
+        {
+          "key": "B",
+          "text": "基层导向"
+        },
+        {
+          "key": "C",
+          "text": "业务导向"
+        },
+        {
+          "key": "D",
+          "text": "服务导向"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查新时代公安工作导向。公安部党委明确提出提升公安工作效能，坚持“派出所主防”理念，大抓基层、大抓基础，牢固树立大抓基层的“基层导向”、务求实效的“效果导向”等，推动重心下移、警力下沉、保障下倾，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_14",
+      "serialNumber": 14,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "《公安机关人民警察内务条令》着装与警容风"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "警容风纪是人民警察政治素质、文明程度、精神风貌、纪律作风和战斗力的综合反映。下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "老吴因违纪被停止执行职务期间可不穿警服"
+        },
+        {
+          "key": "B",
+          "text": "小张请假外出看望住院的朋友不得穿警服"
+        },
+        {
+          "key": "C",
+          "text": "小王经有关部门批准穿警服参加脱口秀演出"
+        },
+        {
+          "key": "D",
+          "text": "老李因违反警容风纪被县局政工部门查处"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查《公安机关人民警察内务条令》着装与警容风纪规定。请假外出看望住院朋友属于工作外私人活动，不得穿着制式警服，故B正确。A错误，《内务条令》第34条规定被停止执行职务期间“不得着装”，而非“可不穿”；C错误，参加娱乐性脱口秀商业/私人演出不应着警服；D错误，查处违反警容风纪行为主要由警务督察部门负责督察纠违，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_15",
+      "serialNumber": 15,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "社区警务秘密线索处理与信息源保护规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "社区民警老高从某位治安积极分子处得知，近期小区内有人聚众赌博。老高的下列做法中，既履行职责又保护信息源的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "带领治安积极分子前往赌博现场实施抓捕"
+        },
+        {
+          "key": "B",
+          "text": "以警情通报的方式公开提醒居民警惕小区内赌博现象"
+        },
+        {
+          "key": "C",
+          "text": "为保护线索提供者，暂时不采取任何行动，避免打草惊蛇"
+        },
+        {
+          "key": "D",
+          "text": "将线索作为社情民意信息记录，加强对该区域的监控，寻找依法查处的时机"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查社区警务秘密线索处理与信息源保护规范。社区民警从治安积极分子处获悉涉赌线索，应当严格对线索提供人保密，既不能带领积极分子现场抓捕使其身份暴露（A错），也不能在涉赌尚未查处前公开通报导致“打草惊蛇”（B错），更不能消极不作为放任违法犯罪（C错）。将线索纳入社情民意信息记录、加强区域隐蔽巡控排查并寻找依法查处时机，既履行职责又保护信息源，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_16",
+      "serialNumber": 16,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "大型群众性活动安全保卫工作流程（注：原回"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "东海市城南区某大型商业综合体计划举办年终促销活动，预计人流量超过10 万人次。公安机关在开展大型活动安全保卫工作时，首先应开展的工作是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "制定各类突发事件应急处置预案"
+        },
+        {
+          "key": "B",
+          "text": "划定风险等级并上报分局治安大队"
+        },
+        {
+          "key": "C",
+          "text": "确定活动现场的安保人员数量及构成"
+        },
+        {
+          "key": "D",
+          "text": "识别可能存在的拥挤踩踏、火灾等风险隐患"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查大型群众性活动安全保卫工作流程（注：原回忆版答案将16题题号误印为12.D）。开展大型活动安保工作，首先必须进行全面风险评估，识别现场可能存在的拥挤踩踏、火灾等安全风险隐患（D），在此基础上再科学划定风险等级并上报（B）、合理配备安保力量（C）、细化制定应急预案（A），故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_17",
+      "serialNumber": 17,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "社区警务矛盾排查与群众工作方法"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "湖畔花园居民老马向社区民警反映，邻居宗某在楼道内堆放大量杂物，存在消防安全隐患。社区民警下列做法中，最合适的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "将此情况记录在案，并告知老马此事的处理进程"
+        },
+        {
+          "key": "B",
+          "text": "通过宗某关系人了解情况，建立信任后再进一步沟通"
+        },
+        {
+          "key": "C",
+          "text": "因涉及消防安全，立即联系消防部门联合进行强制清理"
+        },
+        {
+          "key": "D",
+          "text": "在门外大声宣讲法律法规，告知宗某若不配合将承担法律责任"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查社区警务矛盾排查与群众工作方法。邻居在楼道堆放杂物存在消防安全隐患，社区民警应当注重源头柔性化解与沟通艺术，先通过宗某的关系人了解其堆物原因和诉求，建立信任基础后再入户耐心沟通劝导整改，最易实现“事心双解”。A仅记录告知进程未实际消除隐患；C未经劝导即直接强制清理易激化矛盾；D门外大声喊话施压有损群众关系且易引发抵触，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_18",
+      "serialNumber": 18,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "新修订的《中华人民共和国治安管理处罚法》"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "新修订的《治安管理处罚法》已于2026 年1 月1 日起施行。下列不属于新增违反治安管理行为的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "组织、指使人员在信息网络上散布虚假信息"
+        },
+        {
+          "key": "B",
+          "text": "高空抛物"
+        },
+        {
+          "key": "C",
+          "text": "考试作弊"
+        },
+        {
+          "key": "D",
+          "text": "寻衅滋事"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查新修订的《中华人民共和国治安管理处罚法》（2025年6月27日通过、2026年1月1日起施行）。新修订《治安管理处罚法》增列了多种新型违反治安管理行为，包括：组织、指使人员在信息网络上散布虚假信息（A）、高空抛物（B）、考试作弊（C），以及违法飞行无人机、侵犯公民个人信息、侵害英烈名誉荣誉等；而“寻衅滋事”（D）在原2005年/2012年《治安管理处罚法》第26条中早已规定，不属于本次修订新增行为，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_19",
+      "serialNumber": 19,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "警用无人机规范使用与执法权限"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "近年来，春晖市公安局利用无人机技术开展空中巡逻，有效提升了治安防控效能。某日，无人机操作员小赵在巡逻中发现一出租屋内疑似有人聚众赌博。小赵拟采取的下列措施，最恰当的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "立即降低无人机高度，清晰拍摄现场细节以固定证据"
+        },
+        {
+          "key": "B",
+          "text": "通过无人机搭载的扩音设备喊话，令其停止活动"
+        },
+        {
+          "key": "C",
+          "text": "操作无人机持续在高空盘旋观察，等待指令"
+        },
+        {
+          "key": "D",
+          "text": "鉴于疑似赌博活动正在进行，直接操控无人机对该出租屋进行检查"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查警用无人机规范使用与执法权限。无人机巡逻发现出租屋内疑似聚众赌博，民警不得操控无人机超低空抵近住宅窗户偷拍室内隐私（A侵犯隐私），也不宜贸然扩音喊话打草惊蛇使嫌疑人逃散灭证（B错），无人机更无法入室“检查”公民住宅（D无检查证且非现场民警紧急检查）。最稳妥的做法是操控无人机在高空持续盘旋观察外围动态，及时上报并等待指挥中心后续抓捕指令，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_20",
+      "serialNumber": 20,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安机关对现场执法拍摄的规范处置"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "民警小李在处警过程中，遇到当事人葛某对执法过程进行拍摄。民警的下列措施不妥当的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "对葛某的拍摄行为进行记录"
+        },
+        {
+          "key": "B",
+          "text": "告知葛某拍摄不得干扰现场执法"
+        },
+        {
+          "key": "C",
+          "text": "涉及未成年人的警情处置现场不得拍摄"
+        },
+        {
+          "key": "D",
+          "text": "只要葛某不在网络传播拍摄内容，就不再干预"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查公安机关对现场执法拍摄的规范处置。群众在现场依法拍摄民警执法，不得干扰正常执法活动，但并非“只要不在网络传播就不干预”——若拍摄行为妨碍执法安全、泄露国家秘密警务秘密、或涉及未成年人/个人隐私保护场景，民警仍应当依法制止或干预（D不妥）。A用执法记录仪同步记录、B明确告知不得干扰现场执法、C对涉及未成年人的警情禁止无关人员拍摄保护隐私，均符合规范，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_21",
+      "serialNumber": 21,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "家庭暴力警情规范处置（注：原回忆版答案将"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "向阳派出所民警老段与小朱接指挥中心指令，前往处理一起家庭纠纷。到达现场后，发现王某因家庭琐事殴打妻子李某。下列处置方式符合执法规范的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "因王某否认实施殴打行为，未对王某采取任何措施"
+        },
+        {
+          "key": "B",
+          "text": "因属家庭内部纠纷，未制作接处警登记表"
+        },
+        {
+          "key": "C",
+          "text": "控制王某，同时对李某的伤情进行拍照固定"
+        },
+        {
+          "key": "D",
+          "text": "因未造成严重伤害，口头劝解后离开"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查家庭暴力警情规范处置（注：原回忆版答案将21题题号误印为13.C）。公安机关接到家庭暴力/纠纷殴打报警到达现场后，发现正在或刚刚发生殴打行为，必须迅速制止违法行为、控制施暴者王某，防止事态扩大，同时通过拍照录像固定被害人李某伤情及现场证据，做好接处警登记。A因否认而不作为、B不制作接处警登记表、D不依法调查仅口头劝解离开，均违反《反家庭暴力法》及接处警规范，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_22",
+      "serialNumber": 22,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "基层巡逻勤务装备配置"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某市公安局雨巷派出所地处老城区，辖区内道路狭窄、人流密集。为提升巡逻效能，最适合该所巡逻的交通工具是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "轿车"
+        },
+        {
+          "key": "B",
+          "text": "摩托车"
+        },
+        {
+          "key": "C",
+          "text": "商务车"
+        },
+        {
+          "key": "D",
+          "text": "自行车"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查基层巡逻勤务装备配置。老城区道路狭窄且人流高度密集，轿车（A）、商务车（C）难以通行调头，摩托车（B）在人群密集窄巷穿行速度偏快易刮碰伤人；自行车（D）体积小、机动灵活、停靠便捷、安全亲民且适合在窄巷穿行巡防，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_23",
+      "serialNumber": 23,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《治安管理处罚法》追究时效与涉毒案件处理"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年10 月21 日，解放路派出所接群众举报称，辖区内一出租屋内有人吸毒。民警当场抓获吸毒人员王某，并在其身上查获少量毒品。经查明，王某曾因吸毒被强制戒毒两次。以下关于本案处理的选项，正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "王某被抓获后主动检举他人贩毒线索，不予强制戒毒"
+        },
+        {
+          "key": "B",
+          "text": "王某存在吸毒行为，最高可执行30 日的行政拘留"
+        },
+        {
+          "key": "C",
+          "text": "经查明与王某同行的年轻女性是初次违反治安管理，行政拘留处罚应不予执行"
+        },
+        {
+          "key": "D",
+          "text": "王某主动交待曾在一年前参与过一次赌博，该赌博行为已过追究时效，不应予以处罚"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查《治安管理处罚法》追究时效与涉毒案件处理。根据《治安管理处罚法》第22条规定，违反治安管理行为在6个月内没有被公安机关发现的，不再处罚（D中王某一年前单次赌博已过6个月追究时效，虽主动交代亦不再处罚，D正确）。A检举他人贩毒可从轻或减轻或有立功表现，但王某曾两次强制戒毒、吸毒成瘾严重，仍应依法采取强制隔离戒毒；B数种违反治安管理行为合并执行行政拘留，最长不超过20日（非30日）；C法律规定“已满16周岁不满18周岁初次违反治安管理”才不执行行政拘留，选项仅称“年轻女性”，未明确其未满18周岁，不能免予执行，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_24",
+      "serialNumber": 24,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "人员密集场所持刀暴力警情应急处置顺序"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某日15 时许，镇远市世纪商业广场内，一名男子胡某因感情纠纷手持菜刀挥舞，现场有多名群众围观，已有一人被砍伤。民警到达现场后，首先要采取的处置措施是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "通过对讲机请求增派警力及谈判专家到场"
+        },
+        {
+          "key": "B",
+          "text": "伺机夺下胡某手中的菜刀，制止其伤人行为"
+        },
+        {
+          "key": "C",
+          "text": "联系120 急救车，对受伤群众进行紧急救治"
+        },
+        {
+          "key": "D",
+          "text": "疏散现场群众，设置警戒带，禁止无关人员进入危险区域"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查人员密集场所持刀暴力警情应急处置顺序。商业广场人流众多且已有群众被砍伤，民警到达现场首要任务是确保周围群众生命安全，立即疏散围观群众、划设警戒区域隔离危险，防止出现更大范围的无辜人员伤亡或次生踩踏事件；同时视现场态势依法使用警械武器制止行凶并呼叫急救增援，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_25",
+      "serialNumber": 25,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "新修订《治安管理处罚法》对执法人员/公职"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "新修订的《治安管理处罚法》对违法民警的通报制度作出了规定。下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "只有当民警的违法行为造成严重后果时，才需将其违法情况通报监察机关"
+        },
+        {
+          "key": "B",
+          "text": "公安机关人民警察违法违纪的，应当及时将其违法情况通报监察机关"
+        },
+        {
+          "key": "C",
+          "text": "仅在其违法行为造成重大社会影响时酌情通报"
+        },
+        {
+          "key": "D",
+          "text": "只有当违法行为需要给予政务处分的，才需通报"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查新修订《治安管理处罚法》对执法人员/公职人员违法的监督通报规定。新修订《治安管理处罚法》明确加强公职人员及人民警察违法违纪与纪检监察的衔接监督，公安机关人民警察违法违纪的，应当及时将其违法情况通报监察机关等有关单位，严防护短遮丑、以罚代纪。A限“严重后果”、C限“造成重大社会影响时酌情通报”均缩小了法定监督范围；相比D，对人民警察违法违纪按规定及时通报监察机关是全面从严治警的法定要求，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_26",
+      "serialNumber": 26,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "警械使用与袭警罪认定"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "民警张某处警时，被报警人甲掌掴面部，张某随即使用催泪喷射器将甲制服。对此，下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "张某的行为属于正当防卫"
+        },
+        {
+          "key": "B",
+          "text": "张某的行为属于正常的执法活动"
+        },
+        {
+          "key": "C",
+          "text": "甲的行为构成袭警罪，因甲主动认错，可减轻处理"
+        },
+        {
+          "key": "D",
+          "text": "甲的行为构成袭警罪，张某使用警械属于殴打嫌疑人"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查警械使用与袭警罪认定。报警人甲掌掴正在依法处警的民警张某面部，构成暴力袭击正在依法执行职务的人民警察，张某使用催泪喷射器将甲制服，属于依法使用制服性警械制止违法犯罪行为的“正常执法活动”（B对），而非私人间的“正当防卫”（A错）或“殴打嫌疑人”（D错）。C错误，甲认罪可以从宽处理，但是否“减轻”处罚须具备法定或核准的减轻情节，不能当然直接适用“减轻处理”，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_27",
+      "serialNumber": 27,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》询问证人的场所规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年6 月10 日凌晨2 时许，某烧烤店发生一起故意伤害案件，证人郑某当时在现场。办案民警需要对相关证人进行询问。下列选项错误的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "通知证人吴某到案发地公安机关提供证言"
+        },
+        {
+          "key": "B",
+          "text": "因证人吴某年迈，民警前往吴某家中对其进行询问"
+        },
+        {
+          "key": "C",
+          "text": "在烧烤店现场询问郑某"
+        },
+        {
+          "key": "D",
+          "text": "约证人王某在其工作单位附近的咖啡馆进行询问"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查《刑事诉讼法》询问证人的场所规范。根据《刑事诉讼法》第124条规定，侦查人员询问证人，可以在现场进行，也可以到证人所在单位、住处或者证人提出的地点进行，在必要的时候，可以通知证人到人民检察院或者公安机关提供证言。A通知到公安机关、B到年迈证人吴某家中、C在烧烤店现场询问均合法；D擅自约证人在非证人提出、非其单位/住处的公共商业咖啡馆进行询问，违反保密与规范取证场所要求，故D错误。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_28",
+      "serialNumber": 28,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》现场勘验、检查规定"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某日上午9 时许，某公安机关对一起杀人案件的现场进行勘验。下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "现场勘验只能由侦查人员开展"
+        },
+        {
+          "key": "B",
+          "text": "执行勘验的侦查人员必须持有侦查机关的证明文件"
+        },
+        {
+          "key": "C",
+          "text": "对妇女身体的检查，应当由女工作人员或者女医师进行"
+        },
+        {
+          "key": "D",
+          "text": "勘验笔录未经家属签字确认的，所形成的勘验笔录不得作为定案的根据"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查《刑事诉讼法》现场勘验、检查规定。根据《刑事诉讼法》第130条规定，侦查人员执行勘验、检查，必须持有人民检察院或者公安机关的证明文件，B完全正确。A错误，必要时可以指派或者聘请具有专门知识的人，在侦查人员的主持下进行勘验、检查，并非“只能由侦查人员”；C错误，《刑事诉讼法》第132条规定检查妇女的身体，应当由“女工作人员或者医师”进行，法条对“医师”未限定性别（并非“女医师”）；D错误，勘验、检查笔录由参加勘验、检查的人和见证人签名或盖章即可，并不要求“家属签字确认”，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_29",
+      "serialNumber": 29,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "刑事案件统计分析能力（注：原回忆版试卷未"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "下表是A 县2024 年刑事案件发案与破案情况统计。下列说法错误的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "总体上呈现发案数不断下降、破案数不断上升的态势"
+        },
+        {
+          "key": "B",
+          "text": "所有类型的刑事案件破案率均不断提高"
+        },
+        {
+          "key": "C",
+          "text": "诈骗案件发案数持续上升，但破案率偏低"
+        },
+        {
+          "key": "D",
+          "text": "盗窃案件破案率远高于诈骗案件的破案率"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查刑事案件统计分析能力（注：原回忆版试卷未附该统计表）。依据参考答案与常见警情分析命题逻辑：从全年宏观来看，发案数下降、破案数上升往往能推高总体破案率（A、C、D一般反映整体向好及诈骗破案率偏低、盗窃破案率较高的现实规律），而“所有类型的刑事案件破案率均不断提高”这一绝对化全称判断通常与分项统计数据不符（例如新型电信网络诈骗破案率往往出现波动或不及传统盗窃案），故B说法错误。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_30",
+      "serialNumber": 30,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "非法证据排除与讯问笔录审查规则"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "发生一起买凶杀人案件，公安机关迅速抓获四名犯罪嫌疑人冯某、陈某、褚某、卫某。下列讯问笔录中，可以采用并作为定案根据的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "讯问冯某时未全程录音录像"
+        },
+        {
+          "key": "B",
+          "text": "陈某没有在其讯问笔录中签名"
+        },
+        {
+          "key": "C",
+          "text": "讯问聋哑人褚某时未提供手语翻译"
+        },
+        {
+          "key": "D",
+          "text": "讯问笔录没有经过卫某的核对确认"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查非法证据排除与讯问笔录审查规则。根据《最高人民法院关于适用〈中华人民共和国刑事诉讼法〉的解释》第91条规定：讯问笔录没有经被告人核对确认并签名、盖章或者按指印的（排除B、D），以及讯问聋、哑人应当提供通晓聋、哑手势的人员而未提供的（排除C），不得作为定案的根据；而A“未全程录音录像”在结合案件其他证据核实、排除刑讯逼供且能作出合理解释或者存在其他有效印证时，并非一概绝对排除，相比明显违反第91条绝对禁止性规定的B、C、D，A符合题意，故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_31",
+      "serialNumber": 31,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》刑罚执行机关"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "舒某被判处有期徒刑一年，判决生效后交付执行。对舒某执行刑罚的机关是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "看守所"
+        },
+        {
+          "key": "B",
+          "text": "监狱"
+        },
+        {
+          "key": "C",
+          "text": "拘役所"
+        },
+        {
+          "key": "D",
+          "text": "拘留所"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查《刑事诉讼法》刑罚执行机关。根据《刑事诉讼法》第264条第2款规定，对被判处有期徒刑的罪犯，在被交付执行刑罚前，剩余刑期在三个月以下的，由看守所代为执行（2012年修法前为一年以下，现行法已改为三个月以下）；剩余刑期超过三个月的，由看守所送交“监狱”执行。舒某被判处有期徒刑一年，判决生效后应由监狱执行刑罚。C拘役所执行拘役，D拘留所执行行政拘留与司法拘留，故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_32",
+      "serialNumber": 32,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑法》剥夺政治权利的内容"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "刘某被判处有期徒刑10 年，剥夺政治权利3 年。在服刑期间，刘某可以从事的行为或活动的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "参加人大代表选举"
+        },
+        {
+          "key": "B",
+          "text": "担任私人企业法人代表"
+        },
+        {
+          "key": "C",
+          "text": "发表公开演说"
+        },
+        {
+          "key": "D",
+          "text": "出版个人专著"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查《刑法》剥夺政治权利的内容。根据《刑法》第54条规定，剥夺政治权利是指剥夺下列权利：（一）选举权和被选举权（排除A）；（二）言论、出版、集会、结社、游行、示威自由的权利（排除C、D）；（三）担任国家机关职务的权利；（四）担任国有公司、企业、事业单位和人民团体领导职务的权利。其中不包括担任“私人企业（非国有企业）法人代表/领导职务”的权利（且主刑执行期间附加剥夺政治权利当然同样适用），故B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_33",
+      "serialNumber": 33,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》认罪认罚从宽制度"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "关于\"认罪认罚从宽处罚\"制度，下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "犯罪嫌疑人认罪认罚的，其被判处的有期徒刑可以从宽处罚"
+        },
+        {
+          "key": "B",
+          "text": "被告人在审理阶段当庭翻供，仍可适用从宽处罚"
+        },
+        {
+          "key": "C",
+          "text": "犯罪嫌疑人对犯罪事实供认不讳，对罪名有异议的，不影响适用从宽处罚"
+        },
+        {
+          "key": "D",
+          "text": "犯罪嫌疑人只承认部分犯罪事实，对其可以从宽处罚"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查《刑事诉讼法》认罪认罚从宽制度。根据《刑事诉讼法》第15条规定，犯罪嫌疑人、被告人自愿如实供述自己的罪行，承认指控的犯罪事实，愿意接受处罚的，可以依法从宽处理（A正确）。B错误，审理阶段当庭翻供实质上已不再认罪认罚，不能继续适用认罪认罚从宽（不属合法撤销/维持）；C错误，仅对犯罪事实供认不讳而未“认罚”（未签署具结书、不接受量刑建议）不完整构成认罪认罚，且需审查是否实质影响认罪悔罪；D错误，仅承认部分主要犯罪事实而拒不交代其他主要犯罪事实一般不适用认罪认罚，故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_34",
+      "serialNumber": 34,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》取保候审被决定人的法定义务"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "康某将张某殴打致其骨折等多处轻伤，公安机关决定对康某取保候审。关于康某在取保候审期间的义务，下列选项正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "不得与张某接触"
+        },
+        {
+          "key": "B",
+          "text": "将驾驶证件交执行机关保管"
+        },
+        {
+          "key": "C",
+          "text": "工作单位变动的，在24 小时内报告执行机关"
+        },
+        {
+          "key": "D",
+          "text": "未经公安机关批准，不得进入特定的娱乐场所"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查《刑事诉讼法》取保候审被决定人的法定义务。根据《刑事诉讼法》第71条第1款规定，被取保候审的犯罪嫌疑人、被告人“应当遵守”的五项必定义务包括：未经批准不得离开所居住的市、县；“住址、工作单位和联系方式发生变动的，在24小时以内向执行机关报告”（C为法定义务）；在传讯的时候及时到案；不得干扰证人作证；不得毁灭、伪造证据或串供。而A“不得与特定人员会见或通信”、B“将驾驶证件交执行机关保存”、D“不得进入特定场所”均属于第71条第2款人民法院、人民检察院和公安机关“可以责令”遵守的酌定义务，而非必然自带的法定义务，故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_35",
+      "serialNumber": 35,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "刑事犯罪罪名辨析（秘密通过手机银行转账窃"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "柳某在陪同黄某办理银行卡过程中，知悉了黄某的卡号和密码。后柳某在黄某不知情的情况下，通过手机银行将黄某卡内的5 万元钱转入自己账户。关于柳某行为的认定，下列选项正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "构成盗窃罪"
+        },
+        {
+          "key": "B",
+          "text": "构成信用卡诈骗罪"
+        },
+        {
+          "key": "C",
+          "text": "构成妨害信用卡管理罪"
+        },
+        {
+          "key": "D",
+          "text": "构成盗窃罪和信用卡诈骗罪"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查刑事犯罪罪名辨析（秘密通过手机银行转账窃取存款）。柳某在黄某不知情的情况下，利用窥伺或陪同办卡掌握的卡号与密码，直接操作手机银行将黄某卡内5万元秘密转入自己账户。该行为系违背被害人意志、暗中秘密转移其银行账户资金债权控制权，被害人及银行并无基于错误认识处分财产的意思表示，依法构成盗窃罪（数额巨大）。本题不涉及使用实体银行卡或向机器/人冒充持卡人（亦未达到妨害信用卡管理罪的持有伪造卡等要件），故A正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_36",
+      "serialNumber": 36,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》刑事拘留程序"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "某市公安机关捣毁以周某为首的\"网络套路贷\"犯罪组织，于8 月10 日对周某刑事拘留。下列说法错误的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "周某于8 月13 日上午9 时前被送至看守所羁押"
+        },
+        {
+          "key": "B",
+          "text": "在送至看守所之前，公安机关对其进行了讯问"
+        },
+        {
+          "key": "C",
+          "text": "因通知家属可能有碍侦查，办案民警决定暂不通知其家属"
+        },
+        {
+          "key": "D",
+          "text": "公安机关于9 月10 日前提请检察院批准逮捕"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查《刑事诉讼法》刑事拘留程序。根据《刑事诉讼法》第85条第2款规定，拘留后应当立即将被拘留人送看守所羁押，至迟不得超过24小时；除无法通知或者“涉嫌危害国家安全犯罪、恐怖活动犯罪通知可能有碍侦查的情形以外”，应当在拘留后24小时以内通知被拘留人的家属（且暂不通知需经公安机关负责人批准）。本案“网络套路贷”属于普通刑事犯罪，不适用“有碍侦查暂不通知家属”，且“办案民警”亦无权决定暂不通知，故C明显违法错误。（注：另就A选项而言，8月10日拘留若至8月13日才送看守所实务上亦已超过24小时期限，结合回忆版整体表述及官方参考答案，C违规最典型，故选C。）",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_37",
+      "serialNumber": 37,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "治安要素风险评估常识（注：原回忆版试卷未"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "按照风险类别筛选风险要素词汇，下列场所中风险最大的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "商场"
+        },
+        {
+          "key": "B",
+          "text": "菜市场"
+        },
+        {
+          "key": "C",
+          "text": "棋牌室"
+        },
+        {
+          "key": "D",
+          "text": "酒吧"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查治安要素风险评估常识（注：原回忆版试卷未附对应风险要素表）。在各类公共场所治安风险排查中，商场、菜市场以昼间购物与一般侵财纠纷为主，棋牌室以涉赌及小额口角为主；而“酒吧”夜间运营、高密度聚众饮酒、人员成份复杂，易发酒后滋事、聚众斗殴、寻衅滋事及涉毒涉黄等高风险警情，综合风险等级最高，故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_38",
+      "serialNumber": 38,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "涉网/电信诈骗窝点现场执法与电子取证顺序"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "一电信网络诈骗犯罪集团的窝点，实施抓捕时现场所有犯罪嫌疑人被控制，双手抱头蹲在地上。取证措施：①拍照固定现场；②切断网络电源；③控制犯罪嫌疑人；④搜查取证；⑤扣押涉案物品。正确的取证顺序是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "②①③④⑤"
+        },
+        {
+          "key": "B",
+          "text": "③①②⑤④"
+        },
+        {
+          "key": "C",
+          "text": "③①⑤②④"
+        },
+        {
+          "key": "D",
+          "text": "②①③⑤④"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查涉网/电信诈骗窝点现场执法与电子取证顺序。到达抓捕现场后：①首要任务是“③控制犯罪嫌疑人”，消除人身安全威胁并防止毁灭证据；②在嫌疑人被控制后“①拍照固定现场”，保留涉案电脑屏幕、通讯界面等原始现场状态；③随后“②切断网络电源”，防止嫌疑人或境外同伙远程控制擦除电子数据或转移赃款；④之后进行“⑤扣押涉案物品”与“④搜查取证”（或同步固定搜查扣押），保证电子数据原始性、完整性与程序合法性。故顺序为③①②⑤④，B正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_39",
+      "serialNumber": 39,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑法》第198条保险诈骗罪数罪并罚特别"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "陈某以其妻为被保险人，投保人身意外险，后故意制造交通事故杀害其妻，骗取保险金。下列说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "陈某的行为不构成保险诈骗罪"
+        },
+        {
+          "key": "B",
+          "text": "陈某的行为不构成故意杀人罪"
+        },
+        {
+          "key": "C",
+          "text": "陈某的行为构成保险诈骗罪和故意杀人罪，应数罪并罚"
+        },
+        {
+          "key": "D",
+          "text": "陈某的行为构成保险诈骗罪和故意杀人罪，应择一重罪处罚"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查《刑法》第198条保险诈骗罪数罪并罚特别规定。根据《刑法》第198条第2款规定，投保人、受益人故意造成被保险人死亡、伤残或者疾病，骗取保险金的，同时构成其他犯罪的，依照“数罪并罚”的规定处罚。陈某故意制造交通事故杀害其妻构成故意杀人罪，又骗取保险金构成保险诈骗罪，法律明确规定应当数罪并罚（而非择一重罪处罚），故C正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_40",
+      "serialNumber": 40,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《刑法》一般累犯及其法律后果"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "赵某曾因盗窃罪被判处有期徒刑4 年，2023 年刑满释放。2025 年赵某又犯诈骗罪，应判处有期徒刑5 年。下列有关赵某的说法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "赵某构成特殊累犯"
+        },
+        {
+          "key": "B",
+          "text": "对赵某不得适用减刑"
+        },
+        {
+          "key": "C",
+          "text": "对赵某可以适用缓刑"
+        },
+        {
+          "key": "D",
+          "text": "对赵某不得适用假释"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查《刑法》一般累犯及其法律后果。赵某因故意犯罪（盗窃罪）被判处有期徒刑4年，2023年刑满释放后在5年内（2025年）又犯应当判处有期徒刑以上刑罚的故意犯罪（诈骗罪，应判5年），构成“一般累犯”（并非危害国家安全、恐怖活动或黑社会性质组织犯罪，不构成特殊累犯，A错）。根据《刑法》第65、74、81条规定，对于累犯应当从重处罚，不得适用缓刑（C错）和假释（D正确），但符合法定条件时可以依法适用减刑（B错），故D正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_41",
+      "serialNumber": 41,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "“十五五”时期经济社会发展必须遵循的原则"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "党的二十届五中全会提出了\"十五五\"时期经济社会发展必须遵循的原则。下列选项属于这些原则的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "坚持党的全面领导"
+        },
+        {
+          "key": "B",
+          "text": "坚持人民至上"
+        },
+        {
+          "key": "C",
+          "text": "坚持可持续发展"
+        },
+        {
+          "key": "D",
+          "text": "坚持全面深化改革"
+        }
+      ],
+      "answer": "ABD",
+      "analysis": "ABD 本题考查“十五五”时期经济社会发展必须遵循的原则。党中央关于制定国民经济和社会发展第十五个五年规划的建议明确提出“六个坚持”重大原则：坚持党的全面领导（A）、坚持人民至上（B）、坚持高质量发展、坚持全面深化改革（D）、坚持有效市场和有为政府相结合、坚持统筹发展和安全。C“坚持可持续发展”不属于“六个坚持”原则表述，故ABD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_42",
+      "serialNumber": 42,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "伟大抗战精神科学内涵"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "习近平总书记在纪念中国人民抗日战争暨世界反法西斯战争胜利80 周年大会上深刻阐述了伟大抗战精神。下列表述属于抗战精神内涵的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "天下兴亡、匹夫有责的爱国情怀"
+        },
+        {
+          "key": "B",
+          "text": "视死如归、宁死不屈的民族气节"
+        },
+        {
+          "key": "C",
+          "text": "不畏强暴、血战到底的英雄气概"
+        },
+        {
+          "key": "D",
+          "text": "百折不挠、坚忍不拔的必胜信念"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查伟大抗战精神科学内涵。习近平总书记深刻阐明伟大抗战精神的核心内涵包括：天下兴亡、匹夫有责的爱国情怀（A），视死如归、宁死不屈的民族气节（B），不畏强暴、血战到底的英雄气概（C），百折不挠、坚忍不拔的必胜信念（D）。四项表述均完全准确，故ABCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_43",
+      "serialNumber": 43,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "党的二十大报告全面依法治国总体布局"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "党的二十大报告指出，要推进社会主义民主法治建设，坚持全面依法治国，协同推进科学立法和：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "人人学法"
+        },
+        {
+          "key": "B",
+          "text": "全民守法"
+        },
+        {
+          "key": "C",
+          "text": "严格执法"
+        },
+        {
+          "key": "D",
+          "text": "公正司法"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查党的二十大报告全面依法治国总体布局。党的二十大报告指出，坚持全面依法治国，推进法治中国建设，必须协同推进科学立法、严格执法（C）、公正司法（D）、全民守法（B）。A“人人学法”不属于依法治国十六字方针，故BCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_44",
+      "serialNumber": 44,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "人民警察核心价值观"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "人民警察核心价值观是\"忠诚、为民、公正、廉洁\"。下列对核心价值观的理解正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "小李说：坚守廉洁将使我的警察职业生涯更加宽广"
+        },
+        {
+          "key": "B",
+          "text": "小赵说：全心全意为人民服务是我从警的宗旨"
+        },
+        {
+          "key": "C",
+          "text": "小张说：公平公正是我从警不变的价值追求"
+        },
+        {
+          "key": "D",
+          "text": "小王说：忠诚是我从警的初心使命"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查人民警察核心价值观。人民警察核心价值观是“忠诚、为民、公正、廉洁”。A体现清正廉洁底线操守，B体现全心全意为人民服务宗旨，C体现公平正义价值追求，D体现绝对忠诚初心使命，四位民警对核心价值观的理解均准确积极，故ABCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_45",
+      "serialNumber": 45,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "新时代法治公安建设重要立法"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "新时代以来，我国立法工作取得显著成就。下列法律法规属于新时代制定并实施的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "公安机关组织管理条例"
+        },
+        {
+          "key": "B",
+          "text": "反恐怖主义法"
+        },
+        {
+          "key": "C",
+          "text": "反有组织犯罪法"
+        },
+        {
+          "key": "D",
+          "text": "反电信网络诈骗法"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查新时代法治公安建设重要立法。《反恐怖主义法》（B，2015年通过、2016年施行）、《反有组织犯罪法》（C，2021年通过、2022年施行）、《反电信网络诈骗法》（D，2022年制定施行）均系党的十八大以来新时代制定并实施的重要法律；《公安机关组织管理条例》（A）由国务院于2006年11月公布、2007年1月1日起施行，不属于新时代制定，故BCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_46",
+      "serialNumber": 46,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安机关性质"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "公安机关是人民民主专政的重要工具，是国家治安行政和刑事司法机关。下列有关公安机关性质的说法，准确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "公安机关具有鲜明的阶级性，体现了公安机关的阶级属性"
+        },
+        {
+          "key": "B",
+          "text": "公安机关是国家治安行政机关，行使国家治安管理权的专门机关"
+        },
+        {
+          "key": "C",
+          "text": "公安机关是武装性质的机关，可以通过军事行动来完成任务"
+        },
+        {
+          "key": "D",
+          "text": "公安机关是我国刑事司法体系的重要组成部分"
+        }
+      ],
+      "answer": "ABD",
+      "analysis": "ABD 本题考查公安机关性质。公安机关是人民民主专政的重要工具，具有鲜明的阶级性（A），是国家治安行政力量（B）和刑事司法体系的重要组成部分（D）。C错误，公安机关是武装性质的国家治安行政力量和刑事司法力量，但不同于人民解放军等军队武装，不能通过“军事行动”来完成日常执法任务，故ABD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_47",
+      "serialNumber": 47,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "公安机关基本职能及其辩证关系"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "公安机关的专政职能与民主职能是对立统一的关系。对此，下列说法正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "公安机关专政职能是民主职能的社会基础"
+        },
+        {
+          "key": "B",
+          "text": "\"扫黑除恶\"是公安机关专政职能的集中体现"
+        },
+        {
+          "key": "C",
+          "text": "\"枫桥经验\"主要体现的是公安机关的民主职能"
+        },
+        {
+          "key": "D",
+          "text": "两者在维护国家和人民利益上发挥的作用是完全相同的"
+        }
+      ],
+      "answer": "BC",
+      "analysis": "BC 本题考查公安机关基本职能及其辩证关系。公安机关的专政职能是实现民主职能的基本保障，民主职能是发挥专政职能的社会基础，A项将二者关系说反；“扫黑除恶”重拳打击黑恶犯罪集中体现专政职能（B正确），新时代“枫桥经验”依靠群众、服务群众、排查化解矛盾集中体现民主职能（C正确）；专政职能与民主职能对象、手段和作用各不相同、相辅相成，D“作用完全相同”错误，故BC正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_48",
+      "serialNumber": 48,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "《人民警察法》组织管理规定"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "《人民警察法》对人民警察的组织管理作出了明确规定。下列有关公安民警组织管理的说法，正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "对受到奖励的人民警察，可以提前晋升警衔"
+        },
+        {
+          "key": "B",
+          "text": "持我国永久居留证的外国公民可以报考中国警察"
+        },
+        {
+          "key": "C",
+          "text": "我国对人民警察不同职务的最高任职年龄作了明确规定"
+        },
+        {
+          "key": "D",
+          "text": "担任人民警察领导职务的人员必须具有大学本科以上学历"
+        }
+      ],
+      "answer": "AC",
+      "analysis": "AC 本题考查《人民警察法》组织管理规定。根据《人民警察法》规定，对受奖人员按照国家有关规定可以提前晋升警衔（A正确），国家根据人民警察的工作性质、任务和特点，规定组织机构设置和职务序列，并对不同职务的最高任职年龄作出明确规定（C正确）。B错误，报考人民警察必须具有中华人民共和国国籍，持永居证的外国公民不得报考；D错误，担任人民警察领导职务人员依法应当具备“大学专科以上学历”，而非必须大学本科以上，故AC正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_49",
+      "serialNumber": 49,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "职业素养",
+      "subModule": "",
+      "tags": [
+        "《人民警察法》及《内务条令》执行命令纪律"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "人民警察必须执行上级的决定和命令。对此，下列说法正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "人民警察认为上级的指令是错误的，可以酌情执行"
+        },
+        {
+          "key": "B",
+          "text": "人民警察对超越法律、法规规定的人民警察职责范围的指令，有权拒绝执行"
+        },
+        {
+          "key": "C",
+          "text": "人民警察在执行命令过程中，发现情况发生了变化可以临机处置"
+        },
+        {
+          "key": "D",
+          "text": "人民警察对上级的指令提出疑义，发布指令的领导应当及时答复"
+        }
+      ],
+      "answer": "BD",
+      "analysis": "BD 本题考查《人民警察法》及《内务条令》执行命令纪律。根据《人民警察法》第32条、第33条规定：人民警察必须执行上级的决定和命令；认为决定和命令有错误的，可按规定提出意见，但不得中止或改变执行（A“酌情执行”错误）；对超越法律、法规规定的人民警察职责范围的指令，有权拒绝执行并同时向上级机关报告（B正确）；人民警察对上级指令提出疑义，发布指令的领导应当及时答复（D正确）；执行命令过程中不能随意擅自“临机处置”改变命令（C未限定特定紧急条件且忽略报告程序，不选），故BD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_50",
+      "serialNumber": 50,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "《民法典》姓名权规定"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "根据我国《民法典》关于姓名权的规定，自然人应当随父姓或者母姓。据此，可以选取父母之外姓氏的情形有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "选择与自己的偶像同一姓氏"
+        },
+        {
+          "key": "B",
+          "text": "选取其他直系长辈血亲的姓氏"
+        },
+        {
+          "key": "C",
+          "text": "因由法定扶养人以外的人扶养而选取扶养人姓氏"
+        },
+        {
+          "key": "D",
+          "text": "少数民族遵从本民族文化传统和风俗习惯选择姓氏"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查《民法典》姓名权规定。根据《民法典》第1015条规定，自然人应当随父姓或者母姓，但有下列情形之一的，可以在父姓和母姓之外选取姓氏：（一）选取其他直系长辈血亲的姓氏（B）；（二）因由法定扶养人以外的人扶养而选取扶养人姓氏（C）；（三）有不违背公序良俗的其他正当理由。少数民族公民的姓氏可以从本民族的文化传统和风俗习惯（D）。A“追星选偶像姓氏”不符合正当理由，故BCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_51",
+      "serialNumber": 51,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "未成年人涉性侵刑事案件侦查程序"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "某小学三年级男生吴某（10 岁）在学校内被老师杨某猥亵。关于本案的调查措施，下列选项正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "调取案发时段学校内相关视频监控记录"
+        },
+        {
+          "key": "B",
+          "text": "搜查杨某在学校内的宿舍时，可由学生许某在场担任见证人"
+        },
+        {
+          "key": "C",
+          "text": "询问被害人吴某时，可由学校的其他老师在场并代行吴某的诉讼权利"
+        },
+        {
+          "key": "D",
+          "text": "询问证人薛某（同班同学）时，其所描述的时间、地点看到杨某猥亵吴某的陈述可作为证据"
+        }
+      ],
+      "answer": "AD",
+      "analysis": "AD 本题考查未成年人涉性侵刑事案件侦查程序。调取案发时段学校视频监控可有效固定客观电子证据（A正确）；10岁同班同学薛某虽系未成年人，但能辨别是非、正确表达所亲历事实，依据《刑事诉讼法》可作为证人提供证言（D正确）。B错误，搜查见证人必须具备完全民事行为能力，在校小学生许某（未成年人）不得担任搜查见证人；C错误，询问未成年被害人应当通知其法定代理人或者合适成年人到场，涉事学校“其他老师”与学校/嫌疑人可能存在利害关系且一般无权随意代行吴某诉讼权利，故AD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_52",
+      "serialNumber": 52,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "社区警务“一老一小”关爱组织动员措施"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "为提升对辖区内独居老人的服务管理水平，社区民警老胡拟采取下列组织动员措施。其中可行的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "联合社区网格员和楼栋长，建立独居老人档案"
+        },
+        {
+          "key": "B",
+          "text": "为每一位独居老人安装一键呼叫报警装置，实时监测老人状况"
+        },
+        {
+          "key": "C",
+          "text": "建立\"独居老人守护联盟\"，构建邻里互助支持网络"
+        },
+        {
+          "key": "D",
+          "text": "招募并培训一批志愿者，定期上门探望和电话问候"
+        }
+      ],
+      "answer": "ACD",
+      "analysis": "ACD 本题考查社区警务“一老一小”关爱组织动员措施。联合社区网格员与楼栋长建档立卡（A）、搭建“独居老人守护联盟”邻里互助网络（C）、招募培训志愿者定期走访慰问（D）均符合群防群治与基层精细化服务规范。B“为每一位独居老人安装一键呼叫报警装置并实时监测”不仅超出社区民警单方财政与职责范围，且“实时监测”还涉及个人隐私与自愿原则，现实不具普遍可行性，故ACD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_53",
+      "serialNumber": 53,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "校园安全隐患分级管控"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "社区民警小冯对辖区内中小学开展安全检查。下列需要立即采取干预措施的高风险隐患有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "学校出入口存在人车混流情况"
+        },
+        {
+          "key": "B",
+          "text": "学校正门口未设置防冲撞隔离设施"
+        },
+        {
+          "key": "C",
+          "text": "学校教学楼内的手提式灭火器已失效"
+        },
+        {
+          "key": "D",
+          "text": "学校东侧的围墙高度未达到安全标准"
+        }
+      ],
+      "answer": "BC",
+      "analysis": "BC 本题考查校园安全隐患分级管控。中小学大门口未设置硬质防冲撞隔离设施（B）直接关乎防极端冲撞袭击公共安全底线，教学楼手提式灭火器失效（C）直接影响突发火灾初期救援，二者均属于必须立即采取干预整改措施的高风险隐患；A出入口人车混流、D东侧围墙高度不达标属于秩序交通分流与一般物防设施完善类隐患，可通过限期整改与高峰护学逐步消除，故BC正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_54",
+      "serialNumber": 54,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "轻生跳江警情规范处置"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "杨某与其女友在沿海某市打工，因感情纠纷，杨某站在江边欲跳江自杀。对于这起警情，下列处置措施合理的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "劝疏散围观群众，分流疏导交通"
+        },
+        {
+          "key": "B",
+          "text": "联动水上公安，派救援船在江面待命"
+        },
+        {
+          "key": "C",
+          "text": "派出擅长沟通的民警，近距离与其女友沟通劝导"
+        },
+        {
+          "key": "D",
+          "text": "告知其女友，若杨某跳江将受到治安处罚"
+        }
+      ],
+      "answer": "ABC",
+      "analysis": "ABC 本题考查轻生跳江警情规范处置。面对江边欲跳江轻生警情，应当迅速劝离疏散围观群众、分流交通防止干扰和二次危险（A），联动水上公安及专业救援力量在水面待命防备（B），安排心理及沟通能力强的民警或通过合适亲友开展针对性心理疏导劝慰（C）。D错误，现场威胁告知“若跳江将受到治安处罚”不仅缺乏妥当法律逻辑，更会激化抵触情绪、刺激当事人瞬间跳江，故ABC正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_55",
+      "serialNumber": 55,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "危急高空坠落救援现场处置"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "2025 年7 月13 日14 时许，外卖员小赵在送餐途中发现一女童从5 楼阳台坠落到二楼平台，情况危急。民警拟采取的下列现场处置措施，迫切的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "外卖员小赵申请见义勇为奖励"
+        },
+        {
+          "key": "B",
+          "text": "安抚女童情绪、鼓励其勇敢自救"
+        },
+        {
+          "key": "C",
+          "text": "组织现场群众搭建简易救生垫"
+        },
+        {
+          "key": "D",
+          "text": "设置警戒区域隔离无关人员"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查危急高空坠落救援现场处置。女童坠落至二楼平台处于极度危急状态，民警当务之急是抢救生命与防次生危害：积极安抚女童情绪稳定其位置等待救援（B）、协调消防并组织群众铺设被褥气垫等简易防护缓冲（C）、迅速划设警戒区隔离无关围观人员保持救援通道畅通（D）。A“为外卖员小赵申请见义勇为奖励”属于事后表彰申报工作，并非当前生命救援现场的迫切措施，故BCD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_56",
+      "serialNumber": 56,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "犯罪形态与罪数认定"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "某日凌晨，周某潜入某妇女家中欲实施强奸，着手后发现该妇女是其远房亲戚，便主动停止了强奸行为。在离开时，周某顺手拿走了该妇女桌上的手机（价值3000元）。下列关于周某行为定性的表述，正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "构成抢劫罪中止"
+        },
+        {
+          "key": "B",
+          "text": "构成强奸罪中止"
+        },
+        {
+          "key": "C",
+          "text": "构成抢劫罪未遂"
+        },
+        {
+          "key": "D",
+          "text": "构成盗窃罪既遂"
+        }
+      ],
+      "answer": "BD",
+      "analysis": "BD 本题考查犯罪形态与罪数认定。周某潜入屋内欲实施强奸并已着手，后因发现是远房亲戚、在能够继续完成的情况下主动自动放弃强奸行为，符合“在犯罪过程中自动放弃犯罪”特征，构成“强奸罪中止”（B正确，并非“抢劫罪”）；临走时另起犯意秘密窃取他人桌上价值3000元（达数额较大标准）手机并脱离被害人控制，独立构成“盗窃罪既遂”（D正确），两罪并罚，故BD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_57",
+      "serialNumber": 57,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "法律基础知识",
+      "subModule": "",
+      "tags": [
+        "电信网络诈骗犯罪地域管辖"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "江南省公安厅反诈中心预警到一条重大电信网络诈骗线索：受害人王某正在向骗子转账，骗子的银行卡开户行在甲市，诈骗窝点在乙市，受害人王某居住在丙市，转账操作地在丁市。对本案有管辖权的单位是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "甲市公安局"
+        },
+        {
+          "key": "B",
+          "text": "乙市公安局"
+        },
+        {
+          "key": "C",
+          "text": "丙市公安局"
+        },
+        {
+          "key": "D",
+          "text": "丁市公安局"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查电信网络诈骗犯罪地域管辖。根据两高一部《关于办理电信网络诈骗等刑事案件适用法律若干问题的意见》规定，电信网络诈骗犯罪案件由“犯罪地”公安机关立案侦查，包括诈骗行为实施地（乙市诈骗窝点）、诈骗行为地及结果发生地相关联地区——受害人受骗转账操作地（丁市）、受害人居住地（丙市）、嫌疑人资金账户开户行所在地（甲市）等涉案犯罪地公安机关均有权依法管辖（必要时协商或由主要犯罪地/最初受理地合并管辖），故ABCD均正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_58",
+      "serialNumber": 58,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "刑事案件发案时空规律分析（注：原回忆版试"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "下图是某市2025 年刑事案件发案时段分布图。根据图表信息，下列说法正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "发案数在凌晨1 时至早晨7 时呈现持续下降态势"
+        },
+        {
+          "key": "B",
+          "text": "发案数13 时到15 时相对于上一时段呈下降态势"
+        },
+        {
+          "key": "C",
+          "text": "发案数在夜晚22 时达到一天的峰值"
+        },
+        {
+          "key": "D",
+          "text": "发案数下降态势在早晨7 时中止"
+        }
+      ],
+      "answer": "ACD",
+      "analysis": "ACD 本题考查刑事案件发案时空规律分析（注：原回忆版试卷未附该分布图表）。结合典型城镇刑事案件24小时发案节律（凌晨后半夜入睡时段发案逐步回落至早7时谷底随后反弹，午后至傍晚稳步上升并于夜晚22时达到全天发案高峰），A、C、D三项陈述与该发案时段曲线高度吻合；B选项“13时到15时相对于上一时段呈下降态势”与常规午后活动增多趋势及标准答案不符，故ACD正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_59",
+      "serialNumber": 59,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "反诈涉案“跑分”银行卡流水特征分析"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "某市反诈中心对一张银行卡的交易流水进行分析，发现该卡短期内接收了来自全国多个地区的大量小额转账，随后资金被分散转出。下列说法正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "该卡交易一切正常，未涉及犯罪"
+        },
+        {
+          "key": "B",
+          "text": "该卡涉案流水9 万元，报酬为900 元"
+        },
+        {
+          "key": "C",
+          "text": "该卡既是犯罪资金的通道卡，也是生活卡"
+        },
+        {
+          "key": "D",
+          "text": "通过该卡无法分析参与洗钱的关联账户"
+        }
+      ],
+      "answer": "BC",
+      "analysis": "BC 本题考查反诈涉案“跑分”银行卡流水特征分析。银行卡短期内集中接收全国多地大量小额入账并随即分散转出，呈现典型的电信网络诈骗“卡农/二级以下通道卡”跑分洗钱特征（A“一切正常”错）；实务研判中往往结合进账规模与行业惯例佣金比例（如9万元流水对应约1%即900元报酬，B），且大量本地卡农名下账户既用作日常消费生活卡又充当犯罪资金过渡通道卡（C），完全可通过资金穿透溯源分析上下游洗钱关联账户（D错），故BC正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_60",
+      "serialNumber": 60,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "公安基础知识",
+      "subModule": "",
+      "tags": [
+        "刑事证据种类与收集原则"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "王某入住酒店时，被自称警察的柳某查房，柳某身着警服、手持警棍，以王某涉嫌嫖娼为由要求缴纳\"罚款\"。后查明柳某是冒充警察招摇撞骗。下列说法正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "手机上的聊天记录是电子数据"
+        },
+        {
+          "key": "B",
+          "text": "本案中的\"警服、警棍\"均为物证"
+        },
+        {
+          "key": "C",
+          "text": "小卡片在本案办理过程未发挥作用，故不予收集"
+        },
+        {
+          "key": "D",
+          "text": "因柳某从事色情服务相关，所以其陈述的证明力较弱"
+        }
+      ],
+      "answer": "AB",
+      "analysis": "AB 本题考查刑事证据种类与收集原则。手机微信/社交软件上的文字语音聊天记录以数字化形式存储，属于“电子数据”（A正确）；柳某用于冒充警察实施招摇撞骗的作案工具“警服、警棍”，以其外部物理形态和特征证明案件事实，属于“物证”（B正确）。C错误，只要与案件事实相关（如涉案背景线索、酒店招嫖小卡片来源）均应全面依法收集甄别，不可随意丢弃不收；D错误，本案柳某是冒充警察的犯罪嫌疑人而非从事色情服务人员，且证人证言或供述证明力须结合全案证据审查印证，不能以职业经历先入为主否定其证明力，故AB正确。",
+      "analysisImages": []
+    },
+    {
+      "id": "paper_zj2026_61",
+      "serialNumber": 61,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "群防群治社区治理骨干选任条件"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "下列人员中，不宜作为社区骨干参与小区治理的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "老张，退休前在街道办事处工作，群众基础好"
+        },
+        {
+          "key": "B",
+          "text": "小赵，所在小区业主委员会主任，热心公益事业"
+        },
+        {
+          "key": "C",
+          "text": "小段，所在小区居民，因酒驾被行政处罚过"
+        },
+        {
+          "key": "D",
+          "text": "老齐，向社区报到的在职党员，时间充裕"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查群防群治社区治理骨干选任条件。组建老旧小区治安共治骨干队伍，应优先挑选威信高、热心公益、遵纪守法、群众基础好、有时间精力的党员干部、退休人员与业委会代表（A、B、D均适宜）。C项居民小段“因酒驾被行政处罚过”，存在明确交通违法前科记录，在社区开展交通与守法治理示范说服力不足，不宜作为治理骨干，故C当选。",
+      "analysisImages": [],
+      "material": {
+        "text": "一、根据以下材料，回答 61—64 题。\n某市老旧小区\"幸福里\"建成于上世纪90 年代，小区内停车位严重不足，消防通道经常被私家车占用，存在较大消防安全隐患。社区民警老周负责解决\"幸福里\"小区的治安交通问题。老周计划发动社区骨干力量，共同参与小区治理。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_62",
+      "serialNumber": 62,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "社区法治与消防安全宣传方法"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "针对部分小区居民占用消防通道停车的问题，老周拟采取下列宣传措施。其中不合适的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "在小区拉挂\"消防通道就是生命通道\"横幅"
+        },
+        {
+          "key": "B",
+          "text": "在小区门口展示占用消防通道导致事故的案例图片"
+        },
+        {
+          "key": "C",
+          "text": "强制要求占用消防通道的居民观看警示视频"
+        },
+        {
+          "key": "D",
+          "text": "在易被占用的消防通道旁张贴宣传海报"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查社区法治与消防安全宣传方法。通过悬挂横幅（A）、门口展示警示案例图片（B）、重点通道旁张贴宣传海报（D）开展立体宣传均合法合理。C项“强制要求占用消防通道的居民观看警示视频”超越公安机关与社区的日常宣传权限——除依法查处违停处罚外，教育引导应坚持依法说服而非非法“强制观看”，故C不合适。",
+      "analysisImages": [],
+      "material": {
+        "text": "一、根据以下材料，回答 61—64 题。\n某市老旧小区\"幸福里\"建成于上世纪90 年代，小区内停车位严重不足，消防通道经常被私家车占用，存在较大消防安全隐患。社区民警老周负责解决\"幸福里\"小区的治安交通问题。老周计划发动社区骨干力量，共同参与小区治理。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_63",
+      "serialNumber": 63,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "社区民警入户走访执法规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "经过宣传教育和清理工作，小区内占用消防通道的现象明显减少。但居民徐某仍将电动车停放在楼道内充电。老周决定入户走访，了解她的诉求，劝其纠正错误做法。下列关于此次入户走访的做法，正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "为体现重视，老周独自一人到徐某家走访"
+        },
+        {
+          "key": "B",
+          "text": "邀请社区工作人员一同走访"
+        },
+        {
+          "key": "C",
+          "text": "事先与徐某电话联系约定走访时间"
+        },
+        {
+          "key": "D",
+          "text": "选择在徐某家中有人的时段走访"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查社区民警入户走访执法规范。老周作为男性民警独自一人前往女性居民徐某家中走访（A），既不利于开展邻里说服工作，也不符合男女单独入户走访的纪律安全与避嫌规范；邀请社区工作人员陪同走访（B）、提前电话联系预约时间（C）、选择家里有人时段前往（D），既尊重居民隐私与作息，又保障工作透明安全，故BCD正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "一、根据以下材料，回答 61—64 题。\n某市老旧小区\"幸福里\"建成于上世纪90 年代，小区内停车位严重不足，消防通道经常被私家车占用，存在较大消防安全隐患。社区民警老周负责解决\"幸福里\"小区的治安交通问题。老周计划发动社区骨干力量，共同参与小区治理。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_64",
+      "serialNumber": 64,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "老旧小区“停车难”源头治理综合对策"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "针对小区内停车位不足的问题，老周向街道办事处提出若干建议措施。其中合适的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "合理规划小区闲置空间，增设停车位"
+        },
+        {
+          "key": "B",
+          "text": "建立车位共享制度，通过错时使用等方式分配车位"
+        },
+        {
+          "key": "C",
+          "text": "对占用消防通道停车等违法行为，及时依法处理"
+        },
+        {
+          "key": "D",
+          "text": "约定一户家庭只能有一辆车驶入小区，控制小区车辆总数"
+        }
+      ],
+      "answer": "ABC",
+      "analysis": "ABC 本题考查老旧小区“停车难”源头治理综合对策。缓解老旧小区停车供需矛盾与消防通道占用隐患，应坚持疏堵结合：深挖小区闲置边角空间科学划设车位（A）、推行错时共享停车制度提高车位周转率（B）、对占用消防“生命通道”的违法停车行为依法处罚消除隐患（C）。D“一刀切约定一户只能有一辆车驶入”缺乏法律授权且涉嫌不当侵犯业主合法物权与通行权益，不可取，故ABC正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "一、根据以下材料，回答 61—64 题。\n某市老旧小区\"幸福里\"建成于上世纪90 年代，小区内停车位严重不足，消防通道经常被私家车占用，存在较大消防安全隐患。社区民警老周负责解决\"幸福里\"小区的治安交通问题。老周计划发动社区骨干力量，共同参与小区治理。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_65",
+      "serialNumber": 65,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "公路设卡盘查安全战术规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "设卡拦截是公安机关常用的查控方式。关于本案中设卡的说法，下列正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "所有参与设卡的民警都应当穿着反光背心"
+        },
+        {
+          "key": "B",
+          "text": "为增强拦截效果，卡点应设置在匝道拐弯处"
+        },
+        {
+          "key": "C",
+          "text": "卡点警力应当分成若干小组，并明确分工"
+        },
+        {
+          "key": "D",
+          "text": "为防止嫌疑人冲卡，不宜设置阻车器等障碍物"
+        }
+      ],
+      "answer": "AC",
+      "analysis": "AC 本题考查公路设卡盘查安全战术规范。夜间/高速公路收费站设卡检查，所有参战民警必须穿戴高可视性反光背心保障执勤安全（A正确），并将警力科学划分为拦截组、盘查组、警戒组、抓捕追击组等明确分工（C正确）。B错误，卡点严禁设置在视线受阻、车速难控的“匝道拐弯处”，以防发生交通事故及不利于警戒视野；D错误，为有效防备重大犯罪嫌疑人强行冲卡，应当按规范预先布设阻车器、破胎器等强制拦截障碍装置，故AC正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "二、根据以下材料，回答 65—68 题。\n2025 年8 月，花山县公安局接上级通报，一名重大入室盗窃犯罪嫌疑人可能驾车逃往邻市。县公安局指令刑侦大队和辖区派出所联合在花山县通往邻市的高速公路收费站匝道处组织设卡拦截。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_66",
+      "serialNumber": 66,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "夜间设卡车辆盘查标准操作程序"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "凌晨3:45，一辆轿车驶入卡点接受检查。除驾驶员外，车内另有三名乘客。下列关于车辆检查的表述，正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "责令驾驶员下车，收存车钥匙"
+        },
+        {
+          "key": "B",
+          "text": "检查时，应当由一名民警进行检查"
+        },
+        {
+          "key": "C",
+          "text": "检查时，避免站在车辆正前方，安排专人警戒"
+        },
+        {
+          "key": "D",
+          "text": "在能确保安全的前提下，应当对车内人员逐一检查"
+        }
+      ],
+      "answer": "ACD",
+      "analysis": "ACD 本题考查夜间设卡车辆盘查标准操作程序。凌晨盘查可疑车辆，应当：责令驾驶员熄火下车并暂时收存车钥匙以防突然加速逃窜或冲撞（A正确）；民警站在车侧后方警戒，避免处于车灯照射和车辆正前/正后方危险撞击路线并设专人警戒（C正确）；在确保安全管控的前提下，依法对车内所有人员逐一核查身份和物品（D正确）。B错误，车辆盘查严禁单警操作，应当至少由两名以上民警协同开展（一人主查、一人警戒），故ACD正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "二、根据以下材料，回答 65—68 题。\n2025 年8 月，花山县公安局接上级通报，一名重大入室盗窃犯罪嫌疑人可能驾车逃往邻市。县公安局指令刑侦大队和辖区派出所联合在花山县通往邻市的高速公路收费站匝道处组织设卡拦截。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_67",
+      "serialNumber": 67,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《公安机关适用继续盘问规定》"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "在对车内三名乘客进行身份查验时，未发现任何问题。经检查，车上也未发现可疑物品。但民警发现其中一人神情紧张，回答问题吞吞吐吐。经派出所长批准，决定将其带至公安机关继续盘问。关于继续盘问，下列做法正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "继续盘问后，将其送进看守所羁押"
+        },
+        {
+          "key": "B",
+          "text": "因三名乘客均无嫌疑，结束继续盘问并释放"
+        },
+        {
+          "key": "C",
+          "text": "当日凌晨4:00 将其带至公安机关，上午10:00 结束继续盘问"
+        },
+        {
+          "key": "D",
+          "text": "在继续盘问期间，因其无法说明身份，通知其家属到场"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查《公安机关适用继续盘问规定》。对车内虽证件正常但神情极度紧张、言辞吞吐无法排除嫌疑的人员，经派出所负责人批准带至公安机关继续盘问，法定一般时限为不超过12小时（特殊经审批才可延至24/48小时）；凌晨4:00带至公安机关至上午10:00结束共历时6小时，完全符合12小时法定时限规范（C正确）。A错误，继续盘问期间应在公安机关候问室留置，绝不能送进“看守所”羁押（看守所用于羁押刑事拘留、逮捕等人员）；B错误，发现重大异常可疑表现未排除嫌疑前不能直接放行；D错误，一般成年人在继续盘问期间并不要求立即“通知其家属到场”，故C正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "二、根据以下材料，回答 65—68 题。\n2025 年8 月，花山县公安局接上级通报，一名重大入室盗窃犯罪嫌疑人可能驾车逃往邻市。县公安局指令刑侦大队和辖区派出所联合在花山县通往邻市的高速公路收费站匝道处组织设卡拦截。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_68",
+      "serialNumber": 68,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "案件复盘与社会面防盗宣传规范"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "在侦破这起系列入室盗窃案后，县公安局组织对案件进行复盘，有针对性地提出防范建议。下列防范建议不合适的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "在居民小区增设监控系统"
+        },
+        {
+          "key": "B",
+          "text": "要求路面民警增加巡逻频次，重点关注可疑人员"
+        },
+        {
+          "key": "C",
+          "text": "将具体案情通报给小区居民，提醒其注意防范"
+        },
+        {
+          "key": "D",
+          "text": "提升居民安全防范意识，建议家中不要存放大量现金"
+        }
+      ],
+      "answer": "C",
+      "analysis": "C 本题考查案件复盘与社会面防盗宣传规范。侦破系列入室盗窃案后，建议小区加装监控补盲（A）、加强巡防见警率重点盘查可疑人员（B）、提醒居民提高防盗意识不放大量现金（D）均科学有效；而C“将具体案情通报给小区居民”违反公安侦查与保密工作规范——对外应通报发案特点与防盗预警提示，不得随意公开具体案情细节、作案手段细节或当事人隐私信息，故C不合适。",
+      "analysisImages": [],
+      "material": {
+        "text": "二、根据以下材料，回答 65—68 题。\n2025 年8 月，花山县公安局接上级通报，一名重大入室盗窃犯罪嫌疑人可能驾车逃往邻市。县公安局指令刑侦大队和辖区派出所联合在花山县通往邻市的高速公路收费站匝道处组织设卡拦截。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_69",
+      "serialNumber": 69,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "命案/严重伤害突发警情现场先期处置优先顺"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "辖区派出所民警接到报警后赶到现场。下列他们拟采取的措施中，不属于优先考虑的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "立即对李某进行控制"
+        },
+        {
+          "key": "B",
+          "text": "询问李某事情经过"
+        },
+        {
+          "key": "C",
+          "text": "迅速对王某进行现场急救"
+        },
+        {
+          "key": "D",
+          "text": "封锁现场，等待技术人员到来"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查命案/严重伤害突发警情现场先期处置优先顺序。民警接报赶到现场见一人倒地不起、嫌疑人仍在场，最紧迫优先的三大动作是：①“C迅速对王某进行现场急救”（生命至上，抢救伤者最优先）；②“A立即对李某进行控制”（防止嫌疑人继续加害、自残或逃跑）；③“D封锁现场，等待技术人员到来”（保护命案第一现场客观物理痕迹不被破坏）。而“B询问李某事情经过”应在控制嫌疑人、紧急送医救治并完成现场封锁固定后逐步展开，不属于第一梯队最优先事项，故B当选。",
+      "analysisImages": [],
+      "material": {
+        "text": "三、根据以下材料，回答 69—72 题。\n某日深夜，居民楼内传来激烈的争吵和叫骂声。李某与邻居王某因楼道堆放杂物问题发生冲突。冲突中，王某倒地不起，后经120 抢救无效死亡。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_70",
+      "serialNumber": 70,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《刑法》正当防卫成立的核心前提要件"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "120 急救医生赶到后，确认王某已经死亡。李某称自己是正当防卫。以下可以作为认定李某行为可能构成正当防卫的关键事实是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "李某使用了刀具导致王某死亡"
+        },
+        {
+          "key": "B",
+          "text": "李某饮酒后行为控制能力减弱"
+        },
+        {
+          "key": "C",
+          "text": "王某的行为事出有因"
+        },
+        {
+          "key": "D",
+          "text": "王某先动手殴打李某的不法侵害行为"
+        }
+      ],
+      "answer": "D",
+      "analysis": "D 本题考查《刑法》正当防卫成立的核心前提要件。成立正当防卫，必须首先存在“正在进行的不法侵害”。若“王某先动手殴打李某”（D），则王某系先行实施不法侵害的一方，李某的反击才可能具备正当防卫的起因与时间前提，是认定是否构成正当防卫最关键的基石事实。A使用刀具致死是防卫行为及结果，需结合是否明显超过必要限度判断；B李某饮酒并不当然赋予或免除正当防卫资格；C事出有因本身既不排除互殴也不直接证明谁先动手实施不法侵害，故D正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "三、根据以下材料，回答 69—72 题。\n某日深夜，居民楼内传来激烈的争吵和叫骂声。李某与邻居王某因楼道堆放杂物问题发生冲突。冲突中，王某倒地不起，后经120 抢救无效死亡。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_71",
+      "serialNumber": 71,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "涉伤害/命案致死现场核心痕迹物证收集"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "在现场证据收集方面，以下对于还原冲突过程、判断案件性质至关重要的证据有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "李某的血液酒精浓度检测报告"
+        },
+        {
+          "key": "B",
+          "text": "现场门锁及门框上的痕迹"
+        },
+        {
+          "key": "C",
+          "text": "王某身上被殴打的多处伤痕"
+        },
+        {
+          "key": "D",
+          "text": "地面搏斗痕迹及刀具上的指纹"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查涉伤害/命案致死现场核心痕迹物证收集。要精准还原邻里因楼道杂物冲突的动态经过并界定是正当防卫、防卫过当还是互殴：门锁及门框上的痕迹（B）可印证冲突位置及是否存在非法侵入或破门拉扯；王某身上多处伤痕（C）直接反映打击部位、力度、工具和先后次序；地面搏斗痕迹及刀具上指纹（D）可客观还原倒地位置、互搏强度与握持工具真相。A“李某血液酒精浓度检测报告”虽辅助反映其自身状态，但相比B、C、D能直接客观刻画双方现场冲突对抗过程与致死机制的核心痕迹，并非还原现场物理交互过程的核心关键现场证据，故BCD正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "三、根据以下材料，回答 69—72 题。\n某日深夜，居民楼内传来激烈的争吵和叫骂声。李某与邻居王某因楼道堆放杂物问题发生冲突。冲突中，王某倒地不起，后经120 抢救无效死亡。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_72",
+      "serialNumber": 72,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《刑事诉讼法》及《公安机关办理刑事案件程"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "办案民警为了确定李某的伤情及身份信息，依法对其进行人身检查。采集的人体生物识别信息和样本有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "李某的肖像"
+        },
+        {
+          "key": "B",
+          "text": "李某的指纹"
+        },
+        {
+          "key": "C",
+          "text": "李某的血液"
+        },
+        {
+          "key": "D",
+          "text": "李某的尿液"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查《刑事诉讼法》及《公安机关办理刑事案件程序规定》人身检查与样本提取。对于已经立案的刑事案件犯罪嫌疑人李某，为了确定其伤害特征、伤情及准确身份信息、是否涉饮酒/毒品等状态，公安机关依法可以对其开展人身检查，提取采集包括肖像（A）、指纹（B）、血液（C）、尿液（D）在内的各项生物识别信息与人体样本，故ABCD均正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "三、根据以下材料，回答 69—72 题。\n某日深夜，居民楼内传来激烈的争吵和叫骂声。李某与邻居王某因楼道堆放杂物问题发生冲突。冲突中，王某倒地不起，后经120 抢救无效死亡。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_73",
+      "serialNumber": 73,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "“杀猪盘”电信网络诈骗犯罪团伙分工架构"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "下列关于\"杀猪盘\"电信网络诈骗犯罪角色分工的说法，不正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "金主负责提供诈骗资金"
+        },
+        {
+          "key": "B",
+          "text": "供料组负责提供受害人个人信息"
+        },
+        {
+          "key": "C",
+          "text": "技术组负责搭建诈骗平台和技术维护"
+        },
+        {
+          "key": "D",
+          "text": "话务组负责直接与受害人聊天、诱骗"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查“杀猪盘”电信网络诈骗犯罪团伙分工架构。在“杀猪盘”跨境电诈犯罪链条中：B供料组负责非法获取并向团伙提供潜在受害人精准信息；C技术组负责开发搭建虚假赌博/投资网站App并维护服务器后台；D话务组（“聊手”）按剧本人设直接与受害人网恋培养感情并诱导充值；而A“金主”是整个电诈窝点的幕后出资组织者、大老板，出资购置场地设备、雇佣管理各组人员并掌控核心分赃，并非提供所谓“诈骗资金”（被骗资金来源是受害人转账，金主出资的是“犯罪运营/筹建经费”而非“诈骗资金”），故A说法不正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "四、根据以下材料，回答 73—76 题。\n\"杀猪盘\"是当前较为常见、破坏性较大的一种电信网络诈骗手段。犯罪分子把受害人叫做\"猪\"，把婚恋交友工具叫做\"猪圈\"，把聊天剧本叫做\"猪饲料\"。犯罪分子通过婚恋网站、聊天交友工具等筛选目标人群，再与受害人\"谈恋爱\"，在确定\"恋爱\"关系后，诱使受害人参与网络赌博或者投资理财，最终骗取受害人钱财。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_74",
+      "serialNumber": 74,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "“杀猪盘”电信网络诈骗犯罪特征"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "要打击此类犯罪，需要首先明确该类犯罪的特征。以下关于该类犯罪特征的说法，正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "受害人是经过筛选的易上当人群"
+        },
+        {
+          "key": "B",
+          "text": "犯罪分子利用受害人的贪利心理和情感缺失"
+        },
+        {
+          "key": "C",
+          "text": "犯罪手段是交友和投资理财相结合"
+        },
+        {
+          "key": "D",
+          "text": "犯罪团伙的组织架构通常较为固定"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查“杀猪盘”电信网络诈骗犯罪特征。结合材料与实战研判，“杀猪盘”的显著犯罪特征包括：通过婚恋社交平台筛选特定易感易骗目标群体（A）；深度拿捏受害人情感空虚孤独心理与投资暴富贪利心理实施双重心智控制（B）；将“交友恋爱”建立信任与“虚假投资理财/网络赌博”收割资金紧密捆绑（C）；内部按金主、技术、供料、话务、水房洗钱等高度分工协作，团伙组织架构相对固定严密（D），故ABCD均正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "四、根据以下材料，回答 73—76 题。\n\"杀猪盘\"是当前较为常见、破坏性较大的一种电信网络诈骗手段。犯罪分子把受害人叫做\"猪\"，把婚恋交友工具叫做\"猪圈\"，把聊天剧本叫做\"猪饲料\"。犯罪分子通过婚恋网站、聊天交友工具等筛选目标人群，再与受害人\"谈恋爱\"，在确定\"恋爱\"关系后，诱使受害人参与网络赌博或者投资理财，最终骗取受害人钱财。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_75",
+      "serialNumber": 75,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "电信网络诈骗全链条打击罪名认定（注：原回"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "公安机关在打击此类犯罪时，关于该类犯罪团伙各成员的犯罪定性的说法，正确的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "提供银行卡用于转账的人员，涉嫌洗钱罪"
+        },
+        {
+          "key": "B",
+          "text": "非法获取公民个人信息的人员，涉嫌侵犯公民个人信息罪"
+        },
+        {
+          "key": "C",
+          "text": "负责套现转账的人员，涉嫌掩饰、隐瞒犯罪所得罪"
+        },
+        {
+          "key": "D",
+          "text": "为诈骗团伙提供技术支持的人员，涉嫌帮助信息网络犯罪活动罪"
+        }
+      ],
+      "answer": "BCD",
+      "analysis": "BCD 本题考查电信网络诈骗全链条打击罪名认定（注：原回忆版题干括号误标为单选题，依现行《刑法》及官方参考答案，本题应为多选题BCD）。B非法买卖、窃取并提供公民个人信息给诈骗团伙使用，涉嫌“侵犯公民个人信息罪”；C明知系诈骗犯罪所得而负责多层套现转移资金的，涉嫌“掩饰、隐瞒犯罪所得罪”（事前通谋的以诈骗罪共犯论处）；D明知他人利用信息网络实施诈骗而提供平台搭建、域名维护等技术支持的，涉嫌“帮助信息网络犯罪活动罪”（事前通谋以诈骗罪共犯论处）。A错误，我国《刑法》第191条“洗钱罪”仅限定毒品、黑社会、恐怖、走私、贪污贿赂、破坏金融管理秩序、金融诈骗7类特定上游犯罪，普通电信网络诈骗不属于洗钱罪上游犯罪，提供银行卡转账一般构成帮信罪、掩隐罪或诈骗共犯，故BCD正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "四、根据以下材料，回答 73—76 题。\n\"杀猪盘\"是当前较为常见、破坏性较大的一种电信网络诈骗手段。犯罪分子把受害人叫做\"猪\"，把婚恋交友工具叫做\"猪圈\"，把聊天剧本叫做\"猪饲料\"。犯罪分子通过婚恋网站、聊天交友工具等筛选目标人群，再与受害人\"谈恋爱\"，在确定\"恋爱\"关系后，诱使受害人参与网络赌博或者投资理财，最终骗取受害人钱财。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_76",
+      "serialNumber": 76,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "“杀猪盘”电信网络诈骗治理对策"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "分析\"杀猪盘\"电信网络诈骗犯罪的结构特征，下列打击对策正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "话务组需要使用社交账号实施诈骗，必须开展源头治理"
+        },
+        {
+          "key": "B",
+          "text": "技术组与话务组分工明确，需要全链条打击"
+        },
+        {
+          "key": "C",
+          "text": "此类犯罪利用网络平台实施，需要加强网络技术反制"
+        },
+        {
+          "key": "D",
+          "text": "此类犯罪涉及资金转账，需要发现网络赌博线索"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查“杀猪盘”电信网络诈骗治理对策。针对此类犯罪多环节、网络化、跨境化特征，必须打出系统治理组合拳：话务组依赖大量虚实社交账号引流行骗，需加强实名认证与账号源头治理（A）；技术、话务、供料、跑分等分工严密，需实施全链条精准打击（B）；依托境外服务器、涉诈App/网页作案，需强化涉诈域名封堵、AI反制等网络技术反制（C）；犯罪分子常诱骗受害人参与虚假网络赌博充钱转账，深入排查涉网赌资金线索有助于深挖关联犯罪与挽损（D），故ABCD均正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "四、根据以下材料，回答 73—76 题。\n\"杀猪盘\"是当前较为常见、破坏性较大的一种电信网络诈骗手段。犯罪分子把受害人叫做\"猪\"，把婚恋交友工具叫做\"猪圈\"，把聊天剧本叫做\"猪饲料\"。犯罪分子通过婚恋网站、聊天交友工具等筛选目标人群，再与受害人\"谈恋爱\"，在确定\"恋爱\"关系后，诱使受害人参与网络赌博或者投资理财，最终骗取受害人钱财。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_77",
+      "serialNumber": 77,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "违规养犬伤人治安警情规范处置"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "民警在向黄某、覃某、花某及围观群众全面了解情况后，对此纠纷进行了处理。下列处置措施不妥当的是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "处警全过程录音录像"
+        },
+        {
+          "key": "B",
+          "text": "告知双方此事属于民事纠纷，公安机关不予处理"
+        },
+        {
+          "key": "C",
+          "text": "对花某违规养犬的行为进行处理"
+        },
+        {
+          "key": "D",
+          "text": "主持双方就覃某的伤情医疗费用进行调解"
+        }
+      ],
+      "answer": "B",
+      "analysis": "B 本题考查违规养犬伤人治安警情规范处置。小区居民花某饲养烈性犬且遛狗不拴绳致路人覃某被咬伤，既涉及《民法典》民事人身损害赔偿纠纷，更涉嫌违反《治安管理处罚法》及地方养犬管理法规（饲养动物干扰他人正常生活、放任动物恐吓或伤害他人），公安机关必须依法接处警调查处理，绝不能以“属于民事纠纷”为由推诿不予处理（B不妥）。A全程录音录像、C依法查处违规养犬行为、D依法就医疗赔付开展现场调解均符合执法规范，故B当选。",
+      "analysisImages": [],
+      "material": {
+        "text": "五、根据以下材料，回答 77—80 题。\n某市山景小区居民花某饲养了一只烈性犬。2025 年11 月3 日，花某遛狗时未拴狗绳，该犬突然扑向路过的覃某，将覃某咬伤。此事引起多名小区居民围观。社区民警老刘、小朱第一时间到场处置。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_78",
+      "serialNumber": 78,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《公安机关办理行政案件程序规定》治安调解"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "假定此事发生在两个月之后，花某与覃某就赔偿问题仍未达成协议。派出所决定对此纠纷进行治安调解处理。对此，下列表述正确的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "民警可以邀请当地居委会工作人员参加帮助调解"
+        },
+        {
+          "key": "B",
+          "text": "因花某工作繁忙，可以委托其律师朋友参与调解"
+        },
+        {
+          "key": "C",
+          "text": "覃某因在外地出差不能到场，但应向公安机关提交委托书"
+        },
+        {
+          "key": "D",
+          "text": "因本案事实清楚，调解期间可以停止案件相关证据的收集"
+        }
+      ],
+      "answer": "AC",
+      "analysis": "AC 本题考查《公安机关办理行政案件程序规定》治安调解制度。根据《公安机关办理行政案件程序规定》相关规定：公安机关进行治安调解时，可以邀请当事人所在单位、居（村）民委员会、人民调解委员会人员或亲友等帮助调解（A正确）；调解原则上由当事人亲自参加，如当事人因在外地出差等原因不能到场的，可以委托他人参加，但必须向公安机关提交明确授权的书面“委托书”（C正确，B仅泛泛称“委托其律师朋友”未提书面授权委托且违反调解一般需确认本人真实意愿及书面委托手续规范）；D错误，调解期间不能影响或停止对案件基本事实与证据的依法调查收集（一旦调解不成须依法作出处罚），故AC正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "五、根据以下材料，回答 77—80 题。\n某市山景小区居民花某饲养了一只烈性犬。2025 年11 月3 日，花某遛狗时未拴狗绳，该犬突然扑向路过的覃某，将覃某咬伤。此事引起多名小区居民围观。社区民警老刘、小朱第一时间到场处置。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_79",
+      "serialNumber": 79,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《治安管理处罚法》及行政案件法定证据种类"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "多选题",
+      "is_multi": true,
+      "stem": "如果前述调解不成，公安机关依法对花某做出处罚决定。下列选项可以作为本案处罚证据的有：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "覃某的伤情鉴定"
+        },
+        {
+          "key": "B",
+          "text": "花某的询问笔录"
+        },
+        {
+          "key": "C",
+          "text": "黄某的证人证言"
+        },
+        {
+          "key": "D",
+          "text": "民警的出警记录单"
+        }
+      ],
+      "answer": "ABCD",
+      "analysis": "ABCD 本题考查《治安管理处罚法》及行政案件法定证据种类。治安调解不成后依法对花某作出行政处罚，须做到事实清楚、证据确实充分。本案中：覃某的伤情鉴定意见（A，鉴定意见）、花某的询问笔录（B，被侵害人/违法嫌疑人陈述和申辩）、目击群众黄某的证人证言（C，证人证言）、处警民警的接处警工作记录单（D，书证/工作记录）均属于合法有效的定案依据，故ABCD均正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "五、根据以下材料，回答 77—80 题。\n某市山景小区居民花某饲养了一只烈性犬。2025 年11 月3 日，花某遛狗时未拴狗绳，该犬突然扑向路过的覃某，将覃某咬伤。此事引起多名小区居民围观。社区民警老刘、小朱第一时间到场处置。",
+        "images": []
+      }
+    },
+    {
+      "id": "paper_zj2026_80",
+      "serialNumber": 80,
+      "paperId": "paper_zj2026",
+      "domain": "police",
+      "module": "业务能力与警务技能",
+      "subModule": "",
+      "tags": [
+        "《治安管理处罚法》行政处罚审批权限"
+      ],
+      "paperType": "real",
+      "teacherId": null,
+      "region": "浙江",
+      "year": 2026,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "若公安机关拟对花某作出行政拘留处罚决定，有权批准该项处罚的领导是：",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "区公安分局负责人"
+        },
+        {
+          "key": "B",
+          "text": "辖区派出所所长"
+        },
+        {
+          "key": "C",
+          "text": "区公安分局法制部门负责人"
+        },
+        {
+          "key": "D",
+          "text": "区公安分局治安大队负责人"
+        }
+      ],
+      "answer": "A",
+      "analysis": "A 本题考查《治安管理处罚法》行政处罚审批权限。根据《治安管理处罚法》第91条规定，治安管理处罚由县级以上人民政府公安机关决定；其中警告、五百元以下的罚款可以由公安派出所决定。花某若被处以“行政拘留”处罚，必须报经县级以上公安机关即“区公安分局负责人”审批决定（A正确）。辖区派出所长无权批准行政拘留（B错），法制部门或治安大队负责审核把关而非最终法定审批主体（C、D错），故A正确。",
+      "analysisImages": [],
+      "material": {
+        "text": "五、根据以下材料，回答 77—80 题。\n某市山景小区居民花某饲养了一只烈性犬。2025 年11 月3 日，花某遛狗时未拴狗绳，该犬突然扑向路过的覃某，将覃某咬伤。此事引起多名小区居民围观。社区民警老刘、小朱第一时间到场处置。",
+        "images": []
+      }
+    }
+  ]
+}

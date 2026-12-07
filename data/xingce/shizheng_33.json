@@ -1,0 +1,1433 @@
+{
+  "id": "shizheng_33",
+  "name": "2026–2027 时政核心专题配套押题（33题）",
+  "domain": "xingce",
+  "module": "政治理论",
+  "paperType": "mock",
+  "teacherId": null,
+  "region": "全国",
+  "year": 2027,
+  "total": 33,
+  "dataFile": "data/xingce/shizheng_33.json",
+  "questions": [
+    {
+      "id": "SZ-1",
+      "serialNumber": 1,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题一",
+        "专题一 · 党的二十届中央委员会第五次全体会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "二十届五中全会审议通过的文件是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》"
+        },
+        {
+          "key": "B",
+          "text": "《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》"
+        },
+        {
+          "key": "C",
+          "text": "《中共中央关于进一步全面深化改革、推进中国式现代化的决定》"
+        },
+        {
+          "key": "D",
+          "text": "《中共中央关于坚持和完善中国特色社会主义制度、推进国家治理体系和治理能力现代化若干重大问题的决定》"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】B 项正确。A 项是 2025 年 10 月二十届四中全会审议通过的文件；C 项是 2024 年 7 月二十届三中全会审议通过的文件；D 项是 2019 年 10 月十九届四中全会审议通过的文件。可记一条线索：三中全会议改革、四中全会议五年规划建议、五中全会议全面从严治党，全会主题与文件名称一一对应，不宜混淆。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-2",
+      "serialNumber": 2,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题一",
+        "专题一 · 党的二十届中央委员会第五次全体会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "《决定》指出，我们党找到了自我革命这一跳出治乱兴衰历史周期率的第二个答案。延安时期，毛泽东同志在“窑洞对”中给出的第一个答案是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "开展整风运动"
+        },
+        {
+          "key": "B",
+          "text": "实行民主集中制"
+        },
+        {
+          "key": "C",
+          "text": "让人民来监督政府"
+        },
+        {
+          "key": "D",
+          "text": "依靠群众运动"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】1945 年，黄炎培访问延安时提出“其兴也勃焉，其亡也忽焉”的历史周期率之问，毛泽东同志回答：我们已经找到新路，这条新路就是民主，只有让人民来监督政府，政府才不敢松懈。这就是“第一个答案”。党的十八大以来，以习近平同志为核心的党中央给出“第二个答案”，即不断推进党的自我革命，实现自我净化、自我完善、自我革新、自我提高。B 项是组织原则，A 项是延安整风的具体形式，D 项是对群众运动的泛化表述，均不构成“答案”。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-3",
+      "serialNumber": 3,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题二",
+        "专题二 · “十五五”规划纲要"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年 3 月 12 日，表决通过关于国民经济和社会发展第十五个五年规划纲要的决议、决定批准该规划纲要的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "十四届全国人大四次会议"
+        },
+        {
+          "key": "B",
+          "text": "全国政协十四届四次会议"
+        },
+        {
+          "key": "C",
+          "text": "党的二十届四中全会"
+        },
+        {
+          "key": "D",
+          "text": "国务院常务会议"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】2026 年 3 月 12 日，十四届全国人大四次会议表决通过关于国民经济和社会发展第十五个五年规划纲要的决议，决定批准这个规划纲要；3 月 13 日，新华社受权全文播发纲要。政协会议履行政治协商、民主监督、参政议政职能，不行使国家权力机关的表决批准权；党的二十届四中全会审议通过的是《建议》，属于党中央对规划编制的领导，纲要将党的主张经法定程序转化为国家意志。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-4",
+      "serialNumber": 4,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题二",
+        "专题二 · “十五五”规划纲要"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "按照“十五五”规划纲要，到 2035 年我国人均国内生产总值达到中等发达国家水平，比 2020 年（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "翻两番"
+        },
+        {
+          "key": "B",
+          "text": "翻一番"
+        },
+        {
+          "key": "C",
+          "text": "增长 50%"
+        },
+        {
+          "key": "D",
+          "text": "增长 30%"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】纲要在主要目标中明确，到 2035 年人均国内生产总值达到中等发达国家水平，比 2020 年翻一番。这一表述与党的二十大关于 2035 年基本实现社会主义现代化的战略安排相衔接，“经济实力、科技实力、综合国力大幅跃升，人均国内生产总值迈上新的大台阶”是定性要求，“翻一番”是配套的量化口径。A 项翻两番是 2020 年到本世纪中叶“两步走”中更长远的目标量级，不能提前套用到 2035 年。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-5",
+      "serialNumber": 5,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题二",
+        "专题二 · “十五五”规划纲要"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "“十五五”规划纲要提出，“十五五”时期数字经济核心产业增加值占国内生产总值比重达到（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "10%"
+        },
+        {
+          "key": "B",
+          "text": "12.5%"
+        },
+        {
+          "key": "C",
+          "text": "15%"
+        },
+        {
+          "key": "D",
+          "text": "18%"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】纲要主要指标明确，数字经济核心产业增加值占 GDP 比重达到 12.5%。这一指标与第四篇“深入推进数字中国建设提升数智化发展水平”相互支撑，也是 2026 年政府工作报告在部署年度工作时使用的口径。做数字类题目要建立“指标—年份—文件”的三重绑定，避免把“十四五”末期的水平值当成“十五五”末期的目标值。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-6",
+      "serialNumber": 6,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题三",
+        "专题三 · 红军长征胜利 90 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "下列红军部队中，进行了长征的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "红一、红二、红四方面军和第二十五军"
+        },
+        {
+          "key": "B",
+          "text": "红一、红二、红三方面军"
+        },
+        {
+          "key": "C",
+          "text": "红一、红四方面军和陕北红军"
+        },
+        {
+          "key": "D",
+          "text": "八路军三个师"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】讲话明确，红一、红二、红四方面军和第二十五军进行了伟大的长征，纵横十余省，长驱二万五千里，跨越近百条江河，进行 600 余次战役战斗，粉碎了上百万敌军的围追堵截。红军序列中没有“红三方面军”的建制，B 项属常识性错误；C 项陕北红军是长征的接应力量，不是长征主力；D 项八路军三个师是 1937 年抗战全面爆发后改编的番号，晚于长征。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-7",
+      "serialNumber": 7,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题三",
+        "专题三 · 红军长征胜利 90 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "关于遵义会议，下列表述与讲话精神一致的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "第一次提出“枪杆子里面出政权”"
+        },
+        {
+          "key": "B",
+          "text": "确立毛泽东思想为党的指导思想并写入党章"
+        },
+        {
+          "key": "C",
+          "text": "事实上确立了毛泽东同志在党中央和红军的领导地位"
+        },
+        {
+          "key": "D",
+          "text": "决定实行全面抗战路线"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】1935 年 1 月遵义会议召开，事实上确立了毛泽东同志在党中央和红军的领导地位，开始确立以毛泽东同志为主要代表的马克思主义正确路线在党中央的领导地位，开始形成以毛泽东同志为核心的党的第一代中央领导集体。B 项是 1945 年党的七大；A 项是 1927 年八七会议；D 项是 1937 年洛川会议。遵义会议的三个“开始”，是党史考题的经典表述，注意“事实上确立”与“确立”的用词差别。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-8",
+      "serialNumber": 8,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题三",
+        "专题三 · 红军长征胜利 90 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "讲话指出，伟大长征精神充分彰显了（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "精神的力量、制度的力量、人民的力量、世界的力量"
+        },
+        {
+          "key": "B",
+          "text": "信仰的力量、组织的力量、群众的力量、纪律的力量"
+        },
+        {
+          "key": "C",
+          "text": "理想的力量、实践的力量、斗争的力量、创新的力量"
+        },
+        {
+          "key": "D",
+          "text": "忠诚的力量、真理的力量、正义的力量、团结的力量"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】讲话把长征精神的时代价值提炼为“忠诚的力量、真理的力量、正义的力量、团结的力量”。与之配套的是伟大长征精神的五点内涵：把全国人民和中华民族的根本利益看得高于一切，坚定革命的理想和信念；为了救国救民，不怕任何艰难险阻，不惜付出一切牺牲；坚持独立自主、实事求是，一切从实际出发；顾全大局、严守纪律、紧密团结；紧紧依靠人民群众，同人民群众生死相依、患难与共、艰苦奋斗。两组表述可以对照记忆，前者讲“力量”，后者讲“内涵”。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-9",
+      "serialNumber": 9,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题四",
+        "专题四 · 中国共产党成立 105 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年“七一勋章”获得者中，不包括（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "王於昌"
+        },
+        {
+          "key": "B",
+          "text": "吴亚琴"
+        },
+        {
+          "key": "C",
+          "text": "钟掘"
+        },
+        {
+          "key": "D",
+          "text": "张桂梅"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】2026 年“七一勋章”获得者为马善祥、王於昌、李连成、吾哈斯·苏来曼、吴亚琴、陈俊武、赵亚夫、钟掘 8 人；同时表彰全国优秀共产党员 141 名、追授 8 名，全国优秀党务工作者 150 名，全国先进基层党组织 399 个。张桂梅是 2021 年“七一勋章”获得者，用往届获得者作干扰项是勋章类试题的常见设计。复习时不必背全名单，但要能区分“本届”与“往届”的典型人物。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-10",
+      "serialNumber": 10,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题五",
+        "专题五 · 2026 年全国两会与中央经济工作会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年政府工作报告提出，今年国内生产总值增长预期目标为（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "4%左右"
+        },
+        {
+          "key": "B",
+          "text": "4.5%—5%"
+        },
+        {
+          "key": "C",
+          "text": "5%左右"
+        },
+        {
+          "key": "D",
+          "text": "5%—5.5%"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】2026 年政府工作报告提出，国内生产总值增长 4.5%—5%，在实际工作中努力争取更好结果。D 项 5%—5.5% 是浙江省 2026 年经济社会发展主要预期目标，属于最强的“同源干扰”：全国目标与浙江目标口径相近但不同，命题人常用本省数据设置陷阱，考生须分清“全国”与“浙江”。C 项“5%左右”是常见的模糊表述，报告中并未采用。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-11",
+      "serialNumber": 11,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题五",
+        "专题五 · 2026 年全国两会与中央经济工作会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年政府工作报告提出，今年财政赤字率拟按（ ）左右安排，赤字规模 5.89 万亿元。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "3%"
+        },
+        {
+          "key": "B",
+          "text": "3.5%"
+        },
+        {
+          "key": "C",
+          "text": "4%"
+        },
+        {
+          "key": "D",
+          "text": "4.5%"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】2026 年财政赤字率按 4% 左右安排，赤字规模 5.89 万亿元，比上年增加 2300 亿元；一般公共预算支出首次达到 30 万亿元，增加约 1.27 万亿元。这组数字要与“赤字率—赤字规模—支出规模”三项配套记忆：赤字率是比率，5.89 万亿元是绝对规模，30 万亿元是支出总量，三者不能互换。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-12",
+      "serialNumber": 12,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题五",
+        "专题五 · 2026 年全国两会与中央经济工作会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年拟发行超长期特别国债（ ）元，继续支持“两重”建设和“两新”政策实施。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 万亿"
+        },
+        {
+          "key": "B",
+          "text": "1.2 万亿"
+        },
+        {
+          "key": "C",
+          "text": "1.3 万亿"
+        },
+        {
+          "key": "D",
+          "text": "1.5 万亿"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】2026 年拟发行超长期特别国债 1.3 万亿元，支持“两重”“两新”。“两重”指国家重大战略实施和重点领域安全能力建设，“两新”指大规模设备更新和消费品以旧换新。超长期特别国债自 2024 年起连续发行，年度规模是财政类时政题的高频考点，须与赤字规模、专项债规模区分开，不能混为一组数字。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-13",
+      "serialNumber": 13,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题五",
+        "专题五 · 2026 年全国两会与中央经济工作会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年 12 月召开的中央经济工作会议，确定 2026 年经济工作的总基调是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "稳中求进、以进促稳"
+        },
+        {
+          "key": "B",
+          "text": "稳中求进、提质增效"
+        },
+        {
+          "key": "C",
+          "text": "稳字当头、稳中求进"
+        },
+        {
+          "key": "D",
+          "text": "稳增长、调结构、防风险"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】2026 年是“十五五”开局之年，中央经济工作会议确定“稳中求进、提质增效”的总基调，并部署八项重点任务，首项为坚持内需主导、建设强大国内市场。A 项“稳中求进、以进促稳”是此前的表述组合，C 项“稳字当头、稳中求进”是 2021 年底的提法，D 项是工作方针的泛化表述。总基调的年度变化，往往是命题人判断考生是否跟踪最新会议的抓手。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-14",
+      "serialNumber": 14,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题五",
+        "专题五 · 2026 年全国两会与中央经济工作会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "下列不属于 2026 年政府工作报告主要预期目标的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "城镇新增就业 1200 万人以上"
+        },
+        {
+          "key": "B",
+          "text": "居民消费价格涨幅 2%左右"
+        },
+        {
+          "key": "C",
+          "text": "粮食产量 1.4 万亿斤左右"
+        },
+        {
+          "key": "D",
+          "text": "单位国内生产总值能耗下降 5%以上"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】2026 年政府工作报告绿色低碳预期目标为单位国内生产总值二氧化碳排放降低 3.8% 左右，未设置年度单位 GDP 能耗下降的量化预期目标。D 选项“单位国内生产总值能耗下降 5%以上”不属于 2026 年政府工作报告的主要预期目标，因此 D 当选。A 城镇新增就业 1200 万人以上、B 居民消费价格涨幅 2%左右、C 粮食产量 1.4 万亿斤左右均为报告明确提出的预期目标。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-15",
+      "serialNumber": 15,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题六",
+        "专题六 · “人工智能+”与新质生产力"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年 12 月中央经济工作会议在部署 2026 年重点任务时，围绕人工智能提出的要求是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "深化拓展“人工智能+”，完善人工智能治理"
+        },
+        {
+          "key": "B",
+          "text": "全面实施“人工智能+”三年行动"
+        },
+        {
+          "key": "C",
+          "text": "建设国家人工智能先导区"
+        },
+        {
+          "key": "D",
+          "text": "设立人工智能产业发展基金"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】中央经济工作会议提出“深化拓展‘人工智能+’，完善人工智能治理”，把发展与治理并列。这一表述与“十五五”规划纲要第四篇“深入推进数字中国建设提升数智化发展水平”相衔接：一手抓技术应用扩散，一手抓治理规则供给。B、C、D 三项在表述形态上像政策文件，但均非本次会议原文，属于“形似政策语”的干扰项。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-16",
+      "serialNumber": 16,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题六",
+        "专题六 · “人工智能+”与新质生产力"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年浙江“8+4”经济政策体系提出，要打响（ ）品牌，推动人工智能赋能千行百业。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "未来工厂"
+        },
+        {
+          "key": "B",
+          "text": "数智浙江"
+        },
+        {
+          "key": "C",
+          "text": "浙里服务、AI 赋能"
+        },
+        {
+          "key": "D",
+          "text": "人工智能岛"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】浙江 2026 年“8+4”经济政策体系明确打响“浙里服务、AI 赋能”品牌，推动“AI+”深度融入服务场景；2025 年全省人工智能核心产业营收达 6800 亿元左右、增长 20%以上。A 项“未来工厂”是浙江智能制造的重要载体，属于产业侧抓手，不是服务品牌；B、D 不是省级层面的规范表述。浙江选调对“省域政策品牌”的考查，往往就落在这种“品牌名—政策体系”的对应上。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-17",
+      "serialNumber": 17,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题七",
+        "专题七 · 亚太经合组织（APEC）第三十三次领导人非正式会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年亚太经合组织（APEC）领导人非正式会议于 11 月 18 日至 19 日在（ ）举行，这是该会议第（ ）次在中国举办。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "广州；二"
+        },
+        {
+          "key": "B",
+          "text": "上海；三"
+        },
+        {
+          "key": "C",
+          "text": "北京；二"
+        },
+        {
+          "key": "D",
+          "text": "深圳；三"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】2026 年 APEC 领导人非正式会议于 11 月 18 日至 19 日在广东深圳举行，这是中国第三次担任 APEC 东道主。B、C 两项把前两次举办城市与“第三次”的表述错配，A 项次数错误。APEC 会议的城市、次数、年份构成一组必须绑定的信息，单记城市容易在次数上失分。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-18",
+      "serialNumber": 18,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题七",
+        "专题七 · 亚太经合组织（APEC）第三十三次领导人非正式会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "中国此前两次举办 APEC 领导人非正式会议的城市是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "北京、深圳"
+        },
+        {
+          "key": "B",
+          "text": "北京、杭州"
+        },
+        {
+          "key": "C",
+          "text": "上海、广州"
+        },
+        {
+          "key": "D",
+          "text": "上海、北京"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】2001 年 APEC 领导人非正式会议在上海举行，2014 年在北京举行，2026 年在深圳举行，三座城市对应“2001—2014—2026”的时间序列。杭州因 2016 年 G20 峰会常被误选，广州、深圳则容易与 2026 年主办地混淆。把三次会议按时间轴排列，可以一次性排除多数干扰。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-19",
+      "serialNumber": 19,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题七",
+        "专题七 · 亚太经合组织（APEC）第三十三次领导人非正式会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年 APEC 深圳会议的办会主题是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "建设亚太共同体，促进共同繁荣"
+        },
+        {
+          "key": "B",
+          "text": "创新、协调、绿色、开放、共享"
+        },
+        {
+          "key": "C",
+          "text": "共建亚太命运共同体"
+        },
+        {
+          "key": "D",
+          "text": "互联互通、创新发展"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】2026 年 APEC 深圳会议正式主题为“建设亚太共同体，促进共同繁荣”；“开放、创新、合作”是本次 APEC 确定的三大优先合作领域，并非主题。B 是我国新发展理念；C 为理念概括；D 为干扰项。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-20",
+      "serialNumber": 20,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题七",
+        "专题七 · 亚太经合组织（APEC）第三十三次领导人非正式会议"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "关于亚太经合组织（APEC），下列表述错误的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "APEC 是亚太地区层级最高、领域最广、最具影响力的经济合作机制"
+        },
+        {
+          "key": "B",
+          "text": "合作遵循自主自愿、协商一致原则"
+        },
+        {
+          "key": "C",
+          "text": "2026 年 APEC“中国年”将推进亚太自贸区、数字经济、人工智能等务实合作"
+        },
+        {
+          "key": "D",
+          "text": "APEC 属于联合国下属专门机构，兼顾地区安全议题协调"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】APEC 是独立的亚太区域经济合作论坛，不属于联合国下属机构，以经济合作为主，不承担安全协调职能。A 正确，为外交部对 APEC 的权威定性。B 正确，APEC 核心合作方式为自主自愿、协商一致。C 正确，中方担任 2026 东道主，重点推进亚太自贸区、互联互通、数字经济、人工智能等务实合作。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-21",
+      "serialNumber": 21,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题八",
+        "专题八 · 航天重大工程"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "嫦娥七号探测器的主要科学目标是在月球（ ）开展环境与资源勘查，寻找水冰存在的证据。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "背面"
+        },
+        {
+          "key": "B",
+          "text": "北极"
+        },
+        {
+          "key": "C",
+          "text": "南极"
+        },
+        {
+          "key": "D",
+          "text": "赤道"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】嫦娥七号的目标区域是月球南极，重点探测南极—艾特肯盆地一带永久阴影坑中的水冰。月球南极永久阴影区温度极低，被认为可能保存水冰，是未来月球科研站选址的关键。B 项北极的探测条件与南极不同，目前不是我国该任务的重点；A 项月球背面是嫦娥四号、嫦娥六号的作业区域，容易混淆；D 项赤道区域不是水冰富集区。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-22",
+      "serialNumber": 22,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题八",
+        "专题八 · 航天重大工程"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "嫦娥七号在（ ）航天发射场发射，由（ ）运载火箭送入地月转移轨道。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "文昌；长征五号"
+        },
+        {
+          "key": "B",
+          "text": "西昌；长征三号乙"
+        },
+        {
+          "key": "C",
+          "text": "酒泉；长征二号 F"
+        },
+        {
+          "key": "D",
+          "text": "太原；长征六号"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】嫦娥七号由长征五号遥十四运载火箭在文昌航天发射场发射。文昌是我国纬度最低的滨海发射场，运载能力损失小，承担探月工程、行星探测等深空任务；西昌主要承担高轨通信、导航卫星发射；酒泉承担载人航天与部分遥感任务；太原以太阳同步轨道任务为主。发射场与火箭型号的搭配，是航天类时政题的固定考法。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-23",
+      "serialNumber": 23,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题八",
+        "专题八 · 航天重大工程"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年 11 月 7 日，中国载人航天工程办公室宣布，一名外籍航天员将搭乘神舟二十四号载人飞船进入中国空间站。该航天员来自（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "俄罗斯"
+        },
+        {
+          "key": "B",
+          "text": "巴基斯坦"
+        },
+        {
+          "key": "C",
+          "text": "意大利"
+        },
+        {
+          "key": "D",
+          "text": "沙特阿拉伯"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】2026 年 11 月 7 日，中国载人航天工程办公室宣布，一名巴基斯坦航天员将搭乘神舟二十四号载人飞船进入中国空间站。中巴两国在载人航天领域的合作，是 2025 年以来航天国际合作的重要进展。A 项俄罗斯是国际空间站合作方，C 项意大利参与过中国空间站合作项目但未进入本次飞行乘组，D 项沙特与中国有航天合作但未涉及本次任务。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-24",
+      "serialNumber": 24,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题八",
+        "专题八 · 航天重大工程"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "中国空间站由（ ）三个舱段组成基本构型。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "问天实验舱、梦天实验舱、巡天空间望远镜"
+        },
+        {
+          "key": "B",
+          "text": "天宫一号、天宫二号、天和核心舱"
+        },
+        {
+          "key": "C",
+          "text": "神舟飞船、天舟货运飞船、天和核心舱"
+        },
+        {
+          "key": "D",
+          "text": "天和核心舱、问天实验舱、梦天实验舱"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】2022 年底建成的中国空间站“T”字基本构型，由天和核心舱、问天实验舱、梦天实验舱组成。B 项天宫一号、天宫二号是此前的空间实验室，已退役；C 项神舟飞船、天舟货运飞船是天地往返运输器，不属于空间站舱段；A 项巡天空间望远镜是与空间站共轨飞行的独立天文设施，不是舱段。舱段、运输器、伴飞设施三类对象的区分，是本题的考点所在。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-25",
+      "serialNumber": 25,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题九",
+        "专题九 · 孙中山先生诞辰 160 周年与辛亥革命 115 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "1894 年，孙中山在檀香山创立了中国第一个资产阶级革命团体（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "兴中会"
+        },
+        {
+          "key": "B",
+          "text": "华兴会"
+        },
+        {
+          "key": "C",
+          "text": "光复会"
+        },
+        {
+          "key": "D",
+          "text": "中国同盟会"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】1894 年 11 月，孙中山在檀香山创立兴中会，提出“振兴中华”的口号，这是中国第一个资产阶级革命团体。B 项华兴会 1904 年由黄兴、宋教仁等在长沙创立；C 项光复会 1904 年由蔡元培等在上海创立；D 项中国同盟会 1905 年在日本东京成立，是第一个全国性的资产阶级革命政党。三个团体成立时间相近，须按“1894—1904—1904—1905”的顺序区分。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-26",
+      "serialNumber": 26,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题九",
+        "专题九 · 孙中山先生诞辰 160 周年与辛亥革命 115 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "1905 年中国同盟会成立时确定的政治纲领是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "扶清灭洋"
+        },
+        {
+          "key": "B",
+          "text": "自强、求富"
+        },
+        {
+          "key": "C",
+          "text": "驱除鞑虏，恢复中华，创立民国，平均地权"
+        },
+        {
+          "key": "D",
+          "text": "民主与科学"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】同盟会以“驱除鞑虏，恢复中华，创立民国，平均地权”为政治纲领，孙中山后在《民报》发刊词中将其阐发为民族、民权、民生三民主义。B 项是洋务运动的口号，A 项是义和团运动的口号，D 项是新文化运动的旗帜。四个选项分别对应四个不同的历史阶段，把口号与阶段绑定，就不会张冠李戴。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-27",
+      "serialNumber": 27,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题九",
+        "专题九 · 孙中山先生诞辰 160 周年与辛亥革命 115 周年"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "1912 年 1 月 1 日，中华民国临时政府在（ ）成立，孙中山就任临时大总统。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "北京"
+        },
+        {
+          "key": "B",
+          "text": "武昌"
+        },
+        {
+          "key": "C",
+          "text": "广州"
+        },
+        {
+          "key": "D",
+          "text": "南京"
+        }
+      ],
+      "answer": "D",
+      "analysis": "【答案】D\n【解析】1911 年 10 月 10 日武昌起义爆发，各省纷纷响应；1912 年 1 月 1 日，中华民国临时政府在南京成立，孙中山就任临时大总统；2 月清帝退位，3 月颁布《中华民国临时约法》，4 月孙中山解职，临时政府北迁。B 项武昌是起义爆发地，C 项广州是孙中山早年革命活动基地，A 项北京是北洋政府所在地。把“起义地—建政地—北迁地”三个节点分开，是本题的关键。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-28",
+      "serialNumber": 28,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十",
+        "专题十 · 扩大内需、全国统一大市场与民营经济"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "中央经济工作会议部署 2026 年八项重点任务，居于首位的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "坚持内需主导，建设强大国内市场"
+        },
+        {
+          "key": "B",
+          "text": "坚持创新驱动，加紧培育壮大新动能"
+        },
+        {
+          "key": "C",
+          "text": "坚持改革攻坚，增强高质量发展动力活力"
+        },
+        {
+          "key": "D",
+          "text": "坚持对外开放，推动多领域合作共赢"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】八项重点任务依次为：坚持内需主导，建设强大国内市场；坚持创新驱动，加紧培育壮大新动能；坚持改革攻坚，增强高质量发展动力活力；坚持对外开放，推动多领域合作共赢；坚持协调发展，促进城乡融合和区域联动；坚持“双碳”引领，推动全面绿色转型；坚持民生为大，努力为人民群众多办实事；坚持守牢底线，积极稳妥化解重点领域风险。A 项居首，与“十五五”规划纲要第五篇“建设强大国内市场加快构建新发展格局”形成呼应。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-29",
+      "serialNumber": 29,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十",
+        "专题十 · 扩大内需、全国统一大市场与民营经济"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "《中华人民共和国民营经济促进法》自 2025 年 5 月 20 日起施行。关于该法，下列说法正确的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "是我国第一部以“法典”命名的法律"
+        },
+        {
+          "key": "B",
+          "text": "是我国第一部专门关于民营经济发展的基础性法律"
+        },
+        {
+          "key": "C",
+          "text": "首次提出“两个毫不动摇”方针"
+        },
+        {
+          "key": "D",
+          "text": "首次确立社会主义市场经济体制"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】民营经济促进法由十四届全国人大常委会第十五次会议于 2025 年 4 月 30 日表决通过，2025 年 5 月 20 日起施行，是我国第一部专门关于民营经济发展的基础性法律，从公平竞争、投资融资促进、科技创新、规范经营、服务保障、权益保护等方面作出规定。A 项是民法典；C 项“两个毫不动摇”在 2002 年党的十六大已提出，该法的贡献是首次将其写入法律；D 项社会主义市场经济体制目标在 1992 年党的十四大已确立。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-30",
+      "serialNumber": 30,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十",
+        "专题十 · 扩大内需、全国统一大市场与民营经济"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2025 年 3 月，中共中央办公厅、国务院办公厅印发文件，从增加收入、减少负担、提升品质、扩大容量等方面部署促进消费工作。该文件是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "《关于促进消费扩容提质的指导意见》"
+        },
+        {
+          "key": "B",
+          "text": "《扩大内需战略规划纲要（2022—2035 年）》"
+        },
+        {
+          "key": "C",
+          "text": "《提振消费专项行动方案》"
+        },
+        {
+          "key": "D",
+          "text": "《消费品以旧换新行动方案》"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】《提振消费专项行动方案》于 2025 年 3 月印发，把“促消费”与“惠民生”结合，从增收、减负、提质、扩容等方向部署。B 项是 2022 年印发的中长期规划，时间不符；D 项以旧换新是其中的专项举措，不是本次纲领性文件；A 项为虚构文件名。识别文件类题目，先看“印发时间”与“发文主体”，多数干扰项会在时间上露出破绽。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-31",
+      "serialNumber": 31,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十",
+        "专题十 · 扩大内需、全国统一大市场与民营经济"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "关于全国统一大市场建设，下列表述正确的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "建设全国统一大市场是构建新发展格局的基础支撑和内在要求"
+        },
+        {
+          "key": "B",
+          "text": "其目标是取消地方所有优惠政策"
+        },
+        {
+          "key": "C",
+          "text": "其核心是统一商品价格"
+        },
+        {
+          "key": "D",
+          "text": "其范围仅限于商品市场"
+        }
+      ],
+      "answer": "A",
+      "analysis": "【答案】A\n【解析】建设全国统一大市场是构建新发展格局的基础支撑和内在要求，重点推进“五统一、一开放”，即统一市场基础制度、统一市场基础设施、统一政府行为尺度、统一市场监管执法、统一要素资源市场，持续扩大对内对外开放。B 项把“清理妨碍统一市场的地方保护”误读为“取消一切优惠”；C 项统一大市场不统一价格，价格仍由市场决定；D 项范围涵盖商品市场和要素市场。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-32",
+      "serialNumber": 32,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十一",
+        "专题十一 · 2026 乌镇互联网大会"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "2026 年 11 月 2 日至 5 日，2026 年世界互联网大会乌镇峰会在浙江乌镇举行。本届峰会的年度主题是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "开放创新共赢共享——携手构建网络空间命运共同体"
+        },
+        {
+          "key": "B",
+          "text": "开源开放共建共享——携手构建网络空间命运共同体"
+        },
+        {
+          "key": "C",
+          "text": "智能互联智见未来——携手构建网络空间命运共同体"
+        },
+        {
+          "key": "D",
+          "text": "数实融合安全可信——携手构建网络空间命运共同体"
+        }
+      ],
+      "answer": "B",
+      "analysis": "【答案】B\n【解析】本届峰会主题为“开源开放 共建共享 —— 携手构建网络空间命运共同体”，“开源”二字首次被写入峰会主题，重点就人工智能开源开放的理念与实践开展交流。需注意：“携手构建网络空间命运共同体”是乌镇峰会的永久主题，前缀的年度表述（本届为“开源开放 共建共享”）才是每年考查的重点。峰会来自 138 个国家和地区的约 1800 名嘉宾参会。",
+      "analysisImages": []
+    },
+    {
+      "id": "SZ-33",
+      "serialNumber": 33,
+      "paperId": "shizheng_33",
+      "domain": "xingce",
+      "module": "政治理论",
+      "subModule": "",
+      "tags": [
+        "专题十一",
+        "专题十一 · 2026 乌镇互联网大会"
+      ],
+      "paperType": "mock",
+      "teacherId": null,
+      "region": "全国",
+      "year": 2027,
+      "difficulty": null,
+      "hasTip": false,
+      "type_label": "单选题",
+      "is_multi": false,
+      "stem": "本届“互联网之光”博览会及配套活动亮点纷呈，多项活动系首次举办。下列活动中，属于本届峰会首次举办的是（ ）。",
+      "stemImages": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "世界互联网大会领先科技奖颁奖典礼"
+        },
+        {
+          "key": "B",
+          "text": "“直通乌镇”全球互联网大赛"
+        },
+        {
+          "key": "C",
+          "text": "人工智能 OPC（一人公司）嘉年华"
+        },
+        {
+          "key": "D",
+          "text": "世界互联网大会杰出贡献奖颁奖仪式"
+        }
+      ],
+      "answer": "C",
+      "analysis": "【答案】C\n【解析】本届峰会首次举办人工智能 OPC（一人公司）嘉年华，集结全球 60 余个 OPC 社区和企业，打造展示、赛事、发布、对接、实训一站式平台；同期还首次举办数智消费市集，130 余项“宝藏新品”可供观众体验选购。B、A、D 三项均为乌镇峰会延续多年的既有品牌活动。博览会共吸引 671 家中外企业和机构参展，展示发布 1000 余项新技术新产品，100 多款具身智能机器人现场实景作业。",
+      "analysisImages": []
+    }
+  ]
+}
