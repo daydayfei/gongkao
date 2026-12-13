@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 · 公考通</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="stylesheet" href="css/desktop.css?v=54">
+    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 双栏主体骨架（博客 / 设置中心风格） */
+        .pf-shell {
+            max-width: 1160px;
+            margin: 26px auto 64px;
+            padding: 0 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        /* 左侧固定宽 260px 档案与菜单栏 */
+        .pf-sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 76px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 个人名片卡片 */
+        .pf-profile-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px 18px 18px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .pf-profile-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+        .pf-avatar-btn {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            padding: 0;
+            cursor: pointer;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s, transform 0.15s;
+            flex-shrink: 0;
+        }
+        .pf-avatar-btn:hover {
+            border-color: #2563eb;
+            transform: translateY(-1px);
+        }
+        .pf-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .pf-avatar-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.52);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        .pf-avatar-btn:hover .pf-avatar-overlay {
+            opacity: 1;
+        }
+        .pf-profile-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+            width: 100%;
+        }
+        .pf-nickname {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        .pf-bio {
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .pf-goal-pill {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #dbeafe;
+            cursor: pointer;
+            transition: background 0.15s;
+            max-width: 100%;
+            text-align: center;
+        }
+        .pf-goal-pill:hover {
+            background: #dbeafe;
+        }
+        .pf-goal-pill.unset {
+            background: #f8fafc;
+            color: #475569;
+            border-color: #e2e8f0;
+        }
+        .pf-sync-dot-row {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #64748b;
+            cursor: pointer;
+        }
+        .pf-sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            flex-shrink: 0;
+        }
+        .pf-sync-dot.local {
+            background: #f59e0b;
+        }
+
+        /* 轻量行内头像与资料编辑抽屉 */
+        .pf-edit-drawer {
+            display: none;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            text-align: left;
+        }
+        .pf-edit-drawer.open {
+            display: block;
+        }
+        .pf-preset-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 6px 0 10px;
+        }
+        .pf-preset-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: transform 0.12s, border-color 0.12s;
+        }
+        .pf-preset-btn:hover {
+            transform: scale(1.08);
+        }
+        .pf-preset-btn.selected {
+            border-color: #0f172a;
+        }
+
+        /* 左侧垂直菜单 */
+        .pf-side-nav {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .pf-side-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #475569;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.15s, color 0.15s;
+        }
+        .pf-side-item:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .pf-side-item.active {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .pf-side-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 3.5px;
+            border-radius: 0 4px 4px 0;
+            background: #2563eb;
+        }
+        .pf-side-item svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.85;
+        }
+
+        /* 右侧单面板内容区 */
+        .pf-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .pf-panel {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+            animation: pfFadeIn 0.16s ease-out;
+        }
+        .pf-panel.active {
+            display: flex;
+        }
+        @keyframes pfFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pf-panel-header {
+            padding: 2px 2px 4px;
+        }
+        .pf-panel-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+        .pf-panel-desc {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* 卡片通用样式（低嵌套、留白舒适） */
+        .pf-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .pf-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .pf-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+        .pf-card-sub {
+            font-size: 12.5px;
+            color: #64748b;
+        }
+
+        /* 概览 KPI 网格 */
+        .pf-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .pf-kpi-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 16px 14px;
+        }
+        .pf-kpi-label {
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .pf-kpi-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 6px;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 倒计时横幅（概览目标表单内） */
+        .pf-countdown-inline {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #334155;
+        }
+        .pf-countdown-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1d4ed8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 表单元素（舒展行距） */
+        .pf-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .pf-form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .pf-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pf-field label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .pf-input, .pf-select, .pf-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .pf-input:focus, .pf-select:focus, .pf-textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .pf-textarea {
+            min-height: 156px;
+            resize: vertical;
+            line-height: 1.6;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12.5px;
+        }
+        .pf-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* 历史记录列表 */
+        .pf-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .pf-history-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 13.5px;
+            transition: background 0.15s;
+        }
+        .pf-history-row:hover {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* 个人资产 2×2 宽松大卡片 */
+        .pf-assets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .pf-asset-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 24px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            color: #0f172a;
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+        }
+        .pf-asset-card:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+            transform: translateY(-1px);
+        }
+        .pf-asset-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .pf-asset-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .pf-asset-desc {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .pf-asset-num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1d4ed8;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .pf-asset-foot {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* 开关行与安全提示 */
+        .pf-switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+        .pf-security-banner {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #f0fdf4;
+            color: #166534;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .pf-danger-details {
+            border: 1px solid #fecaca;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px 22px;
+        }
+        .pf-danger-details summary {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 800;
+            color: #b91c1c;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pf-danger-details summary::-webkit-details-marker {
+            display: none;
+        }
+        .pf-danger-body {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #fee2e2;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* 16 周备考热力图卡片（类 Claude 极简风） */
+        .pf-hm-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pf-hm-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .pf-hm-pill strong {
+            color: #15803d;
+        }
+        .pf-hm-scroll {
+            overflow-x: auto;
+            padding: 4px 0 6px;
+        }
+        .pf-hm-grid-wrap {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: max-content;
+        }
+        .pf-hm-weekdays {
+            display: grid;
+            grid-template-rows: repeat(7, 14px);
+            gap: 4px;
+            font-size: 10.5px;
+            color: #94a3b8;
+            line-height: 14px;
+            padding-top: 18px;
+            user-select: none;
+        }
+        .pf-hm-months {
+            display: grid;
+            grid-template-columns: repeat(16, 14px);
+            gap: 4px;
+            height: 14px;
+            margin-bottom: 4px;
+            font-size: 10.5px;
+            color: #94a3b8;
+            line-height: 14px;
+        }
+        .pf-hm-cells {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(7, 14px);
+            grid-auto-columns: 14px;
+            gap: 4px;
+        }
+        .pf-hm-cell {
+            width: 14px;
+            height: 14px;
+            border-radius: 3.5px;
+            background: #f1f5f9;
+            cursor: pointer;
+            transition: transform 0.1s, outline 0.1s;
+        }
+        .pf-hm-cell:hover,
+        .pf-hm-cell.active {
+            transform: scale(1.18);
+            outline: 1.5px solid #0f172a;
+            outline-offset: 1px;
+        }
+        .pf-hm-cell.lv-0 { background: #f1f5f9; }
+        .pf-hm-cell.lv-1 { background: #dcfce7; }
+        .pf-hm-cell.lv-2 { background: #86efac; }
+        .pf-hm-cell.lv-3 { background: #22c55e; }
+        .pf-hm-cell.lv-4 { background: #15803d; }
+        .pf-hm-cell.future { background: transparent; cursor: default; pointer-events: none; }
+        .pf-hm-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .pf-hm-detail-bar {
+            font-size: 12.5px;
+            color: #334155;
+            font-weight: 600;
+            min-height: 18px;
+        }
+        .pf-hm-legend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .pf-hm-legend i {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 2.5px;
+        }
+        .pf-hm-tooltip {
+            position: fixed;
+            z-index: 250;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+            opacity: 0;
+            transition: opacity 0.12s;
+            white-space: nowrap;
+        }
+        .pf-hm-tooltip.show {
+            opacity: 1;
+        }
+
+        .pf-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 200;
+        }
+        .pf-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 移动端自适应（<= 768px）：顶部横向名片 + 横向滚动胶囊菜单 */
+        @media (max-width: 768px) {
+            .pf-navbar-inner {
+                padding: 0 12px;
+            }
+            .pf-nav-title {
+                display: none;
+            }
+            .pf-nav-link {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
+            .pf-shell {
+                flex-direction: column;
+                margin: 14px auto 40px;
+                padding: 0 12px;
+                gap: 14px;
+            }
+            .pf-sidebar {
+                width: 100%;
+                position: static;
+                gap: 10px;
+            }
+            .pf-profile-card {
+                padding: 14px 16px;
+            }
+            .pf-profile-main {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+                gap: 14px;
+            }
+            .pf-avatar-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 21px;
+            }
+            .pf-profile-text {
+                align-items: flex-start;
+            }
+            .pf-goal-pill {
+                margin-top: 4px;
+                text-align: left;
+            }
+            .pf-side-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 6px;
+                gap: 6px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .pf-side-item {
+                width: auto;
+                white-space: nowrap;
+                padding: 8px 14px;
+                border-radius: 999px;
+                font-size: 13px;
+            }
+            .pf-side-item.active::before {
+                display: none;
+            }
+            .pf-card {
+                padding: 18px 16px;
+            }
+            .pf-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .pf-assets-grid,
+            .pf-form-grid,
+            .pf-form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="gkt-navbar" data-gkt-navbar="profile" data-gkt-title="个人中心"></header>
+
+<div class="pf-shell">
+    <!-- 左侧固定宽 260px 档案与垂直导航栏 -->
+    <aside class="pf-sidebar">
+        <section class="pf-profile-card">
+            <div class="pf-profile-main">
+                <button type="button" class="pf-avatar-btn" id="pf-avatar-btn" onclick="toggleProfileCardEditor()" title="点击编辑头像与个人资料">
+                    <span id="pf-avatar-visual">考</span>
+                    <span class="pf-avatar-overlay">编辑</span>
+                </button>
+                <div class="pf-profile-text">
+                    <div class="pf-nickname" id="pf-card-nickname">考公上岸人</div>
+                    <div class="pf-bio" id="pf-card-bio">2027 省考一战成硕</div>
+                    <button type="button" class="pf-goal-pill unset" id="pf-side-goal-pill" onclick="focusGoalSettings()">点击设置备考目标</button>
+                    <div class="pf-sync-dot-row" onclick="switchProfileTab('sync')" title="点击管理云同步与仅本地模式">
+                        <span class="pf-sync-dot" id="pf-side-sync-dot"></span>
+                        <span id="pf-side-sync-text">已同步</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 轻量行内头像与资料编辑浮层 -->
+            <div class="pf-edit-drawer" id="pf-edit-drawer">
+                <div class="pf-field" style="margin-bottom:10px;">
+                    <label>预设头像 / 上传图片</label>
+                    <div class="pf-preset-row" id="pf-avatar-presets"></div>
+                    <label class="btn btn-sm" style="display:inline-flex; align-items:center; justify-content:center; cursor:pointer; width:fit-content;">
+                        上传本地图片
+                        <input type="file" id="pf-avatar-file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)">
+                    </label>
+                </div>
+                <div class="pf-field" style="margin-bottom:10px;">
+                    <label for="pf-edit-nickname">昵称</label>
+                    <input type="text" id="pf-edit-nickname" class="pf-input" maxlength="20" placeholder="考公上岸人">
+                </div>
+                <div class="pf-field" style="margin-bottom:12px;">
+                    <label for="pf-edit-bio">一句话备考签名</label>
+                    <input type="text" id="pf-edit-bio" class="pf-input" maxlength="40" placeholder="2027 省考一战成硕">
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="saveProfileCard()">保存资料</button>
+                    <button type="button" class="btn btn-sm" onclick="toggleProfileCardEditor(false)">取消</button>
+                </div>
+            </div>
+        </section>
+
+        <nav class="pf-side-nav" id="pf-side-nav" aria-label="个人中心菜单">
+            <button type="button" class="pf-side-item active" data-tab="overview" onclick="switchProfileTab('overview')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>备考概览</span>
+            </button>
+            <button type="button" class="pf-side-item" data-tab="assets" onclick="switchProfileTab('assets')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>个人资产</span>
+            </button>
+            <button type="button" class="pf-side-item" data-tab="ai" onclick="switchProfileTab('ai')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>偏好与 AI</span>
+            </button>
+            <button type="button" class="pf-side-item" data-tab="sync" onclick="switchProfileTab('sync')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span>同步与备份</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- 右侧单面板内容区 -->
+    <main class="pf-content">
+
+        <!-- 面板 1：备考概览 -->
+        <section class="pf-panel active" id="panel-overview">
+            <div class="pf-panel-header">
+                <h1 class="pf-panel-title">备考概览</h1>
+                <p class="pf-panel-desc">每日备考活跃热力图、核心进度指标、目标倒计时与最近刷题断点</p>
+            </div>
+
+            <!-- 每日备考热力图卡片（近 16 周） -->
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">每日备考热力图（近 16 周）</h2>
+                    <div class="pf-hm-pills" id="pf-hm-pills">
+                        <span class="pf-hm-pill">连续打卡 <strong id="hm-streak">0</strong> 天</span>
+                        <span class="pf-hm-pill">近 30 天刷题 <strong id="hm-30d">0</strong> 道</span>
+                        <span class="pf-hm-pill">累计听课 <strong id="hm-lessons">0</strong> 讲</span>
+                    </div>
+                </div>
+                <div class="pf-hm-scroll">
+                    <div class="pf-hm-grid-wrap" id="pf-hm-grid"></div>
+                </div>
+                <div class="pf-hm-footer">
+                    <div class="pf-hm-detail-bar" id="pf-hm-detail-bar">悬停或点击任意日期格子查看当日明细</div>
+                    <div class="pf-hm-legend">
+                        <span>少</span>
+                        <i style="background:#f1f5f9;"></i>
+                        <i style="background:#dcfce7;"></i>
+                        <i style="background:#86efac;"></i>
+                        <i style="background:#22c55e;"></i>
+                        <i style="background:#15803d;"></i>
+                        <span>多</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">累计进度指标</h2>
+                    <span class="pf-card-sub">聚焦正确率与复盘沉淀</span>
+                </div>
+                <div class="pf-kpi-grid">
+                    <div class="pf-kpi-item">
+                        <div class="pf-kpi-label">累计作答题数</div>
+                        <div class="pf-kpi-num" id="kpi-answered">0</div>
+                    </div>
+                    <div class="pf-kpi-item">
+                        <div class="pf-kpi-label">未掌握错题</div>
+                        <div class="pf-kpi-num" id="kpi-wrongs" style="color:#dc2626;">0</div>
+                    </div>
+                    <div class="pf-kpi-item">
+                        <div class="pf-kpi-label">已写复盘笔记</div>
+                        <div class="pf-kpi-num" id="kpi-notes" style="color:#0284c7;">0</div>
+                    </div>
+                    <div class="pf-kpi-item">
+                        <div class="pf-kpi-label">已背常识 / 素材卡</div>
+                        <div class="pf-kpi-num" id="kpi-kb" style="color:#16a34a;">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">备考目标与考试日期</h2>
+                    <span class="pf-card-sub">保存后同步更新左侧名片与首页状态条</span>
+                </div>
+                <div class="pf-countdown-inline" id="pf-goal-countdown">暂未设置考试日期</div>
+                <div class="pf-form-grid">
+                    <div class="pf-field">
+                        <label for="pf-goal-name">目标考试名称</label>
+                        <input type="text" id="pf-goal-name" class="pf-input" placeholder="如：2027 浙江省考 C卷 + 公安">
+                    </div>
+                    <div class="pf-field">
+                        <label for="pf-goal-date">目标考试日期</label>
+                        <input type="date" id="pf-goal-date" class="pf-input">
+                    </div>
+                </div>
+                <div class="pf-actions-row">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveProfileGoal()">保存目标</button>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">最近刷题历史</h2>
+                    <span class="pf-card-sub">最多保留最近 5 条，点击直接继续刷题</span>
+                </div>
+                <div class="pf-history-list" id="pf-history-list"></div>
+            </div>
+        </section>
+
+        <!-- 面板 2：个人资产 -->
+        <section class="pf-panel" id="panel-assets">
+            <div class="pf-panel-header">
+                <h1 class="pf-panel-title">个人资产</h1>
+                <p class="pf-panel-desc">集中管理错题、收藏标记、个人复盘笔记与 AI 诊断报告</p>
+            </div>
+
+            <div class="pf-assets-grid">
+                <a href="index.html?view=wrong" class="pf-asset-card">
+                    <div class="pf-asset-top">
+                        <div>
+                            <div class="pf-asset-name">我的错题本</div>
+                            <div class="pf-asset-desc">按学科与一级模块聚类未掌握错题，支持一键重刷与打包诊断</div>
+                        </div>
+                        <div class="pf-asset-num" id="asset-wrongs" style="color:#dc2626;">0</div>
+                    </div>
+                    <div class="pf-asset-foot">进入错题模式 →</div>
+                </a>
+
+                <a href="index.html?view=flagged" class="pf-asset-card">
+                    <div class="pf-asset-top">
+                        <div>
+                            <div class="pf-asset-name">我的收藏夹</div>
+                            <div class="pf-asset-desc">聚合全站标星或存疑的题目，随时开启专项集中复习</div>
+                        </div>
+                        <div class="pf-asset-num" id="asset-flags" style="color:#d97706;">0</div>
+                    </div>
+                    <div class="pf-asset-foot">进入收藏复习 →</div>
+                </a>
+
+                <a href="index.html?view=notes" class="pf-asset-card">
+                    <div class="pf-asset-top">
+                        <div>
+                            <div class="pf-asset-name">我的复盘笔记</div>
+                            <div class="pf-asset-desc">汇总所有题目中记录的复盘心得与自定义标签，支持检索跳转</div>
+                        </div>
+                        <div class="pf-asset-num" id="asset-notes" style="color:#0284c7;">0</div>
+                    </div>
+                    <div class="pf-asset-foot">查看笔记汇总 →</div>
+                </a>
+
+                <a href="review.html" class="pf-asset-card">
+                    <div class="pf-asset-top">
+                        <div>
+                            <div class="pf-asset-name">AI 诊断报告库</div>
+                            <div class="pf-asset-desc">查看实时学情总览与导入的 Markdown 诊断报告，对照原题复盘</div>
+                        </div>
+                        <div class="pf-asset-num" id="asset-reports" style="color:#2563eb;">0</div>
+                    </div>
+                    <div class="pf-asset-foot">前往诊断工作台 →</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 面板 3：偏好与 AI -->
+        <section class="pf-panel" id="panel-ai">
+            <div class="pf-panel-header">
+                <h1 class="pf-panel-title">偏好与 AI</h1>
+                <p class="pf-panel-desc">定制默认刷题入口、AI 提示词模板及本机私密 API 配置</p>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">基础刷题默认偏好</h2>
+                    <span class="pf-card-sub">保存后将在首页大厅与导出弹窗自动生效</span>
+                </div>
+                <div class="pf-form-grid-3">
+                    <div class="pf-field">
+                        <label for="pref-domain">默认首页学科</label>
+                        <select id="pref-domain" class="pf-select">
+                            <option value="xingce">行测</option>
+                            <option value="police">公安</option>
+                            <option value="shenlun">申论</option>
+                        </select>
+                    </div>
+                    <div class="pf-field">
+                        <label for="pref-region">默认真题地区</label>
+                        <select id="pref-region" class="pf-select">
+                            <option value="全部">全部</option>
+                            <option value="浙江">浙江</option>
+                            <option value="国考">国考</option>
+                        </select>
+                    </div>
+                    <div class="pf-field">
+                        <label for="pref-print">默认打印版本</label>
+                        <select id="pref-print" class="pf-select">
+                            <option value="v1">纯试卷自测版（卷尾附答案表）</option>
+                            <option value="v2">含答案解析复盘版</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pf-actions-row">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveBasicPrefs()">保存基础偏好</button>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">自定义 AI Prompt 模板</h2>
+                    <span class="pf-card-sub">题库管理制卷与错题打包将统一读取此处模板</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:18px;">
+                    <div class="pf-field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="pref-ai-paper-prompt">AI 制卷 Prompt</label>
+                            <button type="button" class="btn btn-sm" style="padding:3px 10px; font-size:12px;" onclick="resetPromptTemplate('paper')">恢复默认</button>
+                        </div>
+                        <textarea id="pref-ai-paper-prompt" class="pf-textarea"></textarea>
+                    </div>
+                    <div class="pf-field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="pref-ai-diag-prompt">AI 错题诊断 Prompt</label>
+                            <button type="button" class="btn btn-sm" style="padding:3px 10px; font-size:12px;" onclick="resetPromptTemplate('diag')">恢复默认</button>
+                        </div>
+                        <textarea id="pref-ai-diag-prompt" class="pf-textarea"></textarea>
+                    </div>
+                    <div class="pf-field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="pref-ai-lesson-prompt">网盘课后三合一消化 Prompt（学习中心使用）</label>
+                            <button type="button" class="btn btn-sm" style="padding:3px 10px; font-size:12px;" onclick="resetPromptTemplate('lesson')">恢复默认</button>
+                        </div>
+                        <textarea id="pref-ai-lesson-prompt" class="pf-textarea"></textarea>
+                    </div>
+                    <div class="pf-field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="pref-ai-chapter-skill-prompt">单章字幕提炼 Skill Prompt（学习中心分章提炼使用）</label>
+                            <button type="button" class="btn btn-sm" style="padding:3px 10px; font-size:12px;" onclick="resetPromptTemplate('chapterSkill')">恢复默认</button>
+                        </div>
+                        <textarea id="pref-ai-chapter-skill-prompt" class="pf-textarea"></textarea>
+                    </div>
+                    <div class="pf-field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="pref-ai-master-skill-prompt">名师总 Skill 汇总 Prompt（合并多章生成总纲）</label>
+                            <button type="button" class="btn btn-sm" style="padding:3px 10px; font-size:12px;" onclick="resetPromptTemplate('masterSkill')">恢复默认</button>
+                        </div>
+                        <textarea id="pref-ai-master-skill-prompt" class="pf-textarea"></textarea>
+                    </div>
+                </div>
+                <div class="pf-actions-row">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveCustomPrompts()">保存 AI 模板</button>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">本地 BYO-API 预留配置</h2>
+                    <span class="pf-card-sub">选填项</span>
+                </div>
+                <div class="pf-security-banner">
+                    安全隔离保障：以下 API 配置独立存储在本机浏览器的专属键（gongkaotong_local_ai_config）中，仅存本机浏览器，不上传云端，也不包含在全量备份 JSON 中。
+                </div>
+                <div class="pf-field" style="margin-bottom:14px;">
+                    <label>常用服务商快捷预设（点击自动填入接口地址，API Key 需自行填写）</label>
+                    <div id="pf-ai-provider-presets" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;"></div>
+                    <div id="pf-ai-provider-note" style="font-size:12px; color:#64748b; margin-top:4px;"></div>
+                </div>
+                <div class="pf-form-grid" style="margin-bottom:14px;">
+                    <div class="pf-field">
+                        <label for="ai-cfg-url">Base URL</label>
+                        <input type="text" id="ai-cfg-url" class="pf-input" placeholder="https://api.openai.com/v1" oninput="renderAiProviderPresets(this.value)">
+                    </div>
+                    <div class="pf-field">
+                        <label for="ai-cfg-key">API Key</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="password" id="ai-cfg-key" class="pf-input" placeholder="sk-..." autocomplete="off">
+                            <button type="button" class="btn btn-sm" id="btn-toggle-key-vis" onclick="toggleApiKeyVisibility()" style="flex-shrink:0;">显示</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="pf-field">
+                    <label for="ai-cfg-model">Model Name（支持拉取当前接口可用模型后下拉选择，也可手动输入）</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="text" id="ai-cfg-model" class="pf-input" list="ai-model-datalist" style="flex:1; min-width:220px;" placeholder="先填 URL 和 Key，点右侧「获取可用模型」拉取选择">
+                        <button type="button" class="btn btn-sm" id="btn-fetch-ai-models" onclick="fetchAvailableAiModels()" style="flex-shrink:0;">获取可用模型</button>
+                    </div>
+                    <datalist id="ai-model-datalist"></datalist>
+                    <select id="ai-cfg-model-select" class="pf-select" style="display:none; margin-top:8px;" onchange="onSelectFetchedAiModel(this.value)"></select>
+                    <div id="ai-models-status" style="font-size:12px; color:#64748b; margin-top:4px;"></div>
+                </div>
+                <div class="pf-actions-row">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveLocalApiConfig()">保存至本机隔离存储</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 面板 4：同步与备份 -->
+        <section class="pf-panel" id="panel-sync">
+            <div class="pf-panel-header">
+                <h1 class="pf-panel-title">同步与备份</h1>
+                <p class="pf-panel-desc">掌控云同步空间码、离线仅本地模式与全量个人数据备份主权</p>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">云同步控制</h2>
+                    <span class="pf-card-sub" id="pf-sync-badge">读取中...</span>
+                </div>
+                <div class="pf-field">
+                    <label for="pf-sync-key">云同步空间码（syncKey）</label>
+                    <div style="display:flex; gap:8px; max-width:440px;">
+                        <input type="text" id="pf-sync-key" class="pf-input" placeholder="user_progress_v2_dev">
+                        <button type="button" class="btn btn-sm" onclick="saveProfileSyncKey()" style="flex-shrink:0;">应用</button>
+                    </div>
+                </div>
+
+                <div class="pf-switch-row" onclick="toggleLocalOnlySetting()">
+                    <div>
+                        <div style="font-size:13.5px; font-weight:700; color:#0f172a;">仅本地模式（关闭自动云同步）</div>
+                        <div style="font-size:12px; color:#64748b; margin-top:2px;">开启后所有读写仅保留在当前浏览器，不再向 /api/progress 发起同步请求</div>
+                    </div>
+                    <span class="ui-switch" id="pf-switch-local-only"></span>
+                </div>
+
+                <div class="pf-actions-row">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="manualPushToCloud()">立即上传至云端</button>
+                    <button type="button" class="btn btn-sm" onclick="manualPullFromCloud()">从云端拉取覆盖本地</button>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">全量数据备份与存储占用</h2>
+                    <span class="pf-card-sub">导出 JSON 已自动剔除本地 API Key</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="exportFullBackupJSON()">一键导出全量个人数据</button>
+                    <label class="btn btn-sm" style="cursor:pointer; display:inline-flex; align-items:center;">
+                        导入全量备份恢复
+                        <input type="file" accept=".json" style="display:none;" onchange="handleImportFullBackup(event)">
+                    </label>
+                </div>
+                <div id="pf-storage-box"></div>
+            </div>
+
+            <details class="pf-danger-details">
+                <summary>
+                    <span>危险操作区（点击展开）</span>
+                    <span style="font-size:12px; font-weight:600; color:#dc2626;">需输入确认词</span>
+                </summary>
+                <div class="pf-danger-body">
+                    <button type="button" class="btn btn-sm" style="border-color:#fca5a5; color:#b91c1c;" onclick="dangerClearAnswersOnly()">清空全部作答进度（保留题库与笔记）</button>
+                    <button type="button" class="btn btn-sm" style="background:#dc2626; color:#ffffff; border-color:#dc2626;" onclick="dangerClearAllLocalCache()">清空全部本地缓存</button>
+                </div>
+            </details>
+        </section>
+
+    </main>
+</div>
+
+<div class="pf-hm-tooltip" id="pf-hm-tooltip"></div>
+<div class="pf-toast" id="pf-toast"></div>
+
+<script src="js/ui-common.js?v=7"></script>
+<script src="js/store.js?v=5"></script>
+<script src="js/profile.js?v=5"></script>
+</body>
+</html>

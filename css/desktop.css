@@ -343,44 +343,40 @@
         .sheet-btn {
             position: relative;
             border: 1px solid #cbd5e1;
-            background: #fff;
-            border-radius: 4px;
-            padding: 5px 2px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            padding: 7px 2px;
             text-align: center;
-            font-size: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.15s;
             text-decoration: none;
-            color: inherit;
+            color: #64748b;
             display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: center;
         }
         .sheet-btn:hover {
             border-color: var(--primary);
-            background: var(--primary-light);
+            background: #eff6ff;
+            color: var(--primary);
         }
         .sheet-btn.current-active {
             border: 2px solid var(--primary) !important;
-            box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
-            font-weight: bold;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+            font-weight: 700;
         }
         .sheet-btn.done {
-            background: #e0e7ff;
-            border-color: #818cf8;
-            color: #3730a3;
-            font-weight: 600;
-        }
-        .sheet-btn.correct {
-            background: #dcfce7 !important;
-            border-color: #22c55e !important;
-            color: #15803d !important;
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1d4ed8;
             font-weight: 700;
         }
         .sheet-btn.wrong {
             background: #fee2e2 !important;
             border-color: #ef4444 !important;
-            color: #b91c1c !important;
+            color: #dc2626 !important;
             font-weight: 700;
         }
         .sheet-btn.flagged::after {
@@ -1271,16 +1267,7 @@
             color: #334155;
         }
 
-        /* 试卷管理 Modal */
-        .paper-modal-card {
-            background: #fff;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 540px;
-            padding: 24px 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            text-align: left;
-        }
+        /* 拖拽区 */
         .drop-zone {
             border: 2px dashed #94a3b8;
             border-radius: 8px;
@@ -1845,16 +1832,19 @@
             margin-bottom: 0;
         }
         .analysis-img-wrap {
-            margin-top: 12px;
-            text-align: center;
+            margin-top: 10px;
+            text-align: left;
             width: 100%;
         }
-        .analysis-img-wrap .q-pic {
-            width: 100% !important;
-            max-width: 100% !important;
+        .analysis-img-wrap .q-pic,
+        .analysis-box img {
+            width: auto !important;
+            max-width: min(100%, 420px) !important;
+            max-height: 260px !important;
             height: auto !important;
-            display: block !important;
-            margin: 0 auto !important;
+            object-fit: contain !important;
+            display: inline-block !important;
+            margin: 4px 0 !important;
             border-radius: 8px !important;
             border: 1px solid #cbd5e1 !important;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
@@ -1862,8 +1852,97 @@
             background: #fff;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .analysis-img-wrap .q-pic:hover {
+        .analysis-img-wrap .q-pic:hover,
+        .analysis-box img:hover {
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* 顶部模考倒计时徽标与刷题单题计时开关 */
+        .nav-exam-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 12.5px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .btn-practice-timer {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #64748b;
+            font-weight: 600;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .btn-practice-timer.active {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+        .btn-practice-timer.urgent {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+        .nav-timer-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-timer-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 236px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+            padding: 8px;
+            z-index: 200;
+        }
+        .nav-timer-popover.open {
+            display: block;
+        }
+        .timer-duration-row {
+            padding: 6px 10px 4px;
+            border-top: 1px dashed #e2e8f0;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .timer-duration-pills {
+            display: flex;
+            gap: 5px;
+        }
+        .timer-dur-pill {
+            flex: 1;
+            padding: 3px 0;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .timer-dur-pill:hover {
+            border-color: #93c5fd;
+            color: #2563eb;
+        }
+        .timer-dur-pill.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
         }
 
         /* 高清板书图片灯箱全屏预览弹窗 */
@@ -2686,6 +2765,12 @@
     padding: 8px 12px;
     margin-bottom: 12px;
 }
+.question-item .sprint-countdown-bar.sprint-per-card {
+    display: none;
+}
+.question-item.active-focus .sprint-countdown-bar.sprint-per-card {
+    display: block;
+}
 .sprint-info-row {
     display: flex;
     align-items: center;
@@ -2923,38 +3008,352 @@
 .stem-img-wrap:hover .q-pic {
     box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
 }
+.opt-img-wrap {
+    display: inline-block;
+    max-width: 100%;
+    cursor: zoom-in;
+}
+.opt-inline-img {
+    max-width: min(100%, 340px);
+    max-height: 185px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+.opt-inline-img:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
 
-/* 严格限定桌面端视口 (>768px) 使用双布局，绝不覆盖移动端 mobile.css 单页卡片隐藏规则或打印样式 */
+/* ========================================================
+   刷题页右侧「问名师 / AI 助教」非侵入式抽屉
+   ======================================================== */
+.btn-q-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.btn-q-ai:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+.ai-tutor-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.18);
+    z-index: 180;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.ai-tutor-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.ai-tutor-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 96vw;
+    height: 100vh;
+    background: #ffffff;
+    border-left: 1px solid #e2e8f0;
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.12);
+    z-index: 190;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ai-tutor-drawer.open {
+    transform: translateX(0);
+}
+.ai-tutor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+.ai-tutor-head-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+}
+.ai-tutor-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+    font-size: 14px;
+}
+.ai-tutor-close:hover { background: #e2e8f0; color: #0f172a; }
+.ai-tutor-controls {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.ai-tutor-teacher-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ai-tutor-select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+}
+.ai-tutor-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.ai-tutor-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.ai-tutor-q-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+}
+.ai-tutor-spoiler-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+}
+.ai-tutor-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.ai-quick-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+}
+.ai-quick-pill:hover,
+.ai-quick-pill.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+.ai-tutor-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ai-tutor-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ai-msg-bubble {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+    word-break: break-word;
+}
+.ai-msg-bubble.user {
+    align-self: flex-end;
+    max-width: 88%;
+    background: #2563eb;
+    color: #ffffff;
+}
+.ai-msg-bubble.assistant {
+    align-self: stretch;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+.ai-msg-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+    flex-wrap: wrap;
+}
+.ai-tutor-manual-card {
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.ai-tutor-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 92px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12.5px;
+    line-height: 1.55;
+    resize: vertical;
+    outline: none;
+}
+.ai-tutor-textarea:focus,
+.ai-tutor-input:focus {
+    border-color: #2563eb;
+}
+.ai-tutor-input-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+.ai-tutor-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    outline: none;
+}
+@media (max-width: 768px) {
+    .ai-tutor-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 85vh;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+    }
+    .ai-tutor-drawer.open {
+        transform: translateY(0);
+    }
+}
+
+/* ========================================================
+   答题卡按模块/题型动态分组（整套试卷 vs 自筛选平铺网格）
+   ======================================================== */
+.sheet-grid.sheet-grouped {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.sheet-group-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sheet-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    padding: 4px 6px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    border-left: 3px solid #2563eb;
+}
+
+.sheet-group-cnt {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.sheet-group-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+}
+
+/* 粉笔浅蓝「材料」胶囊徽标 */
+.fb-material-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* 移动端隐藏桌面专用浮层与分割条 */
+.scenario-resizer,
+.desktop-sheet-backdrop,
+.practice-float-tools {
+    display: none;
+}
+
+/* 严格限定桌面端视口 (>768px) 使用粉笔左右分栏卡片、可拖拽分割条与悬浮工具，绝不覆盖移动端 mobile.css 单页卡片规则或打印样式 */
 @media screen and (min-width: 769px) {
-    /* 1. 默认：上下全宽大图布局 (layout-stack) */
-    .scenario-split-wrapper.layout-stack {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 16px !important;
-        margin-bottom: 24px !important;
-    }
-    .scenario-split-wrapper.layout-stack .scenario-material-col {
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        flex: none !important;
-        max-height: none !important;
-        border: 1px solid #dbeafe;
-        border-top: 3px solid #2563eb;
-        border-radius: 12px;
-        background: #ffffff;
-        box-shadow: 0 2px 10px rgba(30, 58, 138, 0.05);
-    }
-    .scenario-split-wrapper.layout-stack .scenario-questions-col {
-        width: 100% !important;
-        max-width: 100% !important;
-        flex: none !important;
-    }
-    .scenario-split-wrapper.layout-stack .scenario-sub-nav {
-        position: static !important;
+    body.scenario-resizing {
+        user-select: none !important;
+        cursor: col-resize !important;
     }
 
-    /* 2. 宽屏左右分屏模式 (layout-split)：自动释放右侧答题卡空间，让左右两栏各自宽达 600px+ */
+    /* 固定：粉笔 1:1 宽屏左右分栏圆角卡片 (layout-split) */
     body.scenario-wide-split .main-layout {
         max-width: 1440px !important;
         grid-template-columns: 1fr !important;
@@ -2966,27 +3365,291 @@
         max-width: 100% !important;
         width: 100% !important;
     }
+
     .scenario-split-wrapper.layout-split {
         display: flex !important;
         flex-direction: row !important;
-        align-items: flex-start !important;
-        gap: 20px !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 10px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05) !important;
+        overflow: hidden !important;
+        margin-bottom: 24px !important;
+        height: calc(100vh - 120px) !important;
+        max-height: calc(100vh - 120px) !important;
+        min-height: 440px !important;
     }
+
     .scenario-split-wrapper.layout-split .scenario-material-col {
-        flex: 0 0 47% !important;
-        max-width: 47% !important;
-        position: sticky !important;
-        top: 72px !important;
-        max-height: calc(100vh - 96px) !important;
+        flex: 0 0 var(--scenario-split-pct, 48%) !important;
+        width: var(--scenario-split-pct, 48%) !important;
+        max-width: 70% !important;
+        min-width: 30% !important;
+        position: static !important;
+        height: 100% !important;
+        max-height: 100% !important;
         overflow-y: auto !important;
-        border: 1px solid #dbeafe;
-        border-top: 3px solid #2563eb;
-        border-radius: 12px;
-        background: #ffffff;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        display: flex !important;
+        flex-direction: column !important;
     }
+
+    .scenario-split-wrapper.layout-split .material-col-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 5 !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 10px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+
+    .scenario-split-wrapper.layout-split .material-col-body {
+        padding: 16px 20px 24px !important;
+        line-height: 1.8 !important;
+        color: #1e293b !important;
+    }
+
+    /* 中间可拖拽分割条 (.scenario-resizer) */
+    .scenario-split-wrapper.layout-split .scenario-resizer {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 10px !important;
+        width: 10px !important;
+        background: #f8fafc;
+        border-left: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        cursor: col-resize;
+        transition: background 0.15s ease;
+        z-index: 6;
+    }
+    .scenario-split-wrapper.layout-split .scenario-resizer:hover,
+    .scenario-split-wrapper.layout-split .scenario-resizer.dragging {
+        background: #dbeafe;
+        border-color: #93c5fd;
+    }
+    .scenario-resizer-grip {
+        width: 3px;
+        height: 36px;
+        border-radius: 999px;
+        background: #cbd5e1;
+        transition: background 0.15s ease, height 0.15s ease;
+    }
+    .scenario-resizer:hover .scenario-resizer-grip,
+    .scenario-resizer.dragging .scenario-resizer-grip {
+        background: #2563eb;
+        height: 48px;
+    }
+
+    /* 右侧独立滚动题目栏 (.scenario-questions-col) */
     .scenario-split-wrapper.layout-split .scenario-questions-col {
-        flex: 1 1 53% !important;
+        flex: 1 1 0% !important;
         min-width: 0 !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        overflow-y: auto !important;
+        position: relative !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+    }
+
+    /* 右侧顶部吸顶子题页签（粉笔风蓝线高亮 + 右侧整组折叠箭头） */
+    .scenario-split-wrapper .scenario-sub-nav {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 6 !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 0 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        min-height: 44px !important;
+        margin-bottom: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .scenario-split-wrapper .sub-nav-pills {
+        display: flex !important;
+        align-items: stretch !important;
+        gap: 4px !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+    }
+    .scenario-split-wrapper .sub-nav-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scenario-split-wrapper .sub-nav-pill {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 11px 12px !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        color: #64748b !important;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 2.5px solid transparent !important;
+        border-radius: 0 !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        transition: color 0.15s ease, border-color 0.15s ease !important;
+    }
+    .scenario-split-wrapper .sub-nav-pill:hover {
+        color: #1e293b !important;
+    }
+    .scenario-split-wrapper .sub-nav-pill.active {
+        color: #2563eb !important;
+        font-weight: 800 !important;
+        border-bottom-color: #2563eb !important;
+        background: transparent !important;
+    }
+
+    .btn-scenario-group-collapse {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s ease;
+    }
+    .btn-scenario-group-collapse:hover {
+        border-color: #93c5fd;
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .scenario-split-wrapper.layout-split .scenario-questions-body {
+        padding: 14px 18px 28px !important;
+    }
+    .scenario-split-wrapper.layout-split .scenario-questions-body .question-card {
+        border: none !important;
+        border-bottom: 1px dashed #e2e8f0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin-bottom: 14px !important;
+        padding: 12px 4px 18px !important;
+    }
+    .scenario-split-wrapper.layout-split .scenario-questions-body .question-card:last-child {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* 整组折叠态 */
+    .scenario-split-wrapper.group-collapsed {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+    .scenario-split-wrapper.group-collapsed .material-col-body,
+    .scenario-split-wrapper.group-collapsed .scenario-questions-body {
+        display: none !important;
+    }
+    .scenario-split-wrapper.group-collapsed .scenario-resizer {
+        display: none !important;
+    }
+
+    /* 3. 桌面端分屏浮层答题卡（常驻可交互，仅由用户手动点击 ✕ / 答题卡按钮 / Esc 收起） */
+    body.view-practice.scenario-wide-split.desktop-sheet-popover .sidebar {
+        display: block !important;
+        position: fixed !important;
+        top: 68px !important;
+        right: 18px !important;
+        bottom: 20px !important;
+        width: 310px !important;
+        max-height: calc(100vh - 88px) !important;
+        z-index: 100 !important;
+        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18) !important;
+        border: 1px solid #cbd5e1 !important;
+        overflow-y: auto !important;
+    }
+    body.view-practice.scenario-wide-split.desktop-sheet-popover .sidebar-close-btn {
+        display: inline-flex !important;
+    }
+
+    /* 4. 右下角悬浮工具栏（分屏答题卡按钮 + 回到顶部按钮） */
+    body.view-practice .practice-float-tools {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        position: fixed;
+        right: 22px;
+        bottom: 28px;
+        z-index: 90;
+    }
+
+    .float-tool-btn {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e293b;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+        cursor: pointer;
+        transition: all 0.18s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+    .float-tool-btn:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .float-sheet-btn {
+        display: none;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+    }
+    .float-sheet-btn:hover {
+        background: #1d4ed8;
+        color: #ffffff;
+    }
+    body.view-practice.scenario-wide-split .float-sheet-btn {
+        display: inline-flex;
+    }
+
+    .float-top-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 18px;
+        font-weight: 800;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+    }
+    .float-top-btn.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
     }
 }
 
@@ -3035,4 +3698,220 @@
 }
 .q-data-table tbody tr:nth-child(even) {
     background: #f8fafc;
+}
+
+
+/* ========================================================
+   阶段 2：极速录卡模式 + 分模块错题筛选 + 复盘笔记中心 + 申论多版本答案
+   ======================================================== */
+.sheet-entry-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 84px;
+}
+.sheet-entry-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+    border: 1px solid #bfdbfe;
+    font-size: 13px;
+    color: #1e3a8a;
+}
+.sheet-entry-group {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.sheet-entry-group-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    border-left: 3.5px solid #2563eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sheet-entry-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-start;
+}
+.sheet-entry-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 210px;
+    padding: 8px;
+    border-radius: 9px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+.sheet-entry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 38px;
+    box-sizing: border-box;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+    flex-shrink: 0;
+}
+.sheet-entry-row.active-entry {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+}
+.sheet-entry-row.filled {
+    background: #ffffff;
+}
+.sheet-entry-row.active-entry.filled {
+    background: #eff6ff;
+}
+.sheet-entry-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e293b;
+    min-width: 36px;
+}
+.sheet-entry-type {
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #475569;
+    font-weight: 700;
+}
+.sheet-entry-type.multi {
+    background: #fef3c7;
+    color: #b45309;
+}
+.sheet-entry-opts {
+    display: flex;
+    gap: 5px;
+}
+.sheet-entry-opt {
+    width: 30px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+.sheet-entry-opt:hover {
+    border-color: #3b82f6;
+    color: #2563eb;
+}
+.sheet-entry-opt.selected {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+.sheet-entry-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #cbd5e1;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+}
+.ss-mod-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+.ss-mod-table th, .ss-mod-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+.ss-mod-table th:first-child, .ss-mod-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+}
+.ss-mod-table thead th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+/* 申论多版本答案 Tabs */
+.ans-ver-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+.ans-ver-tab {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+.ans-ver-tab.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+.ans-ver-tab.ai-tab.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+}
+.ans-ver-tab.user-tab.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+.ans-ver-pane {
+    display: none;
+}
+.ans-ver-pane.active {
+    display: block;
+}
+.ans-ver-ai-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    color: #6d28d9;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }

@@ -1,13 +1,13 @@
-// 公考通 · 核心业务逻辑、状态引擎与云同步控制器 (app.js)
-const STORAGE_KEY_PAPERS = 'gongkaotong_papers_v26';
-const STORAGE_KEY_DATA = 'gongkaotong_user_data_v10';
-const STORAGE_KEY_WRONGS = 'gongkaotong_global_wrongs_v10';
+// 公考通 · 核心业务逻辑、分片数据引擎、状态瘦身与云同步控制器 (app.js)
+// 公共常量 STORAGE_KEY_* / DEFAULT_SYNC_KEY / DOMAIN_META 由 js/store.js 提供
+const STORAGE_KEY_ZJ_CLEANED = 'gongkaotong_zj_keys_cleaned_v2';
 
 // 高清板书灯箱全屏放大函数
 function openImageLightbox(src) {
     const modal = document.getElementById('image-lightbox-modal');
     const img = document.getElementById('lightbox-modal-img');
     if (!modal || !img) return;
+    img.referrerPolicy = 'no-referrer';
     img.src = src;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -18,13 +18,38 @@ function closeImageLightbox() {
     if (!modal) return;
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    resumeTimersIfAllowed();
 }
 
-if (typeof document !== 'undefined') {
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeImageLightbox();
+// 将文本中的 Markdown 图片语法 ![alt](url) 安全转换为可点击放大的 <img>（统一采用 data-lightbox-src 事件委托，无内联脚本拼接）
+function isSafeImageUrl(url) {
+    return /^(?:https?:\/\/|\/|images\/|\.\/|data:image\/(?:png|jpeg|jpg|gif|webp);base64,)/i.test(String(url || '').trim());
+}
+
+function renderMarkdownImagesInEscapedHtml(escapedHtml, opts = {}) {
+    if (!escapedHtml || !escapedHtml.includes('![')) return escapedHtml || '';
+    const wrapClass = opts.wrapClass || 'stem-img-wrap';
+    const imgClass = opts.imgClass || 'q-pic zoomable-img';
+    return escapedHtml.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
+        const cleanUrl = String(url || '').trim();
+        const rawCheckUrl = cleanUrl.replace(/&amp;/g, '&');
+        if (!isSafeImageUrl(rawCheckUrl)) return match;
+        const altText = alt || '配图';
+        return `<div class="${wrapClass}" data-lightbox-src="${cleanUrl}"><img src="${cleanUrl}" class="${imgClass}" alt="${altText}" loading="lazy" referrerpolicy="no-referrer"></div>`;
     });
 }
+
+// 全局图片灯箱事件委托（彻底取代内联 onclick="openImageLightbox('...')" 拼接）
+document.addEventListener('click', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest('[data-lightbox-src]') : null;
+    if (!target) return;
+    const src = target.getAttribute('data-lightbox-src') || '';
+    if (!isSafeImageUrl(src)) return;
+    if (target.closest('.option-row') || target.classList.contains('opt-img-wrap') || target.classList.contains('opt-inline-img')) {
+        e.stopPropagation();
+    }
+    openImageLightbox(src);
+});
 
 function formatTranscriptHtml(text) {
     if (!text) return '';
@@ -33,24 +58,52 @@ function formatTranscriptHtml(text) {
         .filter(Boolean)
         .map(l => {
             let s = escapeHtml(l);
+            s = renderMarkdownImagesInEscapedHtml(s, { wrapClass: 'analysis-img-wrap', imgClass: 'q-pic zoomable-img' });
             s = s.replace(/【(.*?)】/g, '<strong class="transcript-section-title">【$1】</strong>');
+            if (s.startsWith('<div class="analysis-img-wrap"')) return s;
             return '<p>' + s + '</p>';
         })
         .join('');
 }
+
+// ========================================================
+// 分片题库内存缓存与新旧 Schema 统一适配层
+// ========================================================
+let appCatalog = [];       // data/catalog.json
+let appTaxonomy = null;    // data/taxonomy.json
+let appTeachers = [];      // data/teachers.json
+let customTeachers = [];   // 用户自建机构/名师档案（随本地与云同步备份）
+let practiceHistory = [];  // 刷题历史（最多保留最近 5 条，随本地与云同步备份）
+let paperOverrides = {};   // 运行时试卷元数据覆写层（支持覆写内置与自定义卷属性及 hidden）
+let questionPatches = {};  // 轻量级单题增量补丁 { [patchKey]: { stem?, options?, answer?, analysis?, tip?, answers?, deleted? } }
+let aiReviewReports = [];  // 外部 AI 诊断报告列表（随本地与云同步）
+let paperDataCache = {};   // { [paperId]: normalizedPaperObj }
+
+// 桌面端分页防卡顿状态（25 题/页，材料题整组不拆页；移动端仅渲染当前题）
+const DESKTOP_PAGE_SIZE = 25;
+let currentDesktopPage = 1;
+let cachedPageRanges = [];
+let isPrintingFullPaper = false;
+let knowledgeCache = {};   // { [path]: data }
+let customPapers = {};     // 仅存用户自主导入的自定义试卷
+let currentSyncKey = DEFAULT_SYNC_KEY;
 
 // 运行时变量
 let allPapers = {};
 let currentPaperId = 'paper_29';
 let currentMode = 'browse'; // 'browse' | 'exam' | 'practice' | 'wrong'
 let browseShowAnswers = true;
-let userAnswers = {}; // { paperId: { qIndex: ['A'] } }
-  let multiSubmitted = {}; // { paperId: { qIndex: boolean } }
+let userAnswers = {}; // { paperId: { serialNumber: ['A'] } }
+let answerTimestamps = {}; // { paperId: { serialNumber: timestampMs } }
+let paperResetAt = {}; // { paperId: timestampMs }
+let multiSubmitted = {}; // { paperId: { serialNumber: boolean } }
 let examSubmitted = {}; // { paperId: boolean }
 let examRemainingTime = {}; // { paperId: seconds }
-let flaggedQuestions = {}; // { paperId: { qIndex: boolean } }
-let questionTimeSpent = {}; // { paperId: { qIndex: seconds } }
-let globalWrongBank = {}; // { uniqueKey: { qObj, wrongCount, correctStreak, mastered } }
+let flaggedQuestions = {}; // { paperId: { serialNumber: boolean } }
+let questionTimeSpent = {}; // { paperId: { serialNumber: seconds } }
+// 瘦身后的全局错题池：仅存轻量指针，严禁拷贝 qObj
+// { [id]: { id, paperId, serialNumber, wrongCount, correctStreak, mastered, lastWrongTime, updatedAt, deletedAt } }
+let globalWrongBank = {};
 
 let onlyWrongFilter = false;
 let onlyFlagFilter = false;
@@ -63,46 +116,532 @@ let autoJumpOnCorrect = true;
 let questionNotes = {}; // { [paperId]: { [serialNumber]: { tags: [], note: "" } } }
 let openedNotePanels = {}; // { [serialNumber]: boolean }
 
-// 极速抽卡全局配置与倒计时
+// 极速抽卡全局配置与倒计时（支持跨科 / 按模块 / 按难度）
 let cardDrawConfig = {
-    cat: '政治',
+    cat: 'xingce',
     paper: 'all',
+    difficulty: 'all',
     count: 20,
     mode: 'exam'
 };
 let sprintRemainingSec = 50;
 let sprintTimerInterval = null;
 
+// 一次性清空 zj.html 遗留的 localStorage 键（所有 zj_* 前缀键）
+function cleanupLegacyZjStorageKeys() {
+    try {
+        if (localStorage.getItem(STORAGE_KEY_ZJ_CLEANED) === '1') return;
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('zj_')) {
+                keysToRemove.push(k);
+            }
+        }
+        keysToRemove.forEach(k => localStorage.removeItem(k));
+        localStorage.setItem(STORAGE_KEY_ZJ_CLEANED, '1');
+    } catch (e) {
+        console.warn('清理旧 zj.html 缓存键失败:', e);
+    }
+}
+
+// 统一 Schema 访问器与规范化函数（兼容阶段一新 Schema 与用户导入的旧格式试卷）
+function getQuestionStem(q) {
+    if (!q) return '';
+    return q.stem || q.name || '';
+}
+
+function getQuestionStemImages(q) {
+    if (!q) return [];
+    const imgs = [];
+    if (Array.isArray(q.stemImages)) {
+        q.stemImages.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
+    }
+    if (q.pictureUrl && !imgs.includes(q.pictureUrl)) imgs.push(q.pictureUrl);
+    if (q.local_picture_path && !imgs.includes(q.local_picture_path)) imgs.push(q.local_picture_path);
+    return imgs;
+}
+
+function getQuestionMaterial(q) {
+    if (!q) return null;
+    if (q.material && typeof q.material === 'object') {
+        const text = (q.material.text || '').trim();
+        const images = Array.isArray(q.material.images) ? q.material.images.filter(Boolean) : [];
+        if (text || images.length > 0) {
+            return {
+                passageId: q.material.passageId || '',
+                text,
+                images
+            };
+        }
+    }
+    if (q.materialName || q.materialImgUrl || (Array.isArray(q.materialImgUrls) && q.materialImgUrls.length > 0)) {
+        const images = [];
+        if (Array.isArray(q.materialImgUrls)) {
+            q.materialImgUrls.forEach(u => { if (u && !images.includes(u)) images.push(u); });
+        }
+        if (q.materialImgUrl && !images.includes(q.materialImgUrl)) images.push(q.materialImgUrl);
+        return {
+            passageId: '',
+            text: String(q.materialName || '').trim(),
+            images
+        };
+    }
+    return null;
+}
+
+function getQuestionMaterialGroupKey(q) {
+    const mat = getQuestionMaterial(q);
+    if (!mat) return '';
+    return mat.passageId || mat.text || (mat.images && mat.images.join('|')) || '';
+}
+
+function getQuestionAnswer(q) {
+    if (!q) return '';
+    return String(q.answer || q.correctOptions || q.official_answer || '').trim().toUpperCase();
+}
+
+function getQuestionAnalysis(q) {
+    if (!q) return '';
+    return String(q.analysis || q.answerExplanation || q.official_analysis || q.cleanExplanation || '').trim();
+}
+
+function getQuestionAnalysisImages(q) {
+    if (!q) return [];
+    const imgs = [];
+    if (Array.isArray(q.analysisImages)) {
+        q.analysisImages.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
+    }
+    if (q.answerUrl && !imgs.includes(q.answerUrl)) imgs.push(q.answerUrl);
+    return imgs;
+}
+
+function getQuestionItemJudgments(q) {
+    if (!q) return null;
+    const explicit = q.itemJudgments || q.item_judgments || null;
+    if (explicit && Object.keys(explicit).length > 0) return explicit;
+
+    // 运行时兜底：若题干含 ①-⑩ 且解析中明确写出“①正确/②错误”等判定，自动提取 ✔/✖
+    const stem = getQuestionStem(q);
+    const analysis = getQuestionAnalysis(q);
+    if (!stem || !analysis) return null;
+    const markers = [...new Set(stem.match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [])];
+    if (markers.length < 2) return null;
+    const re = /([①②③④⑤⑥⑦⑧⑨⑩](?:[、，,与和]?[①②③④⑤⑥⑦⑧⑨⑩])*)\s*(?:项|句|说法|表述|观点|内容)?\s*(正确|错误|不正确|符合题意|不符合题意|符合|不符合|当选|不当选|相符|不相符|一致|不一致)/g;
+    const inferred = {};
+    let m;
+    while ((m = re.exec(analysis)) !== null) {
+        const mks = m[1].match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [];
+        const isTrue = ['正确', '符合题意', '符合', '当选', '相符', '一致'].includes(m[2]);
+        mks.forEach(mk => {
+            if (markers.includes(mk) && inferred[mk] === undefined) {
+                inferred[mk] = isTrue;
+            }
+        });
+    }
+    return Object.keys(inferred).length >= 2 ? inferred : null;
+}
+
+function normalizeQuestionSchema(rawQ, paperMeta, fallbackIdx) {
+    const serial = Number(rawQ.serialNumber) || fallbackIdx;
+    const pid = rawQ.paperId || (paperMeta && paperMeta.id) || currentPaperId;
+    const ans = getQuestionAnswer(rawQ);
+    const isMulti = (typeof rawQ.is_multi === 'boolean') ? rawQ.is_multi : (ans.length > 1 && ans !== 'NONE');
+    const options = (rawQ.options || []).map(o => ({
+        key: String(o.key || o.option || '').trim(),
+        text: String(o.text !== undefined ? o.text : (o.content || '')),
+        image: o.image || null
+    }));
+
+    const normalized = {
+        ...rawQ,
+        id: rawQ.id || `${pid}_${serial}`,
+        serialNumber: serial,
+        paperId: pid,
+        domain: rawQ.domain || (paperMeta && paperMeta.domain) || 'police',
+        module: rawQ.module || (paperMeta && paperMeta.module) || '',
+        subModule: rawQ.subModule || '',
+        tags: Array.isArray(rawQ.tags) ? rawQ.tags : [],
+        type_label: rawQ.type_label || (isMulti ? '多选题' : '单选题'),
+        is_multi: isMulti,
+        stem: getQuestionStem(rawQ),
+        stemImages: getQuestionStemImages(rawQ),
+        options,
+        answer: ans,
+        analysis: getQuestionAnalysis(rawQ),
+        analysisImages: getQuestionAnalysisImages(rawQ)
+    };
+
+    const mat = getQuestionMaterial(rawQ);
+    if (mat) normalized.material = mat;
+
+    const ij = getQuestionItemJudgments(rawQ);
+    if (ij && Object.keys(ij).length > 0) normalized.itemJudgments = ij;
+
+    return normalized;
+}
+
+function inferLegacyCategory(meta) {
+    if (!meta) return '其他';
+    if (meta.isCardDraw) return '抽卡';
+    if (meta.category) return meta.category;
+    if (meta.domain === 'police') return '公安';
+    if (meta.domain === 'shenlun') return '申论';
+    if (meta.domain === 'xingce') {
+        if (meta.module === '政治理论' || meta.teacherId === 'teacher_xiaohei') return '政治';
+        return '行测';
+    }
+    return '其他';
+}
+
+function getPaperExamDuration(paper) {
+    const len = (paper && Array.isArray(paper.questions) && paper.questions.length)
+        ? paper.questions.length
+        : (paper && paper.total ? paper.total : 100);
+    if (len >= 90) return 120 * 60;
+    return Math.max(20, Math.round(len * 1.2)) * 60;
+}
+
+// 将 paperOverrides（元数据/历史整卷副本）与 questionPatches（轻量单题增量补丁 + 软删除）合并到试卷对象
+function applyPaperOverrideToObj(paperObj, pid) {
+    if (!paperObj || !pid) return paperObj;
+    const ov = paperOverrides && paperOverrides[pid];
+    const merged = { ...paperObj };
+    if (ov && typeof ov === 'object') {
+        ['name', 'domain', 'module', 'examKind', 'paperType', 'region', 'year', 'paperLevel', 'teacherId', 'hidden'].forEach(k => {
+            if (ov[k] !== undefined) merged[k] = ov[k];
+        });
+        if (merged.examKind && !ov.paperType) {
+            merged.paperType = merged.examKind === '真题' ? 'real' : (merged.examKind === '模拟' ? 'mock' : 'teacher');
+        }
+        // 向下兼容历史上已存入 paperOverrides[pid].questions 的副本
+        if (Array.isArray(ov.questions)) {
+            const normQs = ov.questions.map((q, i) => normalizeQuestionSchema(q, merged, i + 1));
+            merged.questions = normQs;
+            merged._loaded = true;
+        }
+        merged._hasOverride = true;
+    }
+    if (Array.isArray(merged.questions) && merged.questions.length > 0) {
+        const patchedQs = merged.questions
+            .map(q => (typeof applyQuestionPatch === 'function' ? applyQuestionPatch(q, questionPatches, pid) : q))
+            .filter(q => !q._deleted && !q.deleted);
+        merged.questions = patchedQs;
+        merged.total = patchedQs.length;
+    }
+    merged.category = inferLegacyCategory(merged);
+    return merged;
+}
+
+// 启动时拉取核心元数据：catalog / taxonomy / teachers
+async function loadCoreMetadata() {
+    const [catRes, taxRes, teaRes] = await Promise.all([
+        fetch('data/catalog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []),
+        fetch('data/taxonomy.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('data/teachers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
+    ]);
+
+    appCatalog = Array.isArray(catRes) ? catRes : [];
+    appTaxonomy = taxRes;
+    appTeachers = Array.isArray(teaRes) ? teaRes : [];
+
+    allPapers = {};
+    const catalogIds = new Set();
+
+    appCatalog.forEach(entry => {
+        catalogIds.add(entry.id);
+        const baseObj = {
+            ...entry,
+            category: inferLegacyCategory(entry),
+            questions: [],
+            _loaded: false,
+            _isBuiltin: true
+        };
+        allPapers[entry.id] = applyPaperOverrideToObj(baseObj, entry.id);
+    });
+
+    // 合并用户自定义导入试卷，同时清理历史混入 STORAGE_KEY_PAPERS 的内置试卷
+    let cleanedCustom = false;
+    for (let pid in customPapers) {
+        if (catalogIds.has(pid) || pid === 'paper_card_draw') {
+            delete customPapers[pid];
+            cleanedCustom = true;
+            continue;
+        }
+        const cp = customPapers[pid];
+        const normQs = (cp.questions || []).map((q, i) => normalizeQuestionSchema(q, cp, i + 1));
+        const baseCustom = {
+            ...cp,
+            category: inferLegacyCategory(cp),
+            questions: normQs,
+            total: normQs.length,
+            _loaded: true,
+            _isCustom: true
+        };
+        allPapers[pid] = applyPaperOverrideToObj(baseCustom, pid);
+    }
+    if (cleanedCustom) {
+        saveCustomPapersToStorage();
+    }
+}
+
+function saveCustomPapersToStorage() {
+    try {
+        GKTStore.saveCustomPapers(customPapers);
+    } catch (e) {
+        console.warn('保存自定义试卷失败:', e);
+    }
+}
+
+// 按需拉取并缓存单个分片试卷 JSON
+async function ensurePaperLoaded(paperId) {
+    if (!paperId) return null;
+    if (paperDataCache[paperId]) {
+        allPapers[paperId] = paperDataCache[paperId];
+        return paperDataCache[paperId];
+    }
+    const existing = allPapers[paperId];
+    if (existing && existing._loaded && Array.isArray(existing.questions) && existing.questions.length > 0) {
+        return existing;
+    }
+    const meta = appCatalog.find(c => c.id === paperId) || existing;
+    if (!meta) return existing || null;
+
+    // 支持按官方真题顺序动态聚合的虚拟套卷（如浙江行测 C卷 2022–2026，零冗余复用分片题库）
+    if (Array.isArray(meta.sourcePapers) && meta.sourcePapers.length > 0) {
+        try {
+            await ensurePapersLoaded(meta.sourcePapers);
+            const merged = [];
+            meta.sourcePapers.forEach(spid => {
+                const sp = allPapers[spid];
+                if (!sp || !Array.isArray(sp.questions)) return;
+                sp.questions.forEach(q => {
+                    if (meta.filterYear && Number(q.year) !== Number(meta.filterYear)) return;
+                    if (meta.filterPaperLevel) {
+                        const ql = q.paperLevel || (String(q.id || '').includes('-A') ? 'A卷' : 'C卷');
+                        if (ql !== meta.filterPaperLevel) return;
+                    }
+                    merged.push({
+                        ...q,
+                        originPaperId: q.originPaperId || spid,
+                        originSerialNumber: q.originSerialNumber || q.serialNumber
+                    });
+                });
+            });
+            // 严格按粉笔官方真题题号升序排列
+            merged.sort((a, b) => (Number(a.serialNumber) || 0) - (Number(b.serialNumber) || 0));
+            const compiledPaper = applyPaperOverrideToObj({
+                ...meta,
+                id: paperId,
+                category: inferLegacyCategory(meta),
+                questions: merged,
+                total: merged.length,
+                _loaded: true,
+                _isBuiltin: true,
+                _isCompiledRealPaper: true
+            }, paperId);
+            paperDataCache[paperId] = compiledPaper;
+            allPapers[paperId] = compiledPaper;
+            return compiledPaper;
+        } catch (err) {
+            console.error(`聚合真题套卷失败 [${paperId}]:`, err);
+            return existing || null;
+        }
+    }
+
+    if (!meta.dataFile) return existing || null;
+
+    try {
+        const res = await fetch(meta.dataFile, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${meta.dataFile})`);
+        const data = await res.json();
+
+        let rawQs = [];
+        if (Array.isArray(data.questions)) {
+            rawQs = data.questions;
+        } else if (Array.isArray(data.papers)) {
+            // 申论真题集（data/shenlun/papers_zj.json）展平为可浏览题目列表，同时挂载材料
+            let seq = 0;
+            data.papers.forEach(sp => {
+                (sp.questions || []).forEach(sq => {
+                    seq++;
+                    rawQs.push({
+                        ...sq,
+                        serialNumber: seq,
+                        paperId: paperId,
+                        material: sp.material ? { passageId: sp.id, text: sp.material, images: [] } : undefined
+                    });
+                });
+            });
+        }
+
+        const normQs = rawQs.map((q, i) => normalizeQuestionSchema(q, meta, i + 1));
+        const loadedPaper = applyPaperOverrideToObj({
+            ...meta,
+            ...data,
+            id: paperId,
+            category: inferLegacyCategory(meta),
+            questions: normQs,
+            total: normQs.length,
+            _loaded: true,
+            _isBuiltin: true
+        }, paperId);
+        paperDataCache[paperId] = loadedPaper;
+        allPapers[paperId] = loadedPaper;
+        return loadedPaper;
+    } catch (err) {
+        console.error(`按需加载题库分片失败 [${paperId}]:`, err);
+        return existing || null;
+    }
+}
+
+async function ensurePapersLoaded(paperIds) {
+    const uniqueIds = [...new Set((paperIds || []).filter(Boolean))];
+    await Promise.all(uniqueIds.map(pid => ensurePaperLoaded(pid)));
+}
+
+// 按需拉取知识点 / 申论素材 JSON（带内存缓存）
+async function loadKnowledgeData(dataPath) {
+    if (!dataPath) return null;
+    if (knowledgeCache[dataPath]) return knowledgeCache[dataPath];
+    try {
+        const res = await fetch(dataPath, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        knowledgeCache[dataPath] = json;
+        return json;
+    } catch (e) {
+        console.error('加载知识点数据失败:', dataPath, e);
+        return null;
+    }
+}
+
+// 按模块/学科/名师条件按需抽题引擎（供后续模块练题与抽卡使用）
+async function queryQuestionsByFilter({ domain, module, subModule, teacherId, paperType } = {}) {
+    const candidateIds = appCatalog
+        .filter(c => (!c.sourcePapers || c.sourcePapers.length === 0)
+            && (!domain || c.domain === domain)
+            && (!teacherId || c.teacherId === teacherId)
+            && (!paperType || c.paperType === paperType)
+            && (!module || c.module === module || c.module === '综合'))
+        .map(c => c.id);
+    await ensurePapersLoaded(candidateIds);
+    const out = [];
+    candidateIds.forEach(pid => {
+        const p = allPapers[pid];
+        if (!p || !Array.isArray(p.questions)) return;
+        p.questions.forEach(q => {
+            if (domain && q.domain !== domain) return;
+            if (module && q.module !== module) return;
+            if (subModule && q.subModule !== subModule) return;
+            if (teacherId && q.teacherId !== teacherId) return;
+            if (paperType && q.paperType !== paperType) return;
+            out.push(q);
+        });
+    });
+    return out;
+}
+
+// 轻量错题指针清洗（剥离历史冗余 qObj，归位抽卡临时 ID）
+function slimWrongRecord(w, fallbackKey) {
+    if (!w || typeof w !== 'object') return null;
+    let pid = w.paperId || (w.qObj && w.qObj.originPaperId) || '';
+    let serial = Number(w.serialNumber || (w.qObj && (w.qObj.originSerialNumber || w.qObj.serialNumber))) || 0;
+
+    if (pid === 'paper_card_draw') {
+        pid = (w.qObj && w.qObj.originPaperId) || '';
+        serial = Number(w.qObj && w.qObj.originSerialNumber) || 0;
+        if (!pid || !serial || pid === 'paper_card_draw') return null;
+    }
+
+    if ((!pid || !serial) && fallbackKey) {
+        const m = String(fallbackKey).match(/^(.+)_(\d+)$/);
+        if (m) {
+            if (!pid) pid = m[1];
+            if (!serial) serial = Number(m[2]);
+        }
+    }
+    if (!pid) return null;
+
+    const id = (w.id && !String(w.id).startsWith('paper_card_draw_'))
+        ? String(w.id)
+        : (serial ? `${pid}_${serial}` : String(fallbackKey || ''));
+    if (!id) return null;
+
+    const lastWrongTime = Number(w.lastWrongTime) || 0;
+    const deletedAt = w.deletedAt ? Number(w.deletedAt) : null;
+    const updatedAt = Number(w.updatedAt) || Math.max(lastWrongTime, deletedAt || 0) || Date.now();
+
+    return {
+        id,
+        paperId: pid,
+        serialNumber: serial,
+        wrongCount: Number(w.wrongCount) || 1,
+        correctStreak: Number(w.correctStreak) || 0,
+        mastered: !!w.mastered,
+        lastWrongTime,
+        updatedAt,
+        ...(deletedAt ? { deletedAt } : {})
+    };
+}
+
+function getQuestionByPointer(paperId, serialNumber, qid) {
+    const p = allPapers[paperId];
+    if (!p || !Array.isArray(p.questions)) return null;
+    if (qid) {
+        const byId = p.questions.find(q => q.id === qid);
+        if (byId) return byId;
+    }
+    if (serialNumber) {
+        const bySerial = p.questions.find(q => Number(q.serialNumber) === Number(serialNumber));
+        if (bySerial) return bySerial;
+    }
+    return null;
+}
 
 // 初始化
 let isAppBooting = true;
 window.addEventListener('DOMContentLoaded', async () => {
     isAppBooting = true;
+    cleanupLegacyZjStorageKeys();
+    await GKTStore.initCustomPapersStorage();
     loadStorageData();
+    initSyncKeyUI();
+    await loadCoreMetadata();
+
+    if (!allPapers[currentPaperId]) {
+        currentPaperId = (appCatalog[0] && appCatalog[0].id) || Object.keys(allPapers)[0] || 'paper_29';
+    }
+
     initPaperSelector();
     updateWrongBadge();
-    switchPaper(currentPaperId, false);
+    if (typeof initUnifiedDomainHub === 'function') {
+        await initUnifiedDomainHub();
+    } else {
+        await switchPaper(currentPaperId, false);
+    }
     setupKeyboardListeners();
     initTouchSwipe();
     initDrawerSwipeClose();
     updateAutoJumpBtn();
-    startLiveQuestionTimer();
-    await fetchCloudProgressOnBoot();
+    await fetchCloudProgressOnBoot(false);
     isAppBooting = false;
 });
 
-// 读取 localStorage 数据
+// 读取 localStorage 数据（仅读用户自定义试卷 + 轻量状态）
 function loadStorageData() {
     try {
-        // 试卷库
-        const storedPapers = localStorage.getItem(STORAGE_KEY_PAPERS);
-        if (storedPapers) {
-            allPapers = JSON.parse(storedPapers);
-            for (let k in DEFAULT_PAPERS) {
-                if (!allPapers[k] || DEFAULT_PAPERS[k]) allPapers[k] = DEFAULT_PAPERS[k];
+        // 同步空间码（开发分支默认隔离至 user_progress_v2_dev）
+        const savedSyncKey = localStorage.getItem(STORAGE_KEY_SYNC_KEY);
+        currentSyncKey = (savedSyncKey && savedSyncKey.trim()) ? savedSyncKey.trim() : DEFAULT_SYNC_KEY;
+
+        // 仅读取用户自主导入的自定义试卷（优先从 IndexedDB 内存镜像缓存读取）
+        const parsedPapers = GKTStore.readCustomPapersSnapshot() || {};
+        customPapers = {};
+        for (let k in parsedPapers) {
+            if (k !== 'paper_card_draw' && parsedPapers[k] && Array.isArray(parsedPapers[k].questions)) {
+                customPapers[k] = parsedPapers[k];
             }
-        } else {
-            allPapers = { ...DEFAULT_PAPERS };
         }
 
         // 用户作答与运行态
@@ -110,16 +649,23 @@ function loadStorageData() {
         if (storedUserData) {
             const parsed = JSON.parse(storedUserData);
             userAnswers = parsed.userAnswers || {};
+            answerTimestamps = parsed.answerTimestamps || {};
+            paperResetAt = parsed.paperResetAt || {};
             multiSubmitted = parsed.multiSubmitted || {};
             examSubmitted = parsed.examSubmitted || {};
             examRemainingTime = parsed.examRemainingTime || {};
             flaggedQuestions = parsed.flaggedQuestions || {};
             questionTimeSpent = parsed.questionTimeSpent || {};
             questionNotes = parsed.questionNotes || {};
+            customTeachers = Array.isArray(parsed.customTeachers) ? parsed.customTeachers : [];
+            practiceHistory = Array.isArray(parsed.practiceHistory) ? parsed.practiceHistory.slice(0, 5) : [];
+            paperOverrides = (parsed.paperOverrides && typeof parsed.paperOverrides === 'object') ? parsed.paperOverrides : {};
+            questionPatches = (parsed.questionPatches && typeof parsed.questionPatches === 'object') ? parsed.questionPatches : {};
+            aiReviewReports = Array.isArray(parsed.aiReviewReports) ? parsed.aiReviewReports : [];
             if (localStorage.getItem('gongkaotong_autojump') !== null) {
                 autoJumpOnCorrect = localStorage.getItem('gongkaotong_autojump') === 'true';
             }
-            if (parsed.lastPaperId && allPapers[parsed.lastPaperId]) {
+            if (parsed.lastPaperId) {
                 currentPaperId = parsed.lastPaperId;
             }
             if (parsed.lastMode) {
@@ -127,60 +673,70 @@ function loadStorageData() {
             }
         }
 
-        // 全局错题池（自动清洗并归位历史抽卡临时ID错题）
+        // 全局错题池（自动瘦身清洗历史冗余 qObj 与抽卡临时 ID）
         const storedWrongs = localStorage.getItem(STORAGE_KEY_WRONGS);
         if (storedWrongs) {
             const rawWrongs = JSON.parse(storedWrongs) || {};
             globalWrongBank = {};
+            let hadLegacyQObj = false;
             for (let k in rawWrongs) {
-                const w = rawWrongs[k];
-                if (!w || !w.qObj) continue;
-                if (w.qObj.answerUrl) {
-                    w.qObj.answerUrl = w.qObj.answerUrl
-                        .replace('images_qs100/', 'images/qs100/')
-                        .replace('images_sww100/', 'images/sww100/')
-                        .replace('images/2027_gsk100_', 'images/gsk100/2027_gsk100_')
-                        .replace('images/2027_gongan_mn1_', 'images/gongan_mn1/2027_gongan_mn1_');
+                const rawW = rawWrongs[k];
+                if (rawW && rawW.qObj) hadLegacyQObj = true;
+                const slim = slimWrongRecord(rawW, k);
+                if (!slim) continue;
+                const existing = globalWrongBank[slim.id];
+                if (!existing || slim.updatedAt >= existing.updatedAt) {
+                    globalWrongBank[slim.id] = slim;
                 }
-                if (w.qObj.pictureUrl) {
-                    w.qObj.pictureUrl = w.qObj.pictureUrl
-                        .replace('images/2027_gongan_mn1_', 'images/gongan_mn1/2027_gongan_mn1_')
-                        .replace('images/2027_gsk100_', 'images/gsk100/2027_gsk100_');
-                }
-                if (w.paperId === 'paper_card_draw') {
-                    const realPid = w.qObj.originPaperId;
-                    const realSerial = w.qObj.originSerialNumber;
-                    if (realPid && realSerial && realPid !== 'paper_card_draw') {
-                        const realKey = `${realPid}_${realSerial}`;
-                        if (!globalWrongBank[realKey]) {
-                            globalWrongBank[realKey] = {
-                                ...w,
-                                id: realKey,
-                                paperId: realPid,
-                                serialNumber: realSerial,
-                                qObj: { ...w.qObj, serialNumber: realSerial }
-                            };
-                        }
-                    }
-                    continue;
-                }
-                globalWrongBank[k] = w;
+            }
+            if (hadLegacyQObj) {
+                try {
+                    localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
+                } catch (e) {}
             }
         }
     } catch (e) {
         console.error('加载本地存储失败:', e);
-        allPapers = { ...DEFAULT_PAPERS };
+        customPapers = {};
     }
 }
 
-// 保存用户数据到 localStorage
-
 // ========================================================
-// 云端自动静默同步与实时持久化引擎
+// 云端自动静默同步与实时持久化引擎（支持 KV 空间隔离与墓碑合并）
 // ========================================================
 let cloudSyncTimer = null;
 let lastCloudSyncPayload = null;
 let isCloudKvBound = true;
+
+function sanitizeSyncKey(raw) {
+    const cleaned = String(raw || '').trim().replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 64);
+    return cleaned || DEFAULT_SYNC_KEY;
+}
+
+function initSyncKeyUI() {
+    const input = document.getElementById('input-sync-key');
+    const hint = document.getElementById('sync-key-hint');
+    if (input) input.value = currentSyncKey;
+    if (hint) hint.innerText = `当前空间：${currentSyncKey}`;
+}
+
+async function updateSyncKey(rawKey, triggerSync = false) {
+    const nextKey = sanitizeSyncKey(rawKey);
+    currentSyncKey = nextKey;
+    try {
+        localStorage.setItem(STORAGE_KEY_SYNC_KEY, nextKey);
+    } catch (e) {}
+    initSyncKeyUI();
+    lastCloudSyncPayload = null;
+    if (triggerSync) {
+        await manualTriggerCloudSync();
+    }
+}
+
+function buildProgressApiUrl(extraQuery = '') {
+    const q = `syncKey=${encodeURIComponent(currentSyncKey)}${extraQuery ? '&' + extraQuery : ''}`;
+    return `/api/progress?${q}`;
+}
 
 function updateSyncIndicator(status, text) {
     const btn = document.getElementById('btn-cloud-sync');
@@ -190,47 +746,46 @@ function updateSyncIndicator(status, text) {
     txt.innerText = text;
 }
 
-function buildSyncPayload() {
-    return {
-        userAnswers,
-        multiSubmitted,
-        examSubmitted,
-        examRemainingTime,
-        flaggedQuestions,
-        questionTimeSpent,
-        questionNotes,
-        globalWrongBank,
-        lastPaperId: currentPaperId,
-        lastMode: currentMode,
-        last_synced_at: new Date().toISOString()
-    };
+function getSlimWrongsMap() {
+    const slimWrongs = {};
+    for (let k in globalWrongBank) {
+        const s = slimWrongRecord(globalWrongBank[k], k);
+        if (s) slimWrongs[s.id] = s;
+    }
+    return slimWrongs;
 }
 
 function triggerAutoCloudSync() {
+    // 仅本地模式开启时严禁向 /api/progress 发送任何请求
+    if (typeof isLocalOnlyMode === 'function' && isLocalOnlyMode()) {
+        updateSyncIndicator('offline', '仅本地');
+        return;
+    }
     // 核心防覆盖锁：页面刚打开尚未从云端拉取完成前，绝不允许把新设备本地空数据推上云端覆盖！
     if (isAppBooting) return;
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(async () => {
         try {
             updateSyncIndicator('syncing', '同步中');
-            const payload = buildSyncPayload();
-            const jsonStr = JSON.stringify(payload);
-            if (jsonStr === lastCloudSyncPayload && isCloudKvBound) {
+            const latestSnap = GKTStore.readUserDataSnapshot();
+            const slimWrongs = getSlimWrongsMap();
+            const fingerprint = JSON.stringify({ d: latestSnap, w: slimWrongs, k: currentSyncKey });
+            if (fingerprint === lastCloudSyncPayload && isCloudKvBound) {
                 updateSyncIndicator('synced', '已同步');
                 return;
             }
-            const res = await fetch('/api/progress', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                cache: 'no-store',
-                body: jsonStr
-            });
-            const resData = await res.json().catch(() => ({}));
-            if (res.ok && resData.success && resData.kvBound !== false) {
+            const resData = await GKTStore.pushCloudProgress({
+                globalWrongBank: slimWrongs,
+                lastPaperId: currentPaperId,
+                lastMode: currentMode
+            }, currentSyncKey);
+            if (resData && resData._localOnlyBlocked) {
+                updateSyncIndicator('offline', '仅本地');
+            } else if (resData && resData.success !== false && resData.kvBound !== false) {
                 isCloudKvBound = true;
-                lastCloudSyncPayload = jsonStr;
+                lastCloudSyncPayload = fingerprint;
                 updateSyncIndicator('synced', '已同步');
-            } else if (resData.kvBound === false) {
+            } else if (resData && resData.kvBound === false) {
                 isCloudKvBound = false;
                 updateSyncIndicator('offline', '仅本地');
             } else {
@@ -243,47 +798,56 @@ function triggerAutoCloudSync() {
 }
 
 async function manualTriggerCloudSync() {
+    if (typeof isLocalOnlyMode === 'function' && isLocalOnlyMode()) {
+        updateSyncIndicator('offline', '仅本地');
+        alert('当前已开启「仅本地模式」，已拦截云端同步请求。如需同步请前往「个人中心」关闭仅本地模式。');
+        return;
+    }
     updateSyncIndicator('syncing', '同步中');
     try {
-        // 先从云端拉取一次做双向合并，再推送最新全量数据，确保多设备互不覆盖
+        // 先从云端拉取一次做全字段双向合并（保持当前题号不跳回第 1 题），再通过 GKTStore 推送最新全量快照
         await fetchCloudProgressOnBoot(true);
-        const payload = buildSyncPayload();
-        const jsonStr = JSON.stringify(payload);
-        const res = await fetch('/api/progress', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            cache: 'no-store',
-            body: jsonStr
-        });
-        const resData = await res.json().catch(() => ({}));
-        if (res.ok && resData.success && resData.kvBound !== false) {
+        const slimWrongs = getSlimWrongsMap();
+        const resData = await GKTStore.pushCloudProgress({
+            globalWrongBank: slimWrongs,
+            lastPaperId: currentPaperId,
+            lastMode: currentMode
+        }, currentSyncKey);
+        if (resData && resData.success !== false && resData.kvBound !== false) {
             isCloudKvBound = true;
-            lastCloudSyncPayload = jsonStr;
+            lastCloudSyncPayload = JSON.stringify({ d: GKTStore.readUserDataSnapshot(), w: slimWrongs, k: currentSyncKey });
             updateSyncIndicator('synced', '已同步');
             let totalAnsCnt = 0;
             for (let p in userAnswers) totalAnsCnt += Object.keys(userAnswers[p] || {}).length;
             const totalWrongCnt = getActiveWrongsList().length;
-            alert(`🎉 多设备云端进度双向同步成功！\n当前云端已保存：${totalAnsCnt} 道作答记录、${totalWrongCnt} 道错题。`);
-        } else if (resData.kvBound === false) {
+            alert(`多设备云端进度双向同步成功！\n同步空间：${currentSyncKey}\n当前云端已保存：${totalAnsCnt} 道作答记录、${totalWrongCnt} 道错题。`);
+        } else if (resData && resData.kvBound === false) {
             isCloudKvBound = false;
             updateSyncIndicator('offline', '仅本地');
-            alert('⚠️ 当前 Cloudflare Worker 尚未绑定 KV 云数据库 (PROGRESS_KV)，数据仅保存在本机浏览器。\n请在 Cloudflare 控制台 -> gongkao -> Settings -> Bindings 中绑定变量名为 PROGRESS_KV 的 KV Namespace 即可开启全设备实时同步！');
+            alert('当前 Cloudflare Worker 尚未绑定 KV 云数据库 (PROGRESS_KV)，数据仅保存在本机浏览器。');
         } else {
             updateSyncIndicator('offline', '同步失败');
-            alert('⚠️ 云端同步暂时失败：' + (resData.error || '网络异常') + '，数据已安全保存在本地。');
+            alert('云端同步暂时失败：' + ((resData && resData.error) || '网络异常') + '，数据已安全保存在本地。');
         }
     } catch (e) {
         updateSyncIndicator('offline', '仅本地');
-        alert('💡 当前为离线/本地模式，数据已安全保存在本机浏览器。');
+        alert('当前为离线/本地模式或请求超时（' + (e.message || '网络异常') + '），数据已安全保存在本机浏览器。');
     }
 }
 
-async function fetchCloudProgressOnBoot(silentSkipSave = false) {
+async function fetchCloudProgressOnBoot(preservePosition = false) {
+    if (typeof isLocalOnlyMode === 'function' && isLocalOnlyMode()) {
+        updateSyncIndicator('offline', '仅本地');
+        return;
+    }
     try {
-        const res = await fetch('/api/progress?t=' + Date.now(), {
+        const res = await fetch(buildProgressApiUrl('t=' + Date.now()), {
             method: 'GET',
             cache: 'no-store',
-            headers: { 'Cache-Control': 'no-cache' }
+            headers: {
+                'Cache-Control': 'no-cache',
+                'X-Sync-Key': currentSyncKey
+            }
         });
         if (!res.ok) {
             updateSyncIndicator('offline', '仅本地');
@@ -296,53 +860,134 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
             return;
         }
         isCloudKvBound = true;
-        if (result.userAnswers || result.globalWrongBank || result.questionNotes) {
+
+        const hasRemotePayload = !!(result.userAnswers || result.globalWrongBank || result.questionNotes || result.paperResetAt
+            || (Array.isArray(result.customTeachers) && result.customTeachers.length > 0)
+            || (Array.isArray(result.practiceHistory) && result.practiceHistory.length > 0)
+            || (result.paperOverrides && Object.keys(result.paperOverrides).length > 0)
+            || (result.questionPatches && Object.keys(result.questionPatches).length > 0)
+            || (Array.isArray(result.aiReviewReports) && result.aiReviewReports.length > 0));
+        if (hasRemotePayload) {
             let merged = false;
-            if (result.userAnswers) {
-                for (let pid in result.userAnswers) {
-                    if (!userAnswers[pid]) userAnswers[pid] = {};
-                    for (let q in result.userAnswers[pid]) {
-                        if (!userAnswers[pid][q] || userAnswers[pid][q].length === 0) {
-                            userAnswers[pid][q] = result.userAnswers[pid][q];
-                            merged = true;
+            const remoteResetMap = result.paperResetAt || {};
+            const remoteAnsTsMap = result.answerTimestamps || {};
+
+            // 1. 优先合并试卷重置墓碑（resetAt）：若远端重置时间晚于本地，清理本地该试卷旧数据
+            const allPids = new Set([
+                ...Object.keys(paperResetAt),
+                ...Object.keys(remoteResetMap),
+                ...Object.keys(result.userAnswers || {}),
+                ...Object.keys(userAnswers)
+            ]);
+
+            allPids.forEach(pid => {
+                const localReset = Number(paperResetAt[pid]) || 0;
+                const remoteReset = Number(remoteResetMap[pid]) || 0;
+                const effectiveReset = Math.max(localReset, remoteReset);
+
+                if (remoteReset > localReset) {
+                    paperResetAt[pid] = remoteReset;
+                    // 清理早于 remoteReset 的本地作答记录
+                    if (userAnswers[pid]) {
+                        for (let q in userAnswers[pid]) {
+                            const lts = Number((answerTimestamps[pid] && answerTimestamps[pid][q]) || 0);
+                            if (lts <= remoteReset) {
+                                delete userAnswers[pid][q];
+                                if (multiSubmitted[pid]) delete multiSubmitted[pid][q];
+                                if (questionTimeSpent[pid]) delete questionTimeSpent[pid][q];
+                                if (answerTimestamps[pid]) delete answerTimestamps[pid][q];
+                            }
                         }
                     }
+                    flaggedQuestions[pid] = {};
+                    examSubmitted[pid] = false;
+                    merged = true;
                 }
-            }
+
+                // 2. 合并单题作答（按 updatedAt 时间戳，忽略早于 effectiveReset 的旧作答）
+                const rAnsObj = (result.userAnswers && result.userAnswers[pid]) || {};
+                const rTsObj = remoteAnsTsMap[pid] || {};
+                if (!userAnswers[pid]) userAnswers[pid] = {};
+                if (!answerTimestamps[pid]) answerTimestamps[pid] = {};
+                if (!multiSubmitted[pid]) multiSubmitted[pid] = {};
+
+                for (let q in rAnsObj) {
+                    const rVal = rAnsObj[q];
+                    const rTs = Number(rTsObj[q]) || 0;
+                    const lVal = userAnswers[pid][q];
+                    const lTs = Number(answerTimestamps[pid][q]) || 0;
+
+                    // 若该卷发生过更晚的重置，忽略早于重置时间的远端旧答案
+                    if (effectiveReset > 0 && rTs > 0 && rTs <= effectiveReset) continue;
+                    if (localReset > remoteReset && rTs === 0) continue;
+
+                    const hasLocalVal = Array.isArray(lVal) && lVal.length > 0;
+                    const hasRemoteVal = Array.isArray(rVal) && rVal.length > 0;
+
+                    if (rTs > lTs) {
+                        if (hasRemoteVal) {
+                            userAnswers[pid][q] = rVal;
+                        } else {
+                            delete userAnswers[pid][q];
+                        }
+                        answerTimestamps[pid][q] = rTs;
+                        if (result.multiSubmitted && result.multiSubmitted[pid] && result.multiSubmitted[pid][q] !== undefined) {
+                            multiSubmitted[pid][q] = result.multiSubmitted[pid][q];
+                        }
+                        merged = true;
+                    } else if (rTs === lTs && !hasLocalVal && hasRemoteVal) {
+                        userAnswers[pid][q] = rVal;
+                        merged = true;
+                    }
+                }
+            });
+
             if (result.multiSubmitted) {
                 for (let pid in result.multiSubmitted) {
+                    if ((Number(paperResetAt[pid]) || 0) > (Number(remoteResetMap[pid]) || 0)) continue;
                     if (!multiSubmitted[pid]) multiSubmitted[pid] = {};
                     for (let q in result.multiSubmitted[pid]) {
-                        if (!multiSubmitted[pid][q]) {
-                            multiSubmitted[pid][q] = result.multiSubmitted[pid][q];
+                        if (result.multiSubmitted[pid][q] && !multiSubmitted[pid][q]) {
+                            multiSubmitted[pid][q] = true;
                             merged = true;
                         }
                     }
                 }
             }
+
             if (result.examSubmitted) {
                 for (let pid in result.examSubmitted) {
+                    if ((Number(paperResetAt[pid]) || 0) > (Number(remoteResetMap[pid]) || 0)) continue;
                     if (result.examSubmitted[pid] && !examSubmitted[pid]) {
                         examSubmitted[pid] = true;
                         merged = true;
                     }
                 }
             }
+
+            // 3. 合并轻量错题本（按 updatedAt 时间戳，正确同步 mastered / deletedAt 墓碑）
             if (result.globalWrongBank) {
                 for (let k in result.globalWrongBank) {
-                    const cw = result.globalWrongBank[k];
-                    if (!cw || !cw.qObj) continue;
-                    if (!globalWrongBank[k]) {
-                        globalWrongBank[k] = cw;
+                    const cw = slimWrongRecord(result.globalWrongBank[k], k);
+                    if (!cw) continue;
+                    const lw = globalWrongBank[cw.id];
+                    if (!lw) {
+                        globalWrongBank[cw.id] = cw;
                         merged = true;
-                    } else if ((cw.lastWrongTime || 0) > (globalWrongBank[k].lastWrongTime || 0)) {
-                        globalWrongBank[k] = cw;
-                        merged = true;
+                    } else {
+                        const lUpd = Number(lw.updatedAt || lw.lastWrongTime || 0);
+                        const cUpd = Number(cw.updatedAt || cw.lastWrongTime || 0);
+                        if (cUpd > lUpd) {
+                            globalWrongBank[cw.id] = cw;
+                            merged = true;
+                        }
                     }
                 }
             }
+
             if (result.flaggedQuestions) {
                 for (let pid in result.flaggedQuestions) {
+                    if ((Number(paperResetAt[pid]) || 0) > (Number(remoteResetMap[pid]) || 0)) continue;
                     if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
                     for (let q in result.flaggedQuestions[pid]) {
                         if (result.flaggedQuestions[pid][q] && !flaggedQuestions[pid][q]) {
@@ -352,6 +997,7 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
                     }
                 }
             }
+
             if (result.questionNotes) {
                 for (let pid in result.questionNotes) {
                     if (!questionNotes[pid]) questionNotes[pid] = {};
@@ -363,8 +1009,77 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
                     }
                 }
             }
+
+            if (Array.isArray(result.customTeachers) && result.customTeachers.length > 0) {
+                const localMap = {};
+                customTeachers.forEach(t => { if (t && t.id) localMap[t.id] = t; });
+                result.customTeachers.forEach(rt => {
+                    if (!rt || !rt.id) return;
+                    const lt = localMap[rt.id];
+                    if (!lt || (Number(rt.updatedAt) || 0) > (Number(lt.updatedAt) || 0)) {
+                        localMap[rt.id] = rt;
+                        merged = true;
+                    }
+                });
+                customTeachers = Object.values(localMap);
+            }
+
+            if (Array.isArray(result.practiceHistory) && result.practiceHistory.length > 0) {
+                const hMap = {};
+                (practiceHistory || []).forEach(h => { if (h && h.key) hMap[h.key] = h; });
+                result.practiceHistory.forEach(rh => {
+                    if (!rh || !rh.key) return;
+                    const lh = hMap[rh.key];
+                    if (!lh || (Number(rh.updatedAt) || 0) > (Number(lh.updatedAt) || 0)) {
+                        hMap[rh.key] = rh;
+                        merged = true;
+                    }
+                });
+                practiceHistory = Object.values(hMap)
+                    .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))
+                    .slice(0, 5);
+            }
+
+            if (result.paperOverrides && typeof result.paperOverrides === 'object') {
+                for (let pid in result.paperOverrides) {
+                    const rov = result.paperOverrides[pid];
+                    const lov = paperOverrides[pid];
+                    if (rov && (!lov || (Number(rov.updatedAt) || 0) > (Number(lov.updatedAt) || 0))) {
+                        paperOverrides[pid] = rov;
+                        if (allPapers[pid]) allPapers[pid] = applyPaperOverrideToObj(allPapers[pid], pid);
+                        merged = true;
+                    }
+                }
+            }
+
+            if (result.questionPatches && typeof result.questionPatches === 'object') {
+                for (let pk in result.questionPatches) {
+                    const rp = result.questionPatches[pk];
+                    const lp = questionPatches[pk];
+                    if (rp && (!lp || (Number(rp.updatedAt) || 0) > (Number(lp.updatedAt) || 0))) {
+                        questionPatches[pk] = rp;
+                        merged = true;
+                    }
+                }
+            }
+
+            if (Array.isArray(result.aiReviewReports) && result.aiReviewReports.length > 0) {
+                const rMap = {};
+                (aiReviewReports || []).forEach(r => { if (r && r.id) rMap[r.id] = r; });
+                result.aiReviewReports.forEach(rr => {
+                    if (!rr || !rr.id) return;
+                    const lr = rMap[rr.id];
+                    if (!lr || (Number(rr.updatedAt) || 0) > (Number(lr.updatedAt) || 0)) {
+                        rMap[rr.id] = rr;
+                        merged = true;
+                    }
+                });
+                aiReviewReports = Object.values(rMap).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+            }
+
             if (result.questionTimeSpent) {
                 for (let pid in result.questionTimeSpent) {
+                    if ((Number(paperResetAt[pid]) || 0) > (Number(remoteResetMap[pid]) || 0)) continue;
                     if (!questionTimeSpent[pid]) questionTimeSpent[pid] = {};
                     for (let s in result.questionTimeSpent[pid]) {
                         if (!questionTimeSpent[pid][s]) {
@@ -374,28 +1089,76 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
                     }
                 }
             }
+
             // 如果当前设备本地是空的，自动无缝切换到云端最后刷的那套试卷和模式
             const localHadData = !!localStorage.getItem(STORAGE_KEY_DATA);
-            if (!localHadData && result.lastPaperId && allPapers[result.lastPaperId]) {
+            let switchedPaperFromCloud = false;
+            if (!preservePosition && !localHadData && result.lastPaperId && allPapers[result.lastPaperId]) {
                 currentPaperId = result.lastPaperId;
                 if (result.lastMode) currentMode = result.lastMode;
+                switchedPaperFromCloud = true;
                 merged = true;
             }
+
+            // 统一通过 GKTStore.mergeCloudProgress 合并 studyHub / dailyActivity / profile* / customTeachers 等全量字段，严禁丢失新字段
+            const latestBeforeMerge = GKTStore.readUserDataSnapshot();
+            const fullMergeRes = GKTStore.mergeCloudProgress(latestBeforeMerge, result);
+            if (fullMergeRes.changed) merged = true;
+
             if (merged) {
-                // 只写本地 localStorage，不反向触发 POST 竞态
                 try {
-                    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({
-                        userAnswers, multiSubmitted, examSubmitted, examRemainingTime,
-                        flaggedQuestions, questionTimeSpent, questionNotes,
-                        lastPaperId: currentPaperId, lastMode: currentMode
-                    }));
-                    localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
-                } catch (e) {}
+                    const mergedFull = GKTStore.saveUserDataPatch({
+                        ...fullMergeRes.data,
+                        userAnswers,
+                        answerTimestamps,
+                        paperResetAt,
+                        multiSubmitted,
+                        examSubmitted,
+                        examRemainingTime,
+                        flaggedQuestions,
+                        questionTimeSpent,
+                        questionNotes,
+                        customTeachers: GKTStore._mergeByIdList(fullMergeRes.data.customTeachers, customTeachers),
+                        practiceHistory: (practiceHistory || []).slice(0, 5),
+                        paperOverrides,
+                        questionPatches,
+                        aiReviewReports,
+                        lastPaperId: currentPaperId,
+                        lastMode: currentMode
+                    });
+                    customTeachers = mergedFull.customTeachers;
+                    globalWrongBank = GKTStore.mergeWrongsIntoStorage(globalWrongBank);
+                } catch (e) {
+                    console.error('云同步落盘失败:', e);
+                }
+
                 initPaperSelector();
                 updateWrongBadge();
-                const sel = document.getElementById('paper-selector');
-                if (sel) sel.value = currentPaperId;
-                switchMode(currentMode);
+
+                // 若当前停留在首页大厅，仅刷新首页大厅统计与历史，绝不在首页渲染题目 DOM
+                if (typeof activeAppView !== 'undefined' && activeAppView === 'home') {
+                    if (typeof renderHomeHubView === 'function') await renderHomeHubView();
+                } else {
+                    if (switchedPaperFromCloud) {
+                        await ensurePaperLoaded(currentPaperId);
+                    }
+                    if (currentMode === 'wrong') {
+                        await ensureWrongPapersLoaded();
+                    }
+                    const sel = document.getElementById('paper-selector');
+                    if (sel) sel.value = currentPaperId;
+
+                    if (preservePosition) {
+                        const qs = getQuestions();
+                        const keptIdx = Math.min(Math.max(1, currentQuestionIndex), Math.max(1, qs.length));
+                        currentQuestionIndex = keptIdx;
+                        renderQuestions();
+                        renderSheet();
+                        updateFocusCard(keptIdx, false);
+                    } else {
+                        await switchMode(currentMode);
+                    }
+                }
             }
             lastCloudSyncPayload = JSON.stringify(buildSyncPayload());
         }
@@ -405,33 +1168,330 @@ async function fetchCloudProgressOnBoot(silentSkipSave = false) {
     }
 }
 
+// 写入前统一通过 GKTStore.saveUserDataPatch 与 mergeWrongsIntoStorage 安全合并，防多标签页互盖；写入失败明确告警
+let _lastQuotaAlertAt = 0;
 function persistUserData() {
     try {
-        const data = {
-            userAnswers,
-            multiSubmitted,
-            examSubmitted,
-            examRemainingTime,
-            flaggedQuestions,
-            questionTimeSpent,
-            questionNotes,
-            lastPaperId: currentPaperId,
-            lastMode: currentMode
-        };
-        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(data));
-        localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(globalWrongBank));
+        const saved = GKTStore.saveUserDataPatch((latest) => {
+            if (latest.paperOverrides && typeof latest.paperOverrides === 'object') {
+                for (const pid in latest.paperOverrides) {
+                    const lv = latest.paperOverrides[pid];
+                    const mv = paperOverrides[pid];
+                    if (lv && (!mv || (Number(lv.updatedAt) || 0) > (Number(mv.updatedAt) || 0))) {
+                        paperOverrides[pid] = lv;
+                    }
+                }
+            }
+            if (latest.questionPatches && typeof latest.questionPatches === 'object') {
+                for (const pk in latest.questionPatches) {
+                    const lv = latest.questionPatches[pk];
+                    const mv = questionPatches[pk];
+                    if (lv && (!mv || (Number(lv.updatedAt) || 0) > (Number(mv.updatedAt) || 0))) {
+                        questionPatches[pk] = lv;
+                    }
+                }
+            }
+            if (Array.isArray(latest.aiReviewReports) && latest.aiReviewReports.length > aiReviewReports.length) {
+                aiReviewReports = latest.aiReviewReports;
+            }
+            return {
+                userAnswers,
+                answerTimestamps,
+                paperResetAt,
+                multiSubmitted,
+                examSubmitted,
+                examRemainingTime,
+                flaggedQuestions,
+                questionTimeSpent,
+                questionNotes,
+                customTeachers,
+                practiceHistory: (practiceHistory || []).slice(0, 5),
+                paperOverrides,
+                questionPatches,
+                aiReviewReports,
+                lastPaperId: currentPaperId,
+                lastMode: currentMode
+            };
+        });
+        if (saved && Array.isArray(saved.customTeachers)) {
+            customTeachers = saved.customTeachers;
+        }
+        globalWrongBank = GKTStore.mergeWrongsIntoStorage(globalWrongBank);
         updateWrongBadge();
         triggerAutoCloudSync();
     } catch (e) {
         console.error('保存本地存储失败:', e);
+        const now = Date.now();
+        if (now - _lastQuotaAlertAt > 15000) {
+            _lastQuotaAlertAt = now;
+            const isQuota = e && (e.name === 'QuotaExceededError' || e.code === 22);
+            alert(isQuota
+                ? '警告：浏览器本地存储空间（5MB）已满，当前进度未能写入！请前往「个人中心 → 同步与备份」导出全量备份，或在「题库管理」清理大体积自定义试卷。'
+                : '警告：保存本地数据失败（' + (e.message || '未知错误') + '），请注意备份当前进度。');
+        }
     }
 }
 
-// 实时单题计时器
+window.addEventListener('gkt-custom-papers-updated', () => {
+    const latestCustom = GKTStore.readCustomPapersSnapshot() || {};
+    customPapers = {};
+    for (const pid in latestCustom) {
+        if (latestCustom[pid] && latestCustom[pid].id && pid !== 'paper_card_draw') {
+            customPapers[pid] = latestCustom[pid];
+            allPapers[pid] = applyPaperOverrideToObj({ ...latestCustom[pid], _loaded: true }, pid);
+        }
+    }
+    if (typeof activeAppView !== 'undefined' && activeAppView === 'home' && typeof renderHomePaperSectionOnly === 'function') {
+        renderHomePaperSectionOnly();
+    }
+});
+
+// 跨标签页同步：当 study.html / manage.html / profile.html / review.html 更新数据时，静默刷新内存共享资产
+window.addEventListener('storage', (ev) => {
+    if (!ev || !ev.key) return;
+    if (ev.key === STORAGE_KEY_DATA) {
+        const latest = GKTStore.readUserDataSnapshot();
+        customTeachers = Array.isArray(latest.customTeachers) ? latest.customTeachers : customTeachers;
+        paperOverrides = latest.paperOverrides || paperOverrides;
+        questionPatches = latest.questionPatches || questionPatches;
+        aiReviewReports = Array.isArray(latest.aiReviewReports) ? latest.aiReviewReports : aiReviewReports;
+        if (typeof aiTutorState !== 'undefined' && aiTutorState.open) {
+            refreshAiTutorDrawerUI();
+        }
+    } else if (ev.key === STORAGE_KEY_WRONGS) {
+        globalWrongBank = GKTStore.readWrongsSnapshot();
+        updateWrongBadge();
+    }
+});
+
+// 刷题模式双计时方式（累加计时 + 倒计时，默认均关闭，可单选或同时开启）
+let practiceCountupEnabled = localStorage.getItem('practice_countup_enabled') === '1';
+let practiceCountdownEnabled = localStorage.getItem('practice_countdown_enabled') === '1';
+let practiceCountdownDuration = Math.max(10, parseInt(localStorage.getItem('practice_countdown_duration') || '50', 10) || 50);
+let practiceCountdownRemaining = practiceCountdownDuration;
 let liveQuestionTimer = null;
+let practiceCountdownInterval = null;
+
+function isSprintCardDrawPaper() {
+    const curPaper = allPapers[currentPaperId];
+    return !!(curPaper && curPaper.isCardDraw && curPaper.cardDrawMode === 'exam');
+}
+
+function isTimerAllowedMode() {
+    if (currentMode === 'practice') return true;
+    if (currentMode === 'exam' && !examSubmitted[currentPaperId]) return true;
+    return false;
+}
+
+function shouldRunPracticeCountup() {
+    if (typeof activeAppView !== 'undefined' && activeAppView !== 'practice') return false;
+    if (isAnyModalOrDrawerOpen()) return false;
+    if (!isTimerAllowedMode()) return false;
+    if (!practiceCountupEnabled) return false;
+    if (isSprintCardDrawPaper()) return false;
+    return true;
+}
+
+function shouldRunPracticeCountdown() {
+    if (typeof activeAppView !== 'undefined' && activeAppView !== 'practice') return false;
+    if (isAnyModalOrDrawerOpen()) return false;
+    if (!isTimerAllowedMode()) return false;
+    if (!practiceCountdownEnabled) return false;
+    if (isSprintCardDrawPaper()) return false;
+    return true;
+}
+
+function toggleNavTimerPopover(e) {
+    if (e) e.stopPropagation();
+    const pop = document.getElementById('nav-timer-popover');
+    if (!pop) return;
+    if (typeof closeNavSettingsPopover === 'function') closeNavSettingsPopover();
+    pop.classList.toggle('open');
+    updatePracticeTimerUI();
+}
+
+function closeNavTimerPopover() {
+    const pop = document.getElementById('nav-timer-popover');
+    if (pop) pop.classList.remove('open');
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('nav-timer-wrap');
+        if (wrap && !wrap.contains(e.target)) {
+            closeNavTimerPopover();
+        }
+    });
+}
+
+function updatePracticeTimerUI() {
+    const anyOn = practiceCountupEnabled || practiceCountdownEnabled;
+    ['switch-practice-countup', 'switch-settings-countup'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('on', practiceCountupEnabled);
+    });
+    ['switch-practice-countdown', 'switch-settings-countdown'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('on', practiceCountdownEnabled);
+    });
+
+    document.querySelectorAll('.timer-dur-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === practiceCountdownDuration);
+    });
+
+    const navWrap = document.getElementById('nav-timer-wrap');
+    if (navWrap) {
+        navWrap.style.display = (currentMode === 'practice' || currentMode === 'exam') ? 'inline-flex' : 'none';
+    }
+
+    const navBtn = document.getElementById('btn-nav-practice-timer');
+    const navTxt = document.getElementById('nav-practice-timer-text');
+    if (navBtn) {
+        navBtn.classList.toggle('active', anyOn);
+        navBtn.classList.remove('urgent');
+    }
+    if (navTxt) {
+        if (!anyOn) {
+            navTxt.innerText = '⏱️ 计时：关';
+        } else if (practiceCountupEnabled && practiceCountdownEnabled) {
+            navTxt.innerText = '⏱️ 累加 + 倒计时';
+        } else if (practiceCountupEnabled) {
+            navTxt.innerText = '⏱️ 累加计时';
+        } else {
+            navTxt.innerText = '⏳ 倒计时';
+        }
+    }
+
+    const navExamEl = document.getElementById('nav-exam-timer');
+    if (navExamEl) {
+        navExamEl.style.display = (currentMode === 'exam') ? 'inline-flex' : 'none';
+    }
+
+    const mTimerBox = document.querySelector('.m-timer-box');
+    if (mTimerBox) {
+        const showMobileTimer = (currentMode === 'exam') || (currentMode === 'practice' && anyOn);
+        mTimerBox.style.display = showMobileTimer ? 'flex' : 'none';
+        mTimerBox.style.visibility = showMobileTimer ? 'visible' : 'hidden';
+    }
+}
+
+function togglePracticeCountup() {
+    practiceCountupEnabled = !practiceCountupEnabled;
+    localStorage.setItem('practice_countup_enabled', practiceCountupEnabled ? '1' : '0');
+    if (practiceCountupEnabled) {
+        startLiveQuestionTimer();
+    } else {
+        stopLiveQuestionTimer();
+    }
+    updatePracticeTimerUI();
+    if (typeof activeAppView === 'undefined' || activeAppView === 'practice') {
+        renderQuestions();
+    }
+}
+
+function togglePracticeCountdown() {
+    practiceCountdownEnabled = !practiceCountdownEnabled;
+    localStorage.setItem('practice_countdown_enabled', practiceCountdownEnabled ? '1' : '0');
+    practiceCountdownRemaining = practiceCountdownDuration;
+    updatePracticeTimerUI();
+    if (typeof activeAppView === 'undefined' || activeAppView === 'practice') {
+        renderQuestions();
+        if (practiceCountdownEnabled) {
+            startPracticeCountdown(true);
+        } else {
+            stopPracticeCountdown();
+        }
+    }
+    updateMobileUI();
+}
+
+function setPracticeCountdownDuration(sec) {
+    practiceCountdownDuration = Math.max(10, Number(sec) || 50);
+    localStorage.setItem('practice_countdown_duration', String(practiceCountdownDuration));
+    practiceCountdownRemaining = practiceCountdownDuration;
+    updatePracticeTimerUI();
+    if (typeof activeAppView === 'undefined' || activeAppView === 'practice') {
+        renderQuestions();
+        if (practiceCountdownEnabled) {
+            startPracticeCountdown(true);
+        }
+    }
+}
+
+function updateQuestionCountdownBarUI(displayIdx, sec) {
+    const textEl = document.getElementById(`q-countdown-text-${displayIdx}`);
+    const fillEl = document.getElementById(`q-countdown-fill-${displayIdx}`);
+    const toastEl = document.getElementById(`q-countdown-toast-${displayIdx}`);
+    if (!textEl || !fillEl) return;
+
+    const safeSec = Math.max(0, Number(sec) || 0);
+    textEl.innerText = safeSec <= 0 ? '已超时' : `${safeSec}s`;
+    const pct = Math.max(0, Math.min(100, (safeSec / practiceCountdownDuration) * 100));
+    fillEl.style.width = `${pct}%`;
+
+    const isUrgent = safeSec <= 5;
+    textEl.classList.toggle('urgency', isUrgent);
+    fillEl.classList.toggle('urgency', isUrgent);
+    if (toastEl) {
+        toastEl.style.display = isUrgent ? 'inline-block' : 'none';
+        toastEl.innerText = safeSec <= 0 ? '⏰ 已到单题限时' : '⚠️ 即将超时，注意节奏';
+    }
+}
+
+function startPracticeCountdown(resetSec = true) {
+    stopPracticeCountdown();
+    if (!shouldRunPracticeCountdown()) return;
+
+    const questions = getQuestions();
+    const curQ = questions && questions[currentQuestionIndex - 1];
+    if (curQ && isQuestionAnswered(curQ, currentPaperId)) {
+        updateQuestionCountdownBarUI(currentQuestionIndex, practiceCountdownRemaining);
+        return;
+    }
+
+    if (resetSec) {
+        practiceCountdownRemaining = practiceCountdownDuration;
+    }
+    updateQuestionCountdownBarUI(currentQuestionIndex, practiceCountdownRemaining);
+
+    practiceCountdownInterval = setInterval(() => {
+        if (!shouldRunPracticeCountdown()) {
+            stopPracticeCountdown();
+            return;
+        }
+        if (typeof document !== 'undefined' && (document.hidden || (document.hasFocus && !document.hasFocus()))) {
+            return;
+        }
+        const qs = getQuestions();
+        const q = qs && qs[currentQuestionIndex - 1];
+        if (q && isQuestionAnswered(q, currentPaperId)) {
+            stopPracticeCountdown();
+            return;
+        }
+        if (practiceCountdownRemaining > 0) {
+            practiceCountdownRemaining--;
+            updateQuestionCountdownBarUI(currentQuestionIndex, practiceCountdownRemaining);
+            if (practiceCountdownRemaining <= 5 && practiceCountdownRemaining > 0) {
+                if (typeof playUrgencyBeep === 'function') playUrgencyBeep();
+            }
+            if (practiceCountdownRemaining === 0) {
+                if (typeof playUrgencyBeep === 'function') playUrgencyBeep();
+                stopPracticeCountdown();
+            }
+        }
+    }, 1000);
+}
+
+function stopPracticeCountdown() {
+    if (practiceCountdownInterval) {
+        clearInterval(practiceCountdownInterval);
+        practiceCountdownInterval = null;
+    }
+}
 
 function startLiveQuestionTimer() {
-    if (liveQuestionTimer) clearInterval(liveQuestionTimer);
+    stopLiveQuestionTimer();
+    if (!shouldRunPracticeCountup()) return;
     liveQuestionTimer = setInterval(tickCurrentQuestionTimer, 1000);
 }
 
@@ -443,7 +1503,7 @@ function stopLiveQuestionTimer() {
 }
 
 function isAnyModalOrDrawerOpen() {
-    const ids = ['score-modal', 'paper-modal', 'card-draw-modal', 'pdf-export-modal'];
+    const ids = ['score-modal', 'paper-modal', 'teacher-modal', 'card-draw-modal', 'pdf-export-modal'];
     for (let id of ids) {
         const el = document.getElementById(id);
         if (el && el.style.display === 'flex') return true;
@@ -455,25 +1515,64 @@ function isAnyModalOrDrawerOpen() {
     return false;
 }
 
-// 全局只注册一次页面可见性与焦点监听，严禁放在 stopLiveQuestionTimer 内重复注册
+// 全局只注册一次页面可见性与焦点监听，严格区分考试倒计时与刷题双计时
 if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             stopLiveQuestionTimer();
-        } else if (!isAnyModalOrDrawerOpen() && currentMode !== 'browse') {
-            startLiveQuestionTimer();
+            stopPracticeCountdown();
+            stopTimer();
+        } else {
+            resumeTimersIfAllowed();
         }
     });
 }
 if (typeof window !== 'undefined') {
     window.addEventListener('blur', () => {
         stopLiveQuestionTimer();
+        stopPracticeCountdown();
     });
     window.addEventListener('focus', () => {
-        if (!isAnyModalOrDrawerOpen() && currentMode !== 'browse') {
-            startLiveQuestionTimer();
-        }
+        if (shouldRunPracticeCountup()) startLiveQuestionTimer();
+        if (shouldRunPracticeCountdown()) startPracticeCountdown(false);
     });
+}
+
+function resumeTimersIfAllowed() {
+    if ((typeof activeAppView !== 'undefined' && activeAppView !== 'practice') || isAnyModalOrDrawerOpen()) return;
+    if (currentMode === 'exam') {
+        if (!examSubmitted[currentPaperId]) {
+            startTimer();
+            if (shouldRunPracticeCountup()) startLiveQuestionTimer();
+            if (shouldRunPracticeCountdown()) startPracticeCountdown(false);
+        }
+        return;
+    }
+    if (currentMode === 'practice') {
+        stopTimer();
+        if (shouldRunPracticeCountup()) startLiveQuestionTimer();
+        if (shouldRunPracticeCountdown()) startPracticeCountdown(false);
+        if (isSprintCardDrawPaper()) {
+            const questions = getQuestions();
+            const curQ = questions && questions[currentQuestionIndex - 1];
+            if (curQ && !isQuestionAnswered(curQ, currentPaperId)) {
+                startSprintCountdown(currentQuestionIndex);
+            }
+        }
+        return;
+    }
+    stopTimer();
+    stopLiveQuestionTimer();
+    stopPracticeCountdown();
+}
+
+function getEffectiveTimeTarget(q) {
+    if (!q) return { pid: currentPaperId, serial: 1 };
+    const curPaper = allPapers[currentPaperId];
+    if (currentMode === 'wrong' || (curPaper && curPaper.isCardDraw)) {
+        return { pid: getOriginPaperId(q), serial: getOriginSerial(q) };
+    }
+    return { pid: currentPaperId, serial: q.serialNumber };
 }
 
 function isQuestionAnswered(q, paperId) {
@@ -499,8 +1598,9 @@ function tickCurrentQuestionTimer() {
         return;
     }
 
-    // 背题模式下无需计时（只用于刷题、模考、错题训练）
-    if (currentMode === 'browse' || currentMode === 'wrong') {
+    // 仅刷题模式且用户主动开启累加计时时才运行
+    if (!shouldRunPracticeCountup()) {
+        stopLiveQuestionTimer();
         return;
     }
 
@@ -509,17 +1609,18 @@ function tickCurrentQuestionTimer() {
     if (currentQuestionIndex < 1 || currentQuestionIndex > questions.length) return;
     const q = questions[currentQuestionIndex - 1];
     if (!q) return;
-    const s = q.serialNumber;
 
     // 核心修复：如果用户已经作答选完了，立刻停止计时！永久锁定该题作答实际耗时，不再继续跑秒
     if (isQuestionAnswered(q, currentPaperId)) {
         return;
     }
 
-    if (!questionTimeSpent[currentPaperId]) {
-        questionTimeSpent[currentPaperId] = {};
+    // 抽卡模式下同步归属到原题耗时，同时保持当前抽卡视图可见
+    const target = getEffectiveTimeTarget(q);
+    if (!questionTimeSpent[target.pid]) {
+        questionTimeSpent[target.pid] = {};
     }
-    const cur = questionTimeSpent[currentPaperId][s] || 0;
+    const cur = questionTimeSpent[target.pid][target.serial] || 0;
 
     // 超过 5 分钟 (300 秒) 以上停止计时，不再增加时间
     if (cur >= 300) {
@@ -527,7 +1628,11 @@ function tickCurrentQuestionTimer() {
     }
 
     const nextTime = cur + 1;
-    questionTimeSpent[currentPaperId][s] = nextTime;
+    questionTimeSpent[target.pid][target.serial] = nextTime;
+    if (target.pid !== currentPaperId) {
+        if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
+        questionTimeSpent[currentPaperId][q.serialNumber] = nextTime;
+    }
     updateCircleDisplay(currentQuestionIndex, nextTime);
 }
 
@@ -597,41 +1702,32 @@ function recordCurrentQuestionPace() {
 function updateWrongBadge() {
     const badge = document.getElementById('wrong-count-badge');
     if (!badge) return;
-    const activeWrongs = Object.values(globalWrongBank).filter(item => !item.mastered);
+    const activeWrongs = getActiveWrongsList();
     badge.innerText = activeWrongs.length;
 }
 
-// 试卷选择器
+// 试卷选择器（兼容公安、政治、行测、申论与自定义试卷）
 function initPaperSelector() {
     const sel = document.getElementById('paper-selector');
     if (!sel) return;
     sel.innerHTML = '';
-    
+
     const groups = {
-        '政治': { label: '🏛️ 政治理论题库', icon: '🏛️ ', options: [] },
         '公安': { label: '🛡️ 公安专业题库', icon: '🛡️ ', options: [] },
+        '政治': { label: '🏛️ 政治理论题库', icon: '🏛️ ', options: [] },
+        '行测': { label: '📐 行测专项题库', icon: '📐 ', options: [] },
+        '申论': { label: '✍️ 申论真题库', icon: '✍️ ', options: [] },
         '抽卡': { label: '🎲 极速抽卡专项', icon: '🎲 ', options: [] },
-        '其他': { label: '📁 其他题库', icon: '📄 ', options: [] }
+        '其他': { label: '📁 自定义与其他题库', icon: '📄 ', options: [] }
     };
-    
+
     for (let id in allPapers) {
         const p = allPapers[id];
-        let cat = p.category;
-        if (p.isCardDraw) {
-            cat = '抽卡';
-        } else if (!cat) {
-            if (id.includes('qs') || id.includes('sww') || id.includes('gsk') || p.name.includes('政治') || p.name.includes('求是') || p.name.includes('十五五')) {
-                cat = '政治';
-            } else if ((id.includes('29') || id.includes('30')) || p.name.includes('公安') || p.name.includes('警考')) {
-                cat = '公安';
-            } else {
-                cat = '其他';
-            }
-        }
+        const cat = inferLegacyCategory(p);
         if (!groups[cat]) groups[cat] = { label: cat, icon: '', options: [] };
         groups[cat].options.push({ id: id, name: p.name });
     }
-    
+
     for (let gKey in groups) {
         const grp = groups[gKey];
         if (grp.options.length > 0) {
@@ -654,59 +1750,90 @@ function changePaper(paperId) {
     switchPaper(paperId, true);
 }
 
-function switchPaper(paperId, resetScroll = true) {
+async function switchPaper(paperId, resetScroll = true) {
     recordCurrentQuestionPace();
     stopSprintCountdown();
     stopTimer();
     if (!allPapers[paperId]) paperId = Object.keys(allPapers)[0];
+    if (!paperId) return;
+
     currentPaperId = paperId;
     currentQuestionIndex = 1;
     onlyWrongFilter = false;
     onlyFlagFilter = false;
 
-    const paper = allPapers[paperId];
+    // 按需异步加载对应分片 JSON
+    const paper = await ensurePaperLoaded(paperId);
+    if (!paper) return;
+
+    const totalLen = (paper.questions && paper.questions.length) || paper.total || 0;
     document.getElementById('page-main-title').innerText = paper.name;
-    document.getElementById('meta-total').innerText = `总题数：${paper.questions.length}题`;
-    document.getElementById('meta-score').innerText = `满分：${paper.questions.length}分`;
-    document.getElementById('paper-selector').value = paperId;
+    document.getElementById('meta-total').innerText = `总题数：${totalLen}题`;
+    document.getElementById('meta-score').innerText = `满分：${totalLen}分`;
+    const sel = document.getElementById('paper-selector');
+    if (sel) sel.value = paperId;
 
     if (!userAnswers[paperId]) userAnswers[paperId] = {};
+    if (!answerTimestamps[paperId]) answerTimestamps[paperId] = {};
     if (!multiSubmitted[paperId]) multiSubmitted[paperId] = {};
     if (!flaggedQuestions[paperId]) flaggedQuestions[paperId] = {};
     if (!questionTimeSpent[paperId]) questionTimeSpent[paperId] = {};
-    if (examRemainingTime[paperId] === undefined) examRemainingTime[paperId] = 120 * 60;
+    if (examRemainingTime[paperId] === undefined) examRemainingTime[paperId] = getPaperExamDuration(paper);
 
-    switchMode(currentMode);
+    await switchMode(currentMode);
     if (resetScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     activeQuestionEnterTime = Date.now();
     persistUserData();
 }
 
-// 获取当前上下文题目列表
-let wrongCategoryFilter = 'all'; // 'all' | '政治' | '公安'
+// 错题本分科与一级模块筛选状态（替代旧的仅粗分“政治/公安”）
+let wrongDomainFilter = 'all'; // 'all' | 'xingce' | 'police' | 'shenlun'
+let wrongModuleFilter = '';    // '' = 全部模块，或具体一级模块名
+
+function getWrongItemMeta(w) {
+    if (!w) return { domain: 'xingce', module: '综合' };
+    const p = allPapers[w.paperId];
+    const qObj = getQuestionByPointer(w.paperId, w.serialNumber, w.id);
+    const domain = (qObj && qObj.domain) || (p && p.domain) || (isSecurityQuestion(w) ? 'police' : 'xingce');
+    const mod = (qObj && qObj.module) || (p && p.module) || '综合';
+    return { domain, module: mod };
+}
+
+function setWrongDomainFilter(dom) {
+    wrongDomainFilter = dom;
+    wrongModuleFilter = '';
+    currentQuestionIndex = 1;
+    renderQuestions();
+    renderSheet();
+    updateFocusCard(1, false);
+}
+
+function setWrongModuleFilter(mod) {
+    wrongModuleFilter = (wrongModuleFilter === mod) ? '' : mod;
+    currentQuestionIndex = 1;
+    renderQuestions();
+    renderSheet();
+    updateFocusCard(1, false);
+}
 
 function isPoliticalQuestion(item) {
     if (!item) return false;
-    const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if ((pid.includes('29') || pid.includes('30'))) return false;
-    if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return false;
+    const pid = item.paperId || '';
+    const p = allPapers[pid];
+    if (p && p.domain === 'police') return false;
+    if (pid.includes('29') || pid.includes('30') || pid.includes('31') || pid.includes('32') || pid.includes('zj202')) return false;
+    if (p && p.category && p.category.includes('公安')) return false;
     return true;
 }
 
 function isSecurityQuestion(item) {
     if (!item) return false;
-    const pid = item.paperId || (item.qObj && item.qObj.originPaperId) || '';
-    if ((pid.includes('29') || pid.includes('30'))) return true;
-    if (allPapers[pid] && allPapers[pid].category && allPapers[pid].category.includes('公安')) return true;
+    const pid = item.paperId || '';
+    const p = allPapers[pid];
+    if (p && p.domain === 'police') return true;
+    if (pid.includes('29') || pid.includes('30') || pid.includes('31') || pid.includes('32') || pid.includes('zj202')) return true;
+    if (p && p.category && p.category.includes('公安')) return true;
     return false;
-}
-
-function setWrongCategoryFilter(cat) {
-    wrongCategoryFilter = cat;
-    currentQuestionIndex = 1;
-    renderQuestions();
-    renderSheet();
-    updateFocusCard(1, false);
 }
 
 function getQuestionBySerialInCurrentView(serialNumber) {
@@ -727,13 +1854,8 @@ function getEffectiveAnsForQuestion(q) {
 
 function getEffectiveTimeForQuestion(q) {
     if (!q) return 0;
-    const s = q.serialNumber;
-    if (currentMode === 'wrong') {
-        const origPid = getOriginPaperId(q);
-        const origS = getOriginSerial(q);
-        return (questionTimeSpent[origPid] && questionTimeSpent[origPid][origS]) || 0;
-    }
-    return (questionTimeSpent[currentPaperId] && questionTimeSpent[currentPaperId][s]) || 0;
+    const target = getEffectiveTimeTarget(q);
+    return (questionTimeSpent[target.pid] && questionTimeSpent[target.pid][target.serial]) || 0;
 }
 
 function getEffectiveFlagForQuestion(q) {
@@ -751,7 +1873,7 @@ function getEffectiveNoteForQuestion(q) {
 }
 
 function getOriginPaperId(q) {
-    return (q && q.originPaperId) ? q.originPaperId : currentPaperId;
+    return (q && q.originPaperId) ? q.originPaperId : ((q && q.paperId) ? q.paperId : currentPaperId);
 }
 
 function getOriginSerial(q) {
@@ -759,13 +1881,23 @@ function getOriginSerial(q) {
 }
 
 function getActiveWrongsList() {
-    return Object.values(globalWrongBank).filter(w => w && !w.mastered && w.qObj);
+    return Object.values(globalWrongBank).filter(w => w && !w.mastered && !w.deletedAt && w.paperId);
+}
+
+async function ensureWrongPapersLoaded() {
+    const pids = getActiveWrongsList().map(w => w.paperId);
+    if (pids.length > 0) {
+        await ensurePapersLoaded(pids);
+    }
 }
 
 function removeWrongQuestion(uniqueKey, event) {
     if (event) event.stopPropagation();
     if (globalWrongBank[uniqueKey]) {
+        const now = Date.now();
         globalWrongBank[uniqueKey].mastered = true;
+        globalWrongBank[uniqueKey].deletedAt = now;
+        globalWrongBank[uniqueKey].updatedAt = now;
         persistUserData();
         const qs = getQuestions();
         if (currentQuestionIndex > qs.length) {
@@ -779,51 +1911,133 @@ function removeWrongQuestion(uniqueKey, event) {
 
 function getQuestions() {
     if (currentMode === 'wrong') {
-        let wrongs = getActiveWrongsList();
-        if (wrongCategoryFilter === '政治') {
-            wrongs = wrongs.filter(w => isPoliticalQuestion(w));
-        } else if (wrongCategoryFilter === '公安') {
-            wrongs = wrongs.filter(w => isSecurityQuestion(w));
-        }
-        return wrongs.map((w, idx) => ({
-            ...w.qObj,
-            originPaperId: w.paperId || w.qObj.originPaperId || currentPaperId,
-            originSerialNumber: w.serialNumber || w.qObj.originSerialNumber || w.qObj.serialNumber,
-            wrongUniqueKey: w.id || `${w.paperId}_${w.serialNumber}`,
-            serialNumber: idx + 1
-        }));
+        const wrongs = getActiveWrongsList();
+        const resolved = [];
+        wrongs.forEach(w => {
+            const qObj = getQuestionByPointer(w.paperId, w.serialNumber, w.id);
+            if (!qObj) return;
+            const meta = getWrongItemMeta(w);
+            if (wrongDomainFilter !== 'all' && meta.domain !== wrongDomainFilter) return;
+            if (wrongModuleFilter && meta.module !== wrongModuleFilter) return;
+            resolved.push({
+                ...qObj,
+                domain: meta.domain,
+                module: meta.module,
+                originPaperId: w.paperId,
+                originSerialNumber: w.serialNumber || qObj.serialNumber,
+                wrongUniqueKey: w.id || `${w.paperId}_${w.serialNumber}`,
+                serialNumber: resolved.length + 1
+            });
+        });
+        return resolved;
     }
     return allPapers[currentPaperId]?.questions || [];
 }
 
-// 键盘监听（支持 A B C D、空格/方向键切题、F 键快速标记存疑）
+function closeTopmostOverlayOnEscape() {
+    const lightbox = document.getElementById('image-lightbox-modal');
+    if (lightbox && lightbox.classList.contains('active')) {
+        closeImageLightbox();
+        return true;
+    }
+    const scoreModal = document.getElementById('score-modal');
+    if (scoreModal && scoreModal.style.display === 'flex') {
+        closeModalAndReview();
+        return true;
+    }
+    const paperModal = document.getElementById('paper-modal');
+    if (paperModal && paperModal.style.display === 'flex') {
+        closePaperModal();
+        return true;
+    }
+    const teacherModal = document.getElementById('teacher-modal');
+    if (teacherModal && teacherModal.style.display === 'flex') {
+        if (typeof closeTeacherModal === 'function') closeTeacherModal();
+        return true;
+    }
+    const drawModal = document.getElementById('card-draw-modal');
+    if (drawModal && drawModal.style.display === 'flex') {
+        closeCardDrawModal();
+        return true;
+    }
+    const pdfModal = document.getElementById('pdf-export-modal');
+    if (pdfModal && pdfModal.style.display === 'flex') {
+        closePdfExportModal();
+        return true;
+    }
+    const drawer = document.getElementById('mobile-drawer');
+    if (drawer && drawer.classList.contains('open')) {
+        closeMobileDrawer();
+        return true;
+    }
+    if (document.body.classList.contains('desktop-sheet-popover')) {
+        toggleDesktopSheetPopover(false);
+        return true;
+    }
+    const pop = document.getElementById('nav-settings-popover');
+    if (pop && pop.classList.contains('open')) {
+        closeNavSettingsPopover();
+        return true;
+    }
+    return false;
+}
+
+// 键盘监听（支持 A B C D、空格/方向键切题、F 键标记存疑、M 键切换分屏、Esc 关闭灯箱/弹窗）
 function setupKeyboardListeners() {
     window.addEventListener('keydown', (e) => {
         // 允许所有系统级快捷键（如 Ctrl+C 复制、Ctrl+A 全选、Ctrl+V 粘贴、Cmd+C 等）正常工作，绝不拦截！
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-        if (document.getElementById('score-modal').style.display === 'flex') return;
-        if (document.getElementById('paper-modal').style.display === 'flex') return;
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        // Escape 键：优先关闭图片灯箱或当前打开的弹窗/抽屉
+        if (e.key === 'Escape') {
+            if (closeTopmostOverlayOnEscape()) {
+                e.preventDefault();
+            }
+            return;
+        }
+
+        if (isAnyModalOrDrawerOpen()) return;
+        if (typeof activeAppView !== 'undefined' && activeAppView !== 'practice') return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
 
         const key = e.key.toUpperCase();
         const questions = getQuestions();
         const q = questions[currentQuestionIndex - 1];
 
+        // 极速录卡独立模式：双键位盲打（A/B/C/D + 1/2/3/4 + 小键盘 Numpad1-4 + Enter/Space + Backspace/方向键）
+        if (currentMode === 'answer_sheet') {
+            const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'Numpad1': 'A', 'Numpad2': 'B', 'Numpad3': 'C', 'Numpad4': 'D' };
+            const mappedOpt = ['A', 'B', 'C', 'D'].includes(key) ? key : (numMap[e.code] || numMap[e.key] || null);
+            if (mappedOpt && q) {
+                e.preventDefault();
+                handleAnswerSheetKeyOption(currentQuestionIndex, mappedOpt);
+                return;
+            }
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                focusAnswerSheetRow(Math.min(questions.length, currentQuestionIndex + 1), true);
+                return;
+            }
+            if (e.key === 'Backspace' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                focusAnswerSheetRow(Math.max(1, currentQuestionIndex - 1), true);
+                return;
+            }
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                focusAnswerSheetRow(Math.min(questions.length, currentQuestionIndex + 1), true);
+                return;
+            }
+            return;
+        }
+
         // F 键：切换当前题存疑标记
-                if (key === 'F' && q) {
+        if (key === 'F' && q) {
             e.preventDefault();
             toggleFlagQuestion(q.serialNumber);
             return;
         }
-        if (key === 'M') {
-            e.preventDefault();
-            toggleCurrentScenarioDrawer();
-            return;
-        }
-        if (e.key === 'Escape') {
-            closeScenarioDrawer();
-        }  // 空格键 / Enter键 处理（多选题优先触发确认作答）
+        // 空格键 / Enter键 处理（多选题优先触发确认作答）
         if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             if (q && q.is_multi && (currentMode === 'practice' || currentMode === 'wrong')) {
@@ -860,6 +2074,49 @@ function setupKeyboardListeners() {
 }
 
 // 切换当前题存疑标记
+// 单卡局部重绘：仅替换当前题卡 DOM，彻底消除 130 题整卷点选闪烁与材料区重绘（动态筛选视图或未命中节点时安全回退全量渲染）
+function rerenderSingleQuestionCard(serialNumber) {
+    if (currentMode === 'answer_sheet') {
+        renderQuestions();
+        return;
+    }
+    if ((typeof filterFlaggedOnly !== 'undefined' && filterFlaggedOnly) || (typeof filterWrongOnly !== 'undefined' && filterWrongOnly)) {
+        renderQuestions();
+        return;
+    }
+    const questions = getQuestions();
+    if (!Array.isArray(questions) || questions.length === 0) {
+        renderQuestions();
+        return;
+    }
+    const qIdx = questions.findIndex(item => item.serialNumber === serialNumber);
+    if (qIdx === -1) {
+        renderQuestions();
+        return;
+    }
+    const displayIdx = qIdx + 1;
+    const oldEl = document.getElementById('q-' + displayIdx);
+    if (!oldEl) {
+        renderQuestions();
+        return;
+    }
+    const q = questions[qIdx];
+    const isSubmitted = !!examSubmitted[currentPaperId];
+    const curPaperAns = userAnswers[currentPaperId] || {};
+    const html = renderSingleQuestionCard(q, displayIdx, isSubmitted, curPaperAns);
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html.trim();
+    const newEl = tmp.firstElementChild;
+    if (!newEl) {
+        renderQuestions();
+        return;
+    }
+    if (oldEl.classList.contains('active-focus')) {
+        newEl.classList.add('active-focus');
+    }
+    oldEl.replaceWith(newEl);
+}
+
 function toggleFlagQuestion(serialNumber) {
     const q = getQuestionBySerialInCurrentView(serialNumber);
     const pid = q ? getOriginPaperId(q) : currentPaperId;
@@ -867,7 +2124,7 @@ function toggleFlagQuestion(serialNumber) {
     if (!flaggedQuestions[pid]) flaggedQuestions[pid] = {};
     flaggedQuestions[pid][s] = !flaggedQuestions[pid][s];
     persistUserData();
-    renderQuestions();
+    rerenderSingleQuestionCard(serialNumber);
     renderSheet();
     updateFocusCard(currentQuestionIndex, false);
 }
@@ -892,10 +2149,14 @@ function preloadNearbyQuestionImages(centerNum) {
         if (num >= 1 && num <= questions.length) {
             const q = questions[num - 1];
             if (!q) return;
-            if (q.answerUrl) preloadSingleImage(q.answerUrl);
-            if (q.pictureUrl) preloadSingleImage(q.pictureUrl);
-            if (q.local_picture_path) preloadSingleImage(q.local_picture_path);
-            if (q.materialImgUrl) preloadSingleImage(q.materialImgUrl);
+            getQuestionStemImages(q).forEach(preloadSingleImage);
+            getQuestionAnalysisImages(q).forEach(preloadSingleImage);
+            const mat = getQuestionMaterial(q);
+            if (mat && mat.images) mat.images.forEach(preloadSingleImage);
+            (q.options || []).forEach(o => {
+                if (typeof o.image === 'string') preloadSingleImage(o.image);
+                else if (Array.isArray(o.image)) o.image.forEach(preloadSingleImage);
+            });
         }
     });
 }
@@ -913,15 +2174,20 @@ function updateFocusCard(num, smoothScroll = true) {
     currentQuestionIndex = num;
     activeQuestionEnterTime = Date.now();
 
+    // 若目标题不在当前分页/移动端单题 DOM 中，自动跳页并重渲染该页/该题
+    let targetQ = document.getElementById('q-' + num);
+    if (!targetQ && (typeof activeAppView === 'undefined' || activeAppView === 'practice')) {
+        renderQuestions();
+        targetQ = document.getElementById('q-' + num);
+    }
+
     document.querySelectorAll('.question-item').forEach(el => el.classList.remove('active-focus'));
     document.querySelectorAll('.scenario-split-wrapper').forEach(el => el.classList.remove('has-active-focus'));
-    const targetQ = document.getElementById('q-' + num);
     if (targetQ) {
         targetQ.classList.add('active-focus');
         const parentScenario = targetQ.closest('.scenario-split-wrapper');
         if (parentScenario) parentScenario.classList.add('has-active-focus');
         if (window.innerWidth <= 768) {
-            // 只有当真正切换到另一道题时，才重置到顶部并播放左右滑入动画！同题点击绝不重置滚动！
             if (isDifferentQuestion) {
                 window.scrollTo({ top: 0, behavior: 'instant' });
                 const isFwd = num > prevIndex;
@@ -942,13 +2208,29 @@ function updateFocusCard(num, smoothScroll = true) {
         targetSheetBtn.classList.add('current-active');
     }
 
-    // 聚焦即启动实时单题计时
-    startLiveQuestionTimer();
-    const curQ = questions[num - 1];
-    if (curQ && isQuestionAnswered(curQ, currentPaperId)) {
-        stopSprintCountdown();
-    } else {
-        startSprintCountdown(num);
+    // 聚焦时仅按当前模式启动对应计时器（累加计时与倒计时可独立或同时运行，考试模式仅走整卷倒计时）
+    if (typeof activeAppView === 'undefined' || activeAppView === 'practice') {
+        if (shouldRunPracticeCountup()) {
+            startLiveQuestionTimer();
+        } else {
+            stopLiveQuestionTimer();
+        }
+        if (shouldRunPracticeCountdown()) {
+            startPracticeCountdown(isDifferentQuestion);
+        } else {
+            stopPracticeCountdown();
+        }
+        if (isSprintCardDrawPaper()) {
+            const curQ = questions[num - 1];
+            if (curQ && isQuestionAnswered(curQ, currentPaperId)) {
+                stopSprintCountdown();
+            } else {
+                startSprintCountdown(num);
+            }
+        }
+        if (typeof updateActiveHistoryProgress === 'function') {
+            updateActiveHistoryProgress();
+        }
     }
     updateMobileUI();
     preloadNearbyQuestionImages(num);
@@ -1008,10 +2290,23 @@ if (typeof document !== 'undefined') {
     });
 }
 
-function switchMode(mode) {
+async function switchMode(mode) {
     recordCurrentQuestionPace();
     stopAllTimersAndCountdowns();
     currentMode = mode;
+    // 若之前在知识点/申论素材视图，切换刷题模式时自动恢复刷题容器
+    if (typeof hubState !== 'undefined' && hubState.subView === 'knowledge') {
+        hubState.subView = 'questions';
+        const kvPanel = document.getElementById('knowledge-view-panel');
+        const paperHeader = document.getElementById('paper-header');
+        const qList = document.getElementById('questions-list');
+        const sidebar = document.querySelector('.sidebar');
+        if (kvPanel) kvPanel.classList.remove('active');
+        if (paperHeader) paperHeader.style.display = '';
+        if (qList) qList.style.display = '';
+        if (sidebar) sidebar.style.display = '';
+        if (typeof renderDomainHubShellOnly === 'function') renderDomainHubShellOnly();
+    }
     onlyWrongFilter = false;
     onlyFlagFilter = false;
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
@@ -1023,52 +2318,64 @@ function switchMode(mode) {
     const examControls = document.getElementById('exam-controls');
     const modeText = document.getElementById('meta-mode-text');
 
-    toggleBtn.style.display = 'inline-flex';
+    if (mode === 'wrong') {
+        await ensureWrongPapersLoaded();
+    }
 
     if (mode === 'browse') {
         modeText.innerText = '背题';
-        toggleBtn.disabled = false;
-        toggleBtn.style.opacity = '1';
+        if (toggleBtn) toggleBtn.classList.toggle('disabled', false);
         setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
-        timerEl.style.display = 'none';
-        examControls.style.display = 'none';
+        if (timerEl) timerEl.style.display = 'none';
+        if (examControls) examControls.style.display = 'none';
         hideShortcutBar();
         stopTimer();
+        stopLiveQuestionTimer();
     } else if (mode === 'exam') {
         modeText.innerText = '模考';
-        timerEl.style.display = 'inline-block';
-        examControls.style.display = 'block';
+        if (timerEl) timerEl.style.display = 'inline-block';
+        if (examControls) examControls.style.display = examSubmitted[currentPaperId] ? 'none' : 'block';
         showShortcutBarBriefly();
+        stopLiveQuestionTimer();
         if (!examSubmitted[currentPaperId]) {
-            toggleBtn.disabled = true;
-            toggleBtn.style.opacity = '0.6';
+            if (toggleBtn) toggleBtn.classList.toggle('disabled', true);
             setAnsToggleBtnText('🔒 答案锁定');
             startTimer();
         } else {
-            toggleBtn.disabled = false;
-            toggleBtn.style.opacity = '1';
+            if (toggleBtn) toggleBtn.classList.toggle('disabled', false);
             setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
+            stopTimer();
         }
     } else if (mode === 'practice') {
         modeText.innerText = '刷题';
-        toggleBtn.disabled = false;
-        toggleBtn.style.opacity = '1';
+        if (toggleBtn) toggleBtn.classList.toggle('disabled', false);
         setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
-        timerEl.style.display = 'none';
-        examControls.style.display = 'block';
+        if (timerEl) timerEl.style.display = 'none';
+        if (examControls) examControls.style.display = 'none';
         showShortcutBarBriefly();
         stopTimer();
+    } else if (mode === 'answer_sheet') {
+        modeText.innerText = '极速录卡';
+        if (toggleBtn) toggleBtn.classList.toggle('disabled', true);
+        setAnsToggleBtnText('📝 录卡中');
+        if (timerEl) timerEl.style.display = 'none';
+        if (examControls) examControls.style.display = 'none';
+        hideShortcutBar();
+        stopTimer();
+        stopLiveQuestionTimer();
+        stopPracticeCountdown();
     } else if (mode === 'wrong') {
         modeText.innerText = '错题查看';
-        toggleBtn.disabled = false;
-        toggleBtn.style.opacity = '1';
+        if (toggleBtn) toggleBtn.classList.toggle('disabled', false);
         setAnsToggleBtnText(browseShowAnswers ? '隐藏解析' : '显示解析');
-        timerEl.style.display = 'none';
-        examControls.style.display = 'none';
+        if (timerEl) timerEl.style.display = 'none';
+        if (examControls) examControls.style.display = 'none';
         showShortcutBarBriefly();
         stopTimer();
+        stopLiveQuestionTimer();
     }
 
+    updatePracticeTimerUI();
     renderQuestions();
     renderSheet();
     updateFocusCard(1, false);
@@ -1114,22 +2421,43 @@ function toggleShortcutBar() {
     }
 }
 
-// 计时器
+// 考试模式整卷倒计时（与刷题单题计时完全隔离，立即刷新顶栏/侧边栏/移动端倒计时）
+function renderExamCountdownDisplay(sec) {
+    const safeSec = Math.max(0, Number(sec) || 0);
+    const mins = Math.floor(safeSec / 60);
+    const secs = safeSec % 60;
+    const text = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+    const sideEl = document.getElementById('exam-timer');
+    if (sideEl) sideEl.innerText = text;
+    const navEl = document.getElementById('nav-exam-timer');
+    if (navEl) navEl.innerText = '⏱️ ' + text;
+    const mEl = document.getElementById('m-header-timer');
+    if (mEl && currentMode === 'exam') mEl.innerText = text;
+}
+
 function startTimer() {
     stopTimer();
-    let sec = examRemainingTime[currentPaperId] || (120 * 60);
+    if (currentMode !== 'exam' || examSubmitted[currentPaperId]) return;
+    const curPaper = allPapers[currentPaperId];
+    let sec = examRemainingTime[currentPaperId] !== undefined
+        ? examRemainingTime[currentPaperId]
+        : getPaperExamDuration(curPaper);
+    examRemainingTime[currentPaperId] = sec;
+    renderExamCountdownDisplay(sec);
+
     examTimerInterval = setInterval(() => {
-        if (sec <= 0) {
-            submitExam();
+        if (currentMode !== 'exam' || examSubmitted[currentPaperId]) {
             stopTimer();
+            return;
+        }
+        if (sec <= 0) {
+            stopTimer();
+            submitExam();
             return;
         }
         sec--;
         examRemainingTime[currentPaperId] = sec;
-        const mins = Math.floor(sec / 60);
-        const secs = sec % 60;
-        document.getElementById('exam-timer').innerText = 
-            (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+        renderExamCountdownDisplay(sec);
     }, 1000);
 }
 
@@ -1160,8 +2488,6 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     let isEvaluated = false;
     if (currentMode === 'browse' || currentMode === 'wrong') {
         isEvaluated = browseShowAnswers;
-    } else if (currentMode === 'wrong') {
-        isEvaluated = browseShowAnswers; // 错题查看模式默认直接展示错题答案与解析
     } else if (currentMode === 'exam') {
         isEvaluated = isSubmitted;
     } else if (currentMode === 'practice') {
@@ -1188,29 +2514,50 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     const hasNoteForQ = (curQNoteObj.tags && curQNoteObj.tags.length > 0) || (curQNoteObj.note && curQNoteObj.note.trim());
     const isSprintExam = !!(allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw && allPapers[currentPaperId].cardDrawMode === 'exam');
 
-    let cardHtml = `<div class="question-item${statusClass}" id="q-${displayIdx}">`;
+    let cardHtml = `<div class="question-item${statusClass}" id="q-${displayIdx}" onclick="if(currentQuestionIndex !== ${displayIdx}) updateFocusCard(${displayIdx}, false)">`;
     
-    // 50秒极速考场单题冲刺倒计时条 (仅抽卡考试模式显示)
-    if (isSprintExam && displayIdx === currentQuestionIndex) {
+    // 1. 50秒极速考场单题冲刺倒计时条 (抽卡考试模式：每题均挂载，仅当前聚焦题显示并随秒数缩短)
+    if (isSprintExam && !isEvaluated) {
+        const initSprintSec = (displayIdx === currentQuestionIndex) ? sprintRemainingSec : 50;
+        const initSprintPct = Math.max(0, Math.min(100, (initSprintSec / 50) * 100));
         cardHtml += `
-        <div class="sprint-countdown-bar" id="sprint-bar">
+        <div class="sprint-countdown-bar sprint-per-card" id="sprint-bar-${displayIdx}">
             <div class="sprint-info-row">
                 <span style="font-size:12.5px; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:4px;">
                     ⚡ 50秒极速考场冲刺
                 </span>
-                <span class="sprint-urgency-toast" id="sprint-urgency-toast" style="display:none;">⚠️ 仅剩 5 秒，请尽快确认！</span>
-                <span class="sprint-timer-val" id="sprint-timer-text">${sprintRemainingSec}s</span>
+                <span class="sprint-urgency-toast" id="sprint-urgency-toast-${displayIdx}" style="display:none;">⚠️ 仅剩 5 秒，请尽快确认！</span>
+                <span class="sprint-timer-val" id="sprint-timer-text-${displayIdx}">${initSprintSec}s</span>
             </div>
             <div class="sprint-progress-track">
-                <div class="sprint-progress-fill" id="sprint-progress-fill" style="width: ${(sprintRemainingSec / 50) * 100}%;"></div>
+                <div class="sprint-progress-fill" id="sprint-progress-fill-${displayIdx}" style="width: ${initSprintPct}%;"></div>
+            </div>
+        </div>`;
+    } else if (!isSprintExam && isTimerAllowedMode() && practiceCountdownEnabled && !isEvaluated) {
+        // 2. 刷题 / 模考模式下用户开启的单题倒计时长条（仅当前聚焦题显示，随剩余时间慢慢缩短）
+        const initSec = (displayIdx === currentQuestionIndex) ? practiceCountdownRemaining : practiceCountdownDuration;
+        const initPct = Math.max(0, Math.min(100, (initSec / practiceCountdownDuration) * 100));
+        const initUrgent = initSec <= 5;
+        cardHtml += `
+        <div class="sprint-countdown-bar sprint-per-card" id="q-countdown-bar-${displayIdx}">
+            <div class="sprint-info-row">
+                <span style="font-size:12px; font-weight:700; color:#334155; display:flex; align-items:center; gap:4px;">
+                    ⏳ 单题倒计时 (${practiceCountdownDuration}s)
+                </span>
+                <span class="sprint-urgency-toast" id="q-countdown-toast-${displayIdx}" style="display:${initUrgent ? 'inline-block' : 'none'};">${initSec <= 0 ? '⏰ 已到单题限时' : '⚠️ 即将超时，注意节奏'}</span>
+                <span class="sprint-timer-val ${initUrgent ? 'urgency' : ''}" id="q-countdown-text-${displayIdx}">${initSec <= 0 ? '已超时' : `${initSec}s`}</span>
+            </div>
+            <div class="sprint-progress-track">
+                <div class="sprint-progress-fill ${initUrgent ? 'urgency' : ''}" id="q-countdown-fill-${displayIdx}" style="width: ${initPct}%;"></div>
             </div>
         </div>`;
     }
 
+    const showCardTimer = isTimerAllowedMode() && practiceCountupEnabled;
     cardHtml += `  <div class="q-header-bar">
                      <span class="q-num-badge">${displayIdx}. ${q.type_label}</span>
                      <div class="q-tools">
-                        <div class="q-timer-wrapper">
+                        ${showCardTimer ? `<div class="q-timer-wrapper">
                             <div class="q-circle-timer">
                                 <svg class="timer-svg" width="30" height="30" viewBox="0 0 36 36">
                                     <path class="circle-bg"
@@ -1234,7 +2581,8 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                     <path d="M3 3v5h5"/>
                                 </svg>
                             </button>
-                        </div>
+                        </div>` : ''}
+                        <button type="button" class="btn-q-ai" onclick="event.stopPropagation(); openAiTutorDrawer(${s})" title="问名师 · 调用学习中心方法卡辅助讲题">问名师</button>
                         <button type="button" class="btn-q-copy" onclick="event.stopPropagation(); copyQuestionForAI(${s}, this)" title="复制题目给AI解析">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         </button>
@@ -1258,15 +2606,19 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         cardHtml += `<div class="q-table-wrap"><table class="q-data-table"><thead><tr>${theadHtml}</tr></thead><tbody>${tbodyHtml}</tbody></table></div>`;
     }
 
-    const stemPic = q.pictureUrl || q.local_picture_path;
-    if (stemPic) {
-        cardHtml += `<div class="stem-img-wrap" onclick="openImageLightbox('${stemPic}')"><img src="${stemPic}" class="q-pic zoomable-img" alt="题图"></div>`;
+    const stemPics = getQuestionStemImages(q);
+    if (stemPics.length > 0) {
+        stemPics.forEach((picSrc, idx) => {
+            if (!isSafeImageUrl(picSrc)) return;
+            const safeSrc = escapeHtml(picSrc);
+            cardHtml += `<div class="stem-img-wrap" data-lightbox-src="${safeSrc}"><img src="${safeSrc}" class="q-pic zoomable-img" alt="题图${idx + 1}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+        });
     }
 
     // 错题查看来源与状态指示
     const origPid = getOriginPaperId(q);
     const origSerial = getOriginSerial(q);
-    const uniqueKey = q.wrongUniqueKey || `${origPid}_${origSerial}`;
+    const uniqueKey = q.wrongUniqueKey || q.id || `${origPid}_${origSerial}`;
     const wrongRecord = globalWrongBank[uniqueKey];
     if (currentMode === 'wrong') {
         const origPaperName = (allPapers[origPid] && allPapers[origPid].name) ? allPapers[origPid].name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim() : '题库';
@@ -1277,13 +2629,14 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                      </div>`;
     }
 
-    // 选项渲染
+    // 选项渲染（兼容新 Schema key/text/image 与旧 option/content）
     cardHtml += `<div class="options-group">`;
     const correctList = getCorrectList(q);
 
     (q.options || []).forEach(opt => {
-        const optChar = opt.option;
-        const optContent = opt.content;
+        const optChar = opt.key || opt.option || '';
+        const optContent = opt.text !== undefined ? opt.text : (opt.content || '');
+        const optImgs = Array.isArray(opt.image) ? opt.image : (opt.image ? [opt.image] : []);
         const isSelected = mySelected.includes(optChar);
 
         let rowClass = 'option-row';
@@ -1292,40 +2645,46 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
         if (currentMode === 'browse' || currentMode === 'wrong') {
             if (browseShowAnswers && correctList.includes(optChar)) {
                 rowClass += ' correct-ans-highlight';
-                checkBadge = '';
             }
         } else if (currentMode === 'exam') {
             if (isSelected) rowClass += ' selected';
             if (isSubmitted) {
                 if (correctList.includes(optChar)) {
                     rowClass += ' correct-ans-highlight';
-                    checkBadge = '';
                 } else if (isSelected) {
                     rowClass += ' wrong-ans-highlight';
-                    checkBadge = '';
                 }
             }
-        } else if (currentMode === 'practice' || currentMode === 'wrong') {
+        } else if (currentMode === 'practice') {
             if (isSelected) rowClass += ' selected';
             if (isEvaluated) {
                 if (correctList.includes(optChar)) {
                     rowClass += ' correct-ans-highlight';
-                    checkBadge = '';
                 } else if (isSelected) {
                     rowClass += ' wrong-ans-highlight';
-                    checkBadge = '';
                 }
             }
         }
 
         const inputType = q.is_multi ? 'checkbox' : 'radio';
-        const disabled = (currentMode === 'browse' || (currentMode === 'exam' && isSubmitted)) ? 'disabled' : '';
+        const disabled = (currentMode === 'browse' || currentMode === 'wrong' || (currentMode === 'exam' && isSubmitted)) ? 'disabled' : '';
+        const optImgHtml = optImgs.length > 0
+            ? `<div class="opt-img-wrap" style="margin-top:6px;">${optImgs.filter(isSafeImageUrl).map(src => {
+                const safeSrc = escapeHtml(src);
+                return `<img src="${safeSrc}" class="opt-inline-img zoomable-img" alt="选项${optChar}配图" loading="lazy" referrerpolicy="no-referrer" data-lightbox-src="${safeSrc}">`;
+            }).join('')}</div>`
+            : '';
+        const renderedOptContent = renderMarkdownImagesInEscapedHtml(escapeHtml(optContent), {
+            wrapClass: 'opt-img-wrap',
+            imgClass: 'opt-inline-img zoomable-img',
+            stopProp: true
+        }).replace(/\n/g, '<br>');
 
         cardHtml += `<div class="${rowClass}" onclick="handleOptionClick(${s}, '${optChar}', ${q.is_multi})">
                         <input type="${inputType}" class="option-input" name="opt-${s}" value="${optChar}" 
                             ${isSelected ? 'checked' : ''} ${disabled}>
                         <span class="opt-badge">${optChar}</span>
-                        <span class="opt-text" style="flex:1;">${escapeHtml(optContent)}</span>
+                        <span class="opt-text" style="flex:1;">${renderedOptContent}${optImgHtml}</span>
                         ${checkBadge}
                      </div>`;
     });
@@ -1333,8 +2692,8 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
     // 1:1 复刻粉笔结果反馈条：正确答案 / 你的答案 / 答题时间
     if (((currentMode === 'practice' || currentMode === 'wrong') && isEvaluated) || (currentMode === 'exam' && isSubmitted)) {
-        const userAnsStr = mySelected.sort().join('') || '未作答';
-        const corrAns = q.correctOptions || q.official_answer || "";
+        const userAnsStr = mySelected.slice().sort().join('') || '未作答';
+        const corrAns = getQuestionAnswer(q);
         cardHtml += `
         <div class="fenbi-result-bar">
             <div class="fenbi-res-item">
@@ -1345,74 +2704,125 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                 <span class="fenbi-res-label">你的答案：</span>
                 <span class="fenbi-res-val ${isRight ? 'corr' : 'wrong'}">${userAnsStr}</span>
             </div>
-            <div class="fenbi-res-item">
+            ${practiceCountupEnabled && timeCostSec > 0 ? `<div class="fenbi-res-item">
                 <span class="fenbi-res-label">答题时间：</span>
                 <span class="fenbi-res-val time">${timeCostSec}s</span>
-            </div>
+            </div>` : ''}
         </div>`;
     }
 
-    // 多选题未确认提示
-    if (q.is_multi && (currentMode === 'practice' || currentMode === 'wrong') && !isEvaluated) {
-        const curSelectedStr = mySelected.sort().join('') || '未选择';
-        cardHtml += `<div class="multi-action-bar">
-                        <span>💡 [多选题] 可复选多个选项 (当前已选: <strong>${curSelectedStr}</strong>)。选好后点击确认：</span>
-                        <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); submitMultiQuestion(${s})">✓ 确认作答并查看结果</button>
-                     </div>`;
-    } else if (q.is_multi && currentMode === 'exam' && !isSubmitted) {
-        cardHtml += `<div class="multi-action-bar">
-                        <span>💡 [多选题] 可复选多个选项。选好后可直接跳至下一题：</span>
-                        <button class="btn btn-sm btn-primary" onclick="nextQuestion()">选好下一题 ➡</button>
+    // 多选题确认按钮（仅刷题模式未交题时展示，移除多余文字提示）
+    if (q.is_multi && currentMode === 'practice' && !isEvaluated) {
+        cardHtml += `<div class="multi-action-bar" style="justify-content:flex-end;">
+                        <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); submitMultiQuestion(${s})">✓ 确认作答</button>
                      </div>`;
     }
 
-    // 答案与深度解析专区（轻量扁平化布局，消除多层套盒嵌套）
+    // 答案与深度解析专区（支持申论/单题多版本答案 Tabs + AI 模型强标识 + 向下兼容旧 analysis）
     if (isEvaluated) {
-        const stdAns = q.correctOptions || q.official_answer || "";
-        const rawExplanation = (q.answerExplanation || q.official_analysis || q.cleanExplanation || "").trim();
-        const hasTranscript = !!(q.video_transcript && q.video_transcript.trim());
-        // 判断文字解析是否仅是“详见名师板书考点批注图示”等简短占位模板
-        const isBoilerplate = rawExplanation.includes('详见名师板书') || rawExplanation.includes('随堂板书') || (hasTranscript && rawExplanation.length < 80);
+        const stdAns = getQuestionAnswer(q);
+        const rawAnalysis = getQuestionAnalysis(q);
+        const legacyTranscript = (q.video_transcript && String(q.video_transcript).trim()) ? String(q.video_transcript).trim() : '';
+        const analysisPics = getQuestionAnalysisImages(q);
+        const isShenlunOrMultiVer = (q.domain === 'shenlun') || (Array.isArray(q.answers) && q.answers.length > 0);
+        const patchKey = getQuestionPatchKey(q, currentPaperId);
 
         let bodyHtml = '';
 
-        if (hasTranscript) {
-            bodyHtml += `
-                <div class="video-transcript-box">
-                    <div class="video-transcript-header">
-                        <span style="font-size:15px;">🎙️</span>
-                        <span class="video-transcript-title">名师原声精讲 · 常识推导与命题拆解</span>
-                        <span class="transcript-tag">去噪精讲·原汁原味</span>
-                    </div>
-                    <div class="video-transcript-content">${formatTranscriptHtml(q.video_transcript)}</div>
+        if (isShenlunOrMultiVer) {
+            const versions = getNormalizedAnswersList(q);
+            const safeVerId = `av-${displayIdx}`;
+            const tabsHtml = versions.map((v, idx) => {
+                let badge = '🏢 官方/机构';
+                let cls = '';
+                if (v.sourceType === 'ai') {
+                    badge = `🤖 ${v.modelName || 'AI 模型'}`;
+                    cls = 'ai-tab';
+                } else if (v.sourceType === 'user') {
+                    badge = `👤 ${v.author || '个人版'}`;
+                    cls = 'user-tab';
+                } else if (v.author) {
+                    badge = `🏢 ${v.author}`;
+                }
+                return `<button type="button" class="ans-ver-tab ${cls} ${idx === 0 ? 'active' : ''}" data-ver-group="${safeVerId}" data-ver-idx="${idx}" onclick="event.stopPropagation(); switchAnswerVersionTab('${safeVerId}', ${idx})">${escapeHtml(badge)}</button>`;
+            }).join('');
+
+            const panesHtml = versions.map((v, idx) => {
+                const isHtml = /<(?:p|div|br|strong|span|ul|ol|li|table)\b/i.test(v.content || '');
+                const contentHtml = isHtml ? v.content : formatTranscriptHtml(v.content || '');
+                const aiBanner = v.sourceType === 'ai'
+                    ? `<div class="ans-ver-ai-banner">🤖 AI 模型生成：<strong>${escapeHtml(v.modelName || '未标注模型')}</strong>${v.createdAt ? ` · ${escapeHtml(v.createdAt)}` : ''}</div>`
+                    : '';
+                return `<div class="ans-ver-pane ${idx === 0 ? 'active' : ''}" id="${safeVerId}-pane-${idx}">
+                    ${aiBanner}
+                    <div class="explanation-text">${contentHtml || '<span class="text-muted">暂无内容</span>'}</div>
                 </div>`;
-            // 仅在存在实质性官方额外文字解析时展示，消除多余冗余占位文本
-            if (rawExplanation && !isBoilerplate) {
-                bodyHtml += `<div class="explanation-text" style="margin-top:10px;">${rawExplanation}</div>`;
-            }
-        } else if (rawExplanation) {
-            bodyHtml += `<div class="explanation-text">${rawExplanation}</div>`;
+            }).join('');
+
+            bodyHtml += `
+                <div class="ans-ver-tabs">
+                    ${tabsHtml}
+                    <button type="button" class="ans-ver-tab" style="margin-left:auto; border-style:dashed; color:#2563eb;" onclick="event.stopPropagation(); quickAddAnswerVersion('${escapeHtml(patchKey)}', ${displayIdx})">+ 补充答案版本</button>
+                </div>
+                ${panesHtml || '<div class="explanation-text text-muted">暂无文字解析</div>'}`;
         } else {
-            bodyHtml += '<div class="explanation-text text-muted">暂无文字解析</div>';
+            if (legacyTranscript && !rawAnalysis.includes(legacyTranscript)) {
+                bodyHtml += `
+                    <div class="video-transcript-box">
+                        <div class="video-transcript-header">
+                            <span style="font-size:15px;">🎙️</span>
+                            <span class="video-transcript-title">名师原声精讲 · 常识推导与命题拆解</span>
+                            <span class="transcript-tag">去噪精讲·原汁原味</span>
+                        </div>
+                        <div class="video-transcript-content">${formatTranscriptHtml(legacyTranscript)}</div>
+                    </div>`;
+            }
+
+            if (rawAnalysis) {
+                const isHtmlAnalysis = /<(?:p|div|br|strong|span|ul|ol|li|table)\b/i.test(rawAnalysis);
+                if (isHtmlAnalysis) {
+                    const safeAnalysisHtml = (typeof GKTStore !== 'undefined' && GKTStore.sanitizeSafeHtml)
+                        ? GKTStore.sanitizeSafeHtml(rawAnalysis)
+                        : escapeHtml(rawAnalysis);
+                    bodyHtml += `<div class="explanation-text">${safeAnalysisHtml}</div>`;
+                } else if (rawAnalysis.includes('【解题思维') || rawAnalysis.includes('【各选项剖析') || q.teacherId) {
+                    bodyHtml += `
+                        <div class="video-transcript-box">
+                            <div class="video-transcript-header">
+                                <span style="font-size:15px;">🎙️</span>
+                                <span class="video-transcript-title">名师原声精讲与考点拆解</span>
+                            </div>
+                            <div class="video-transcript-content">${formatTranscriptHtml(rawAnalysis)}</div>
+                        </div>`;
+                } else {
+                    bodyHtml += `<div class="explanation-text">${formatTranscriptHtml(rawAnalysis)}</div>`;
+                }
+            } else if (!legacyTranscript) {
+                bodyHtml += '<div class="explanation-text text-muted">暂无文字解析</div>';
+            }
         }
 
-        if (q.answerUrl) {
+        if (analysisPics.length > 0) {
             const loadAttr = (displayIdx === currentQuestionIndex) ? 'eager' : 'lazy';
-            bodyHtml += `<div class="analysis-img-wrap" onclick="openImageLightbox('${q.answerUrl}')">
-                <img src="${q.answerUrl}" class="q-pic" alt="解析讲义配图" loading="${loadAttr}" decoding="async">
-            </div>`;
+            analysisPics.forEach((picSrc, idx) => {
+                if (!isSafeImageUrl(picSrc)) return;
+                const safeSrc = escapeHtml(picSrc);
+                bodyHtml += `<div class="analysis-img-wrap" data-lightbox-src="${safeSrc}">
+                    <img src="${safeSrc}" class="q-pic" alt="解析讲义配图${idx + 1}" loading="${loadAttr}" decoding="async" referrerpolicy="no-referrer">
+                </div>`;
+            });
         }
 
         cardHtml += `<div class="analysis-box">
                         <div class="analysis-header-fenbi">
                             <div class="analysis-title-group">
                                 <span class="bulb-icon">💡</span>
-                                <strong>试题深度解析</strong>
+                                <strong>${isShenlunOrMultiVer ? '多版本参考答案与解析' : '试题深度解析'}</strong>
                             </div>
-                            <div class="analysis-std-ans">
+                            ${stdAns ? `<div class="analysis-std-ans">
                                 <span>标准答案</span>
                                 <strong>${stdAns}</strong>
-                            </div>
+                            </div>` : ''}
                         </div>
                         <div class="explanation-body">
                             ${bodyHtml}
@@ -1427,40 +2837,163 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     return cardHtml;
 }
 
-// 主试题列表渲染（全量支持粉笔经典左右分屏）
+// 桌面端智能分页算法（25 题/页，材料题整组绝不拆页）
+function buildDesktopPageRanges(filtered) {
+    if (!filtered || filtered.length === 0) return [];
+    const units = [];
+    let idx = 0;
+    while (idx < filtered.length) {
+        const matKey = getQuestionMaterialGroupKey(filtered[idx].q);
+        if (matKey) {
+            const start = idx;
+            while (idx < filtered.length && getQuestionMaterialGroupKey(filtered[idx].q) === matKey) {
+                idx++;
+            }
+            units.push({ start, end: idx, count: idx - start });
+        } else {
+            units.push({ start: idx, end: idx + 1, count: 1 });
+            idx++;
+        }
+    }
+
+    const pages = [];
+    let curStart = 0;
+    let curCount = 0;
+    units.forEach(u => {
+        if (curCount > 0 && curCount + u.count > DESKTOP_PAGE_SIZE) {
+            pages.push({ start: curStart, end: u.start });
+            curStart = u.start;
+            curCount = u.count;
+        } else {
+            curCount += u.count;
+        }
+    });
+    if (curCount > 0) {
+        pages.push({ start: curStart, end: filtered.length });
+    }
+    return pages;
+}
+
+function goToDesktopPage(pageNum) {
+    if (!cachedPageRanges || cachedPageRanges.length === 0) return;
+    const p = Math.min(Math.max(1, pageNum), cachedPageRanges.length);
+    currentDesktopPage = p;
+    const range = cachedPageRanges[p - 1];
+    const questions = getQuestions();
+    // 把聚焦题设为该页第一题
+    const curFlags = flaggedQuestions[currentPaperId] || {};
+    const filtered = [];
+    questions.forEach((q, idx) => {
+        const s = q.serialNumber;
+        if (onlyWrongFilter && checkIsCorrect(q)) return;
+        if (onlyFlagFilter && !curFlags[s]) return;
+        filtered.push({ q, displayIdx: idx + 1 });
+    });
+    if (range && filtered[range.start]) {
+        currentQuestionIndex = filtered[range.start].displayIdx;
+    }
+    renderQuestions();
+    renderSheet();
+    updateFocusCard(currentQuestionIndex, false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPaginationBar(filtered, pageRanges, curPage) {
+    const bar = document.getElementById('questions-pagination-bar');
+    if (!bar) return;
+    if (!pageRanges || pageRanges.length <= 1 || isPrintingFullPaper || window.innerWidth <= 768) {
+        bar.innerHTML = '';
+        return;
+    }
+    const r = pageRanges[curPage - 1];
+    const firstDisp = filtered[r.start] ? filtered[r.start].displayIdx : (r.start + 1);
+    const lastDisp = filtered[r.end - 1] ? filtered[r.end - 1].displayIdx : r.end;
+
+    const totalPages = pageRanges.length;
+    let pageBtns = '';
+    for (let p = 1; p <= totalPages; p++) {
+        if (totalPages > 9 && Math.abs(p - curPage) > 2 && p !== 1 && p !== totalPages) {
+            if (p === 2 || p === totalPages - 1) pageBtns += `<span style="color:#94a3b8; padding:0 4px;">...</span>`;
+            continue;
+        }
+        pageBtns += `<button type="button" class="page-btn ${p === curPage ? 'active' : ''}" onclick="goToDesktopPage(${p})">${p}</button>`;
+    }
+
+    bar.innerHTML = `
+    <div class="pagination-bar">
+        <div class="pagination-info">
+            当前显示：第 <strong>${firstDisp}–${lastDisp}</strong> 题 · 第 <strong>${curPage} / ${totalPages}</strong> 页（共 ${filtered.length} 题）
+        </div>
+        <div class="pagination-btns">
+            <button type="button" class="page-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="goToDesktopPage(${curPage - 1})">← 上一页</button>
+            ${pageBtns}
+            <button type="button" class="page-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="goToDesktopPage(${curPage + 1})">下一页 →</button>
+        </div>
+    </div>`;
+}
+
+// 主试题列表渲染（桌面端 25 题分页且材料题整组不拆页；移动端仅渲染当前聚焦题；首页绝不渲染 DOM）
 function renderQuestions() {
+    // 严格保护：首页大厅与知识视图严禁渲染任何题目 DOM
+    if (typeof activeAppView !== 'undefined' && activeAppView !== 'practice' && !isPrintingFullPaper) {
+        return;
+    }
+
     const container = document.getElementById('questions-list');
+    if (!container) return;
     const questions = getQuestions();
     const curPaperAns = userAnswers[currentPaperId] || {};
     const isSubmitted = !!examSubmitted[currentPaperId];
     const curFlags = flaggedQuestions[currentPaperId] || {};
     const curTimes = questionTimeSpent[currentPaperId] || {};
 
-    // 错题查看顶部：分类筛选切换条 (全部 / 政治 / 公安)
+    // 极速录卡独立模式：隐藏冗长题干与解析，按模块/题型渲染紧凑键盘录卡网格
+    if (currentMode === 'answer_sheet' && !isPrintingFullPaper) {
+        renderAnswerSheetEntryView(container, questions, curPaperAns);
+        return;
+    }
+
+    // 错题查看顶部：按学科（全部/行测/公安/申论）+ 一级模块聚类筛选 + 一键打包错题喂给 AI
     let wrongHeaderHtml = '';
     if (currentMode === 'wrong') {
         const allWrongs = getActiveWrongsList();
-        const polCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
-        const secCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
-        const totalCount = allWrongs.length;
+        const domCounts = { all: allWrongs.length, xingce: 0, police: 0, shenlun: 0 };
+        const modCounts = {};
+        allWrongs.forEach(w => {
+            const m = getWrongItemMeta(w);
+            if (domCounts[m.domain] !== undefined) domCounts[m.domain]++;
+            if (wrongDomainFilter === 'all' || m.domain === wrongDomainFilter) {
+                modCounts[m.module] = (modCounts[m.module] || 0) + 1;
+            }
+        });
+
+        const modEntries = Object.entries(modCounts).sort((a, b) => b[1] - a[1]);
+        const modPillsHtml = modEntries.length > 0 ? `
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; padding-top:8px; border-top:1px dashed #e2e8f0;">
+                <button type="button" class="hub-pill ${wrongModuleFilter === '' ? 'active' : ''}" onclick="setWrongModuleFilter('')">全部模块</button>
+                ${modEntries.map(([modName, cnt]) => `<button type="button" class="hub-pill ${wrongModuleFilter === modName ? 'active' : ''}" onclick="setWrongModuleFilter('${escapeHtml(modName)}')">${escapeHtml(modName)} <span class="pill-cnt">${cnt}</span></button>`).join('')}
+            </div>` : '';
 
         wrongHeaderHtml = `
-        <div class="wrong-filter-bar">
-            <button class="wrong-filter-tab ${wrongCategoryFilter === 'all' ? 'active' : ''}" onclick="setWrongCategoryFilter('all')">
-                全部错题 (${totalCount})
-            </button>
-            <button class="wrong-filter-tab ${wrongCategoryFilter === '政治' ? 'active' : ''}" onclick="setWrongCategoryFilter('政治')">
-                🏛️ 政治错题 (${polCount})
-            </button>
-            <button class="wrong-filter-tab ${wrongCategoryFilter === '公安' ? 'active' : ''}" onclick="setWrongCategoryFilter('公安')">
-                🛡️ 公安错题 (${secCount})
-            </button>
+        <div class="wrong-filter-bar" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="wrong-filter-tab ${wrongDomainFilter === 'all' ? 'active' : ''}" onclick="setWrongDomainFilter('all')">全部 (${domCounts.all})</button>
+                    <button class="wrong-filter-tab ${wrongDomainFilter === 'xingce' ? 'active' : ''}" onclick="setWrongDomainFilter('xingce')">📐 行测 (${domCounts.xingce})</button>
+                    <button class="wrong-filter-tab ${wrongDomainFilter === 'police' ? 'active' : ''}" onclick="setWrongDomainFilter('police')">🛡️ 公安 (${domCounts.police})</button>
+                    ${domCounts.shenlun > 0 ? `<button class="wrong-filter-tab ${wrongDomainFilter === 'shenlun' ? 'active' : ''}" onclick="setWrongDomainFilter('shenlun')">✍️ 申论 (${domCounts.shenlun})</button>` : ''}
+                </div>
+                <button type="button" class="btn btn-sm" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700;" onclick="exportAiWrongPack('wrong_center')">📋 一键打包错题喂给 AI</button>
+            </div>
+            ${modPillsHtml}
         </div>`;
     }
 
     if (questions.length === 0) {
+        const pgBar = document.getElementById('questions-pagination-bar');
+        if (pgBar) pgBar.innerHTML = '';
         if (currentMode === 'wrong') {
-            const catName = wrongCategoryFilter === '政治' ? '政治理论' : (wrongCategoryFilter === '公安' ? '公安专业' : '全部');
+            const catName = wrongCategoryFilter === '政治' ? '行测/政治' : (wrongCategoryFilter === '公安' ? '公安专业' : '全部');
             container.innerHTML = wrongHeaderHtml + `<div style="text-align:center; padding:50px 20px; color:#64748b; font-size:15px; background:#fff; border-radius:12px; margin:16px 0;">
                 <div style="font-size:36px; margin-bottom:10px;">🎉</div>
                 <strong>当前暂无【${catName}】错题记录！</strong>
@@ -1468,6 +3001,8 @@ function renderQuestions() {
             </div>`;
             return;
         }
+        container.innerHTML = '<div style="text-align:center; padding:50px 20px; color:#64748b;">当前队列暂无题目</div>';
+        return;
     }
 
     const filtered = [];
@@ -1478,119 +3013,143 @@ function renderQuestions() {
         filtered.push({ q, displayIdx: idx + 1 });
     });
 
-    let html = '';
-    let i = 0;
+    // 区分「整套试卷」与「自筛选/错题/收藏/抽卡队列」
+    const curPaperObj = allPapers[currentPaperId];
+    const isFullPaper = isFullExamPaper(curPaperObj);
 
-    while (i < filtered.length) {
+    const sectionCounts = [];
+    if (isFullPaper) {
+        let cursor = 0;
+        while (cursor < filtered.length) {
+            const secKey = getQuestionSectionGroupName(filtered[cursor].q, curPaperObj, false);
+            let count = 0;
+            const startIdx = cursor;
+            while (cursor < filtered.length && getQuestionSectionGroupName(filtered[cursor].q, curPaperObj, false) === secKey) {
+                count++;
+                cursor++;
+            }
+            sectionCounts.push({ startIdx, secKey, count });
+        }
+    }
+    const sectionStartMap = {};
+    const cnNums = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    sectionCounts.forEach((sec, idx) => {
+        sectionStartMap[sec.startIdx] = { ...sec, partNum: idx + 1, totalParts: sectionCounts.length };
+    });
+
+    // 计算本次实际渲染范围：移动端单题滑屏；桌面端与打印全量渲染（已移除桌面分页）
+    let renderStart = 0;
+    let renderEnd = filtered.length;
+    const isMobileSingleRender = (!isPrintingFullPaper && window.innerWidth <= 768);
+    cachedPageRanges = [];
+    const pgBar = document.getElementById('questions-pagination-bar');
+    if (pgBar) pgBar.innerHTML = '';
+
+    if (isMobileSingleRender && filtered.length > 0) {
+        let focusPos = filtered.findIndex(it => it.displayIdx === currentQuestionIndex);
+        if (focusPos < 0) focusPos = 0;
+        renderStart = focusPos;
+        renderEnd = focusPos + 1;
+    }
+
+    let html = '';
+    let i = renderStart;
+
+    while (i < renderEnd) {
         const item = filtered[i];
         const q = item.q;
-        const s = q.serialNumber;
         const displayIdx = item.displayIdx;
 
-        // 大题模块标题（根据试卷题型动态判断，避免单选题专项卷错误出现多选/情境题分段）
-        if (currentMode !== 'wrong') {
-            const paper = allPapers[currentPaperId];
-            const hasMultipleTypes = paper && paper.questions && paper.questions.some(item => item.is_multi || item.materialName);
-
-            if (hasMultipleTypes) {
-                // 综合题型试卷（如公安专业科目：单选50 + 多选20 + 情境30）
-                if (s === 1) {
-                    html += '<div class="section-header">第一部分：单项选择题（共50题，每题1分）</div>';
-                } else if (s === 51) {
-                    html += '<div class="section-header">第二部分：多项选择题（共20题，每题1分，多选、少选、错选均不得分）</div>';
-                } else if (s === 71) {
-                    const isSplit = scenarioLayoutMode === 'split';
-                    html += `<div class="section-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                                <span>第三部分：情境分析题（共30题）</span>
-                                <button type="button" class="btn-scenario-layout-toggle ${isSplit ? 'active' : ''}" onclick="toggleScenarioLayoutMode()">
-                                    ${isSplit ? '◫ 切回上下全宽' : '◫ 宽屏左右分屏'}
-                                </button>
-                             </div>`;
-                }
-            } else {
-                // 纯单选题专项卷（如政治理论各卷：全卷均为单项选择题）
-                if (i === 0) {
-                    html += `<div class="section-header">单项选择题专项（全卷共${paper ? paper.questions.length : 100}题 · 每题1分）</div>`;
-                }
-            }
+        // 动态分段标题（仅整套试卷且非移动端单题模式下展示）
+        if (!isMobileSingleRender && isFullPaper && sectionStartMap[i]) {
+            const sec = sectionStartMap[i];
+            const partPrefix = sec.totalParts > 1 ? `第${cnNums[sec.partNum - 1] || sec.partNum}部分：` : '';
+            const multiHint = sec.secKey.includes('多选') ? '，多选、少选、错选均不得分' : '';
+            html += `<div class="section-header">${partPrefix}${sec.secKey}（共${sec.count}题${multiHint}）</div>`;
         }
 
-        // 情境分析题：默认上下全宽大图布局 (layout-stack)，支持一键切换宽屏左右分屏 (layout-split)
-        if (q.materialName) {
-            const currentMaterial = q.materialName;
-            const matImgs = [];
-            if (Array.isArray(q.materialImgUrls)) {
-                q.materialImgUrls.forEach(u => { if (u && !matImgs.includes(u)) matImgs.push(u); });
-            }
-            if (q.materialImgUrl && !matImgs.includes(q.materialImgUrl)) {
-                matImgs.push(q.materialImgUrl);
-            }
+        // 材料/情境分析题（桌面端固定粉笔左右分栏圆角卡片 + 中间拖拽分割条 + 右侧子题吸顶页签）
+        const curMat = getQuestionMaterial(q);
+        const curMatKey = getQuestionMaterialGroupKey(q);
+        if (curMat && curMatKey) {
+            const matImgs = curMat.images || [];
             const groupItems = [];
 
-            // 收集属于同一材料的所有子题目
-            while (i < filtered.length && filtered[i].q.materialName === currentMaterial) {
+            if (isMobileSingleRender) {
+                // 移动端仅渲染当前这一题 + 其所属材料（保持原有 36vh 上材料 + 下单题滑屏体验不变）
                 groupItems.push(filtered[i]);
                 i++;
+            } else {
+                while (i < renderEnd && getQuestionMaterialGroupKey(filtered[i].q) === curMatKey) {
+                    groupItems.push(filtered[i]);
+                    i++;
+                }
             }
 
             const startNum = groupItems[0].displayIdx;
             const endNum = groupItems[groupItems.length - 1].displayIdx;
+            const firstLabelNum = isFullPaper ? (groupItems[0].q.serialNumber || startNum) : startNum;
+            const lastLabelNum = isFullPaper ? (groupItems[groupItems.length - 1].q.serialNumber || endNum) : endNum;
+            const groupId = `scenario-group-${startNum}-${endNum}`;
             const matId = `mat-text-${startNum}`;
-            const isSplit = scenarioLayoutMode === 'split';
-            const layoutCls = isSplit ? 'layout-split' : 'layout-stack';
             const groupHasActive = groupItems.some(gi => gi.displayIdx === currentQuestionIndex);
+            const activeSubIdx = groupHasActive ? currentQuestionIndex : groupItems[0].displayIdx;
 
             const matImgsHtml = matImgs.length > 0 ? `
                 <div class="material-imgs-gallery">
                     ${matImgs.map((imgSrc, idx) => `
-                        <div class="material-img-wrap" onclick="openImageLightbox('${imgSrc}')">
-                            <img src="${imgSrc}" class="zoomable-img" alt="情境配图${idx + 1}" loading="lazy">
+                        <div class="material-img-wrap" data-lightbox-src="${escapeHtml(imgSrc)}">
+                            <img src="${escapeHtml(imgSrc)}" class="zoomable-img" alt="材料配图${idx + 1}" loading="lazy" referrerpolicy="no-referrer">
                         </div>
                     `).join('')}
                 </div>` : '';
 
-            html += `<div class="scenario-split-wrapper ${layoutCls}${groupHasActive ? ' has-active-focus' : ''}" id="scenario-group-${startNum}-${endNum}">
-                        <!-- 情境材料栏 -->
+            html += `<div class="scenario-split-wrapper layout-split${groupHasActive ? ' has-active-focus' : ''}" id="${groupId}">
+                        <!-- 左侧材料栏 -->
                         <div class="scenario-material-col" id="material-col-${startNum}">
                             <div class="material-col-header">
                                 <div class="material-title-badge">
-                                    <span>📑</span>
-                                    <strong>情境材料</strong>
-                                    <span class="material-range-pill">第 ${startNum}–${endNum} 题</span>
+                                    <span class="fb-material-pill">材料</span>
+                                    <span class="material-range-pill">${firstLabelNum === lastLabelNum ? `第 ${firstLabelNum} 题` : `${firstLabelNum}–${lastLabelNum}题`}</span>
                                 </div>
                                 <div class="material-tools">
-                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(1)" title="放大字号">A+</button>
-                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(-1)" title="缩小字号">A-</button>
-                                    <button type="button" class="btn-tool-pill" onclick="toggleMaterialCollapse('${matId}', this)" title="收起或展开材料">收起</button>
-                                    <button type="button" class="btn-tool-pill btn-tool-split ${isSplit ? 'active' : ''}" onclick="toggleScenarioLayoutMode()" title="切换上下全宽 / 宽屏分屏">
-                                        ${isSplit ? '◫ 上下全宽' : '◫ 宽屏分屏'}
-                                    </button>
+                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(-1)" title="缩小材料字号">A-</button>
+                                    <button type="button" class="btn-tool-pill" onclick="adjustMaterialZoom(1)" title="放大材料字号">A+</button>
+                                    <button type="button" class="btn-tool-pill" onclick="copyScenarioMaterialText('${matId}', this)" title="复制本段材料">📋 复制</button>
                                 </div>
                             </div>
                             <div class="material-col-body" id="${matId}" style="font-size:${materialFontSize}px;">
-                                <div class="material-text-content">${escapeHtml(currentMaterial)}</div>
+                                ${curMat.text ? `<div class="material-text-content">${renderMarkdownImagesInEscapedHtml(escapeHtml(curMat.text), { wrapClass: 'material-img-wrap', imgClass: 'zoomable-img' }).replace(/\n/g, '<br>')}</div>` : ''}
                                 ${matImgsHtml}
                             </div>
                         </div>
 
-                        <!-- 对应子题目栏 -->
-                        <div class="scenario-questions-col">
-                            <div class="scenario-sub-nav">
-                                <span class="sub-nav-label">本组题目：</span>
+                        <!-- 中间可拖拽宽度分割条（桌面端分屏模式可见） -->
+                        <div class="scenario-resizer" title="左右拖拽调节材料与题目栏宽度（30%~70%）" onpointerdown="startScenarioResize(event, this)">
+                            <div class="scenario-resizer-grip"></div>
+                        </div>
+
+                        <!-- 右侧对应子题目栏 -->
+                        <div class="scenario-questions-col" onscroll="syncScenarioSubNavOnScroll(this)">
+                            ${!isMobileSingleRender ? `<div class="scenario-sub-nav">
                                 <div class="sub-nav-pills">
-                                    ${groupItems.map(gi => `
-                                        <a href="#q-${gi.displayIdx}" class="sub-nav-pill ${gi.displayIdx === currentQuestionIndex ? 'active' : ''}" 
-                                           data-idx="${gi.displayIdx}" onclick="updateFocusCard(${gi.displayIdx}, true)">
-                                           第${gi.displayIdx}题
-                                        </a>
-                                    `).join('')}
+                                    ${groupItems.map(gi => {
+                                        const tabNum = isFullPaper ? (gi.q.serialNumber || gi.displayIdx) : gi.displayIdx;
+                                        return `
+                                        <a href="#q-${gi.displayIdx}" class="sub-nav-pill ${gi.displayIdx === activeSubIdx ? 'active' : ''}" 
+                                           data-idx="${gi.displayIdx}" onclick="scrollScenarioToQuestion(${gi.displayIdx}, this, event)">
+                                           ${tabNum}题
+                                        </a>`;
+                                    }).join('')}
                                 </div>
+                                <button type="button" class="btn-scenario-group-collapse" onclick="toggleScenarioGroupCollapse('${groupId}', this)" title="折叠或展开本组材料与题目" aria-label="折叠或展开本组">▾</button>
+                            </div>` : ''}
+                            <div class="scenario-questions-body">
+                                ${groupItems.map(gi => renderSingleQuestionCard(gi.q, gi.displayIdx, curPaperAns, isSubmitted, curFlags, curTimes)).join('')}
                             </div>
-                            ${groupItems.map(gi => renderSingleQuestionCard(gi.q, gi.displayIdx, curPaperAns, isSubmitted, curFlags, curTimes)).join('')}
                         </div>
                      </div>`;
         } else {
-            // 普通单题（Q1-Q70）
             html += renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFlags, curTimes);
             i++;
         }
@@ -1601,27 +3160,58 @@ function renderQuestions() {
 }
 
 
-// 渲染答题卡
+// 判断当前是否为「整套试卷」（真题 / 模考 / 专题套卷），区别于自筛选/错题/收藏/抽卡
+function isFullExamPaper(paper) {
+    if (currentMode === 'wrong') return false;
+    if (!paper) return false;
+    if (paper.isCardDraw || paper._isVirtualFilter) return false;
+    const pid = paper.id || currentPaperId;
+    if (pid === 'paper_filtered_view' || pid === 'paper_flagged_view' || pid === 'paper_card_draw') return false;
+    return true;
+}
+
+// 统一题型/模块分组名（供答题卡分组与题目分段标题共用）
+function getQuestionSectionGroupName(qItem, paperObj, shortForSheet = false) {
+    const dom = (paperObj && paperObj.domain) || (qItem && qItem.domain) || '';
+    if (dom === 'xingce') {
+        const mod = (qItem && qItem.module) ? String(qItem.module).trim() : '综合';
+        if (shortForSheet && mod === '言语理解与表达') return '言语理解';
+        return mod || '综合';
+    }
+    if (dom === 'police') {
+        if (getQuestionMaterial(qItem)) return '情境分析题';
+        const tl = String((qItem && qItem.type_label) || '').trim();
+        if (qItem && (qItem.is_multi || tl.includes('多选'))) return '多项选择题';
+        return '单项选择题';
+    }
+    if (dom === 'shenlun') {
+        return (qItem && qItem.year) ? `${qItem.year}年 申论` : ((qItem && qItem.module) || '申论作答');
+    }
+    if (getQuestionMaterial(qItem)) return '情境/材料分析题';
+    const tl = String((qItem && qItem.type_label) || '').trim();
+    if (tl) return tl;
+    return (qItem && qItem.is_multi) ? '多项选择题' : '单项选择题';
+}
+
+// 渲染答题卡（整套试卷按行测模块/公安题型动态分组并显示原卷题号；自筛选/错题/收藏/抽卡平铺 1..N + 来源提示）
 function renderSheet() {
     const grid = document.getElementById('sheet-grid');
+    if (!grid) return;
     const legendCorrect = document.getElementById('legend-correct');
     const legendWrong = document.getElementById('legend-wrong');
     const questions = getQuestions();
-    const curPaperAns = userAnswers[currentPaperId] || {};
-    const curFlags = flaggedQuestions[currentPaperId] || {};
+    const curPaperObj = allPapers[currentPaperId];
+    const isFullPaper = isFullExamPaper(curPaperObj);
     const isSubmitted = !!examSubmitted[currentPaperId];
 
     const showGrading = (currentMode === 'exam' && isSubmitted) || currentMode === 'practice' || currentMode === 'wrong';
-    legendCorrect.style.display = showGrading ? 'inline-block' : 'none';
-    legendWrong.style.display = showGrading ? 'inline-block' : 'none';
+    if (legendCorrect) legendCorrect.style.display = 'none';
+    if (legendWrong) legendWrong.style.display = showGrading ? 'inline-block' : 'none';
 
-    let html = '';
-    questions.forEach((q, idx) => {
+    function buildSheetBtnHtml(q, displayIdx) {
         const s = q.serialNumber;
-        const displayIdx = idx + 1;
         const myAns = getEffectiveAnsForQuestion(q);
         let cls = 'sheet-btn';
-        let subText = '';
 
         if (displayIdx === currentQuestionIndex) cls += ' current-active';
         if (getEffectiveFlagForQuestion(q)) cls += ' flagged';
@@ -1629,35 +3219,69 @@ function renderSheet() {
         const hasNotes = !!((noteObj.tags && noteObj.tags.length > 0) || (noteObj.note && noteObj.note.trim()));
         if (hasNotes) cls += ' has-notes';
 
-        if (currentMode === 'browse' || currentMode === 'wrong') {
-            if (browseShowAnswers) subText = q.correctOptions || q.official_answer || "";
-        } else {
-            if (myAns.length > 0) {
-                cls += ' done';
-                subText = myAns.sort().join('');
-            }
-            let isItemEvaluated = false;
-        if (currentMode === 'browse') isItemEvaluated = browseShowAnswers;
-        else if (currentMode === 'exam') isItemEvaluated = isSubmitted;
+        if (myAns.length > 0) {
+            cls += ' done';
+        }
+        let isItemEvaluated = false;
+        if (currentMode === 'exam') isItemEvaluated = isSubmitted;
         else if (currentMode === 'practice' || currentMode === 'wrong') {
             isItemEvaluated = (!q.is_multi ? myAns.length > 0 : !!(multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][s]));
         }
 
-        if (showGrading && isItemEvaluated) {
-            if (checkIsCorrect(q)) {
-                cls += ' correct';
-            } else {
-                cls += ' wrong';
-            }
-        }
+        if (showGrading && isItemEvaluated && !checkIsCorrect(q)) {
+            cls += ' wrong';
         }
 
-        html += `<a href="#q-${displayIdx}" class="${cls}" data-idx="${displayIdx}" onclick="updateFocusCard(${displayIdx}, true)">
-                    <span>${displayIdx}</span>
-                    <span class="sheet-sub-ans">${subText}</span>
+        const labelNum = isFullPaper ? (q.serialNumber || displayIdx) : displayIdx;
+        const origSn = q.originSerialNumber || q.serialNumber || displayIdx;
+        const tipParts = [];
+        if (!isFullPaper) {
+            if (q.year) tipParts.push(`${q.year}年`);
+            if (q.module) tipParts.push(q.module);
+            tipParts.push(`第${origSn}题`);
+        } else {
+            if (q.module) tipParts.push(q.module);
+            tipParts.push(`第${labelNum}题`);
+        }
+        const titleAttr = escapeHtml(tipParts.join(' · '));
+
+        return `<a href="#q-${displayIdx}" class="${cls}" data-idx="${displayIdx}" title="${titleAttr}" onclick="handleSheetJump(${displayIdx})">
+                    <span>${labelNum}</span>
                  </a>`;
-    });
-    grid.innerHTML = html;
+    }
+
+    if (isFullPaper && questions.length > 0) {
+        // 按顺序动态归组（行测按一级模块，公安按单选/多选/情境，不写死题号）
+        const groups = [];
+        const groupMap = {};
+        questions.forEach((q, idx) => {
+            const gName = getQuestionSectionGroupName(q, curPaperObj, true);
+            if (!groupMap[gName]) {
+                groupMap[gName] = { name: gName, items: [] };
+                groups.push(groupMap[gName]);
+            }
+            groupMap[gName].items.push({ q, displayIdx: idx + 1 });
+        });
+
+        grid.classList.add('sheet-grouped');
+        grid.innerHTML = groups.map(g => `
+            <div class="sheet-group-block">
+                <div class="sheet-group-title">
+                    <span>${escapeHtml(g.name)}</span>
+                    <span class="sheet-group-cnt">${g.items.length}题</span>
+                </div>
+                <div class="sheet-group-grid">
+                    ${g.items.map(it => buildSheetBtnHtml(it.q, it.displayIdx)).join('')}
+                </div>
+            </div>`).join('');
+    } else {
+        grid.classList.remove('sheet-grouped');
+        grid.innerHTML = questions.map((q, idx) => buildSheetBtnHtml(q, idx + 1)).join('');
+    }
+}
+
+function handleSheetJump(displayIdx) {
+    updateFocusCard(displayIdx, true);
 }
 
 // 选项点击事件（集成错题消灭机制与 Pace 节奏监控）
@@ -1681,17 +3305,27 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
     recordCurrentQuestionPace();
 
     if (!userAnswers[currentPaperId]) userAnswers[currentPaperId] = {};
+    if (!answerTimestamps[currentPaperId]) answerTimestamps[currentPaperId] = {};
     if (!multiSubmitted[currentPaperId]) multiSubmitted[currentPaperId] = {};
 
     const curPaperAns = userAnswers[currentPaperId];
     if (!curPaperAns[serialNumber]) curPaperAns[serialNumber] = [];
+    const now = Date.now();
 
     if (!isMulti) {
+        const wasAlreadyAnswered = Array.isArray(curPaperAns[serialNumber]) && curPaperAns[serialNumber].length > 0;
         curPaperAns[serialNumber] = [optChar];
+        answerTimestamps[currentPaperId][serialNumber] = now;
 
-        if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
-        if (!questionTimeSpent[currentPaperId][serialNumber]) {
-            questionTimeSpent[currentPaperId][serialNumber] = 1;
+        // 抽卡模式下同步记录原题作答时间戳与最低耗时
+        const timeTarget = getEffectiveTimeTarget(q);
+        if (!questionTimeSpent[timeTarget.pid]) questionTimeSpent[timeTarget.pid] = {};
+        if (!questionTimeSpent[timeTarget.pid][timeTarget.serial]) {
+            questionTimeSpent[timeTarget.pid][timeTarget.serial] = 1;
+            if (timeTarget.pid !== currentPaperId) {
+                if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
+                questionTimeSpent[currentPaperId][serialNumber] = 1;
+            }
             updateCircleDisplay(currentQuestionIndex, 1);
         }
 
@@ -1701,14 +3335,18 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         updateWrongRecord(q, isRight);
 
         persistUserData();
-        renderQuestions();
+        if (!wasAlreadyAnswered && typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
+            GKTStore.recordDailyActivity({ answered: 1, correct: isRight ? 1 : 0 });
+        }
+        rerenderSingleQuestionCard(serialNumber);
         renderSheet();
         updateMobileUI();
 
-        const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
+        // 统一使用原题存疑标记（修复抽卡模式下存疑标记判断错位）
+        const isFlagged = getEffectiveFlagForQuestion(q);
         if (currentMode === 'exam') {
             setTimeout(() => { nextQuestion(); }, 220);
-        } else if (currentMode === 'practice' || currentMode === 'wrong' || (allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw)) {
+        } else if (currentMode === 'practice' || (allPapers[currentPaperId] && allPapers[currentPaperId].isCardDraw)) {
             if (isRight) {
                 if (autoJumpOnCorrect && !isFlagged) {
                     setTimeout(() => { nextQuestion(); }, 280);
@@ -1716,7 +3354,7 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
             }
         }
     } else {
-        if ((currentMode === 'practice' || currentMode === 'wrong') && multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][serialNumber]) {
+        if (currentMode === 'practice' && multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][serialNumber]) {
             return;
         }
 
@@ -1726,9 +3364,10 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         } else {
             curPaperAns[serialNumber].push(optChar);
         }
+        answerTimestamps[currentPaperId][serialNumber] = now;
 
         persistUserData();
-        renderQuestions();
+        rerenderSingleQuestionCard(serialNumber);
         renderSheet();
         updateMobileUI();
     }
@@ -1743,6 +3382,7 @@ function submitMultiQuestion(serialNumber) {
     currentQuestionIndex = qIdx + 1;
 
     if (!userAnswers[currentPaperId]) userAnswers[currentPaperId] = {};
+    if (!answerTimestamps[currentPaperId]) answerTimestamps[currentPaperId] = {};
     if (!multiSubmitted[currentPaperId]) multiSubmitted[currentPaperId] = {};
     const curPaperAns = userAnswers[currentPaperId];
     const mySelected = curPaperAns[serialNumber] || [];
@@ -1753,22 +3393,32 @@ function submitMultiQuestion(serialNumber) {
     }
 
     multiSubmitted[currentPaperId][serialNumber] = true;
+    answerTimestamps[currentPaperId][serialNumber] = Date.now();
     stopSprintCountdown();
     stopLiveQuestionTimer();
-    if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
-    if (!questionTimeSpent[currentPaperId][serialNumber]) {
-        questionTimeSpent[currentPaperId][serialNumber] = 1;
+
+    const timeTarget = getEffectiveTimeTarget(q);
+    if (!questionTimeSpent[timeTarget.pid]) questionTimeSpent[timeTarget.pid] = {};
+    if (!questionTimeSpent[timeTarget.pid][timeTarget.serial]) {
+        questionTimeSpent[timeTarget.pid][timeTarget.serial] = 1;
+        if (timeTarget.pid !== currentPaperId) {
+            if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
+            questionTimeSpent[currentPaperId][serialNumber] = 1;
+        }
         updateCircleDisplay(currentQuestionIndex, 1);
     }
 
     const isRight = checkIsCorrect(q);
     updateWrongRecord(q, isRight);
     persistUserData();
-    renderQuestions();
+    if (typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
+        GKTStore.recordDailyActivity({ answered: 1, correct: isRight ? 1 : 0 });
+    }
+    rerenderSingleQuestionCard(serialNumber);
     renderSheet();
     updateMobileUI();
 
-    const isFlagged = !!(flaggedQuestions[currentPaperId] && flaggedQuestions[currentPaperId][serialNumber]);
+    const isFlagged = getEffectiveFlagForQuestion(q);
     if (isRight && autoJumpOnCorrect && !isFlagged) {
         setTimeout(() => { nextQuestion(); }, 350);
     }
@@ -1784,46 +3434,50 @@ function retryQuestion(serialNumber) {
     if (userAnswers[currentPaperId]) {
         delete userAnswers[currentPaperId][serialNumber];
     }
+    if (!answerTimestamps[currentPaperId]) answerTimestamps[currentPaperId] = {};
+    answerTimestamps[currentPaperId][serialNumber] = Date.now();
     persistUserData();
     renderQuestions();
     renderSheet();
     updateFocusCard(displayIdx, false);
 }
 
-// 错题记录更新（始终归属到原试卷 ID 与原题号，杜绝抽卡产生幽灵重复错题）
+// 错题记录更新（轻量指针模式：只存 id/paperId/serialNumber 等元数据，绝不拷贝 qObj）
 function updateWrongRecord(q, isRight) {
     const origPid = getOriginPaperId(q);
     const origSerial = getOriginSerial(q);
-    const uniqueKey = q.wrongUniqueKey || `${origPid}_${origSerial}`;
+    const uniqueKey = q.wrongUniqueKey || q.id || `${origPid}_${origSerial}`;
+    const now = Date.now();
     if (!isRight) {
-        const cleanQObj = { ...q, serialNumber: origSerial, originPaperId: origPid, originSerialNumber: origSerial };
-        delete cleanQObj.wrongUniqueKey;
         if (!globalWrongBank[uniqueKey]) {
             globalWrongBank[uniqueKey] = {
                 id: uniqueKey,
                 paperId: origPid,
                 serialNumber: origSerial,
-                qObj: cleanQObj,
                 wrongCount: 0,
                 correctStreak: 0,
                 mastered: false,
-                lastWrongTime: Date.now()
+                lastWrongTime: now,
+                updatedAt: now
             };
         }
-        globalWrongBank[uniqueKey].wrongCount++;
+        globalWrongBank[uniqueKey].wrongCount = (globalWrongBank[uniqueKey].wrongCount || 0) + 1;
         globalWrongBank[uniqueKey].correctStreak = 0;
         globalWrongBank[uniqueKey].mastered = false;
-        globalWrongBank[uniqueKey].lastWrongTime = Date.now();
+        globalWrongBank[uniqueKey].lastWrongTime = now;
+        globalWrongBank[uniqueKey].updatedAt = now;
+        delete globalWrongBank[uniqueKey].deletedAt;
     } else {
         if (globalWrongBank[uniqueKey]) {
             globalWrongBank[uniqueKey].correctStreak = (globalWrongBank[uniqueKey].correctStreak || 0) + 1;
+            globalWrongBank[uniqueKey].updatedAt = now;
         }
     }
 }
 
 // 工具函数
 function getCorrectList(q) {
-    const ans = q.correctOptions || q.official_answer || '';
+    const ans = getQuestionAnswer(q);
     return ans.replace(/[^A-Za-z]/g, '').split('');
 }
 
@@ -1838,6 +3492,8 @@ function checkIsCorrect(q) {
 function submitExam() {
     recordCurrentQuestionPace();
     const questions = getQuestions();
+    if (!questions || questions.length === 0) return;
+
     const curPaperAns = userAnswers[currentPaperId] || {};
     const curFlags = flaggedQuestions[currentPaperId] || {};
     const curTimes = questionTimeSpent[currentPaperId] || {};
@@ -1874,13 +3530,17 @@ function submitExam() {
         }
     });
 
+    const fullScore = questions.length;
     const score = correctCount;
-    const wrongCount = questions.length - correctCount;
-    const rate = Math.round((correctCount / questions.length) * 100);
-    const totalSecs = (120 * 60) - (examRemainingTime[currentPaperId] || 0);
-    const avgSecs = Math.round(totalSecs / questions.length);
+    const wrongCount = fullScore - correctCount;
+    const rate = Math.round((correctCount / fullScore) * 100);
+    const examDuration = getPaperExamDuration(allPapers[currentPaperId]);
+    const totalSecs = Math.max(0, examDuration - (examRemainingTime[currentPaperId] || 0));
+    const avgSecs = Math.round(totalSecs / fullScore);
 
     document.getElementById('modal-score').innerText = score;
+    const unitEl = document.getElementById('modal-score-unit');
+    if (unitEl) unitEl.innerText = `分 (满分${fullScore})`;
     document.getElementById('modal-correct').innerText = correctCount;
     document.getElementById('modal-wrong').innerText = wrongCount;
     document.getElementById('modal-rate').innerText = rate + '%';
@@ -1890,7 +3550,10 @@ function submitExam() {
     document.getElementById('modal-flag-stat').innerText = `${flagTotal} 题 (蒙对 ${flagCorrect} / 答错 ${flagTotal - flagCorrect})`;
 
     document.getElementById('score-modal').style.display = 'flex';
-    document.getElementById('btn-filter-wrong').style.display = 'block';
+    const examCtrl = document.getElementById('exam-controls');
+    if (examCtrl) examCtrl.style.display = 'none';
+    const btnFilterWrongEl = document.getElementById('btn-filter-wrong');
+    if (btnFilterWrongEl) btnFilterWrongEl.style.display = 'block';
 
     persistUserData();
     renderQuestions();
@@ -1903,7 +3566,7 @@ function toggleOnlyWrong() {
     onlyWrongFilter = !onlyWrongFilter;
     onlyFlagFilter = false;
     const btn = document.getElementById('btn-filter-wrong');
-    btn.innerText = onlyWrongFilter ? '👀 查看全部题目' : '❌ 只看错题';
+    if (btn) btn.innerText = onlyWrongFilter ? '👀 查看全部题目' : '❌ 只看错题';
     renderQuestions();
 }
 
@@ -1911,7 +3574,7 @@ function toggleOnlyFlagged() {
     onlyFlagFilter = !onlyFlagFilter;
     onlyWrongFilter = false;
     const btn = document.getElementById('btn-filter-flag');
-    btn.innerText = onlyFlagFilter ? '👀 查看全部题目' : '🚩 只看标记存疑题';
+    if (btn) btn.innerText = onlyFlagFilter ? '👀 查看全部题目' : '🚩 只看标记存疑题';
     renderQuestions();
 }
 
@@ -1926,21 +3589,27 @@ function closeModalAndFilterWrong() {
     document.getElementById('score-modal').style.display = 'none';
     onlyWrongFilter = true;
     onlyFlagFilter = false;
-    document.getElementById('btn-filter-wrong').innerText = '👀 查看全部题目';
+    const btn = document.getElementById('btn-filter-wrong');
+    if (btn) btn.innerText = '👀 查看全部题目';
     renderQuestions();
 }
 
-// 清空当前试卷作答
+// 清空当前试卷作答（写入 paperResetAt 墓碑，确保云同步准确传播重置状态）
 function resetExamAnswers() {
     if (!confirm('确定要清空当前试卷的所有作答记录并重新开始吗？')) return;
+    const now = Date.now();
     userAnswers[currentPaperId] = {};
+    answerTimestamps[currentPaperId] = {};
+    multiSubmitted[currentPaperId] = {};
     flaggedQuestions[currentPaperId] = {};
     questionTimeSpent[currentPaperId] = {};
     examSubmitted[currentPaperId] = false;
-    examRemainingTime[currentPaperId] = 120 * 60;
+    paperResetAt[currentPaperId] = now;
+    examRemainingTime[currentPaperId] = getPaperExamDuration(allPapers[currentPaperId]);
     onlyWrongFilter = false;
     onlyFlagFilter = false;
-    document.getElementById('btn-filter-wrong').style.display = 'none';
+    const btnFilterWrong = document.getElementById('btn-filter-wrong');
+    if (btnFilterWrong) btnFilterWrong.style.display = 'none';
     if (currentMode === 'exam') startTimer();
     persistUserData();
     renderQuestions();
@@ -1951,24 +3620,17 @@ function resetExamAnswers() {
 // 试卷管理 Modal
 
   
-// 粉笔式情境材料分屏控制逻辑
+// 粉笔式情境材料分屏控制逻辑（桌面端固定左右分栏 + 可拖拽分割条 30%~70% 持久化）
 let scenarioSplitRatio = localStorage.getItem('scenario_split_ratio') || '4:6';
-let scenarioLayoutMode = localStorage.getItem('scenario_layout_mode') || 'stack'; // 'stack'(默认上下全宽) | 'split'(宽屏左右分屏)
-
-function toggleScenarioLayoutMode() {
-    scenarioLayoutMode = (scenarioLayoutMode === 'split') ? 'stack' : 'split';
-    localStorage.setItem('scenario_layout_mode', scenarioLayoutMode);
-    applyScenarioLayoutMode();
-    renderQuestions();
-    updateFocusCard(currentQuestionIndex, false);
-}
+let scenarioSplitPct = Math.min(70, Math.max(30, parseFloat(localStorage.getItem('scenario_split_pct') || '48') || 48));
 
 function applyScenarioLayoutMode() {
     const hasScenario = !!document.querySelector('.scenario-split-wrapper');
-    if (scenarioLayoutMode === 'split' && window.innerWidth > 768 && hasScenario) {
+    if (window.innerWidth > 768 && hasScenario) {
         document.body.classList.add('scenario-wide-split');
     } else {
         document.body.classList.remove('scenario-wide-split');
+        document.body.classList.remove('desktop-sheet-popover');
     }
 }
 
@@ -1983,6 +3645,10 @@ let materialFontSize = parseInt(localStorage.getItem('material_font_size') || '1
 function setScenarioSplitRatio(ratio) {
     scenarioSplitRatio = ratio;
     localStorage.setItem('scenario_split_ratio', ratio);
+    if (ratio === '5:5') scenarioSplitPct = 50;
+    else if (ratio === '6:4') scenarioSplitPct = 58;
+    else scenarioSplitPct = 46;
+    localStorage.setItem('scenario_split_pct', String(scenarioSplitPct));
     applyScenarioSplitRatio();
 }
 
@@ -1990,21 +3656,147 @@ function applyScenarioSplitRatio() {
     applyScenarioLayoutMode();
     const root = document.documentElement;
     if (!root || !root.style) return;
-    if (scenarioSplitRatio === '5:5') {
-        root.style.setProperty('--scenario-split-left', '50%');
-        root.style.setProperty('--scenario-split-right', '50%');
-    } else if (scenarioSplitRatio === '6:4') {
-        root.style.setProperty('--scenario-split-left', '58%');
-        root.style.setProperty('--scenario-split-right', '42%');
-    } else {
-        root.style.setProperty('--scenario-split-left', '46%');
-        root.style.setProperty('--scenario-split-right', '54%');
-    }
+    const clamped = Math.min(70, Math.max(30, Number(scenarioSplitPct) || 48));
+    root.style.setProperty('--scenario-split-pct', `${clamped}%`);
+    root.style.setProperty('--scenario-split-left', `${clamped}%`);
+    root.style.setProperty('--scenario-split-right', `${(100 - clamped).toFixed(2)}%`);
     document.querySelectorAll('.split-ratio-btn').forEach(b => {
         const r = b.getAttribute ? b.getAttribute('data-ratio') : (b.dataset ? b.dataset.ratio : null);
         if (b.classList && b.classList.toggle) b.classList.toggle('active', r === scenarioSplitRatio);
     });
 }
+
+// 拖拽调节左右栏宽度（限制 30%~70% 并持久化到 localStorage）
+function startScenarioResize(e, resizerEl) {
+    if (window.innerWidth <= 768) return;
+    const wrapper = resizerEl && resizerEl.closest('.scenario-split-wrapper');
+    if (!wrapper) return;
+    e.preventDefault();
+    const rect = wrapper.getBoundingClientRect();
+    if (!rect.width) return;
+
+    resizerEl.classList.add('dragging');
+    document.body.classList.add('scenario-resizing');
+
+    const onMove = (ev) => {
+        const clientX = ev.clientX;
+        const rawPct = ((clientX - rect.left) / rect.width) * 100;
+        scenarioSplitPct = Math.round(Math.min(70, Math.max(30, rawPct)) * 10) / 10;
+        const root = document.documentElement;
+        if (root && root.style) {
+            root.style.setProperty('--scenario-split-pct', `${scenarioSplitPct}%`);
+            root.style.setProperty('--scenario-split-left', `${scenarioSplitPct}%`);
+            root.style.setProperty('--scenario-split-right', `${(100 - scenarioSplitPct).toFixed(2)}%`);
+        }
+    };
+
+    const onUp = () => {
+        resizerEl.classList.remove('dragging');
+        document.body.classList.remove('scenario-resizing');
+        localStorage.setItem('scenario_split_pct', String(scenarioSplitPct));
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+}
+
+// 右侧子题吸顶页签点击：仅在右侧题目栏容器内部平滑滚动定位到对应子题
+function scrollScenarioToQuestion(displayIdx, tabEl, event) {
+    if (event) event.preventDefault();
+    const col = tabEl && tabEl.closest('.scenario-questions-col');
+    const card = document.getElementById('q-' + displayIdx);
+
+    if (col) {
+        col.querySelectorAll('.sub-nav-pill').forEach(p => {
+            p.classList.toggle('active', Number(p.dataset.idx) === Number(displayIdx));
+        });
+    }
+
+    if (col && card && window.innerWidth > 768) {
+        const nav = col.querySelector('.scenario-sub-nav');
+        const navH = nav ? nav.offsetHeight : 0;
+        const targetTop = card.offsetTop - navH - 8;
+        col.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        updateFocusCard(displayIdx, false);
+    } else {
+        updateFocusCard(displayIdx, true);
+    }
+}
+
+// 右侧题目栏手动滚动时，自动同步顶部吸顶子题页签高亮
+function syncScenarioSubNavOnScroll(colEl) {
+    if (!colEl || window.innerWidth <= 768) return;
+    const nav = colEl.querySelector('.scenario-sub-nav');
+    const navH = nav ? nav.offsetHeight : 0;
+    const scrollPos = colEl.scrollTop + navH + 24;
+    const cards = colEl.querySelectorAll('.question-card[id^="q-"]');
+    if (!cards.length) return;
+
+    let activeIdx = Number(cards[0].id.replace('q-', ''));
+    cards.forEach(c => {
+        if (c.offsetTop <= scrollPos) {
+            activeIdx = Number(c.id.replace('q-', ''));
+        }
+    });
+    colEl.querySelectorAll('.sub-nav-pill').forEach(p => {
+        p.classList.toggle('active', Number(p.dataset.idx) === activeIdx);
+    });
+}
+
+// 整组材料+题目卡片折叠/展开
+function toggleScenarioGroupCollapse(groupId, btn) {
+    const wrapper = document.getElementById(groupId);
+    if (!wrapper) return;
+    const collapsed = wrapper.classList.toggle('group-collapsed');
+    if (btn) {
+        btn.innerText = collapsed ? '▸' : '▾';
+        btn.title = collapsed ? '展开本组材料与题目' : '折叠本组材料与题目';
+    }
+}
+
+// 一键复制本组材料纯文本
+function copyScenarioMaterialText(matId, btn) {
+    const el = document.getElementById(matId);
+    if (!el) return;
+    const text = (el.innerText || '').trim();
+    if (!text) return;
+    const done = () => {
+        if (!btn) return;
+        const old = btn.innerText;
+        btn.innerText = '✓ 已复制';
+        setTimeout(() => { btn.innerText = old; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => done());
+    } else {
+        done();
+    }
+}
+
+// 桌面端分屏隐藏右侧答题卡时，呼出/收起右侧浮层答题卡
+function toggleDesktopSheetPopover(forceState) {
+    const next = (typeof forceState === 'boolean')
+        ? forceState
+        : !document.body.classList.contains('desktop-sheet-popover');
+    document.body.classList.toggle('desktop-sheet-popover', next);
+    if (next) renderSheet();
+}
+
+function scrollPracticeToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 监听窗口滚动控制右下角「回到顶部」按钮显隐
+window.addEventListener('scroll', () => {
+    const btn = document.getElementById('btn-practice-back-top');
+    if (!btn) return;
+    const show = window.scrollY > 300;
+    btn.classList.toggle('visible', show);
+}, { passive: true });
 
 function adjustMaterialZoom(delta) {
     materialFontSize = Math.min(22, Math.max(12, materialFontSize + delta));
@@ -2025,23 +3817,20 @@ function copyMaterialById(elementId) {
 }
 
 
-  function openPaperManagerModal() {
-    stopAllTimersAndCountdowns();
-    document.getElementById('paper-modal').style.display = 'flex';
+function openPaperManagerModal(initialTab = 'papers') {
+    window.location.href = 'manage.html?tab=' + encodeURIComponent(initialTab || 'papers');
 }
-function closePaperModal() {
-    document.getElementById('paper-modal').style.display = 'none';
-}
+function closePaperModal() {}
 
-// 导入试卷 JSON
+// 导入试卷 JSON（支持「新建自定义试卷」或「追加题目到已有自定义试卷」，兼容挂载机构/名师与 examKind 优先级）
 function handleFileUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = async function(e) {
         try {
             const imported = JSON.parse(e.target.result);
-            let newPaperId = 'paper_' + Date.now();
+            let newPaperId = 'custom_paper_' + Date.now();
             let newPaperName = file.name.replace('.json', '');
             let questions = [];
 
@@ -2059,27 +3848,136 @@ function handleFileUpload(event) {
                 return;
             }
 
-            questions.forEach((q, idx) => {
-                if (!q.serialNumber) q.serialNumber = idx + 1;
-                const ans = q.correctOptions || q.official_answer || '';
-                q.is_multi = ans.length > 1 && ans !== 'None';
-                if (!q.type_label) {
-                    q.type_label = q.is_multi ? '多选题' : '单选题';
+            // 模式 B：追加题目到已有自定义试卷（自动重排 serialNumber）
+            if (typeof pmImportMode !== 'undefined' && pmImportMode === 'append') {
+                const targetId = document.getElementById('import-append-target-select')?.value || '';
+                const targetPaper = customPapers[targetId];
+                if (!targetPaper) {
+                    alert('请先选择有效的目标自定义试卷！');
+                    return;
                 }
-            });
+                const existingQs = Array.isArray(targetPaper.questions) ? targetPaper.questions : [];
+                const startSeq = existingQs.length;
+                const appendedQs = questions.map((q, idx) => {
+                    const nextSn = startSeq + idx + 1;
+                    const nq = normalizeQuestionSchema(q, targetPaper, nextSn);
+                    nq.serialNumber = nextSn;
+                    nq.paperId = targetId;
+                    nq.domain = targetPaper.domain;
+                    if (targetPaper.module && targetPaper.module !== '综合' && !nq.module) nq.module = targetPaper.module;
+                    nq.paperType = targetPaper.paperType;
+                    nq.examKind = targetPaper.examKind || (typeof inferPaperExamKind === 'function' ? inferPaperExamKind(targetPaper) : '模拟');
+                    nq.teacherId = targetPaper.teacherId || null;
+                    nq.region = q.region || targetPaper.region || '全国';
+                    nq.year = q.year || targetPaper.year || null;
+                    nq.paperLevel = q.paperLevel || targetPaper.paperLevel || '';
+                    return nq;
+                });
 
-            allPapers[newPaperId] = {
+                targetPaper.questions = [...existingQs, ...appendedQs].map((item, idx) => ({
+                    ...item,
+                    serialNumber: idx + 1
+                }));
+                targetPaper.total = targetPaper.questions.length;
+                allPapers[targetId] = targetPaper;
+                saveCustomPapersToStorage();
+                persistUserData();
+
+                if (typeof refreshPaperManagerTabCounts === 'function') refreshPaperManagerTabCounts();
+                if (typeof syncAppendTargetSelect === 'function') syncAppendTargetSelect();
+                if (typeof renderHomeHubView === 'function' && activeAppView === 'home') await renderHomeHubView();
+                alert(`🎉 已成功追加 ${appendedQs.length} 道题至「${targetPaper.name}」（当前共 ${targetPaper.total} 题）！`);
+                if (typeof switchPaperManagerTab === 'function') switchPaperManagerTab('papers');
+                return;
+            }
+
+            // 模式 A：新建自定义试卷
+            const selectedDomain = document.getElementById('import-domain-select')?.value || imported.domain || 'xingce';
+            const selectedModule = document.getElementById('import-module-select')?.value || imported.module || '';
+            const selectedTeacherId = document.getElementById('import-teacher-select')?.value || imported.teacherId || null;
+            const selectedExamKind = document.getElementById('import-exam-kind-select')?.value || imported.examKind || (selectedTeacherId ? '专题' : '模拟');
+            const selectedRegion = document.getElementById('import-region-select')?.value || imported.region || '全国';
+            const rawYear = document.getElementById('import-year-input')?.value;
+            const selectedYear = rawYear ? Number(rawYear) : (imported.year || new Date().getFullYear());
+            const selectedPaperLevel = document.getElementById('import-paper-level-select')?.value ?? (imported.paperLevel || '');
+            // 优先遵循 examKind，确保挂载了机构的模拟卷仍归入「模拟」栏
+            const paperType = selectedExamKind === '真题' ? 'real' : (selectedExamKind === '模拟' ? 'mock' : (selectedTeacherId ? 'teacher' : (imported.paperType || 'teacher')));
+
+            const meta = {
                 id: newPaperId,
                 name: newPaperName,
-                total: questions.length,
-                questions: questions
+                domain: selectedDomain,
+                module: selectedModule || '综合',
+                paperType,
+                examKind: selectedExamKind,
+                teacherId: selectedTeacherId,
+                region: selectedRegion,
+                year: selectedYear,
+                paperLevel: selectedPaperLevel
+            };
+            const normQuestions = questions.map((q, idx) => {
+                const nq = normalizeQuestionSchema(q, meta, idx + 1);
+                nq.domain = selectedDomain;
+                if (selectedModule) nq.module = selectedModule;
+                nq.paperType = paperType;
+                nq.examKind = selectedExamKind;
+                nq.teacherId = selectedTeacherId;
+                nq.region = q.region || selectedRegion;
+                nq.year = q.year || selectedYear;
+                nq.paperLevel = q.paperLevel || selectedPaperLevel;
+                return nq;
+            });
+
+            const customPaperObj = {
+                id: newPaperId,
+                name: newPaperName,
+                domain: selectedDomain,
+                module: meta.module,
+                paperType,
+                examKind: selectedExamKind,
+                teacherId: selectedTeacherId,
+                region: selectedRegion,
+                year: selectedYear,
+                paperLevel: selectedPaperLevel,
+                category: inferLegacyCategory(meta),
+                total: normQuestions.length,
+                questions: normQuestions,
+                _loaded: true,
+                _isCustom: true
             };
 
-            localStorage.setItem(STORAGE_KEY_PAPERS, JSON.stringify(allPapers));
-            initPaperSelector();
-            switchPaper(newPaperId, true);
+            customPapers[newPaperId] = customPaperObj;
+            allPapers[newPaperId] = customPaperObj;
+            saveCustomPapersToStorage();
+
+            // 若挂载到自定义名师，将其 paperId 写入 customTeachers 并触发云同步
+            if (selectedTeacherId) {
+                const ct = customTeachers.find(t => t.id === selectedTeacherId);
+                if (ct) {
+                    if (!Array.isArray(ct.paperIds)) ct.paperIds = [];
+                    if (!ct.paperIds.includes(newPaperId)) ct.paperIds.push(newPaperId);
+                    ct.updatedAt = Date.now();
+                } else {
+                    const builtinT = (appTeachers || []).find(t => t.id === selectedTeacherId);
+                    if (builtinT) {
+                        customTeachers.push({
+                            ...builtinT,
+                            paperIds: [...new Set([...(builtinT.paperIds || []), newPaperId])],
+                            updatedAt: Date.now()
+                        });
+                    }
+                }
+                persistUserData();
+            }
+
             closePaperModal();
-            alert(`🎉 成功导入试卷《${newPaperName}》，共 ${questions.length} 道题目！`);
+            initPaperSelector();
+            if (typeof enterPaperPractice === 'function') {
+                await enterPaperPractice(newPaperId);
+            } else {
+                await switchPaper(newPaperId, true);
+            }
+            alert(`🎉 成功导入试卷《${newPaperName}》，共 ${normQuestions.length} 道题目！已自动接入该学科动态筛选与极速抽卡。`);
         } catch (err) {
             alert('文件解析失败，请确保上传合法的 JSON 格式试卷文件！\n错误信息：' + err.message);
         }
@@ -2097,21 +3995,25 @@ function exportCurrentPaperJSON() {
     dlAnchor.click();
 }
 
-function exportWrongQuestionsJSON() {
-    const activeWrongs = Object.values(globalWrongBank).filter(w => !w.mastered);
+async function exportWrongQuestionsJSON() {
+    const activeWrongs = getActiveWrongsList();
     if (activeWrongs.length === 0) {
         alert('当前全局错题库暂无未消灭的错题，无需导出！');
         return;
     }
+    await ensureWrongPapersLoaded();
+    const resolvedQuestions = activeWrongs
+        .map(w => getQuestionByPointer(w.paperId, w.serialNumber, w.id))
+        .filter(Boolean);
     const exportData = {
-        name: `公安科目全局错题集（待斩${activeWrongs.length}题）`,
-        total: activeWrongs.length,
-        questions: activeWrongs.map(w => w.qObj)
+        name: `全站全局错题集（待斩${resolvedQuestions.length}题）`,
+        total: resolvedQuestions.length,
+        questions: resolvedQuestions
     };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
     const dlAnchor = document.createElement('a');
     dlAnchor.setAttribute("href", dataStr);
-    dlAnchor.setAttribute("download", `公安科目全局错题集_${Date.now()}.json`);
+    dlAnchor.setAttribute("download", `公考通全局错题集_${Date.now()}.json`);
     dlAnchor.click();
 }
 
@@ -2120,19 +4022,29 @@ function formatQuestionStem(qOrText, isEvaluated = false) {
     let rawText = '';
     let judgments = null;
     if (typeof qOrText === 'object' && qOrText !== null) {
-        rawText = qOrText.name || qOrText.stem || '';
-        judgments = qOrText.item_judgments || null;
+        rawText = getQuestionStem(qOrText);
+        judgments = getQuestionItemJudgments(qOrText);
     } else {
         rawText = qOrText || '';
     }
     if (!rawText) return '';
 
+    // 先提取题干末尾/独立行的 Markdown 图片，避免与 ①②③ 分条解析冲突
+    const extractedMdImgs = [];
+    const textWithoutBlockImgs = rawText.replace(/(?:^|\n)\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*(?=\n|$)/g, (m, alt, url) => {
+        extractedMdImgs.push({ alt, url });
+        return '';
+    }).trim();
+    const trailingImgsHtml = extractedMdImgs.map(im =>
+        renderMarkdownImagesInEscapedHtml(`![${escapeHtml(im.alt)}](${escapeHtml(im.url)})`, { wrapClass: 'stem-img-wrap', imgClass: 'q-pic zoomable-img' })
+    ).join('');
+
     // 检测是否含有圆圈序号 ①-⑩ 或 带括号序号 (1)-(9) / （1）-（9）
     const itemMarkerRegex = /([①②③④⑤⑥⑦⑧⑨⑩]|\([1-9]\)|（[1-9]）)/g;
-    const firstMatch = rawText.search(itemMarkerRegex);
+    const firstMatch = textWithoutBlockImgs.search(itemMarkerRegex);
     if (firstMatch !== -1) {
-        const intro = rawText.substring(0, firstMatch).trim();
-        const pointsPart = rawText.substring(firstMatch);
+        const intro = textWithoutBlockImgs.substring(0, firstMatch).trim();
+        const pointsPart = textWithoutBlockImgs.substring(firstMatch);
 
         const tokens = pointsPart.split(itemMarkerRegex);
         const items = [];
@@ -2146,7 +4058,7 @@ function formatQuestionStem(qOrText, isEvaluated = false) {
 
         let html = '';
         if (intro) {
-            html += `<div class="stem-intro">${escapeHtml(intro).replace(/\n/g, '<br>')}</div>`;
+            html += `<div class="stem-intro">${renderMarkdownImagesInEscapedHtml(escapeHtml(intro), { wrapClass: 'stem-img-wrap', imgClass: 'q-pic zoomable-img' }).replace(/\n/g, '<br>')}</div>`;
         }
         if (items.length > 0) {
             html += `<div class="stem-points-list">`;
@@ -2162,189 +4074,20 @@ function formatQuestionStem(qOrText, isEvaluated = false) {
 
                 html += `<div class="stem-point-row">` +
                         `  <span class="stem-point-badge">${it.marker}</span>` +
-                        `  <span class="stem-point-text">${escapeHtml(it.content)}${markHtml}</span>` +
+                        `  <span class="stem-point-text">${renderMarkdownImagesInEscapedHtml(escapeHtml(it.content), { wrapClass: 'stem-img-wrap', imgClass: 'q-pic zoomable-img' })}${markHtml}</span>` +
                         `</div>`;
             });
             html += `</div>`;
         }
-        return html;
+        return html + trailingImgsHtml;
     }
 
-    return escapeHtml(rawText).replace(/\n/g, '<br>');
+    return renderMarkdownImagesInEscapedHtml(escapeHtml(textWithoutBlockImgs), { wrapClass: 'stem-img-wrap', imgClass: 'q-pic zoomable-img' }).replace(/\n/g, '<br>') + trailingImgsHtml;
 }
 
-function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;")
-              .replace(/"/g, "&quot;")
-              .replace(/'/g, "&#039;");
-}
+// escapeHtml 由 js/ui-common.js (window.escapeHtml) 统一提供
 
-// 导出与打印 PDF 控制（全面支持版本一自测卷与版本二精析卷）
-let currentExportTab = 'v1';
-
-function switchExportVersionTab(ver) {
-    currentExportTab = ver;
-    const btnV1 = document.getElementById('tab-btn-v1');
-    const btnV2 = document.getElementById('tab-btn-v2');
-    const paneV1 = document.getElementById('export-pane-v1');
-    const paneV2 = document.getElementById('export-pane-v2');
-
-    if (ver === 'v1') {
-        btnV1.style.color = '#2563eb';
-        btnV1.style.borderBottom = '2.5px solid #2563eb';
-        btnV2.style.color = '#64748b';
-        btnV2.style.borderBottom = '2.5px solid transparent';
-        paneV1.style.display = 'block';
-        paneV2.style.display = 'none';
-    } else {
-        btnV2.style.color = '#16a34a';
-        btnV2.style.borderBottom = '2.5px solid #16a34a';
-        btnV1.style.color = '#64748b';
-        btnV1.style.borderBottom = '2.5px solid transparent';
-        paneV1.style.display = 'none';
-        paneV2.style.display = 'block';
-    }
-}
-
-const PAPER_EXPORT_DOCS = {
-    'paper_gsk100': {
-        v1Pdf:  { href: 'papers/docs/政治/2027国省考历年精选100题(纯试卷自测版).pdf', name: '2027国省考历年精选100题(纯试卷自测版).pdf' },
-        v1Docx: { href: 'papers/docs/政治/2027国省考历年精选100题(纯试卷自测版).docx', name: '2027国省考历年精选100题(纯试卷自测版).docx' },
-        v2Pdf:  { href: 'papers/docs/政治/2027国省考历年精选100题答案与解析(含配图讲义版).pdf', name: '2027国省考历年精选100题答案与解析(含配图讲义版).pdf' },
-        v2Docx: { href: 'papers/docs/政治/2027国省考历年精选100题答案与解析(含配图讲义版).docx', name: '2027国省考历年精选100题答案与解析(含配图讲义版).docx' }
-    },
-    'paper_29': {
-        v1Pdf:  { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf', name: '2027年度公安专业科目模拟卷（一）(纯试卷自测版).pdf' },
-        v1Docx: { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx', name: '2027年度公安专业科目模拟卷（一）(纯试卷自测版).docx' },
-        v2Pdf:  { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf', name: '2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).pdf' },
-        v2Docx: { href: 'papers/docs/公安/2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx', name: '2027年度公安专业科目模拟卷（一）答案与解析(含配图完整版).docx' }
-    },
-    'paper_30': {
-        v1Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
-        v1Docx: null,
-        v2Pdf:  { href: 'papers/docs/公安/2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf', name: '2027年警考通公安院校人民警察招录考试模拟卷（二）.pdf' },
-        v2Docx: null
-    },
-    'paper_zj2026': {
-        v1Pdf:  { href: 'papers/docs/公安/2026年浙江省考公安专业科目真题（回忆版）.pdf', name: '2026年浙江省考公安专业科目真题（回忆版）.pdf' },
-        v1Docx: null,
-        v2Pdf:  { href: 'papers/docs/公安/2026年浙江省考公安专业科目真题（回忆版）.pdf', name: '2026年浙江省考公安专业科目真题（回忆版）.pdf' },
-        v2Docx: null
-    },
-    'paper_zj2025': {
-        v1Pdf:  { href: 'papers/docs/公安/2025年浙江省考公安专业科目真题（回忆版）.pdf', name: '2025年浙江省考公安专业科目真题（回忆版）.pdf' },
-        v1Docx: null,
-        v2Pdf:  { href: 'papers/docs/公安/2025年浙江省考公安专业科目真题（回忆版）.pdf', name: '2025年浙江省考公安专业科目真题（回忆版）.pdf' },
-        v2Docx: null
-    }
-};
-
-function bindExportBtn(el, docObj) {
-    if (!el) return;
-    if (docObj && docObj.href) {
-        el.href = docObj.href;
-        el.download = docObj.name;
-        el.style.display = 'inline-flex';
-    } else {
-        el.href = '#';
-        el.style.display = 'none';
-    }
-}
-
-function openPdfExportModal() {
-    stopAllTimersAndCountdowns();
-    const modal = document.getElementById('pdf-export-modal');
-    if (!modal) return;
-
-    const docs = PAPER_EXPORT_DOCS[currentPaperId] || {};
-    bindExportBtn(document.getElementById('btn-v1-pdf'), docs.v1Pdf);
-    bindExportBtn(document.getElementById('btn-v1-docx'), docs.v1Docx);
-    bindExportBtn(document.getElementById('btn-v2-pdf'), docs.v2Pdf);
-    bindExportBtn(document.getElementById('btn-v2-docx'), docs.v2Docx);
-
-    generatePrintAnswerTable();
-    switchExportVersionTab(currentExportTab);
-    modal.style.display = 'flex';
-}
-
-function closePdfExportModal() {
-    const modal = document.getElementById('pdf-export-modal');
-    if (modal) modal.style.display = 'none';
-}
-
-function generatePrintAnswerTable() {
-    const container = document.getElementById('print-ak-table-placeholder');
-    if (!container) return;
-
-    const questions = getQuestions();
-    if (!questions || questions.length === 0) return;
-
-    let tblHtml = '<table class="print-ak-table">';
-    const total = questions.length;
-    const cols = 10;
-    const groups = Math.ceil(total / (cols * 2)); // 每大组放 20 题 (两排)
-
-    for (let g = 0; g < groups; g++) {
-        // 第一排：题号 1-10
-        tblHtml += '<tr>';
-        for (let c = 0; c < cols; c++) {
-            const num = g * 20 + c + 1;
-            tblHtml += `<th>${num <= total ? num : ''}</th>`;
-        }
-        tblHtml += '</tr><tr>';
-        // 第一排对应答案
-        for (let c = 0; c < cols; c++) {
-            const num = g * 20 + c + 1;
-            const q = questions[num - 1];
-            tblHtml += `<td>${q ? (q.correctOptions || q.official_answer || '') : ''}</td>`;
-        }
-        tblHtml += '</tr>';
-
-        // 第二排：题号 11-20
-        tblHtml += '<tr>';
-        for (let c = 0; c < cols; c++) {
-            const num = g * 20 + cols + c + 1;
-            tblHtml += `<th>${num <= total ? num : ''}</th>`;
-        }
-        tblHtml += '</tr><tr>';
-        // 第二排对应答案
-        for (let c = 0; c < cols; c++) {
-            const num = g * 20 + cols + c + 1;
-            const q = questions[num - 1];
-            tblHtml += `<td>${q ? (q.correctOptions || q.official_answer || '') : ''}</td>`;
-        }
-        tblHtml += '</tr>';
-    }
-    tblHtml += '</table>';
-    container.innerHTML = tblHtml;
-}
-
-function triggerBrowserPrintVersion(version) {
-    closePdfExportModal();
-
-    // 同步试卷大标题
-    const paper = allPapers[currentPaperId];
-    const printTitleEl = document.getElementById('print-doc-title');
-    if (printTitleEl && paper) {
-        printTitleEl.innerText = paper.name + (version === 'v1' ? '（考生自测模拟卷）' : '（试题与名师解析精讲版）');
-    }
-
-    if (version === 'v1') {
-        document.body.classList.add('print-version-1');
-    } else {
-        document.body.classList.remove('print-version-1');
-    }
-
-    setTimeout(() => {
-        window.print();
-        setTimeout(() => {
-            document.body.classList.remove('print-version-1');
-        }, 1000);
-    }, 150);
-}
+// 导出与打印 PDF 模块已拆出至 js/print-export.js
 
 // 移动端专用逻辑与手势控制
 function toggleMobileSidebar(forceState) {
@@ -2381,11 +4124,12 @@ function buildQuestionTextForAI(q) {
     const typeLabel = q.type_label || (q.is_multi ? '多选题' : '单选题');
     const lines = [`【${paperName ? paperName + ' · ' : ''}第${origSerial}题 · ${typeLabel}】`];
 
-    if (q.materialName && String(q.materialName).trim()) {
-        lines.push(`\n【背景材料】\n${String(q.materialName).trim()}`);
+    const mat = getQuestionMaterial(q);
+    if (mat && mat.text) {
+        lines.push(`\n【背景材料】\n${mat.text}`);
     }
 
-    lines.push(`\n【题干】\n${String(q.name || '').trim()}`);
+    lines.push(`\n【题干】\n${getQuestionStem(q).trim()}`);
 
     if (q.tableData && Array.isArray(q.tableData.headers) && Array.isArray(q.tableData.rows)) {
         const headers = q.tableData.headers.map(h => String(h));
@@ -2395,11 +4139,11 @@ function buildQuestionTextForAI(q) {
     }
 
     if (Array.isArray(q.options) && q.options.length > 0) {
-        const optText = q.options.map(o => `${o.option}. ${o.content}`).join('\n');
+        const optText = q.options.map(o => `${o.key || o.option}. ${o.text !== undefined ? o.text : (o.content || '')}`).join('\n');
         lines.push(`\n【选项】\n${optText}`);
     }
 
-    if (q.pictureUrl || q.local_picture_path || q.materialImgUrl) {
+    if (getQuestionStemImages(q).length > 0 || (mat && mat.images && mat.images.length > 0)) {
         lines.push('\n（注：本题含配图，如需看图请配合截图发给 AI）');
     }
 
@@ -2410,7 +4154,7 @@ function buildQuestionTextForAI(q) {
         || (userAns.length > 0 && (!q.is_multi || isMultiSub));
 
     if (isRevealed) {
-        const ans = q.official_answer || q.correctOptions || '';
+        const ans = getQuestionAnswer(q);
         if (ans) lines.push(`\n【参考答案】${ans}`);
         if (userAns.length > 0) lines.push(`【我的作答】${userAns.join('')}`);
         lines.push('\n请详细解析这道题，逐项分析每个选项的对错原因及核心考点。');
@@ -2422,32 +4166,10 @@ function buildQuestionTextForAI(q) {
 }
 
 function copyTextToClipboard(text) {
-    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    if (window.GKTUI && GKTUI.copyText) {
+        return GKTUI.copyText(text);
     }
-    return fallbackCopyText(text);
-}
-
-function fallbackCopyText(text) {
-    return new Promise((resolve, reject) => {
-        try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) resolve();
-            else reject(new Error('execCommand copy failed'));
-        } catch (err) {
-            reject(err);
-        }
-    });
+    return Promise.resolve(false);
 }
 
 function flashCopyButtonSuccess(btn) {
@@ -2620,8 +4342,13 @@ function saveNoteText(serialNumber, text) {
     const s = q ? getOriginSerial(q) : serialNumber;
     if (!questionNotes[pid]) questionNotes[pid] = {};
     if (!questionNotes[pid][s]) questionNotes[pid][s] = { tags: [], note: '' };
+    const prevNote = String(questionNotes[pid][s].note || '').trim();
     questionNotes[pid][s].note = text;
+    questionNotes[pid][s].updatedAt = Date.now();
     persistUserData();
+    if (!prevNote && String(text || '').trim() && typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
+        GKTStore.recordDailyActivity('notes', 1);
+    }
     const statusEl = document.getElementById('note-status-' + serialNumber);
     if (statusEl) {
         statusEl.innerText = '✓ 已保存';
@@ -2684,18 +4411,13 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
 // ========================================================
 function openCardDrawModal() {
     stopAllTimersAndCountdowns();
-    // 智能默认选中当前试卷所在大类
-    const curPaper = allPapers[currentPaperId];
-    if (curPaper) {
-        let cat = curPaper.category;
-        if (!cat) {
-            if (currentPaperId.includes('qs') || currentPaperId.includes('sww') || currentPaperId.includes('gsk')) cat = '政治';
-            else if ((currentPaperId.includes('29') || currentPaperId.includes('30'))) cat = '公安';
-        }
-        if (cat === '政治' || cat === '公安') {
-            cardDrawConfig.cat = cat;
-        }
+    if (typeof hubState !== 'undefined' && (hubState.domain === 'police' || hubState.domain === 'xingce')) {
+        cardDrawConfig.cat = hubState.domain;
+    } else if (cardDrawConfig.cat !== 'police' && cardDrawConfig.cat !== 'xingce' && cardDrawConfig.cat !== '错题') {
+        cardDrawConfig.cat = 'xingce';
     }
+    cardDrawConfig.paper = 'all';
+    cardDrawConfig.difficulty = cardDrawConfig.difficulty || 'all';
     updateCardDrawModalUI();
     document.getElementById('card-draw-modal').style.display = 'flex';
 }
@@ -2703,16 +4425,23 @@ function openCardDrawModal() {
 function closeCardDrawModal(event) {
     if (event && event.target !== event.currentTarget) return;
     document.getElementById('card-draw-modal').style.display = 'none';
+    resumeTimersIfAllowed();
 }
 
 function setDrawCategory(cat) {
     cardDrawConfig.cat = cat;
     cardDrawConfig.paper = 'all';
+    cardDrawConfig.difficulty = 'all';
     updateCardDrawModalUI();
 }
 
 function setDrawPaper(pId) {
     cardDrawConfig.paper = pId;
+    updateCardDrawModalUI();
+}
+
+function setDrawDifficulty(diff) {
+    cardDrawConfig.difficulty = diff;
     updateCardDrawModalUI();
 }
 
@@ -2735,33 +4464,31 @@ function setDrawMode(mode) {
 }
 
 function updateCardDrawModalUI() {
-    // 大分类高亮 (政治 / 公安 / 错题)
-    const polCard = document.getElementById('draw-cat-pol');
-    const secCard = document.getElementById('draw-cat-sec');
+    const xingceCard = document.getElementById('draw-cat-xingce');
+    const policeCard = document.getElementById('draw-cat-police');
     const wrongCard = document.getElementById('draw-cat-wrong');
     const wrongCountEl = document.getElementById('draw-cat-wrong-count');
     const allWrongs = getActiveWrongsList();
     if (wrongCountEl) wrongCountEl.innerText = allWrongs.length + '题';
-    let polTotal = 0, secTotal = 0;
+
+    let xingceTotal = 0, policeTotal = 0;
     for (let pid in allPapers) {
         const p = allPapers[pid];
-        if (!p || p.isCardDraw) continue;
-        const len = (p.questions || []).length;
-        if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) secTotal += len;
-        else polTotal += len;
+        if (!p || p.isCardDraw || pid === 'paper_filtered_view') continue;
+        const len = (p.questions && p.questions.length) || p.total || 0;
+        if (p.domain === 'police') policeTotal += len;
+        else if (p.domain === 'xingce') xingceTotal += len;
     }
-    const polCountEl = document.getElementById('draw-cat-pol-count');
-    const secCountEl = document.getElementById('draw-cat-sec-count');
-    if (polCountEl) polCountEl.innerText = polTotal + '题';
-    if (secCountEl) secCountEl.innerText = secTotal + '题';
+    const xCountEl = document.getElementById('draw-cat-xingce-count');
+    const pCountEl = document.getElementById('draw-cat-police-count');
+    if (xCountEl) xCountEl.innerText = xingceTotal + '题';
+    if (pCountEl) pCountEl.innerText = policeTotal + '题';
 
-    if (polCard && secCard) {
-        polCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '政治' ? ' active' : '');
-        secCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '公安' ? ' active' : '');
-        if (wrongCard) wrongCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '错题' ? ' active' : '');
-    }
+    if (xingceCard) xingceCard.className = 'draw-cat-card' + (cardDrawConfig.cat === 'xingce' ? ' active' : '');
+    if (policeCard) policeCard.className = 'draw-cat-card' + (cardDrawConfig.cat === 'police' ? ' active' : '');
+    if (wrongCard) wrongCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '错题' ? ' active' : '');
 
-    // 细化来源试卷标签
+    // 模块/错题细分胶囊
     const pillsContainer = document.getElementById('draw-paper-pills');
     if (pillsContainer) {
         let pillsHtml = '';
@@ -2769,27 +4496,34 @@ function updateCardDrawModalUI() {
             const polWCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
             const secWCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
             pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全部错题 (${allWrongs.length})</span>`;
-            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'pol' ? 'active' : ''}" onclick="setDrawPaper('pol')">🏛️ 政治错题 (${polWCount})</span>`;
+            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'pol' ? 'active' : ''}" onclick="setDrawPaper('pol')">📐 行测/政治错题 (${polWCount})</span>`;
             pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'sec' ? 'active' : ''}" onclick="setDrawPaper('sec')">🛡️ 公安错题 (${secWCount})</span>`;
         } else {
-            pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全库随机抽</span>`;
-            for (let pid in allPapers) {
-                const p = allPapers[pid];
-                if (p.isCardDraw) continue;
-                let cat = p.category;
-                if (!cat) {
-                    if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                    else if ((pid.includes('29') || pid.includes('30'))) cat = '公安';
-                }
-                if (cat === cardDrawConfig.cat) {
-                    const isActive = cardDrawConfig.paper === pid;
-                    const shortName = p.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
-                    const pillIcon = cat === '政治' ? '🏛️ ' : '🛡️ ';
-                    pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('${pid}')">${pillIcon}${shortName}</span>`;
-                }
-            }
+            pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全科随机抽</span>`;
+            const mods = (typeof getTaxonomyModules === 'function') ? getTaxonomyModules(cardDrawConfig.cat) : [];
+            mods.forEach(m => {
+                const isActive = cardDrawConfig.paper === 'mod:' + m.name;
+                pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('mod:${escapeHtml(m.name)}')">${escapeHtml(m.name)}</span>`;
+            });
         }
         pillsContainer.innerHTML = pillsHtml;
+    }
+
+    // 难度区（行测显示，公安/错题隐藏）
+    const diffWrap = document.getElementById('draw-diff-wrap');
+    if (diffWrap) {
+        diffWrap.style.display = cardDrawConfig.cat === 'xingce' ? 'block' : 'none';
+        const diffPills = document.getElementById('draw-diff-pills');
+        if (diffPills) {
+            const defs = [
+                { k: 'all', t: '全部难度' },
+                { k: 'S', t: 'S级·最难' },
+                { k: 'A', t: 'A级·较难' },
+                { k: 'B', t: 'B级·适中' },
+                { k: 'C', t: 'C级·送分' }
+            ];
+            diffPills.innerHTML = defs.map(d => `<span class="draw-paper-pill ${cardDrawConfig.difficulty === d.k ? 'active' : ''}" onclick="setDrawDifficulty('${d.k}')">${d.t}</span>`).join('');
+        }
     }
 
     // 题数更新
@@ -2809,19 +4543,22 @@ function updateCardDrawModalUI() {
     }
 }
 
-function startCardDraw() {
+async function startCardDraw() {
     let pool = [];
     if (cardDrawConfig.cat === '错题') {
         const wrongs = getActiveWrongsList();
+        await ensureWrongPapersLoaded();
         wrongs.forEach(w => {
             const isPol = isPoliticalQuestion(w);
             const isSec = isSecurityQuestion(w);
+            const qObj = getQuestionByPointer(w.paperId, w.serialNumber, w.id);
+            if (!qObj) return;
             if (cardDrawConfig.paper === 'all') {
-                pool.push({ ...w.qObj, originPaperId: w.paperId });
+                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
             } else if (cardDrawConfig.paper === 'pol' && isPol) {
-                pool.push({ ...w.qObj, originPaperId: w.paperId });
+                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
             } else if (cardDrawConfig.paper === 'sec' && isSec) {
-                pool.push({ ...w.qObj, originPaperId: w.paperId });
+                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
             }
         });
         if (pool.length === 0) {
@@ -2829,26 +4566,23 @@ function startCardDraw() {
             return;
         }
     } else {
-        for (let pid in allPapers) {
-            const p = allPapers[pid];
-            if (p.isCardDraw) continue;
-            let cat = p.category;
-            if (!cat) {
-                if (pid.includes('qs') || pid.includes('sww') || pid.includes('gsk')) cat = '政治';
-                else if ((pid.includes('29') || pid.includes('30'))) cat = '公安';
+        const domainPool = (typeof loadDomainQuestionPool === 'function')
+            ? await loadDomainQuestionPool(cardDrawConfig.cat)
+            : [];
+        const selectedMod = (cardDrawConfig.paper && cardDrawConfig.paper.startsWith('mod:'))
+            ? cardDrawConfig.paper.slice(4)
+            : '';
+        pool = domainPool.filter(q => {
+            if (selectedMod && q.module !== selectedMod) return false;
+            if (cardDrawConfig.cat === 'xingce' && cardDrawConfig.difficulty && cardDrawConfig.difficulty !== 'all') {
+                if (q.difficulty !== cardDrawConfig.difficulty) return false;
             }
-            if (cat === cardDrawConfig.cat) {
-                if (cardDrawConfig.paper === 'all' || cardDrawConfig.paper === pid) {
-                    (p.questions || []).forEach(q => {
-                        pool.push({ ...q, originPaperId: pid });
-                    });
-                }
-            }
-        }
+            return true;
+        });
     }
 
     if (pool.length === 0) {
-        alert('选定范围内未找到可用题目！');
+        alert('选定范围内未找到符合条件的题目！请调整模块或难度筛选。');
         return;
     }
 
@@ -2861,36 +4595,41 @@ function startCardDraw() {
     const drawCount = Math.min(cardDrawConfig.count, pool.length);
     const selectedQuestions = pool.slice(0, drawCount).map((q, idx) => ({
         ...q,
-        originPaperId: q.originPaperId || currentPaperId,
+        originPaperId: q.originPaperId || q.paperId || currentPaperId,
         originSerialNumber: q.originSerialNumber || q.serialNumber,
         serialNumber: idx + 1
     }));
 
+    const catLabel = cardDrawConfig.cat === '错题' ? '错题专项' : (cardDrawConfig.cat === 'police' ? '公安专业' : '行测');
+    const modLabel = (cardDrawConfig.paper && cardDrawConfig.paper.startsWith('mod:')) ? ' · ' + cardDrawConfig.paper.slice(4) : '';
+    const diffLabel = (cardDrawConfig.cat === 'xingce' && cardDrawConfig.difficulty !== 'all') ? ` · ${cardDrawConfig.difficulty}级` : '';
+
     const paperId = 'paper_card_draw';
     allPapers[paperId] = {
         id: paperId,
-        name: `极速抽卡 · ${cardDrawConfig.cat === '错题' ? '错题专项' : (cardDrawConfig.cat === '政治' ? '政治理论' : '公安专业')} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
+        name: `极速抽卡 · ${catLabel}${modLabel}${diffLabel} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
+        domain: cardDrawConfig.cat === 'police' ? 'police' : 'xingce',
         total: drawCount,
         questions: selectedQuestions,
-        category: cardDrawConfig.cat,
+        category: '抽卡',
         isCardDraw: true,
-        cardDrawMode: cardDrawConfig.mode
+        cardDrawMode: cardDrawConfig.mode,
+        _loaded: true
     };
 
-    // 重置抽卡试卷的用户数据
+    // 重置抽卡试卷的临时作答态（抽卡卷仅驻留内存，绝不写入 STORAGE_KEY_PAPERS）
     userAnswers[paperId] = {};
+    answerTimestamps[paperId] = {};
     multiSubmitted[paperId] = {};
     flaggedQuestions[paperId] = {};
     questionTimeSpent[paperId] = {};
     questionNotes[paperId] = {};
 
-    try {
-        localStorage.setItem(STORAGE_KEY_PAPERS, JSON.stringify(allPapers));
-    } catch (e) {}
     closeCardDrawModal();
     initPaperSelector();
-    switchPaper(paperId, true);
-    switchMode('practice');
+    if (typeof enterPracticeViewUI === 'function') enterPracticeViewUI();
+    await switchPaper(paperId, true);
+    await switchMode('practice');
 }
 
 function playUrgencyBeep() {
@@ -2920,24 +4659,21 @@ function stopAllTimersAndCountdowns() {
         sprintTimerInterval = null;
     }
     sprintRemainingSec = 50;
-    const textEl = document.getElementById('sprint-timer-text');
-    const fillEl = document.getElementById('sprint-progress-fill');
-    const toastEl = document.getElementById('sprint-urgency-toast');
-    if (textEl) {
-        textEl.innerText = '50s';
-        textEl.classList.remove('urgency');
-    }
-    if (fillEl) {
-        fillEl.style.width = '100%';
-        fillEl.classList.remove('urgency');
-    }
-    if (toastEl) toastEl.style.display = 'none';
+    document.querySelectorAll('[id^="sprint-timer-text-"]').forEach(el => {
+        el.innerText = '50s';
+        el.classList.remove('urgency');
+    });
+    document.querySelectorAll('[id^="sprint-progress-fill-"]').forEach(el => {
+        el.style.width = '100%';
+        el.classList.remove('urgency');
+    });
+    document.querySelectorAll('[id^="sprint-urgency-toast-"]').forEach(el => {
+        el.style.display = 'none';
+    });
 
-    // 2. 彻底清除单题实时作答秒表
-    if (liveQuestionTimer) {
-        clearInterval(liveQuestionTimer);
-        liveQuestionTimer = null;
-    }
+    // 2. 彻底清除单题累加计时与单题倒计时
+    stopLiveQuestionTimer();
+    stopPracticeCountdown();
 
     // 3. 非模考模式下彻底停止 120 分钟大倒计时
     if (currentMode !== 'exam') {
@@ -2954,12 +4690,13 @@ function startSprintCountdown(displayIdx) {
     const p = allPapers[currentPaperId];
     if (!p || !p.isCardDraw || p.cardDrawMode !== 'exam') return;
 
+    const targetIdx = displayIdx || currentQuestionIndex;
     sprintRemainingSec = 50;
-    updateSprintUI(sprintRemainingSec);
+    updateSprintUI(sprintRemainingSec, targetIdx);
 
     sprintTimerInterval = setInterval(() => {
         sprintRemainingSec--;
-        updateSprintUI(sprintRemainingSec);
+        updateSprintUI(sprintRemainingSec, targetIdx);
 
         if (sprintRemainingSec <= 5 && sprintRemainingSec > 0) {
             playUrgencyBeep();
@@ -2979,10 +4716,10 @@ function startSprintCountdown(displayIdx) {
     }, 1000);
 }
 
-function updateSprintUI(sec) {
-    const textEl = document.getElementById('sprint-timer-text');
-    const fillEl = document.getElementById('sprint-progress-fill');
-    const toastEl = document.getElementById('sprint-urgency-toast');
+function updateSprintUI(sec, displayIdx = currentQuestionIndex) {
+    const textEl = document.getElementById(`sprint-timer-text-${displayIdx}`);
+    const fillEl = document.getElementById(`sprint-progress-fill-${displayIdx}`);
+    const toastEl = document.getElementById(`sprint-urgency-toast-${displayIdx}`);
     if (!textEl || !fillEl) return;
 
     textEl.innerText = sec + 's';
@@ -3068,25 +4805,40 @@ function updateMobileUI() {
         }
     }
 
-    // 背题模式无需作答计时；做题模式同步单题秒表
+    // 严格按模式控制移动端计时器显隐与内容（考试显示整卷倒计时；刷题按累加/倒计时开关显示）
+    const anyPracticeTimer = practiceCountupEnabled || practiceCountdownEnabled;
     const timerBox = document.querySelector('.m-timer-box');
+    const showMobileTimer = (currentMode === 'exam') || (currentMode === 'practice' && anyPracticeTimer);
     if (timerBox) {
-        if (currentMode === 'browse' || currentMode === 'wrong') {
-            timerBox.style.visibility = 'hidden';
-        } else {
-            timerBox.style.visibility = 'visible';
-        }
+        timerBox.style.display = showMobileTimer ? 'flex' : 'none';
+        timerBox.style.visibility = showMobileTimer ? 'visible' : 'hidden';
     }
 
-    if (q) {
-        const t = (questionTimeSpent[currentPaperId] && questionTimeSpent[currentPaperId][q.serialNumber]) || 0;
-        const mTimer = document.getElementById('m-header-timer');
-        if (mTimer) {
-            const mins = Math.floor(t / 60).toString().padStart(2, '0');
-            const secs = (t % 60).toString().padStart(2, '0');
+    const mTimer = document.getElementById('m-header-timer');
+    if (mTimer) {
+        if (currentMode === 'exam') {
+            const rem = examRemainingTime[currentPaperId] !== undefined
+                ? examRemainingTime[currentPaperId]
+                : getPaperExamDuration(allPapers[currentPaperId]);
+            const mins = Math.floor(Math.max(0, rem) / 60).toString().padStart(2, '0');
+            const secs = (Math.max(0, rem) % 60).toString().padStart(2, '0');
             mTimer.innerText = `${mins}:${secs}`;
+        } else if (currentMode === 'practice' && anyPracticeTimer) {
+            if (practiceCountupEnabled && q) {
+                const t = getEffectiveTimeForQuestion(q);
+                const mins = Math.floor(t / 60).toString().padStart(2, '0');
+                const secs = (t % 60).toString().padStart(2, '0');
+                mTimer.innerText = practiceCountdownEnabled
+                    ? `${mins}:${secs} · ⏳${practiceCountdownRemaining}s`
+                    : `${mins}:${secs}`;
+            } else {
+                const mins = Math.floor(practiceCountdownRemaining / 60).toString().padStart(2, '0');
+                const secs = (practiceCountdownRemaining % 60).toString().padStart(2, '0');
+                mTimer.innerText = `${mins}:${secs}`;
+            }
         }
     }
+    updatePracticeTimerUI();
 }
 
 function toggleCurrentQuestionNote() {
@@ -3124,55 +4876,31 @@ function closeMobileDrawer() {
         backdrop.classList.remove('active');
         document.body.style.overflow = '';
     }
+    resumeTimersIfAllowed();
 }
 
 function renderMobileDrawerContent() {
-    // 渲染试卷库列表（区分政治与公安，增加专属图标）
+    if (typeof updateDomainNavActiveUI === 'function') updateDomainNavActiveUI();
+    // 渲染当前学科的整套卷快捷列表（顶层已收口为三科导航）
     const listEl = document.getElementById('drawer-paper-list');
     if (listEl) {
-        let polItems = '';
-        let secItems = '';
-        let drawItems = '';
-
+        const activeDomain = (typeof hubState !== 'undefined' && hubState.domain) ? hubState.domain : 'police';
+        let itemsHtml = '';
         for (let pid in allPapers) {
             const p = allPapers[pid];
+            if (!p || p.hidden || p.isCardDraw || p.isModulePool || p._isVirtualFilter || pid === 'paper_filtered_view' || pid === 'paper_flagged_view') continue;
+            if (p.domain !== activeDomain) continue;
             const isCur = pid === currentPaperId;
-            let cleanName = p.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
-            if (!cleanName) cleanName = p.name;
-
-            let iconPrefix = '🏛️';
-            if (p.isCardDraw) {
-                iconPrefix = '🎲';
-            } else if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
-                iconPrefix = '🛡️';
-            }
-
-            const itemHtml = `
+            let cleanName = (typeof inferPaperExamKind === 'function' && inferPaperExamKind(p) === '真题' && typeof formatRealPaperTitle === 'function')
+                ? formatRealPaperTitle(p)
+                : (p.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim() || p.name);
+            itemsHtml += `
             <div class="drawer-item ${isCur ? 'active' : ''}" onclick="switchPaperAndCloseDrawer('${pid}')">
-                <span class="drawer-item-title"><span style="margin-right:6px;">${iconPrefix}</span>${cleanName}</span>
+                <span class="drawer-item-title">${escapeHtml(cleanName)}</span>
                 ${isCur ? '<span class="drawer-check">✓</span>' : ''}
             </div>`;
-
-            if (p.isCardDraw) {
-                drawItems += itemHtml;
-            } else if ((pid.includes('29') || pid.includes('30')) || (p.category && p.category.includes('公安'))) {
-                secItems += itemHtml;
-            } else {
-                polItems += itemHtml;
-            }
         }
-
-        let outHtml = '';
-        if (polItems) {
-            outHtml += `<div class="drawer-cat-header"><span class="cat-header-icon">🏛️</span> 政治理论题库</div><div class="drawer-item-list">${polItems}</div>`;
-        }
-        if (secItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🛡️</span> 公安专业题库</div><div class="drawer-item-list">${secItems}</div>`;
-        }
-        if (drawItems) {
-            outHtml += `<div class="drawer-cat-header" style="margin-top:14px;"><span class="cat-header-icon">🎲</span> 极速抽卡专项</div><div class="drawer-item-list">${drawItems}</div>`;
-        }
-        listEl.innerHTML = outHtml;
+        listEl.innerHTML = itemsHtml ? `<div class="drawer-item-list">${itemsHtml}</div>` : '<div style="font-size:12px; color:#94a3b8; padding:6px 4px;">暂无整套卷</div>';
     }
 
     // 更新模式高亮
@@ -3192,8 +4920,12 @@ function renderMobileDrawerContent() {
 }
 
 function switchPaperAndCloseDrawer(paperId) {
-    switchPaper(paperId, true);
     closeMobileDrawer();
+    if (typeof enterPaperPractice === 'function') {
+        enterPaperPractice(paperId);
+    } else {
+        switchPaper(paperId, true);
+    }
 }
 
 function switchModeAndCloseDrawer(mode) {
@@ -3231,3 +4963,151 @@ function initDrawerSwipeClose() {
         }
     }, { passive: true });
 }
+
+
+// 极速录卡独立模式已拆出至 js/answer-sheet.js
+
+// =========================================================================
+// 阶段 3B：一键打包错题喂给 AI（严禁包含任何耗时）+ 申论多版本答案交互
+// =========================================================================
+function exportAiWrongPack(scope = 'current_paper') {
+    let title = '错题诊断数据包';
+    let questions = [];
+    if (scope === 'wrong_center' || currentMode === 'wrong') {
+        questions = getQuestions();
+        title = `全站错题中心（${wrongDomainFilter === 'all' ? '全科' : (DOMAIN_META[wrongDomainFilter]?.shortName || wrongDomainFilter)}${wrongModuleFilter ? ' · ' + wrongModuleFilter : ''}）`;
+    } else {
+        const p = allPapers[currentPaperId];
+        title = (p && p.name) || '当前试卷错题';
+        questions = getQuestions();
+    }
+
+    let correctCount = 0;
+    const modMap = {};
+    const wrongItems = [];
+
+    questions.forEach(q => {
+        const isRight = (scope === 'wrong_center' || currentMode === 'wrong') ? false : checkIsCorrect(q);
+        const mod = q.module || '综合';
+        if (!modMap[mod]) modMap[mod] = { module: mod, total: 0, correct: 0, wrong: 0 };
+        modMap[mod].total++;
+        if (isRight) {
+            correctCount++;
+            modMap[mod].correct++;
+        } else {
+            modMap[mod].wrong++;
+            const origPid = getOriginPaperId(q);
+            const origSn = getOriginSerial(q);
+            const myAns = getEffectiveAnsForQuestion(q).slice().sort().join('');
+            const noteObj = getEffectiveNoteForQuestion(q);
+            const noteStr = [
+                ...(noteObj.tags || []),
+                (noteObj.note || '').trim()
+            ].filter(Boolean).join('；');
+
+            wrongItems.push({
+                paperId: origPid,
+                serialNumber: origSn,
+                module: mod,
+                stem: getQuestionStem(q),
+                options: q.options || [],
+                myAnswer: myAns || '未作答',
+                correctAnswer: getQuestionAnswer(q),
+                note: noteStr
+            });
+        }
+    });
+
+    if (wrongItems.length === 0) {
+        alert('🎉 当前范围内没有错题需要打包！');
+        return;
+    }
+
+    const packText = GKTStore.buildAiWrongPackText({
+        title,
+        totalCount: questions.length,
+        correctCount,
+        moduleStats: Object.values(modMap),
+        wrongItems
+    });
+
+    const downloadFallback = () => {
+        const blob = new Blob([packText], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AI错题诊断包_${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(packText).then(() => {
+            if (confirm(`📋 已将 ${wrongItems.length} 道错题诊断包复制到剪贴板（不含任何耗时数据，含 [[paperId:题号]] 模板）！\n\n是否同时下载为 .md 文件备份？`)) {
+                downloadFallback();
+            }
+        }).catch(() => {
+            downloadFallback();
+            alert(`📥 已下载 ${wrongItems.length} 道错题诊断包 (.md)！`);
+        });
+    } else {
+        downloadFallback();
+        alert(`📥 已下载 ${wrongItems.length} 道错题诊断包 (.md)！`);
+    }
+}
+
+function switchAnswerVersionTab(groupId, idx) {
+    document.querySelectorAll(`.ans-ver-tab[data-ver-group="${groupId}"]`).forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.verIdx) === idx);
+    });
+    document.querySelectorAll(`[id^="${groupId}-pane-"]`).forEach(pane => {
+        pane.classList.toggle('active', pane.id === `${groupId}-pane-${idx}`);
+    });
+}
+
+function quickAddAnswerVersion(patchKey, displayIdx) {
+    const questions = getQuestions();
+    const q = questions[displayIdx - 1];
+    if (!q) return;
+
+    const srcChoice = (prompt('请选择答案来源类型：\n输入 ai（AI 模型生成） / official（官方机构） / user（个人版）', 'ai') || '').trim().toLowerCase();
+    if (!srcChoice) return;
+    const sourceType = ['ai', 'official', 'user'].includes(srcChoice) ? srcChoice : 'ai';
+
+    let modelName = '';
+    if (sourceType === 'ai') {
+        modelName = (prompt('【必填】请输入 AI 模型名称（如：DeepSeek-R1 / Gemini 2.5 Pro / Claude 3.7）：', 'DeepSeek-R1') || '').trim();
+        if (!modelName) {
+            alert('AI 来源答案必须填写模型名称！');
+            return;
+        }
+    }
+    const content = (prompt('请粘贴该版本的答案/深度解析内容：', '') || '').trim();
+    if (!content) return;
+
+    const existingList = getNormalizedAnswersList(q);
+    existingList.push({
+        id: 'ans_' + Date.now(),
+        sourceType,
+        modelName,
+        author: sourceType === 'user' ? '我的答案' : (sourceType === 'official' ? '官方/机构' : modelName),
+        createdAt: new Date().toISOString().slice(0, 10),
+        content
+    });
+
+    const key = patchKey || getQuestionPatchKey(q, currentPaperId);
+    questionPatches[key] = {
+        ...(questionPatches[key] || {}),
+        answers: existingList,
+        updatedAt: Date.now()
+    };
+    q.answers = existingList;
+    persistUserData();
+    renderQuestions();
+    alert('✓ 新答案版本已保存至轻量补丁并同步！');
+}
+
+
+// 刷题页右侧「问名师 / AI 助教」抽屉已拆出至 js/ai-tutor.js

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习中心 · 本地工作区与名师 Skill 工作台 · 公考通</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="stylesheet" href="css/desktop.css?v=54">
+    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 顶部本地工作区状态条 */
+        .st-fs-bar-wrap {
+            max-width: 1200px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+        }
+        .st-fs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .st-fs-bar.connected {
+            border-color: #bbf7d0;
+            background: #f0fdf4;
+        }
+        .st-fs-bar.warn {
+            border-color: #fde68a;
+            background: #fffbeb;
+        }
+        .st-fs-status-text {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .st-fs-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        /* 双栏布局 */
+        .st-shell {
+            max-width: 1200px;
+            margin: 16px auto 64px;
+            padding: 0 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 22px;
+        }
+        .st-sidebar {
+            width: 268px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 72px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: calc(100vh - 92px);
+            overflow-y: auto;
+        }
+        .st-side-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 10px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .st-side-group-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #64748b;
+            padding: 4px 10px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .st-side-domain-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            padding: 8px 10px 4px;
+        }
+        .st-side-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+            padding: 9px 11px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.14s, color 0.14s;
+        }
+        .st-side-item:hover { background: #f8fafc; color: #0f172a; }
+        .st-side-item.active {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .st-side-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            bottom: 7px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #2563eb;
+        }
+        .st-side-badges {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .st-side-cnt {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .st-side-skill-dot {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #166534;
+            background: #dcfce7;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        /* 右侧工作区 */
+        .st-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .st-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+        .st-teacher-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .st-teacher-name { font-size: 19px; font-weight: 800; color: #0f172a; margin: 0; }
+        .st-teacher-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+        .st-tag {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .st-tag.gray { background: #f1f5f9; color: #475569; }
+        .st-tag.green { background: #dcfce7; color: #166534; }
+        .st-tag.amber { background: #fef3c7; color: #92400e; }
+
+        /* 3 核心标签页 */
+        .st-tabs {
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-top: 16px;
+            overflow-x: auto;
+        }
+        .st-tab-btn {
+            padding: 9px 14px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2.5px solid transparent;
+            margin-bottom: -1px;
+        }
+        .st-tab-btn:hover { color: #0f172a; }
+        .st-tab-btn.active { color: #1d4ed8; border-bottom-color: #2563eb; }
+
+        /* 拖拽上传区 */
+        .st-dropzone {
+            border: 1.5px dashed #93c5fd;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 18px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            margin-bottom: 14px;
+        }
+        .st-dropzone:hover,
+        .st-dropzone.dragover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        /* 筛选胶囊与文件行 */
+        .st-filter-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .st-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .st-pill.active {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+        .st-file-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #ffffff;
+            flex-wrap: wrap;
+        }
+        .st-file-row:hover { border-color: #cbd5e1; }
+        .st-file-main { min-width: 0; flex: 1; }
+        .st-file-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-all;
+        }
+        .st-file-meta {
+            font-size: 11.5px;
+            color: #64748b;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .st-file-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Skill 卡片 */
+        .st-skill-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+        }
+        .st-skill-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .st-skill-editor {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .st-skill-editor.open { display: block; }
+
+        /* 表单元素 */
+        .st-input, .st-select, .st-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 11px;
+            font-size: 13px;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+        .st-input:focus, .st-select:focus, .st-textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .st-textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.65;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12.5px;
+        }
+        .st-kb-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px 17px;
+            background: #ffffff;
+            margin-bottom: 12px;
+        }
+        .st-kb-card.mastered { border-color: #bbf7d0; background: #f0fdf4; }
+
+        /* 弹窗 */
+        .st-modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 160;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .st-modal-mask.open { display: flex; }
+        .st-modal {
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+        }
+        .st-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .st-modal-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; }
+        .st-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .st-field label { font-size: 12.5px; font-weight: 700; color: #334155; }
+
+        /* PDF 预览工作台 */
+        .st-pdf-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+        .st-pdf-canvas-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f1f5f9;
+            padding: 10px;
+            text-align: center;
+            min-height: 360px;
+            max-height: 520px;
+            overflow: auto;
+        }
+        .st-pdf-canvas-box canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+            background: #ffffff;
+        }
+        .st-progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .st-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: width 0.2s;
+        }
+
+        .st-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 220;
+        }
+        .st-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 768px) {
+            .st-navbar-inner, .st-fs-bar-wrap, .st-shell { padding: 0 12px; }
+            .st-nav-title { display: none; }
+            .st-nav-link { padding: 5px 8px; font-size: 12px; }
+            .st-shell { flex-direction: column; gap: 14px; }
+            .st-sidebar { width: 100%; position: static; max-height: none; }
+            .st-side-list-mobile { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+            .st-side-list-mobile .st-side-item { width: auto; white-space: nowrap; border-radius: 999px; padding: 7px 12px; background: #f8fafc; }
+            .st-side-list-mobile .st-side-item.active::before { display: none; }
+            .st-pdf-layout { grid-template-columns: 1fr; }
+            .st-card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="gkt-navbar" data-gkt-navbar="study" data-gkt-title="学习中心"></header>
+
+<!-- 顶部本地工作区状态条 -->
+<div class="st-fs-bar-wrap">
+    <div class="st-fs-bar" id="st-fs-bar">
+        <div class="st-fs-status-text">正在检测本地工作区连接状态...</div>
+    </div>
+</div>
+
+<div class="st-shell">
+    <!-- 左侧边栏：公共知识与素材库 + 本地老师/机构目录 -->
+    <aside class="st-sidebar">
+        <section class="st-side-card">
+            <div class="st-side-group-title"><span>公共知识与素材库</span></div>
+            <div class="st-side-list-mobile" id="st-public-nav">
+                <button type="button" class="st-side-item active" data-pub="xingce" onclick="selectPublicKnowledge('xingce')">
+                    <span>政治 / 常识背诵卡</span>
+                    <span class="st-side-cnt" id="cnt-pub-xingce">50</span>
+                </button>
+                <button type="button" class="st-side-item" data-pub="police" onclick="selectPublicKnowledge('police')">
+                    <span>公安知识点库</span>
+                    <span class="st-side-cnt" id="cnt-pub-police">0</span>
+                </button>
+                <button type="button" class="st-side-item" data-pub="shenlun" onclick="selectPublicKnowledge('shenlun')">
+                    <span>申论 SOP · 案例 · 金句</span>
+                    <span class="st-side-cnt" id="cnt-pub-shenlun">32</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="st-side-card">
+            <div class="st-side-group-title">
+                <span id="st-side-teachers-heading">本地老师 / 机构目录</span>
+                <button type="button" class="btn btn-sm" style="padding:2px 8px; font-size:11.5px;" onclick="openNewFolderModal()">+ 新建目录</button>
+            </div>
+            <div id="st-teacher-nav"></div>
+        </section>
+    </aside>
+
+    <!-- 右侧专注工作区 -->
+    <main class="st-main" id="st-main-workspace">
+        <div class="st-card" style="color:#64748b; text-align:center; padding:40px 20px;">正在加载学习中心...</div>
+    </main>
+</div>
+
+<!-- 弹窗 1：新建老师 / 机构本地文件夹 -->
+<div class="st-modal-mask" id="modal-new-folder" onclick="if(event.target===this) closeNewFolderModal()">
+    <div class="st-modal" style="max-width:460px;">
+        <div class="st-modal-head">
+            <h2 class="st-modal-title">新建老师 / 机构文件夹</h2>
+            <button type="button" class="btn btn-sm" onclick="closeNewFolderModal()">关闭</button>
+        </div>
+        <div class="st-field">
+            <label for="st-nf-name">老师 / 机构名称（同时作为本地目录名）</label>
+            <input type="text" id="st-nf-name" class="st-input" placeholder="如：花生十三-资料分析">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="st-field">
+                <label for="st-nf-domain">所属学科</label>
+                <select id="st-nf-domain" class="st-select" onchange="syncNewFolderModuleOptions()">
+                    <option value="xingce">行测</option>
+                    <option value="police">公安</option>
+                    <option value="shenlun">申论</option>
+                </select>
+            </div>
+            <div class="st-field">
+                <label for="st-nf-module">主攻一级模块</label>
+                <select id="st-nf-module" class="st-select"></select>
+            </div>
+        </div>
+        <div class="st-field">
+            <label for="st-nf-desc">简介 / 特点（选填）</label>
+            <input type="text" id="st-nf-desc" class="st-input" placeholder="如：假设分配法、资料速算体系">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button type="button" class="btn btn-sm" onclick="closeNewFolderModal()">取消</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="confirmCreateTeacherFolder()">确认创建</button>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗 2：单章 Skill 提炼（禁用点击遮罩防误关） -->
+<div class="st-modal-mask" id="modal-chapter-skill">
+    <div class="st-modal">
+        <div class="st-modal-head">
+            <h2 class="st-modal-title" id="st-cs-title">提炼本章 Skill</h2>
+            <button type="button" class="btn btn-sm" onclick="closeChapterSkillModal()">关闭</button>
+        </div>
+        <div class="st-field">
+            <label>保存路径（本地硬盘）</label>
+            <input type="text" id="st-cs-target-path" class="st-input" readonly style="background:#f8fafc; color:#475569;">
+        </div>
+        <div class="st-field">
+            <label>已清洗的课程原文（已自动剥离 SRT/VTT 时间轴与序号）</label>
+            <textarea id="st-cs-source" class="st-textarea" style="min-height:110px;"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyChapterSkillPrompt()">复制提炼 Prompt + 原文（模式 A：零成本发外部 AI）</button>
+            <button type="button" class="btn btn-sm" id="btn-cs-local-api" onclick="runLocalApiChapterSkill()">调用本地 API 直出（模式 B）</button>
+            <button type="button" class="btn btn-sm" id="btn-cs-stop-api" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopStudyLocalAi('chapter')">停止生成</button>
+            <span id="st-cs-api-hint" style="font-size:12px; color:#64748b;"></span>
+        </div>
+        <div class="st-field">
+            <label for="st-cs-output">单章 Skill 结果（Markdown，可直接粘贴外部 AI 输出或微调）</label>
+            <textarea id="st-cs-output" class="st-textarea" style="min-height:190px;" placeholder="## 核心方法与思维框架&#10;..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-sm" onclick="closeChapterSkillModal()">取消</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="saveChapterSkillToDisk()">写入本地 _workspace/chapter_skills/</button>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗 3：汇总生成名师总 Skill（禁用点击遮罩防误关） -->
+<div class="st-modal-mask" id="modal-master-skill">
+    <div class="st-modal">
+        <div class="st-modal-head">
+            <h2 class="st-modal-title" id="st-ms-title">从章节 Skill 汇总生成总 Skill</h2>
+            <button type="button" class="btn btn-sm" onclick="closeMasterSkillModal()">关闭</button>
+        </div>
+        <div id="st-ms-summary" style="font-size:13px; color:#334155; margin-bottom:12px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyMasterSkillPrompt()">复制汇总 Prompt + 全部章节 Skill（模式 A）</button>
+            <button type="button" class="btn btn-sm" id="btn-ms-local-api" onclick="runLocalApiMasterSkill()">调用本地 API 直接汇总（模式 B）</button>
+            <button type="button" class="btn btn-sm" id="btn-ms-stop-api" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopStudyLocalAi('master')">停止生成</button>
+            <span id="st-ms-api-hint" style="font-size:12px; color:#64748b;"></span>
+        </div>
+        <div class="st-field">
+            <label for="st-ms-output">名师总 Skill（master_skill.md，建议 1500~2500 字）</label>
+            <textarea id="st-ms-output" class="st-textarea" style="min-height:240px;" placeholder="粘贴或等待 AI 生成《名师方法论与风格总纲》..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-sm" onclick="closeMasterSkillModal()">取消</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="saveSynthesizedMasterSkill()">确认写入 master_skill.md 并同步</button>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗 4：PDF 按需阅读与解析工作台（禁用点击遮罩防误关） -->
+<div class="st-modal-mask" id="modal-pdf-workbench">
+    <div class="st-modal" style="max-width:980px;">
+        <div class="st-modal-head">
+            <h2 class="st-modal-title" id="st-pdf-title">PDF 预览与按需解析</h2>
+            <button type="button" class="btn btn-sm" onclick="closePdfWorkbenchModal()">关闭</button>
+        </div>
+
+        <div class="st-pdf-layout">
+            <!-- 左：严格单页懒加载预览 -->
+            <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <button type="button" class="btn btn-sm" onclick="pdfStepPage(-1)">上一页</button>
+                        <span style="font-size:12.5px; font-weight:700;" id="st-pdf-page-info">第 1 / ? 页</span>
+                        <button type="button" class="btn btn-sm" onclick="pdfStepPage(1)">下一页</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <input type="number" id="st-pdf-jump-in" class="st-input" style="width:68px; padding:4px 6px;" min="1" placeholder="页码">
+                        <button type="button" class="btn btn-sm" onclick="pdfJumpToPage()">跳转</button>
+                    </div>
+                </div>
+                <div class="st-pdf-canvas-box">
+                    <canvas id="st-pdf-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- 右：范围抽字、扫描页 OCR 与 AI 拆解 -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="padding:12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0;">
+                    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">1. 选择页码范围并提取文字</div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                        <span style="font-size:12px; color:#475569;">页码范围：P</span>
+                        <input type="number" id="st-pdf-range-start" class="st-input" style="width:68px; padding:4px 6px;" value="1" min="1">
+                        <span style="font-size:12px; color:#475569;">至 P</span>
+                        <input type="number" id="st-pdf-range-end" class="st-input" style="width:68px; padding:4px 6px;" value="20" min="1">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="extractPdfTextRange()">快速抽字</button>
+                        <button type="button" class="btn btn-sm" onclick="extractPdfTextAll()">全本抽字</button>
+                    </div>
+                    <div id="st-pdf-ocr-bar" style="display:none; padding-top:8px; border-top:1px dashed #cbd5e1;">
+                        <div id="st-pdf-ocr-msg" style="font-size:12px; color:#b45309; font-weight:600; margin-bottom:6px;"></div>
+                        <div class="st-progress-track"><div class="st-progress-fill" id="st-pdf-ocr-fill"></div></div>
+                        <div style="display:flex; gap:8px; margin-top:6px;">
+                            <button type="button" class="btn btn-sm btn-primary" id="btn-pdf-start-ocr" onclick="runPdfOcrOnScannedPages()">对扫描页执行本地 OCR（chi_sim+eng）</button>
+                            <button type="button" class="btn btn-sm" id="btn-pdf-pause-ocr" style="display:none;" onclick="pausePdfOcr()">暂停 OCR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="st-field" style="margin-bottom:0;">
+                    <label>2. 已提取文本（已自动缓存至本地 _workspace/parsed_pdf/）</label>
+                    <textarea id="st-pdf-extracted-text" class="st-textarea" style="min-height:200px;" placeholder="点击「快速抽字」提取当前选定页码范围的文字..."></textarea>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="sendExtractedTextToChapterSkill()">提炼为本章 Skill</button>
+                    <button type="button" class="btn btn-sm" onclick="openQuestionsExtractModalFromPdf()">拆解为标准题库 JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗 5：从 PDF / PPTX 文本拆解标准题库 JSON（禁用点击遮罩防误关） -->
+<div class="st-modal-mask" id="modal-extract-questions">
+    <div class="st-modal">
+        <div class="st-modal-head">
+            <h2 class="st-modal-title" id="st-eq-title">拆解讲义为标准题库 JSON</h2>
+            <button type="button" class="btn btn-sm" onclick="closeExtractQuestionsModal()">关闭</button>
+        </div>
+        <div class="st-field">
+            <label>已提取的讲义原文</label>
+            <textarea id="st-eq-source" class="st-textarea" style="min-height:100px;"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyExtractQuestionsPrompt()">复制制卷 Prompt + 原文（模式 A）</button>
+            <button type="button" class="btn btn-sm" id="btn-eq-local-api" onclick="runLocalApiExtractQuestions()">调用本地 API 直接拆题（模式 B）</button>
+            <button type="button" class="btn btn-sm" id="btn-eq-stop-api" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopStudyLocalAi('questions')">停止生成</button>
+            <span id="st-eq-api-hint" style="font-size:12px; color:#64748b;"></span>
+        </div>
+        <div class="st-field">
+            <label>AI 返回的标准题库 JSON</label>
+            <textarea id="st-eq-json" class="st-textarea" style="min-height:160px;" placeholder='{"name": "...", "questions": [...]}'></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-sm" onclick="closeExtractQuestionsModal()">取消</button>
+            <button type="button" class="btn btn-sm" onclick="saveExtractedQuestionsToDisk(false)">仅保存到本地 parsed_pdf/</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="saveExtractedQuestionsToDisk(true)">保存并一键导入刷题库</button>
+        </div>
+    </div>
+</div>
+
+<div class="st-toast" id="st-toast"></div>
+
+<script src="js/ui-common.js?v=7"></script>
+<script src="js/store.js?v=5"></script>
+<script src="js/local-fs.js?v=5"></script>
+<script src="js/study.js?v=5"></script>
+</body>
+</html>

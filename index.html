@@ -9,21 +9,19 @@
     <meta name="apple-mobile-web-app-title" content="公考通">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <title>公考通 · 政治理论与公安专业智能备考系统</title>
-    <link rel="stylesheet" href="css/desktop.css?v=51">
+    <title>公考通 · 公安 / 行测 / 申论三科一体化智能备考系统</title>
+    <link rel="stylesheet" href="css/desktop.css?v=54">
     <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/unified-v2.css?v=7">
 </head>
-<body>
+<body class="view-home">
 
-<!-- 顶部导航栏 -->
+<!-- 顶部导航栏（首页态：三科切换 + 同步/设置；刷题态：←返回首页 + 模式切换 + 导出/设置） -->
 <nav class="top-navbar">
     <div class="navbar-content">
-        <!-- 移动端第1行左侧 / 桌面端左侧：品牌与试卷切换 -->
         <div class="navbar-left">
-            <div class="brand-title">
+            <div class="brand-title" style="cursor:pointer;" onclick="returnToHomeHub()">
                 <svg class="brand-logo-svg" width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="2" y="2" width="60" height="60" rx="15" fill="#1e3a8a"/>
                     <path d="M17 2 H47 C55.3 2 62 8.7 62 17 V30 L2 46 V17 C2 8.7 8.7 2 17 2 Z" fill="#2563eb"/>
@@ -34,17 +32,28 @@
                 </svg>
                 <span class="brand-text">公考通</span>
             </div>
-            <!-- 多试卷选择器 -->
-            <div class="paper-select-box">
-                <select class="paper-select" id="paper-selector" onchange="changePaper(this.value)">
-                    <!-- 动态填充试卷列表 -->
-                </select>
-                <svg class="select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+
+            <!-- 首页态：3 个主科目切换（行测 | 公安 | 申论） -->
+            <div class="domain-nav-tabs home-only-nav" id="domain-nav-tabs" role="tablist" aria-label="三科导航">
+                <button type="button" class="domain-tab active" id="domain-tab-xingce" data-domain="xingce" onclick="switchDomain('xingce')">
+                    <span>行测</span>
+                </button>
+                <button type="button" class="domain-tab" id="domain-tab-police" data-domain="police" onclick="switchDomain('police')">
+                    <span>公安</span>
+                </button>
+                <button type="button" class="domain-tab" id="domain-tab-shenlun" data-domain="shenlun" onclick="switchDomain('shenlun')">
+                    <span>申论</span>
+                </button>
             </div>
+
+            <!-- 刷题态：显眼的返回首页按钮 -->
+            <button type="button" class="btn-back-home practice-only-nav" id="btn-back-home" onclick="returnToHomeHub()">
+                ← 返回首页
+            </button>
         </div>
 
-        <!-- 桌面端严格居中 / 移动端第2行：核心模式分段切换 (Segmented Control) -->
-        <div class="navbar-center">
+        <!-- 刷题态中间：核心模式切换 -->
+        <div class="navbar-center practice-only-nav">
             <div class="mode-tabs">
                 <button class="mode-tab active" id="tab-browse" onclick="switchMode('browse')">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -58,24 +67,66 @@
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span>刷题</span>
                 </button>
-                <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')">
+                <button class="mode-tab" id="tab-answer_sheet" onclick="switchMode('answer_sheet')" title="纸质打印刷题后极速键盘录答案判分（A-D / 1-4 / 小键盘盲打）">
+                    <span>极速录卡</span>
+                </button>
+                <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')" title="错题与诊断中心">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                    <span>错题查看</span>
+                    <span>错题</span>
                     <span class="tab-badge" id="wrong-count-badge">0</span>
                 </button>
-                <button class="mode-tab mode-tab-draw" id="tab-draw" onclick="openCardDrawModal()" title="重组题库，极速抽卡刷题">
-                    <span style="font-size:13px;">🎲</span>
+                <button class="mode-tab mode-tab-draw" id="tab-draw" onclick="openCardDrawModal()" title="跨科/按模块/按难度极速抽卡">
                     <span>极速抽卡</span>
                 </button>
             </div>
         </div>
 
-        <!-- 桌面端右侧：极简三控件（轻量同步指示 + 导出 + ⚙️ 设置菜单） -->
+        <!-- 右侧：计时控件(刷题态) + 云同步状态 + 导出(刷题态) + 设置/导入 -->
         <div class="navbar-right">
+            <span class="nav-exam-timer practice-only-nav" id="nav-exam-timer" style="display:none;" title="模考剩余倒计时">⏱️ 120:00</span>
+            <div class="nav-timer-wrap practice-only-nav" id="nav-timer-wrap" style="display:none;">
+                <button type="button" class="btn btn-sm btn-practice-timer" id="btn-nav-practice-timer" onclick="toggleNavTimerPopover(event)" title="设置单题计时方式：累加 / 倒计时（刷题与模考均适用，可单选或双选）">
+                    <span id="nav-practice-timer-text">⏱️ 计时：关</span>
+                    <span style="font-size:10px; opacity:0.7;">▾</span>
+                </button>
+                <div class="nav-timer-popover" id="nav-timer-popover" onclick="event.stopPropagation()">
+                    <div class="popover-group-label">单题计时方式（可多选）</div>
+                    <div class="popover-item" onclick="togglePracticeCountup()">
+                        <span class="popover-item-left">
+                            <span>⏱️</span>
+                            <span>累加计时</span>
+                        </span>
+                        <span class="ui-switch" id="switch-practice-countup"></span>
+                    </div>
+                    <div class="popover-item" onclick="togglePracticeCountdown()">
+                        <span class="popover-item-left">
+                            <span>⏳</span>
+                            <span>倒计时</span>
+                        </span>
+                        <span class="ui-switch" id="switch-practice-countdown"></span>
+                    </div>
+                    <div class="timer-duration-row" id="timer-duration-row">
+                        <span style="font-size:11.5px; color:#64748b;">单题限时：</span>
+                        <div class="timer-duration-pills">
+                            <button type="button" class="timer-dur-pill" data-sec="30" onclick="setPracticeCountdownDuration(30)">30s</button>
+                            <button type="button" class="timer-dur-pill active" data-sec="50" onclick="setPracticeCountdownDuration(50)">50s</button>
+                            <button type="button" class="timer-dur-pill" data-sec="60" onclick="setPracticeCountdownDuration(60)">60s</button>
+                            <button type="button" class="timer-dur-pill" data-sec="90" onclick="setPracticeCountdownDuration(90)">90s</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="gkt-nav-links home-only-nav" aria-label="全站导航" style="margin-right:4px;">
+                <a href="index.html" class="gkt-nav-link active" aria-current="page">首页大厅</a>
+                <a href="study.html" class="gkt-nav-link" title="学习中心：本地工作区、名师 Skill 与公共素材库">学习中心</a>
+                <a href="review.html" class="gkt-nav-link" title="诊断复盘：实时学情与 AI 诊断报告">诊断复盘</a>
+                <a href="manage.html" class="gkt-nav-link" title="题库管理：试卷导入、单题编辑与机构维护">题库管理</a>
+                <a href="profile.html" class="gkt-nav-link" title="个人中心：热力图、备考目标、全量备份与偏好设置">个人中心</a>
+            </nav>
             <button class="btn btn-sm btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="点击立即同步云端做题进度">
                 <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
             </button>
-            <button class="btn btn-sm btn-primary btn-export-pdf" onclick="openPdfExportModal()">
+            <button class="btn btn-sm btn-primary btn-export-pdf practice-only-nav" onclick="openPdfExportModal()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>导出</span>
             </button>
@@ -87,44 +138,66 @@
                     <div class="popover-group-label">做题偏好</div>
                     <div class="popover-item" id="btn-toggle-autojump" onclick="toggleAutoJump()">
                         <span class="popover-item-left">
-                            <span>⚡</span>
                             <span id="autojump-text">对题自动跳下一题</span>
                         </span>
                         <span class="ui-switch on" id="switch-autojump"></span>
                     </div>
+                    <div class="popover-item" id="btn-toggle-practice-countup" onclick="togglePracticeCountup()">
+                        <span class="popover-item-left">
+                            <span>单题累加计时</span>
+                        </span>
+                        <span class="ui-switch" id="switch-settings-countup"></span>
+                    </div>
+                    <div class="popover-item" id="btn-toggle-practice-countdown" onclick="togglePracticeCountdown()">
+                        <span class="popover-item-left">
+                            <span>单题倒计时条</span>
+                        </span>
+                        <span class="ui-switch" id="switch-settings-countdown"></span>
+                    </div>
                     <div class="popover-item" id="btn-toggle-ans" onclick="toggleBrowseAnswers()">
                         <span class="popover-item-left">
-                            <span>👁️</span>
                             <span id="btn-ans-toggle-text">显示题目解析</span>
                         </span>
                         <span class="ui-switch on" id="switch-show-ans"></span>
                     </div>
                     <div class="popover-divider"></div>
                     <div class="popover-group-label">题库与辅助</div>
+                    <a class="popover-item" href="study.html" style="text-decoration:none; color:inherit;">
+                        <span class="popover-item-left">
+                            <span>学习中心（课表 / 方法卡 / 素材库）</span>
+                        </span>
+                    </a>
+                    <a class="popover-item" href="profile.html" style="text-decoration:none; color:inherit;">
+                        <span class="popover-item-left">
+                            <span>个人中心（目标 / 备份 / 偏好）</span>
+                        </span>
+                    </a>
                     <a class="popover-item" href="review.html" style="text-decoration:none; color:inherit;">
                         <span class="popover-item-left">
-                            <span>📊</span>
                             <span>错题诊断与 2027 预测</span>
                         </span>
                     </a>
-                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); openPaperManagerModal();">
+                    <a class="popover-item" href="manage.html?tab=papers" style="text-decoration:none; color:inherit;">
                         <span class="popover-item-left">
-                            <span>📂</span>
-                            <span>题库导入与备份 (JSON)</span>
+                            <span>题库与机构管理后台</span>
                         </span>
-                    </button>
+                    </a>
                     <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); toggleShortcutBar();">
                         <span class="popover-item-left">
-                            <span>⌨️</span>
                             <span>键盘快捷键指南</span>
                         </span>
                     </button>
-                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); resetExamAnswers();" style="color:#dc2626;">
-                        <span class="popover-item-left">
-                            <span>🔄</span>
-                            <span>清空当前试卷作答</span>
-                        </span>
-                    </button>
+                    <div class="popover-divider"></div>
+                    <div class="popover-group-label">云同步空间码 (KV 隔离)</div>
+                    <div class="popover-item" style="flex-direction:column; align-items:stretch; gap:6px; cursor:default;">
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <input type="text" id="input-sync-key" placeholder="user_progress_v2_dev"
+                                style="flex:1; min-width:0; padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; outline:none;"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); updateSyncKey(this.value, true); }">
+                            <button type="button" class="btn btn-sm" style="padding:4px 8px; font-size:12px; flex-shrink:0;" onclick="updateSyncKey(document.getElementById('input-sync-key').value, true)">应用</button>
+                        </div>
+                        <div style="font-size:11px; color:#64748b;" id="sync-key-hint">当前空间：user_progress_v2_dev</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -151,6 +224,10 @@
             </div>
         </div>
         <div class="m-header-right">
+            <!-- 0. 问名师 / AI 助教 -->
+            <button class="m-icon-btn" id="m-btn-ai-tutor" onclick="openAiTutorDrawerForCurrent()" title="问名师 · AI 助教">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
             <!-- 0. 复制题目给 AI 解析 -->
             <button class="m-icon-btn" id="m-btn-copy" onclick="copyCurrentQuestionForAI(this)" title="复制题目给AI解析">
                 <svg id="m-copy-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -192,7 +269,46 @@
         </div>
     </div>
 </header>
-<div class="main-layout">
+<!-- 首页大厅 (#home-hub-view)：默认入口，严禁渲染任何题目 DOM -->
+<section id="home-hub-view">
+    <!-- 移动端首页专属顶栏 -->
+    <div class="home-mobile-topbar">
+        <div class="home-mobile-row1">
+            <div class="brand-title">
+                <span class="brand-text" style="font-size:16px;">公考通</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <a href="study.html" class="hub-btn-outline" style="padding:4px 8px; font-size:12px; text-decoration:none;">学习</a>
+                <a href="review.html" class="hub-btn-outline" style="padding:4px 8px; font-size:12px; text-decoration:none;">复盘</a>
+                <a href="manage.html?tab=papers" class="hub-btn-outline" style="padding:4px 8px; font-size:12px; text-decoration:none;">题库</a>
+                <a href="profile.html" class="hub-btn-outline" style="padding:4px 8px; font-size:12px; text-decoration:none;">个人</a>
+            </div>
+        </div>
+        <div class="m-domain-strip" style="margin-bottom:0;">
+            <button type="button" class="m-domain-pill active" id="m-home-domain-xingce" onclick="switchDomain('xingce')">行测</button>
+            <button type="button" class="m-domain-pill" id="m-home-domain-police" onclick="switchDomain('police')">公安</button>
+            <button type="button" class="m-domain-pill" id="m-home-domain-shenlun" onclick="switchDomain('shenlun')">申论</button>
+        </div>
+    </div>
+
+    <div class="home-hub-view" id="home-hub-content">
+        <!-- 动态渲染：上层（快速刷题 + 历年试卷 | 刷题历史）、中层（错题 + 收藏标记）、下层（多维精准筛选组卷区） -->
+    </div>
+</section>
+
+<!-- 知识点背诵卡 / 申论素材库独立视图 -->
+<section id="knowledge-view-wrapper">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+        <button type="button" class="btn-back-home" onclick="returnToHomeHub()">← 返回首页</button>
+        <div id="knowledge-view-title" style="font-size:16px; font-weight:800; color:#0f172a;">知识点背诵与素材库</div>
+    </div>
+    <div class="knowledge-view-panel" id="knowledge-view-panel">
+        <!-- 动态渲染知识点或申论素材 -->
+    </div>
+</section>
+
+<!-- 沉浸式刷题页 (#practice-view)：从首页进入后显示 -->
+<div class="main-layout" id="practice-view">
     <!-- 试卷主体 -->
     <main class="paper-container">
         <!-- 打印与导出 PDF 专用文档大标题 (仅在打印/导出时显示) -->
@@ -200,21 +316,29 @@
             <div class="print-doc-title" id="print-doc-title">试卷标题</div>
             <div class="print-doc-subtitle">公安专业科目智能备考与模考系统 · 试题与名师原声精讲标准版</div>
         </div>
-        <div class="paper-header">
-            <h1 id="page-main-title">警考通2027年度公安专业科目模拟卷（一）</h1>
+
+        <div class="paper-header" id="paper-header">
+            <h1 id="page-main-title">试卷加载中...</h1>
             <div class="paper-meta">
-                <span id="meta-total">总题数：100题</span>
-                <span id="meta-score">满分：100分</span>
-                <span id="meta-mode-text" style="color:var(--primary); font-weight:600;">当前：全览/背题模式</span>
-                
+                <span id="meta-total">总题数：0题</span>
+                <span id="meta-score">满分：0分</span>
+                <span id="meta-mode-text" style="color:var(--primary); font-weight:600;">背题</span>
                 <span class="save-indicator" id="save-indicator">💾 进度已自动存档</span>
             </div>
         </div>
 
-        
         <div id="questions-list">
-            <!-- 动态渲染题目 -->
+            <!-- 动态分页渲染题目（桌面端 25 题/页，移动端仅渲染当前题） -->
         </div>
+
+        <!-- 桌面端分页导航条 -->
+        <div id="questions-pagination-bar"></div>
+
+        <!-- 打印版本一专用：卷尾参考答案速查表（仅 body.print-version-1 打印时可见） -->
+        <section class="print-answer-key-page" aria-hidden="true">
+            <h2 style="font-size:16pt; text-align:center; margin-bottom:12px;">参考答案速查表</h2>
+            <div id="print-ak-table-placeholder"></div>
+        </section>
     </main>
 
     <!-- 侧边栏：答题卡与考试控制器 -->
@@ -222,16 +346,7 @@
         <div class="sidebar-header">
             <span class="sidebar-title" id="sheet-title">📋 答题卡</span>
             <span class="exam-timer" id="exam-timer" style="display:none;">120:00</span>
-            <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" title="收起答题卡">✕</button>
-        </div>
-
-        <div class="sheet-legend" id="sheet-legend">
-            <span><i class="legend-dot" style="background:#cbd5e1;"></i>未做</span>
-            <span><i class="legend-dot" style="background:#818cf8;"></i>已做</span>
-            <span><i class="legend-dot" style="background:#f59e0b;"></i>🚩存疑</span>
-            <span id="legend-correct" style="display:none;"><i class="legend-dot" style="background:#22c55e;"></i>正确</span>
-            <span id="legend-wrong" style="display:none;"><i class="legend-dot" style="background:#ef4444;"></i>错误</span>
-            <span><i class="legend-dot" style="background:#8b5cf6;"></i>📝复盘</span>
+            <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false); toggleDesktopSheetPopover(false)" title="收起答题卡">✕</button>
         </div>
 
         <div class="sheet-grid" id="sheet-grid">
@@ -240,11 +355,19 @@
 
         <div id="exam-controls" style="display:none; margin-top:16px;">
             <button class="btn btn-success btn-block" onclick="submitExam()">📨 确认交卷</button>
-            <button class="btn btn-block" id="btn-filter-flag" onclick="toggleOnlyFlagged()">🚩 只看标记存疑题</button>
-            <button class="btn btn-block" id="btn-filter-wrong" onclick="toggleOnlyWrong()" style="display:none; color:var(--danger); border-color:#fca5a5;">❌ 只看错题</button>
-            <button class="btn btn-block" onclick="resetExamAnswers()">🔄 清空当前试卷作答</button>
         </div>
     </aside>
+</div>
+
+<!-- 桌面端分屏浮层答题卡遮罩与右下角悬浮工具（仅 >768px 刷题页生效） -->
+<div class="desktop-sheet-backdrop" onclick="toggleDesktopSheetPopover(false)"></div>
+<div class="practice-float-tools" id="practice-float-tools">
+    <button type="button" class="float-tool-btn float-sheet-btn" id="btn-float-desktop-sheet" onclick="toggleDesktopSheetPopover()" title="打开或收起答题卡">
+        <span>📋</span><span>答题卡</span>
+    </button>
+    <button type="button" class="float-tool-btn float-top-btn" id="btn-practice-back-top" onclick="scrollPracticeToTop()" title="回到顶部" aria-label="回到顶部">
+        ↑
+    </button>
 </div>
 
 <!-- 底部键盘快捷键提示条 (可一键关闭，并支持按F键标记) -->
@@ -262,7 +385,7 @@
         <h2 style="font-size:20px; color:#1e293b; margin-bottom:12px;">🎉 考试成绩与做题诊断</h2>
         <div class="score-circle">
             <span class="score-val" id="modal-score">0</span>
-            <span class="score-unit">分 (满分100)</span>
+            <span class="score-unit" id="modal-score-unit">分 (满分100)</span>
         </div>
         <div class="modal-stats">
             <div>
@@ -298,35 +421,48 @@
             </div>
         </div>
 
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" style="flex:1;" onclick="closeModalAndReview()">查看试卷解析</button>
             <button class="btn" style="flex:1;" onclick="closeModalAndFilterWrong()">只看错题</button>
+            <button class="btn" style="flex:1; background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700;" onclick="exportAiWrongPack('current_paper')">📋 打包错题喂 AI</button>
         </div>
     </div>
 </div>
 
-<!-- 试卷管理与导入 Modal -->
-<div class="modal-overlay" id="paper-modal">
-    <div class="paper-modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="font-size:18px; color:#1e293b;">📂 试卷管理与题库导入</h2>
-            <button class="btn btn-sm" onclick="closePaperModal()">✕ 关闭</button>
+<!-- 极速录卡成绩单弹窗（严禁包含耗时统计） -->
+<div class="modal-overlay" id="sheet-score-modal" style="display:none;" onclick="if(event.target===this) closeSheetScoreModal()">
+    <div class="modal-card" style="max-width:560px; width:94vw;" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:18px; color:#0f172a; margin:0;">📝 极速录卡判分成绩单</h2>
+            <button type="button" class="btn btn-sm" onclick="closeSheetScoreModal()">✕</button>
         </div>
-        <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">
-            支持导入新试卷 JSON 文件。你可以将后续抓取的多套模拟卷、真题卷导入系统，随时切换刷题与模考。
-        </p>
-        <div class="drop-zone" onclick="document.getElementById('file-input').click()">
-            <div style="font-size:28px; margin-bottom:6px;">📄</div>
-            <div style="font-weight:600; font-size:14px; color:var(--primary);">点击或拖拽试卷 JSON 文件至此处</div>
-            <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">符合题库标准 JSON 格式即可自动识别载入</div>
-            <input type="file" id="file-input" style="display:none;" accept=".json" onchange="handleFileUpload(event)">
+        <div class="modal-stats" style="margin-bottom:14px;">
+            <div>
+                <div class="stat-num" id="ss-modal-score" style="color:#2563eb;">0</div>
+                <div class="stat-lbl" id="ss-modal-full">总分</div>
+            </div>
+            <div>
+                <div class="stat-num" id="ss-modal-correct" style="color:var(--success);">0</div>
+                <div class="stat-lbl">答对</div>
+            </div>
+            <div>
+                <div class="stat-num" id="ss-modal-wrong" style="color:var(--danger);">0</div>
+                <div class="stat-lbl">错题</div>
+            </div>
+            <div>
+                <div class="stat-num" id="ss-modal-rate" style="color:#0f172a;">0%</div>
+                <div class="stat-lbl">总正确率</div>
+            </div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-            <button class="btn btn-sm" onclick="exportCurrentPaperJSON()">📥 导出当前试卷完整题库 (JSON)</button>
-            <button class="btn btn-sm" onclick="exportWrongQuestionsJSON()" style="color:var(--danger)">📥 导出全局错题本 (JSON)</button>
+        <div id="ss-modal-module-table" style="max-height:240px; overflow-y:auto; margin-bottom:14px;"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="reviewWrongAfterSheetScore()">👀 直接查看错题解析</button>
+            <button type="button" class="btn" style="flex:1; background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700;" onclick="exportAiWrongPack('current_paper')">📋 一键打包错题喂给 AI</button>
         </div>
     </div>
 </div>
+
+<!-- 题库与机构管理已迁移至独立后台 manage.html -->
 
 
 <!-- 极速抽卡组卷 Modal -->
@@ -337,16 +473,16 @@
             <button class="draw-modal-close" onclick="closeCardDrawModal()">✕</button>
         </div>
 
-        <!-- 1. 范围 -->
-        <div class="draw-field-label">范围</div>
+        <!-- 1. 范围（支持跨科 / 按模块 / 按难度） -->
+        <div class="draw-field-label">学科与范围</div>
         <div class="draw-cat-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-            <div class="draw-cat-card active" id="draw-cat-pol" onclick="setDrawCategory('政治')">
-                <div class="draw-cat-title"><span class="draw-cat-icon">🏛️</span> 政治</div>
-                <div class="draw-cat-sub" id="draw-cat-pol-count">500题</div>
+            <div class="draw-cat-card active" id="draw-cat-xingce" onclick="setDrawCategory('xingce')">
+                <div class="draw-cat-title"><span class="draw-cat-icon">📐</span> 行测</div>
+                <div class="draw-cat-sub" id="draw-cat-xingce-count">0题</div>
             </div>
-            <div class="draw-cat-card" id="draw-cat-sec" onclick="setDrawCategory('公安')">
+            <div class="draw-cat-card" id="draw-cat-police" onclick="setDrawCategory('police')">
                 <div class="draw-cat-title"><span class="draw-cat-icon">🛡️</span> 公安</div>
-                <div class="draw-cat-sub" id="draw-cat-sec-count">100题</div>
+                <div class="draw-cat-sub" id="draw-cat-police-count">0题</div>
             </div>
             <div class="draw-cat-card" id="draw-cat-wrong" onclick="setDrawCategory('错题')">
                 <div class="draw-cat-title"><span class="draw-cat-icon">🎯</span> 错题</div>
@@ -356,7 +492,19 @@
 
         <div class="draw-pills-wrap">
             <div class="draw-paper-pills" id="draw-paper-pills">
-                <!-- 动态填充 -->
+                <!-- 动态填充模块或错题分类 -->
+            </div>
+        </div>
+
+        <!-- 难度过滤（仅行测有难度标签时生效） -->
+        <div id="draw-diff-wrap" style="margin-top:8px;">
+            <div class="draw-field-label">难度（可选）</div>
+            <div class="draw-paper-pills" id="draw-diff-pills">
+                <span class="draw-paper-pill active" onclick="setDrawDifficulty('all')">全部难度</span>
+                <span class="draw-paper-pill" onclick="setDrawDifficulty('S')">S级·最难</span>
+                <span class="draw-paper-pill" onclick="setDrawDifficulty('A')">A级·较难</span>
+                <span class="draw-paper-pill" onclick="setDrawDifficulty('B')">B级·适中</span>
+                <span class="draw-paper-pill" onclick="setDrawDifficulty('C')">C级·送分</span>
             </div>
         </div>
 
@@ -497,17 +645,40 @@
         <button class="drawer-close-btn" onclick="closeMobileDrawer()">✕</button>
     </div>
     <div class="drawer-content">
-        <!-- 切换试卷库 -->
-        <div>
-            <div class="drawer-section-title">试卷库</div>
-            <div id="drawer-paper-list">
-                <!-- 动态按“政治”、“公安”填充，无图标 -->
+        <!-- 返回首页大厅 -->
+        <div style="margin-bottom:12px;">
+            <div class="drawer-item-list">
+                <div class="drawer-item" style="background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8; font-weight:700;" onclick="closeMobileDrawer(); returnToHomeHub();">
+                    <span class="drawer-item-title">🏠 返回首页大厅</span>
+                </div>
+                <a class="drawer-item" href="study.html" style="text-decoration:none; color:#334155; font-weight:600;">
+                    <span class="drawer-item-title">学习中心（网盘课表与方法卡）</span>
+                </a>
+                <a class="drawer-item" href="manage.html?tab=papers" style="text-decoration:none; color:#334155; font-weight:600;">
+                    <span class="drawer-item-title">题库与机构管理后台</span>
+                </a>
+                <a class="drawer-item" href="profile.html" style="text-decoration:none; color:#334155; font-weight:600;">
+                    <span class="drawer-item-title">个人中心</span>
+                </a>
             </div>
         </div>
 
-        <!-- 模式切换（彻底精简，无全览模式与括号） -->
+        <!-- 顶层纯三科导航 -->
         <div>
-            <div class="drawer-section-title">模式</div>
+            <div class="drawer-section-title">三科导航</div>
+            <div class="m-domain-strip">
+                <button type="button" class="m-domain-pill active" id="drawer-domain-xingce" onclick="switchDomainFromDrawer('xingce')">📐 行测</button>
+                <button type="button" class="m-domain-pill" id="drawer-domain-police" onclick="switchDomainFromDrawer('police')">🛡️ 公安</button>
+                <button type="button" class="m-domain-pill" id="drawer-domain-shenlun" onclick="switchDomainFromDrawer('shenlun')">✍️ 申论</button>
+            </div>
+            <div id="drawer-paper-list">
+                <!-- 动态填充当前学科套卷与模块快捷入口 -->
+            </div>
+        </div>
+
+        <!-- 模式与全局工具 -->
+        <div>
+            <div class="drawer-section-title">模式与全局工具</div>
             <div class="drawer-item-list">
                 <div class="drawer-item" id="drawer-mode-browse" onclick="switchModeAndCloseDrawer('browse')">
                     <span class="drawer-item-title">📖 背题</span>
@@ -519,7 +690,7 @@
                     <span class="drawer-item-title">⚡ 刷题</span>
                 </div>
                 <div class="drawer-item" id="drawer-mode-wrong" onclick="switchModeAndCloseDrawer('wrong')">
-                    <span class="drawer-item-title">🎯 错题查看</span>
+                    <span class="drawer-item-title">🎯 错题与诊断中心</span>
                 </div>
                 <div class="drawer-item draw-card-item" onclick="openCardDrawAndCloseDrawer()">
                     <span class="drawer-item-title">🎲 极速抽卡</span>
@@ -549,9 +720,77 @@
 </aside>
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
+<!-- 右侧「问名师 / AI 助教」非侵入式抽屉 -->
+<div class="ai-tutor-backdrop" id="ai-tutor-backdrop" onclick="closeAiTutorDrawer()"></div>
+<aside class="ai-tutor-drawer" id="ai-tutor-drawer" aria-label="问名师 AI 助教">
+    <div class="ai-tutor-head">
+        <div class="ai-tutor-head-title">问名师 · AI 助教</div>
+        <button type="button" class="ai-tutor-close" onclick="closeAiTutorDrawer()" title="关闭抽屉 (Esc)">✕</button>
+    </div>
 
+    <div class="ai-tutor-controls">
+        <div class="ai-tutor-teacher-row">
+            <label for="ai-tutor-teacher-select" style="font-size:12px; font-weight:700; color:#475569; white-space:nowrap;">指导老师</label>
+            <select id="ai-tutor-teacher-select" class="ai-tutor-select" onchange="onAiTutorTeacherChange()"></select>
+        </div>
+        <div class="ai-tutor-meta-row">
+            <span class="ai-tutor-badge" id="ai-tutor-method-badge">默认公考教练</span>
+            <span class="ai-tutor-q-tag" id="ai-tutor-q-tag">第 1 题</span>
+        </div>
+        <div class="ai-tutor-spoiler-row" onclick="toggleAiTutorAntiSpoiler()">
+            <div>
+                <div style="font-size:12.5px; font-weight:700; color:#0f172a;">防剧透模式（仅给破题思路）</div>
+                <div style="font-size:11px; color:#64748b;">未作答默认开启，不直接暴露正确答案字母</div>
+            </div>
+            <span class="ui-switch on" id="ai-tutor-spoiler-switch"></span>
+        </div>
+        <div class="ai-tutor-quick-pills" id="ai-tutor-quick-pills">
+            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('给我破题切入点')">给我破题切入点</button>
+            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('有没有考场 50 秒速解法')">考场 50 秒速解法</button>
+            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('剖析我的错选与干扰项陷阱')">剖析错选与陷阱</button>
+            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('帮我总结成 1 句避坑口诀')">总结 1 句避坑口诀</button>
+        </div>
+    </div>
 
-<script src="js/papers-data.js?v=50"></script>
-<script src="js/app.js?v=51"></script>
+    <div class="ai-tutor-body" id="ai-tutor-body">
+        <!-- 本地 API 对话流（配置了 API Key 时显示） -->
+        <div id="ai-tutor-chat-section" style="display:none; flex-direction:column; gap:10px;">
+            <div class="ai-tutor-messages" id="ai-tutor-messages"></div>
+        </div>
+
+        <!-- 零成本外部 AI 协同区（始终可用；未配置 API 时为主界面） -->
+        <div class="ai-tutor-manual-card" id="ai-tutor-manual-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span style="font-size:12.5px; font-weight:800; color:#0f172a;">零成本外部 AI 协同</span>
+                <a href="profile.html#ai" style="font-size:11.5px; color:#2563eb; text-decoration:none; font-weight:600;">去配本机 API →</a>
+            </div>
+            <div style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:10px;" id="ai-tutor-manual-hint">
+                一键打包「老师方法卡 + 当前题干材料选项 + 你的作答 + 防剧透约束」发给外部 AI，再将精华回填到本题。
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;" onclick="copyAiTutorFullPackage()">复制完整提问包</button>
+            <label for="ai-tutor-backfill-input" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">回填 AI 回答（一键沉淀至本题）</label>
+            <textarea id="ai-tutor-backfill-input" class="ai-tutor-textarea" placeholder="把外部 AI 给出的秒杀口诀或错因分析粘贴到这里..."></textarea>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center; color:#1d4ed8; border-color:#bfdbfe; background:#eff6ff;" onclick="saveBackfillAsTip()">存为本题速解技巧</button>
+                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center;" onclick="saveBackfillAsNote()">存进复盘笔记</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 本地 API 底部输入框（仅配置 API 时显示） -->
+    <div class="ai-tutor-input-bar" id="ai-tutor-input-bar" style="display:none;">
+        <input type="text" id="ai-tutor-input" class="ai-tutor-input" placeholder="输入你的疑问，按 Enter 发送..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendAiTutorMessage(); }">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-ai-tutor-send" onclick="sendAiTutorMessage()">发送</button>
+        <button type="button" class="btn btn-sm" id="btn-ai-tutor-stop" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopAiTutorGeneration()">停止生成</button>
+    </div>
+</aside>
+
+<script src="js/ui-common.js?v=7"></script>
+<script src="js/store.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/print-export.js?v=5"></script>
+<script src="js/answer-sheet.js?v=5"></script>
+<script src="js/ai-tutor.js?v=5"></script>
+<script src="js/hub.js?v=5"></script>
 </body>
 </html>

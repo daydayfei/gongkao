@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>公考通 · 错题诊断与 2027 命题预测</title>
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="stylesheet" href="css/unified-v2.css?v=7">
     <style>
         :root {
             --bg: #f1f5f9;
@@ -35,19 +36,19 @@
             height: 100%;
         }
 
-        /* 顶部导航栏 */
+        /* 诊断报告二级标签栏（紧贴全站统一顶栏下方） */
         .topbar {
             position: sticky;
-            top: 0;
+            top: 56px;
             z-index: 40;
-            height: 54px;
-            background: rgba(255, 255, 255, 0.96);
+            height: 50px;
+            background: rgba(248, 250, 252, 0.96);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 18px;
+            padding: 0 20px;
             gap: 12px;
         }
         .back-link {
@@ -145,8 +146,8 @@
             max-width: 640px;
             min-width: 360px;
             position: sticky;
-            top: 72px;
-            max-height: calc(100vh - 90px);
+            top: 120px;
+            max-height: calc(100vh - 136px);
             flex-direction: column;
             background: #f8fafc;
             border: 1px solid var(--border);
@@ -549,22 +550,50 @@
 </head>
 <body>
 
-<header class="topbar">
-    <a class="back-link" href="index.html">← 返回刷题</a>
-    <div class="tab-group">
-        <button type="button" class="tab-btn active" id="tab-btn-diag" onclick="switchReportTab('diag')">错题诊断与 2027 预测</button>
-        <button type="button" class="tab-btn" id="tab-btn-hot" onclick="switchReportTab('hot')">2026 浙江本土热点</button>
+<header class="gkt-navbar" data-gkt-navbar="review"></header>
+
+<div class="topbar" style="position:static; height:auto; min-height:48px; padding:8px 0; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+    <div style="max-width:1200px; width:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div class="tab-group">
+            <button type="button" class="tab-btn active" id="tab-btn-live" onclick="switchReportTab('live')">实时学情总览</button>
+            <button type="button" class="tab-btn" id="tab-btn-ai" onclick="switchReportTab('ai')">AI 诊断报告 <span id="ai-rep-cnt" style="font-size:11px; opacity:0.75;">(0)</span></button>
+            <button type="button" class="tab-btn" id="tab-btn-diag" onclick="switchReportTab('diag')">公安错题诊断</button>
+            <button type="button" class="tab-btn" id="tab-btn-hot" onclick="switchReportTab('hot')">浙江本土热点</button>
+        </div>
+        <div class="topbar-right" style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="back-link" style="background:var(--primary); color:#fff; border-color:var(--primary); cursor:pointer; padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600;" onclick="openImportReportModal()">+ 导入新诊断报告</button>
+            <button type="button" class="mobile-panel-toggle" id="mobile-panel-toggle" onclick="toggleMobileCards(true)">
+                已展开 <span id="mobile-cards-num">0</span> 题
+            </button>
+        </div>
     </div>
-    <div class="topbar-right">
-        <button type="button" class="mobile-panel-toggle" id="mobile-panel-toggle" onclick="toggleMobileCards(true)">
-            已展开 <span id="mobile-cards-num">0</span> 题
-        </button>
-    </div>
-</header>
+</div>
 
 <main class="workspace" id="workspace">
     <article class="doc-pane">
-        <section class="tab-panel active" id="panel-diag">
+        <!-- 动态 Tab 1: 📊 实时学情总览 -->
+        <section class="tab-panel active" id="panel-live">
+            <h1>📊 全站实时学情与错题总览</h1>
+            <div class="callout note">基于本地与云端最新作答进度动态统计（不含任何耗时） · 点击任意题号徽章可在右侧分屏面板展开原题对照</div>
+            <div id="live-stats-container">
+                <div class="callout">正在加载全站题库元数据与最新作答进度...</div>
+            </div>
+        </section>
+
+        <!-- 动态 Tab 2: 🤖 导入的 AI 诊断报告工作台 -->
+        <section class="tab-panel" id="panel-ai">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                <h1 style="margin:0;">🤖 AI 诊断报告中心</h1>
+                <button type="button" class="back-link" style="background:var(--primary); color:#fff; border-color:var(--primary); cursor:pointer;" onclick="openImportReportModal()">+ 粘贴新报告</button>
+            </div>
+            <div id="ai-reports-switcher" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;"></div>
+            <div id="ai-report-render-body">
+                <div class="callout">暂无已导入的 AI 诊断报告。可在刷题页/极速录卡点击「📋 一键打包错题喂给 AI」，再将 AI 返回的 Markdown 粘贴导入此处，正文中所有 <code>[[paperId:题号]]</code> 将自动转为可点击原题徽章！</div>
+            </div>
+        </section>
+
+        <!-- 内置示例 1：2025-2026 浙江公安错题诊断 -->
+        <section class="tab-panel" id="panel-diag">
             <h1>🎯 浙江省考公安个人错题诊断与 2027 命题预测报告</h1>
 <div class="callout note"><span class="callout-title">📌 说明</span><p>本报告基于你在线完成 <strong>2025 年浙江省考公安真题（80/80 全量作答）</strong> 与 <strong>2026 年浙江省考公安真题（79/80 作答，仅缺图题 Q58 未答）</strong> 的真实做题记录，结合近两年省考命题规律及 2026 年浙江本土公安最新政策深度复盘。</p></div>
 <hr>
@@ -573,8 +602,8 @@
 <div class="callout important"><span class="callout-title">🎯 核心诊断</span><p><strong>核心画像诊断</strong>：</p>
 <ol>
 <li><strong>情境实战直觉强，但“法条精确度”和“多选精准度”拖了后腿</strong>：你在 2025 卷情境分析拿下 <strong>80%</strong> 的高分，说明基层工作大方向与常识直觉不错；但独立多选正确率仅 <strong>30%–45%</strong>，是当前制约突破 75% 的最大失分黑洞。</li>
-<li><strong>多选失分呈现两极形态</strong>：一半是因为“惯性多选 1 个干扰项”甚至直接选 <code>ABCD</code>（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">2025 Q48</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49">2025 Q49</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54">2025 Q54</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76">2025 Q76</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20">2025 Q20</button></button>26 Q41/43/47/75）；另一半则是“漏选 1 个法定条件”（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41">2025 Q41</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43">2025 Q43</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51">2025 Q51</button></button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="20">2025 Q20</button></button>26 Q50/52/55/57/63/66/71/74/79）。</li>
-<li><strong>存在审题抢答/误触现象</strong>：2026 卷中有 <strong>5 道 1 秒速答错题</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">Q37</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button></button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72"><button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button></button>），原本基础概念清晰却因点击过快失分，仅稳定读题就能直接追回 5 分以上。</li>
+<li><strong>多选失分呈现两极形态</strong>：一半是因为“惯性多选 1 个干扰项”甚至直接选 <code>ABCD</code>（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="47">2025 Q47</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="48">2025 Q48</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="49">2025 Q49</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="54">2025 Q54</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="76">2025 Q76</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="41">2026 Q41</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="43">43</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="47">47</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="75">75</button>）；另一半则是“漏选 1 个法定条件”（如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="41">2025 Q41</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="43">2025 Q43</button> <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="51">2025 Q51</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="50">2026 Q50</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="52">52</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="55">55</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="57">57</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="63">63</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="66">66</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="71">71</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="74">74</button>/<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="79">79</button>）。</li>
+<li><strong>存在审题抢答/误触现象</strong>：2026 卷中有 <strong>5 道 1 秒速答错题</strong>（<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">Q37</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button>、<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button>），原本基础概念清晰却因点击过快失分，仅稳定读题就能直接追回 5 分以上。</li>
 </ol></div>
 <hr>
 <h2>二、个人六大知识盲区与薄弱点精析</h2>
@@ -651,7 +680,7 @@
 <p><strong>提分操作规程</strong>：</p>
 <ul>
 <li><strong>多选题“三不选”自检法</strong>：见“完全相同/一律不得/应当立即拒绝/所有人均安装实时监测”等<strong>绝对化用词</strong>先排；见<strong>主体错位</strong>（派出所长批拘留、办案民警批不通知家属、担保人具结悔过）必排；见<strong>超越权限</strong>（无人机闯住宅、无权强迫看视频、建议当事人离婚）必排。</li>
-<li><strong>杜绝 1 秒盲点</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">Q8</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">Q37</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">Q38</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">Q40</button></button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">2026 <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">Q72</button></button> 全在 1 秒内误选丢分，做题切忌连点误触或看半句就下笔。</li>
+<li><strong>杜绝 1 秒盲点</strong>：<button type="button" class="q-ref" data-paper="paper_zj2026" data-q="8">2026 Q8</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="37">2026 Q37</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="38">2026 Q38</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="40">2026 Q40</button> <button type="button" class="q-ref" data-paper="paper_zj2026" data-q="72">2026 Q72</button> 全在 1 秒内误选丢分，做题切忌连点误触或看半句就下笔。</li>
 </ul>
 <hr>
 <h2>三、2025—2026 浙江省考公安真题命题规律拆解</h2>
@@ -719,7 +748,7 @@
         </section>
         <section class="tab-panel" id="panel-hot">
             <h1>🛡️ 2026 年浙江本土公安热点备考讲义（省考公安专项）</h1>
-<div class="callout note"><span class="callout-title">📌 说明</span><p>浙江省考《公安专业科目》历来紧扣当年浙江本土警务品牌、省级重要会议、特色基层治理机制与地方性立法（例如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13"><button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13">2025 年省考第 13 题</button></button>直接考查浙江“三大警务”）。本讲义系统梳理 <strong>2025 年 12 月—2026 年 11 月</strong> 浙江公安核心热点，直接对接 <strong>2027 年浙江省考备考</strong>。</p></div>
+<div class="callout note"><span class="callout-title">📌 说明</span><p>浙江省考《公安专业科目》历来紧扣当年浙江本土警务品牌、省级重要会议、特色基层治理机制与地方性立法（例如 <button type="button" class="q-ref" data-paper="paper_zj2025" data-q="13">2025 年省考第 13 题</button>直接考查浙江“三大警务”）。本讲义系统梳理 <strong>2025 年 12 月—2026 年 11 月</strong> 浙江公安核心热点，直接对接 <strong>2027 年浙江省考备考</strong>。</p></div>
 <hr>
 <h2>一、时间轴速览（2025.12 — 2026.11 关键节点）</h2>
 <table><thead><tr><th>时间</th><th>重大事件 / 政策文件</th><th>核心关键词（备考必背）</th></tr></thead><tbody><tr><td><strong>2025 年 12 月 1 日</strong></td><td><strong>《浙江省实施〈中华人民共和国反电信网络诈骗法〉办法》正式施行</strong>（2025.9.26 省人大常委会通过）</td><td><strong>全国首部</strong>反诈地方性法规；首创单设“宣传教育”章</td></tr><tr><td><strong>2026 年 1 月 1 日</strong></td><td>新修订《中华人民共和国治安管理处罚法》全国施行</td><td>浙江衔接落地无人机“黑飞”、高空抛物等新型违法查处</td></tr><tr><td><strong>2026 年 1 月</strong></td><td>公安部公布第四批全国“枫桥式公安派出所”名单</td><td>浙江 <strong>5 所</strong>入选，全省总数达 <strong>20 个</strong>，稳居全国第一方阵</td></tr><tr><td><strong>2026 年 5 月 14 日</strong></td><td>新版《浙江省无人驾驶航空器适飞空域范围》零时起全面启用（5.12 省交通厅公告）</td><td>真高 120 米以下适飞边界动态优化、“无证不上天、实名不激活、超高必从严”</td></tr><tr><td><strong>2026 年 8 月</strong></td><td>《浙江省无人驾驶航空器公共安全管理暂行办法（征求意见稿）》公开征求意见</td><td>省公安厅联合省司法厅起草；依托一体化智能化公共数据平台建省低空公共安全管理系统</td></tr><tr><td><strong>2026 年 10 月</strong></td><td><strong>全省法治公安建设工作会议暨深化执法监督管理体系建设现场推进会</strong></td><td>“法治导引+法治监督+法治赋能”、全层级/全警种/全流程执法监督、“日盯办、周调度、月研判”</td></tr><tr><td><strong>2026 年 10 月</strong></td><td><strong>浙江省公安科技工作会议</strong>（杭州） &amp; <strong>首届智能机器人应用技能大展</strong></td><td>公安部“警跃计划”、“浙警智治”主载体、“人工智能+公共安全”、60 余台自研智能警用装备亮相</td></tr><tr><td><strong>2026 年 11 月</strong></td><td><strong>浙江省深化共治警务建设新闻发布会</strong></td><td>省级深化共治警务联席会议、“智慧110”升级、到场时间缩短两成以上、行刑衔接协同率 97%</td></tr><tr><td><strong>2026 年 11 月下旬</strong></td><td><strong>第八届新时代“枫桥经验”论坛暨“平安浙江”学术年会</strong>（杭州）</td><td>发布《中国新时代“枫桥经验”调研报告（2026）》《平安浙江建设发展报告（2026）》及 AI 智能调解成果</td></tr></tbody></table>
@@ -875,92 +904,395 @@
     </aside>
 </main>
 
-<script src="js/papers-data.js"></script>
+<!-- 导入新 AI 诊断报告弹窗 -->
+<div id="import-report-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:100; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeImportReportModal()">
+    <div style="background:#fff; border-radius:14px; width:min(680px, 95vw); max-height:88vh; display:flex; flex-direction:column; padding:20px; box-shadow:0 20px 50px rgba(15,23,42,0.25);" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="margin:0; font-size:17px;">📥 导入新 AI 诊断报告 (Markdown)</h2>
+            <button type="button" class="q-close-btn" onclick="closeImportReportModal()">&times;</button>
+        </div>
+        <input type="text" id="imp-rep-title" placeholder="请输入报告标题（如：2026浙江行测C卷 · 数量与判断诊断）" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; margin-bottom:10px; outline:none;">
+        <textarea id="imp-rep-md" rows="12" placeholder="直接粘贴 AI 返回的 Markdown 诊断报告（正文中的 [[paperId:题号]] 如 [[paper_zj2026:12]] 会自动变为右侧对照原题按钮）..." style="width:100%; flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; font-family:inherit; resize:vertical; outline:none;"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button type="button" class="back-link" onclick="closeImportReportModal()">取消</button>
+            <button type="button" class="back-link" style="background:var(--primary); color:#fff; border-color:var(--primary); cursor:pointer;" onclick="saveImportedAiReport()">✓ 保存并立即渲染</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/ui-common.js?v=7"></script>
+<script src="js/store.js?v=5"></script>
 <script>
 const DEFAULT_ANSWER_SNAPSHOT = {"paper_zj2025":{"1":["A"],"2":["B"],"3":["B"],"4":["B"],"5":["B"],"6":["A"],"7":["C"],"8":["D"],"9":["B"],"10":["D"],"11":["D"],"12":["D"],"13":["A"],"14":["A"],"15":["A"],"16":["A"],"17":["C"],"18":["B"],"19":["D"],"20":["C"],"21":["C"],"22":["A"],"23":["D"],"24":["A"],"25":["D"],"26":["D"],"27":["A"],"28":["C"],"29":["C"],"30":["A"],"31":["D"],"32":["B"],"33":["C"],"34":["B"],"35":["B"],"36":["C"],"37":["A"],"38":["D"],"39":["B"],"40":["C"],"41":["A","B","D"],"42":["A","B","C","D"],"43":["A","B"],"44":["A","B"],"45":["A","B","D"],"46":["A","B","C"],"47":["B","C","D"],"48":["A","B","C"],"49":["A","B","D"],"50":["A","C","D"],"51":["A","D"],"52":["A","B","C"],"53":["A","B","C"],"54":["A","C","D"],"55":["A","C","D"],"56":["A","B","D"],"57":["B","C"],"58":["A","B","C","D"],"59":["A","B","C","D"],"60":["C","D"],"61":["A","C"],"62":["A","B","D"],"63":["B"],"64":["D"],"65":["C"],"66":["A","B","C","D"],"67":["D"],"68":["A","B","D"],"69":["D"],"70":["A","B"],"71":["A","B","C"],"72":["B"],"73":["B"],"74":["C","D"],"75":["D"],"76":["A","B","C","D"],"77":["B","C","D"],"78":["A","B","C","D"],"79":["A","B","C"],"80":["C"]},"paper_zj2026":{"1":["B"],"2":["C"],"3":["A"],"4":["D"],"5":["C"],"6":["A"],"7":["C"],"8":["A"],"9":["A"],"10":["C"],"11":["A"],"12":["B"],"13":["B"],"14":["A"],"15":["C"],"16":["B"],"17":["B"],"18":["D"],"19":["A"],"20":["D"],"21":["C"],"22":["D"],"23":["D"],"24":["D"],"25":["B"],"26":["C"],"27":["D"],"28":["C"],"29":["A"],"30":["B"],"31":["B"],"32":["B"],"33":["C"],"34":["C"],"35":["A"],"36":["A"],"37":["C"],"38":["A"],"39":["D"],"40":["B"],"41":["A","B","C","D"],"42":["A","B","C","D"],"43":["A","B","C","D"],"44":["A","B","C","D"],"45":["B","C","D"],"46":["A","B","D"],"47":["A","B","C","D"],"48":["A","D"],"49":["B","C"],"50":["C","D"],"51":["A","D"],"52":["A","C"],"53":["B","C","D"],"54":["A","B","C"],"55":["C","D"],"56":["B","D"],"57":["B","C","D"],"59":["B","C"],"60":["A","B"],"61":["C"],"62":["C"],"63":["A","B","C"],"64":["A","B","C"],"65":["A","C"],"66":["C","D"],"67":["B"],"68":["D"],"69":["B"],"70":["D"],"71":["C","D"],"72":["B","C"],"73":["A"],"74":["A","B","C"],"75":["A","B","C","D"],"76":["A","B","C","D"],"77":["B"],"78":["A","C"],"79":["A","B","C"],"80":["D"]}};
+
+let reviewCatalog = [];
+let reviewCustomPapers = {};
+let reviewPaperOverrides = {};
+let reviewQuestionPatches = {};
 let userAnswerMap = JSON.parse(JSON.stringify(DEFAULT_ANSWER_SNAPSHOT));
+let globalWrongBank = {};
+let aiReviewReports = [];
+let activeAiReportId = '';
+const resolvedPaperCache = {};
 const openCards = []; // [{ paperId, qNum }]
 
-function loadLocalAnswers() {
-    try {
-        const raw = localStorage.getItem('gongkaotong_user_data_v10');
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.userAnswers) {
-                ['paper_zj2025', 'paper_zj2026'].forEach(pid => {
-                    if (parsed.userAnswers[pid] && Object.keys(parsed.userAnswers[pid]).length > 0) {
-                        userAnswerMap[pid] = parsed.userAnswers[pid];
-                    }
-                });
-            }
-        }
-    } catch (e) {}
+// escapeHtml 由 js/ui-common.js (window.escapeHtml) 统一提供
+
+function loadLocalReviewState() {
+    const snap = GKTStore.readUserDataSnapshot();
+    reviewCustomPapers = GKTStore.readCustomPapersSnapshot();
+    globalWrongBank = GKTStore.readWrongsSnapshot();
+    reviewPaperOverrides = (snap.paperOverrides && typeof snap.paperOverrides === 'object') ? snap.paperOverrides : {};
+    reviewQuestionPatches = (snap.questionPatches && typeof snap.questionPatches === 'object') ? snap.questionPatches : {};
+    aiReviewReports = Array.isArray(snap.aiReviewReports) ? snap.aiReviewReports : [];
+    if (snap.userAnswers && typeof snap.userAnswers === 'object') {
+        userAnswerMap = { ...DEFAULT_ANSWER_SNAPSHOT, ...snap.userAnswers };
+    }
+    if (aiReviewReports.length > 0 && !activeAiReportId) {
+        activeAiReportId = aiReviewReports[0].id;
+    }
 }
 
-async function refreshCloudAnswers() {
+// 彻底修复同步串台：严格通过 GKTStore 携带本地 syncKey 请求云端进度
+async function refreshCloudReviewState() {
     if (!location.protocol.startsWith('http')) return;
     try {
-        const res = await fetch('/api/progress?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const ua = data && (data.userAnswers || (data.data && data.data.userAnswers));
-        if (ua) {
-            let changed = false;
-            ['paper_zj2025', 'paper_zj2026'].forEach(pid => {
-                if (ua[pid] && Object.keys(ua[pid]).length > 0) {
-                    userAnswerMap[pid] = ua[pid];
-                    changed = true;
+        const data = await GKTStore.fetchCloudProgress();
+        if (!data || typeof data !== 'object') return;
+        const ua = data.userAnswers || (data.data && data.data.userAnswers);
+        if (ua && typeof ua === 'object') {
+            userAnswerMap = { ...userAnswerMap, ...ua };
+        }
+        if (data.globalWrongBank && typeof data.globalWrongBank === 'object') {
+            globalWrongBank = { ...globalWrongBank, ...data.globalWrongBank };
+        }
+        if (Array.isArray(data.aiReviewReports) && data.aiReviewReports.length > 0) {
+            const map = {};
+            aiReviewReports.forEach(r => { if (r && r.id) map[r.id] = r; });
+            data.aiReviewReports.forEach(rr => {
+                if (rr && rr.id && (!map[rr.id] || (rr.updatedAt || 0) > (map[rr.id].updatedAt || 0))) {
+                    map[rr.id] = rr;
                 }
             });
-            if (changed && openCards.length > 0) renderStackedCards();
+            aiReviewReports = Object.values(map).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            if (!activeAiReportId && aiReviewReports[0]) activeAiReportId = aiReviewReports[0].id;
         }
+        renderAiReportsArea();
+        await renderLiveStatsPanel();
+        if (openCards.length > 0) renderStackedCards();
     } catch (e) {}
-}
-
-function escapeHtml(str) {
-    return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
 }
 
 function switchReportTab(key) {
-    document.getElementById('tab-btn-diag').classList.toggle('active', key === 'diag');
-    document.getElementById('tab-btn-hot').classList.toggle('active', key === 'hot');
-    document.getElementById('panel-diag').classList.toggle('active', key === 'diag');
-    document.getElementById('panel-hot').classList.toggle('active', key === 'hot');
+    ['live', 'ai', 'diag', 'hot'].forEach(k => {
+        document.getElementById('tab-btn-' + k)?.classList.toggle('active', k === key);
+        document.getElementById('panel-' + k)?.classList.toggle('active', k === key);
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function toggleMobileCards(show) {
-    const ws = document.getElementById('workspace');
-    ws.classList.toggle('mobile-collapsed', !show);
+    document.getElementById('workspace')?.classList.toggle('mobile-collapsed', !show);
+}
+
+function getPaperMeta(paperId) {
+    const c = reviewCatalog.find(x => x.id === paperId);
+    const cp = reviewCustomPapers[paperId];
+    const base = c || cp || { id: paperId, name: paperId, domain: 'xingce' };
+    const ov = reviewPaperOverrides[paperId];
+    return ov ? { ...base, ...ov } : base;
 }
 
 function getPaperShortLabel(paperId) {
-    return paperId === 'paper_zj2025' ? '2025 浙江真题' : '2026 浙江真题';
+    if (paperId === 'paper_zj2025') return '2025 浙江公安';
+    if (paperId === 'paper_zj2026') return '2026 浙江公安';
+    const meta = getPaperMeta(paperId);
+    return (meta && meta.name) ? meta.name.slice(0, 18) : paperId;
 }
 
+async function ensureReviewPaperQuestions(paperId) {
+    if (!paperId) return [];
+    if (resolvedPaperCache[paperId]) return resolvedPaperCache[paperId];
+    const qs = await GKTStore.loadPaperQuestions(paperId, {
+        catalog: reviewCatalog,
+        customPapers: reviewCustomPapers,
+        paperOverrides: reviewPaperOverrides,
+        questionPatches: reviewQuestionPatches,
+        includeDeleted: false
+    });
+    resolvedPaperCache[paperId] = qs;
+    return qs;
+}
+
+// ========================================================
+// 1. 📊 实时学情总览面板（动态统计各学科/模块正确率与高频错题，不含耗时）
+// ========================================================
+async function renderLiveStatsPanel() {
+    const box = document.getElementById('live-stats-container');
+    if (!box) return;
+    const activeWrongs = Object.values(globalWrongBank || {}).filter(w => w && !w.mastered && !w.deletedAt && w.paperId);
+    const answeredPids = Object.keys(userAnswerMap || {}).filter(pid => {
+        if (pid === 'paper_card_draw' || pid === 'paper_filtered_view' || pid === 'paper_flagged_view') return false;
+        return userAnswerMap[pid] && Object.keys(userAnswerMap[pid]).length > 0;
+    });
+    const allPids = [...new Set([...answeredPids, ...activeWrongs.map(w => w.paperId)])];
+    await Promise.all(allPids.map(pid => ensureReviewPaperQuestions(pid)));
+
+    const domStats = {};
+    const modStats = {};
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    answeredPids.forEach(pid => {
+        const qs = resolvedPaperCache[pid] || [];
+        const pMeta = getPaperMeta(pid);
+        const ansObj = userAnswerMap[pid] || {};
+        qs.forEach(q => {
+            const s = q.serialNumber;
+            const myArr = ansObj[s] || ansObj[String(s)] || [];
+            if (!Array.isArray(myArr) || myArr.length === 0) return;
+            const myStr = [...myArr].sort().join('').toUpperCase();
+            const rawCorr = q.answer || q.official_answer || q.correctOptions || '';
+            const corrStr = (Array.isArray(rawCorr) ? rawCorr.join('') : String(rawCorr)).replace(/[^A-Z]/gi, '').split('').sort().join('').toUpperCase();
+            if (!corrStr) return;
+
+            const isRight = myStr === corrStr;
+            totalAnswered++;
+            if (isRight) totalCorrect++;
+
+            const dom = q.domain || pMeta.domain || 'xingce';
+            const mod = q.module || pMeta.module || '综合';
+            if (!domStats[dom]) domStats[dom] = { domain: dom, total: 0, correct: 0 };
+            domStats[dom].total++;
+            if (isRight) domStats[dom].correct++;
+
+            const mKey = `${dom}__${mod}`;
+            if (!modStats[mKey]) modStats[mKey] = { domain: dom, module: mod, total: 0, correct: 0, wrong: 0 };
+            modStats[mKey].total++;
+            if (isRight) modStats[mKey].correct++;
+            else modStats[mKey].wrong++;
+        });
+    });
+
+    const overallRate = totalAnswered > 0 ? ((totalCorrect / totalAnswered) * 100).toFixed(1) : '0.0';
+    const sortedMods = Object.values(modStats).sort((a, b) => b.wrong - a.wrong || b.total - a.total);
+    const topWrongs = activeWrongs.slice().sort((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1)).slice(0, 30);
+
+    box.innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:18px;">
+            <div class="callout" style="margin:0; text-align:center;">
+                <div style="font-size:12px; color:#64748b;">累计已作答</div>
+                <div style="font-size:24px; font-weight:800; color:#1e3a8a;">${totalAnswered} 题</div>
+            </div>
+            <div class="callout tip" style="margin:0; text-align:center;">
+                <div style="font-size:12px; color:#15803d;">综合正确率</div>
+                <div style="font-size:24px; font-weight:800; color:#16a34a;">${overallRate}%</div>
+            </div>
+            <div class="callout caution" style="margin:0; text-align:center;">
+                <div style="font-size:12px; color:#b91c1c;">当前未掌握错题</div>
+                <div style="font-size:24px; font-weight:800; color:#dc2626;">${activeWrongs.length} 题</div>
+            </div>
+        </div>
+
+        <h2>一、各学科 / 一级模块实时正确率</h2>
+        ${sortedMods.length > 0 ? `
+        <table>
+            <thead><tr><th>学科</th><th>一级模块</th><th>已做题数</th><th>答对</th><th>答错</th><th>正确率</th></tr></thead>
+            <tbody>
+                ${sortedMods.map(m => {
+                    const dm = DOMAIN_META[m.domain] || DOMAIN_META.xingce;
+                    const r = m.total > 0 ? ((m.correct / m.total) * 100).toFixed(1) + '%' : '-';
+                    return `<tr><td>${dm.icon} ${dm.shortName}</td><td><strong>${escapeHtml(m.module)}</strong></td><td>${m.total}</td><td style="color:#16a34a; font-weight:700;">${m.correct}</td><td style="color:#dc2626; font-weight:700;">${m.wrong}</td><td><strong>${r}</strong></td></tr>`;
+                }).join('')}
+            </tbody>
+        </table>` : '<div class="callout">暂无足够作答记录，去刷几道题后此处将自动生成模块学情表。</div>'}
+
+        <h2>二、高频未掌握错题（点击题号在右侧对照原题）</h2>
+        ${topWrongs.length > 0 ? `
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+            ${topWrongs.map(w => `
+                <button type="button" class="q-ref" data-paper="${escapeHtml(w.paperId)}" data-q="${Number(w.serialNumber) || 1}">
+                    ${escapeHtml(getPaperShortLabel(w.paperId))} · 第${w.serialNumber}题（错${w.wrongCount || 1}次）
+                </button>`).join('')}
+        </div>` : '<div class="callout tip">🎉 当前暂无未掌握错题！</div>'}
+    `;
+    updateChipStates();
+}
+
+// ========================================================
+// 2. 🤖 轻量 Markdown 渲染器 + [[paperId:题号]] 自动转可点击 .q-ref + 报告管理
+// ========================================================
+function renderLightweightMarkdown(mdText) {
+    const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n');
+    let html = '';
+    let inUl = false;
+    let inTable = false;
+    let tableRows = [];
+
+    const flushUl = () => { if (inUl) { html += '</ul>'; inUl = false; } };
+    const flushTable = () => {
+        if (!inTable || tableRows.length === 0) { inTable = false; tableRows = []; return; }
+        const headerCells = tableRows[0];
+        const bodyRows = tableRows.slice(2); // skip separator row
+        html += `<table><thead><tr>${headerCells.map(c => `<th>${formatInlineMd(c)}</th>`).join('')}</tr></thead><tbody>`;
+        bodyRows.forEach(r => {
+            html += `<tr>${r.map(c => `<td>${formatInlineMd(c)}</td>`).join('')}</tr>`;
+        });
+        html += `</tbody></table>`;
+        inTable = false;
+        tableRows = [];
+    };
+
+    const formatInlineMd = (raw) => {
+        let s = escapeHtml(raw);
+        // 自动将 [[paperId:题号]] 渲染为可点击的 .q-ref 徽章
+        s = s.replace(/\[\[([a-zA-Z0-9_-]+)[:：](\d+)\]\]/g, (_, pid, qn) => {
+            return `<button type="button" class="q-ref" data-paper="${pid}" data-q="${qn}">${escapeHtml(getPaperShortLabel(pid))} · 第${qn}题</button>`;
+        });
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/`([^`]+)`/g, '<code style="background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12.5px;">$1</code>');
+        return s;
+    };
+
+    lines.forEach(line => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+            flushUl();
+            inTable = true;
+            const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+            tableRows.push(cells);
+            return;
+        } else if (inTable) {
+            flushTable();
+        }
+
+        if (!trimmed) { flushUl(); return; }
+        const hm = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (hm) {
+            flushUl();
+            const lvl = Math.min(4, hm[1].length);
+            html += `<h${lvl}>${formatInlineMd(hm[2])}</h${lvl}>`;
+            return;
+        }
+        if (trimmed.startsWith('>')) {
+            flushUl();
+            html += `<div class="callout">${formatInlineMd(trimmed.replace(/^>\s*/, ''))}</div>`;
+            return;
+        }
+        const lm = trimmed.match(/^(?:[-*•]|\d+\.)\s+(.+)$/);
+        if (lm) {
+            if (!inUl) { html += '<ul>'; inUl = true; }
+            html += `<li>${formatInlineMd(lm[1])}</li>`;
+            return;
+        }
+        flushUl();
+        html += `<p>${formatInlineMd(trimmed)}</p>`;
+    });
+    flushUl();
+    flushTable();
+    return html;
+}
+
+function openImportReportModal() {
+    document.getElementById('imp-rep-title').value = `AI 诊断报告 · ${new Date().toISOString().slice(0, 10)}`;
+    document.getElementById('imp-rep-md').value = '';
+    document.getElementById('import-report-modal').style.display = 'flex';
+}
+
+function closeImportReportModal() {
+    document.getElementById('import-report-modal').style.display = 'none';
+}
+
+async function saveImportedAiReport() {
+    const title = (document.getElementById('imp-rep-title').value || '').trim() || 'AI 诊断报告';
+    const content = (document.getElementById('imp-rep-md').value || '').trim();
+    if (!content) { alert('请粘贴 Markdown 诊断报告内容！'); return; }
+    const rep = {
+        id: 'ai_rep_' + Date.now(),
+        title,
+        content,
+        createdAt: new Date().toISOString().slice(0, 10),
+        updatedAt: Date.now()
+    };
+    aiReviewReports.unshift(rep);
+    activeAiReportId = rep.id;
+    GKTStore.mergeAndSaveUserData({ aiReviewReports });
+    GKTStore.pushCloudProgress({ aiReviewReports }).catch(() => {});
+    closeImportReportModal();
+    renderAiReportsArea();
+    switchReportTab('ai');
+}
+
+function selectAiReport(id) {
+    activeAiReportId = id;
+    renderAiReportsArea();
+}
+
+function deleteAiReport(id) {
+    if (!confirm('确定删除这份 AI 诊断报告吗？')) return;
+    aiReviewReports = aiReviewReports.filter(r => r.id !== id);
+    activeAiReportId = aiReviewReports[0] ? aiReviewReports[0].id : '';
+    GKTStore.mergeAndSaveUserData({ aiReviewReports });
+    GKTStore.pushCloudProgress({ aiReviewReports }).catch(() => {});
+    renderAiReportsArea();
+}
+
+function renderAiReportsArea() {
+    const cntEl = document.getElementById('ai-rep-cnt');
+    if (cntEl) cntEl.innerText = `(${aiReviewReports.length})`;
+    const sw = document.getElementById('ai-reports-switcher');
+    const body = document.getElementById('ai-report-render-body');
+    if (!sw || !body) return;
+
+    if (aiReviewReports.length === 0) {
+        sw.innerHTML = '';
+        body.innerHTML = `<div class="callout">暂无已导入的 AI 诊断报告。可在刷题页/极速录卡点击「📋 一键打包错题喂给 AI」，再将 AI 返回的 Markdown 粘贴导入此处，正文中所有 <code>[[paperId:题号]]</code> 将自动转为可点击原题徽章！</div>`;
+        return;
+    }
+
+    sw.innerHTML = aiReviewReports.map(r => `
+        <button type="button" class="q-ref ${r.id === activeAiReportId ? 'is-open' : ''}" onclick="selectAiReport('${escapeHtml(r.id)}')">
+            📄 ${escapeHtml(r.title)} (${escapeHtml(r.createdAt || '')})
+        </button>`).join('');
+
+    const cur = aiReviewReports.find(r => r.id === activeAiReportId) || aiReviewReports[0];
+    body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e2e8f0;">
+            <strong style="font-size:15px; color:#0f172a;">${escapeHtml(cur.title)}</strong>
+            <button type="button" class="btn-clear-all" onclick="deleteAiReport('${escapeHtml(cur.id)}')">删除此报告</button>
+        </div>
+        <div>${renderLightweightMarkdown(cur.content)}</div>`;
+    updateChipStates();
+}
+
+// ========================================================
+// 3. 右侧分屏原题对照卡片栈（支持任意内置卷与自定义卷）
+// ========================================================
 function renderCardHtml(paperId, qNum) {
-    const paper = (typeof DEFAULT_PAPERS !== 'undefined') ? DEFAULT_PAPERS[paperId] : null;
-    const q = paper && paper.questions ? paper.questions.find(item => item.serialNumber === qNum) : null;
-    if (!q) return '';
+    const qs = resolvedPaperCache[paperId] || [];
+    const q = qs.find(item => Number(item.serialNumber) === Number(qNum));
+    if (!q) {
+        return `<div class="q-card" id="card-${paperId}-${qNum}">
+            <div class="q-card-header">
+                <div class="q-card-meta"><span class="pill-paper">${escapeHtml(getPaperShortLabel(paperId))}</span><span class="pill-num">第 ${qNum} 题</span></div>
+                <button type="button" class="q-close-btn" onclick="closeQuestionCard('${paperId}', ${qNum})">&times;</button>
+            </div>
+            <div class="q-exp">未找到该题数据（paperId: ${escapeHtml(paperId)}, 题号: ${qNum}）</div>
+        </div>`;
+    }
 
     const ansMap = userAnswerMap[paperId] || {};
-    const myArr = Array.isArray(ansMap[String(qNum)]) ? [...ansMap[String(qNum)]].sort() : [];
+    const myArr = Array.isArray(ansMap[String(qNum)] || ansMap[qNum]) ? [...(ansMap[String(qNum)] || ansMap[qNum])].sort() : [];
     const myAns = myArr.join('') || '未答';
-    const corrAns = (q.official_answer || q.correctOptions || '').split('').sort().join('');
-    const isRight = myAns === corrAns;
+    const rawCorr = q.answer || q.official_answer || q.correctOptions || '';
+    const corrAns = (Array.isArray(rawCorr) ? rawCorr.join('') : String(rawCorr)).replace(/[^A-Z]/gi, '').split('').sort().join('').toUpperCase();
+    const isRight = corrAns && myAns === corrAns;
     const yearCls = paperId === 'paper_zj2025' ? 'y2025' : 'y2026';
 
     let matHtml = '';
-    if (q.materialName) {
-        matHtml = `
-            <details class="q-material">
-                <summary>查看情境材料</summary>
-                <div class="q-material-body">${escapeHtml(q.materialName)}</div>
-            </details>`;
+    const matText = (q.material && q.material.text) || q.materialName || '';
+    if (matText) {
+        matHtml = `<details class="q-material"><summary>查看材料</summary><div class="q-material-body">${escapeHtml(matText)}</div></details>`;
     }
 
     let tblHtml = '';
@@ -971,34 +1303,35 @@ function renderCardHtml(paperId, qNum) {
     }
 
     const optsHtml = (q.options || []).map(opt => {
-        const ch = opt.option;
+        const ch = opt.key || opt.option || opt.label || '';
+        const txt = opt.text !== undefined ? opt.text : (opt.content || '');
         const isCorrOpt = corrAns.includes(ch);
         const isMyWrong = myArr.includes(ch) && !isCorrOpt;
         let cls = 'q-opt';
         if (isCorrOpt) cls += ' is-correct';
         else if (isMyWrong) cls += ' is-user-wrong';
-        return `<div class="${cls}"><span class="q-opt-tag">${escapeHtml(ch)}</span><span>${escapeHtml(opt.content)}</span></div>`;
+        return `<div class="${cls}"><span class="q-opt-tag">${escapeHtml(ch)}</span><span>${escapeHtml(txt)}</span></div>`;
     }).join('');
 
-    const expText = q.cleanExplanation || '';
+    const expText = q.analysis || q.cleanExplanation || q.explanation || '';
 
     return `
         <div class="q-card" id="card-${paperId}-${qNum}">
             <div class="q-card-header">
                 <div class="q-card-meta">
-                    <span class="pill-paper ${yearCls}">${getPaperShortLabel(paperId)}</span>
+                    <span class="pill-paper ${yearCls}">${escapeHtml(getPaperShortLabel(paperId))}</span>
                     <span class="pill-num">第 ${qNum} 题</span>
                     <span class="pill-type">${escapeHtml(q.type_label || (q.is_multi ? '多选题' : '单选题'))}</span>
                 </div>
                 <button type="button" class="q-close-btn" onclick="closeQuestionCard('${paperId}', ${qNum})" aria-label="关闭">&times;</button>
             </div>
             ${matHtml}
-            <div class="q-stem">${escapeHtml(q.name)}</div>
+            <div class="q-stem">${escapeHtml(q.stem || q.name || '')}</div>
             ${tblHtml}
             <div class="q-options">${optsHtml}</div>
             <div class="q-ans-bar">
                 <span>你的答案：<strong class="${isRight ? 'ans-val-right' : 'ans-val-wrong'}">${escapeHtml(myAns)}</strong></span>
-                <span>正确答案：<strong class="ans-val-right">${escapeHtml(corrAns)}</strong></span>
+                <span>正确答案：<strong class="ans-val-right">${escapeHtml(corrAns || '-')}</strong></span>
             </div>
             <div class="q-exp">${escapeHtml(expText)}</div>
         </div>`;
@@ -1006,7 +1339,7 @@ function renderCardHtml(paperId, qNum) {
 
 function updateChipStates() {
     const activeSet = new Set(openCards.map(c => `${c.paperId}_${c.qNum}`));
-    document.querySelectorAll('.q-ref').forEach(btn => {
+    document.querySelectorAll('.q-ref[data-paper]').forEach(btn => {
         const key = `${btn.dataset.paper}_${btn.dataset.q}`;
         btn.classList.toggle('is-open', activeSet.has(key));
     });
@@ -1040,17 +1373,14 @@ function renderStackedCards(scrollToId) {
     }
 }
 
-function openQuestionCard(paperId, qNum) {
+async function openQuestionCard(paperId, qNum) {
     const ws = document.getElementById('workspace');
     ws.classList.remove('mobile-collapsed');
+    await ensureReviewPaperQuestions(paperId);
     const idx = openCards.findIndex(c => c.paperId === paperId && c.qNum === qNum);
     const cardId = `card-${paperId}-${qNum}`;
-    if (idx === -1) {
-        openCards.push({ paperId, qNum });
-        renderStackedCards(cardId);
-    } else {
-        renderStackedCards(cardId);
-    }
+    if (idx === -1) openCards.push({ paperId, qNum });
+    renderStackedCards(cardId);
 }
 
 function closeQuestionCard(paperId, qNum) {
@@ -1068,7 +1398,7 @@ function clearAllCards() {
 }
 
 document.addEventListener('click', (e) => {
-    const chip = e.target.closest('.q-ref');
+    const chip = e.target.closest('.q-ref[data-paper]');
     if (chip) {
         const pid = chip.dataset.paper;
         const qn = parseInt(chip.dataset.q, 10);
@@ -1076,8 +1406,17 @@ document.addEventListener('click', (e) => {
     }
 });
 
-loadLocalAnswers();
-refreshCloudAnswers();
+async function initReviewWorkbench() {
+    await GKTStore.initCustomPapersStorage();
+    loadLocalReviewState();
+    const meta = await GKTStore.loadCoreMetadataFiles();
+    reviewCatalog = meta.catalog;
+    renderAiReportsArea();
+    await renderLiveStatsPanel();
+    refreshCloudReviewState();
+}
+
+initReviewWorkbench();
 </script>
 </body>
 </html>

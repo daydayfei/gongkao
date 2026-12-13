@@ -1,7 +1,13 @@
 .DS_Store
 Thumbs.db
 *.tmp
+*.bak
 *.log
 __pycache__/
 .vscode/
 .idea/
+.env
+.env.*
+.wrangler/
+node_modules/
+repomix-*
