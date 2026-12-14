@@ -494,7 +494,119 @@ function toggleKbMasteredStudy(cardId) {
 }
 
 function setPublicSubTab(tab) { stState.publicSubTab = tab; renderWorkspace(); }
-function setPublicSearch(val) { stState.publicSearch = val || ''; renderWorkspace(); }
+function setPublicSearch(val) {
+    stState.publicSearch = val || '';
+    const listWrap = document.getElementById('st-public-list-body');
+    if (listWrap) {
+        updatePublicListOnly();
+    } else {
+        renderWorkspace();
+    }
+}
+
+async function updatePublicListOnly() {
+    const listWrap = document.getElementById('st-public-list-body');
+    if (!listWrap) return;
+    const d = stState.publicDomain;
+    const data = await loadPublicKnowledgeData(d);
+    const kbMap = GKTStore.readJsonStorage(STORAGE_KEY_KB_MASTERED, {});
+    const q = (stState.publicSearch || '').trim().toLowerCase();
+    if (d === 'xingce' && data) {
+        listWrap.innerHTML = buildPublicXingceListHtml(data, kbMap, q);
+    } else if (d === 'shenlun' && data) {
+        listWrap.innerHTML = buildPublicShenlunListHtml(data, q);
+    }
+}
+
+function buildPublicXingceListHtml(data, kbMap, q) {
+    const cards = Array.isArray(data.changshiCards) ? data.changshiCards : [];
+    const guides = Array.isArray(data.shizhengGuides) ? data.shizhengGuides : [];
+    const activeTab = stState.publicSubTab === 'guides' ? 'guides' : 'cards';
+    if (activeTab === 'cards') {
+        const filtered = cards.filter(c => !q || (c.title || '').toLowerCase().includes(q) || (c.core || '').toLowerCase().includes(q));
+        return filtered.map(c => {
+            const isMastered = Boolean(kbMap[c.id]);
+            const secHtml = (c.sections || []).map(sec => `
+                <div style="margin-top:8px; padding:9px 12px; border-radius:8px; background:#f8fafc; font-size:12.5px; line-height:1.65; color:#334155;">
+                    <div style="font-weight:700; color:#0f172a; margin-bottom:3px;">${escapeHtml(sec.label || '')}</div>
+                    <div>${escapeHtml(sec.content || '')}</div>
+                </div>`).join('');
+            const copyPayload = `${c.title}\n${c.core || ''}`;
+            return `
+                <div class="st-kb-card ${isMastered ? 'mastered' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                        <div>
+                            <span class="st-tag gray" style="margin-right:6px;">${escapeHtml(c.module || '常识')}</span>
+                            ${c.badge ? `<span class="st-tag">${escapeHtml(c.badge)}</span>` : ''}
+                            <h3 style="margin:6px 0 0; font-size:15px; font-weight:800;">${escapeHtml(c.title)}</h3>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-sm" onclick="copyTextSafe(decodeURIComponent('${encodeURIComponent(copyPayload)}'))">复制</button>
+                            <button type="button" class="btn btn-sm ${isMastered ? 'btn-primary' : ''}" onclick="toggleKbMasteredStudy('${escapeHtml(c.id)}')">${isMastered ? '已背会' : '标记已背'}</button>
+                        </div>
+                    </div>
+                    ${c.core ? `<div style="margin-top:10px; font-size:13px; color:#334155; line-height:1.7; white-space:pre-wrap;">${escapeHtml(c.core)}</div>` : ''}
+                    ${secHtml}
+                </div>`;
+        }).join('') || `<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配卡片</div>`;
+    }
+    return guides.filter(g => !q || JSON.stringify(g).toLowerCase().includes(q)).map((g, idx) => {
+        const gid = g.id || `sz_guide_${idx}`;
+        const isMastered = Boolean(kbMap[gid]);
+        const text = g.content || g.summary || (Array.isArray(g.points) ? g.points.join('\n') : '');
+        return `
+            <div class="st-kb-card ${isMastered ? 'mastered' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <h3 style="margin:0; font-size:15px; font-weight:800;">${escapeHtml(g.title || `专题 ${idx + 1}`)}</h3>
+                    <button type="button" class="btn btn-sm ${isMastered ? 'btn-primary' : ''}" onclick="toggleKbMasteredStudy('${escapeHtml(gid)}')">${isMastered ? '已背会' : '标记已背'}</button>
+                </div>
+                <div style="margin-top:8px; font-size:13px; color:#334155; line-height:1.7; white-space:pre-wrap;">${escapeHtml(text)}</div>
+            </div>`;
+    }).join('') || `<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配导学卡</div>`;
+}
+
+function buildPublicShenlunListHtml(data, q) {
+    const sops = Array.isArray(data.sops) ? data.sops : [];
+    const cases = Array.isArray(data.cases) ? data.cases : [];
+    const quotes = Array.isArray(data.quotes) ? data.quotes : [];
+    const activeTab = ['sops', 'cases', 'quotes'].includes(stState.publicSubTab) ? stState.publicSubTab : 'sops';
+    if (activeTab === 'sops') {
+        return sops.filter(s => !q || JSON.stringify(s).toLowerCase().includes(q)).map(s => {
+            const txt = Array.isArray(s.blocks) ? s.blocks.join('\n\n') : (s.content || '');
+            return `
+                <div class="st-kb-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <h3 style="margin:0; font-size:15px; font-weight:800;">${escapeHtml(s.title || '')}</h3>
+                        <button type="button" class="btn btn-sm" onclick="copyTextSafe(decodeURIComponent('${encodeURIComponent(txt)}'))">复制全文</button>
+                    </div>
+                    <div style="margin-top:8px; font-size:13px; color:#334155; line-height:1.7; white-space:pre-wrap;">${escapeHtml(txt)}</div>
+                </div>`;
+        }).join('') || `<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配模板</div>`;
+    }
+    if (activeTab === 'cases') {
+        return cases.filter(c => !q || JSON.stringify(c).toLowerCase().includes(q)).map(c => {
+            const txt = `${c.title || ''}\n${c.detail || c.content || ''}`;
+            return `
+                <div class="st-kb-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <h3 style="margin:0; font-size:15px; font-weight:800;">${escapeHtml(c.title || '')}</h3>
+                        <button type="button" class="btn btn-sm" onclick="copyTextSafe(decodeURIComponent('${encodeURIComponent(txt)}'))">复制案例</button>
+                    </div>
+                    <div style="margin-top:8px; font-size:13px; color:#334155; line-height:1.7; white-space:pre-wrap;">${escapeHtml(c.detail || c.content || '')}</div>
+                </div>`;
+        }).join('') || `<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配案例</div>`;
+    }
+    return quotes.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q)).map(x => {
+        const txt = typeof x === 'string' ? x : (x.text || x.quote || '');
+        return `
+            <div class="st-kb-card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                    <div style="font-size:13.5px; color:#0f172a; line-height:1.7;">${escapeHtml(txt)}</div>
+                    <button type="button" class="btn btn-sm" style="flex-shrink:0;" onclick="copyTextSafe(decodeURIComponent('${encodeURIComponent(txt)}'))">复制</button>
+                </div>
+            </div>`;
+    }).join('') || `<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配金句</div>`;
+}
 
 async function renderPublicWorkspace(container) {
     const d = stState.publicDomain;
@@ -581,7 +693,7 @@ async function renderPublicWorkspace(container) {
                     <button type="button" class="st-tab-btn ${activeTab === 'guides' ? 'active' : ''}" onclick="setPublicSubTab('guides')">时政专题导学 (${guides.length})</button>
                 </div>
                 <div style="margin:14px 0;"><input type="text" class="st-input" style="max-width:340px;" value="${escapeHtml(stState.publicSearch)}" placeholder="搜索关键词..." oninput="setPublicSearch(this.value)"></div>
-                <div>${listHtml}</div>
+                <div id="st-public-list-body">${listHtml}</div>
             </div>`;
         return;
     }
@@ -655,7 +767,7 @@ async function renderPublicWorkspace(container) {
                     <button type="button" class="st-tab-btn ${activeTab === 'quotes' ? 'active' : ''}" onclick="setPublicSubTab('quotes')">通用金句 (${quotes.length})</button>
                 </div>
                 <div style="margin:14px 0;"><input type="text" class="st-input" style="max-width:340px;" value="${escapeHtml(stState.publicSearch)}" placeholder="搜索 SOP / 案例 / 金句..." oninput="setPublicSearch(this.value)"></div>
-                <div>${bodyHtml || '<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配内容</div>'}</div>
+                <div id="st-public-list-body">${bodyHtml || '<div style="text-align:center; color:#94a3b8; padding:24px;">无匹配内容</div>'}</div>
             </div>`;
     }
 }
@@ -1116,12 +1228,20 @@ async function saveMasterSkillManualEdit() {
     stState.masterSkillText = txt;
     const chapterCount = (stState.scanCache.skillFiles || []).length;
     if (stState.fsStatus === 'granted' && stState.activeFolderName) {
-        await GKTLocalFS.writeText(stState.activeFolderName, '_workspace/master_skill.md', txt);
+        try {
+            await GKTLocalFS.writeText(stState.activeFolderName, '_workspace/master_skill.md', txt);
+        } catch (e) {
+            console.warn('本地 master_skill.md 写入失败，继续同步至浏览器存储:', e);
+        }
     }
     if (stState.activeTeacherId) {
         GKTStore.saveTeacherMasterSkill(stState.activeTeacherId, txt, chapterCount, true);
     }
-    await rescanLocalWorkspace(false);
+    if (stState.fsStatus === 'granted' && stState.activeFolderName) {
+        await rescanLocalWorkspace(false);
+    } else {
+        renderWorkspace();
+    }
     showStToast('名师总 Skill 已保存并同步（刷题页「问名师」已即时生效）');
 }
 
@@ -1413,7 +1533,11 @@ async function runPdfOcrOnScannedPages() {
         const Tesseract = await ensureTesseractLoaded();
         worker = await Tesseract.createWorker('chi_sim+eng');
 
-        const targets = [...ps.scannedPages];
+        const targets = ps.scannedPages.filter(pNum => !(ps.pagesTextMap[pNum] && ps.pagesTextMap[pNum].ocr && ps.pagesTextMap[pNum].text));
+        if (targets.length === 0) {
+            if (msgEl) msgEl.textContent = '所有扫描页均已识别并缓存，无需重复 OCR。';
+            return;
+        }
         const offCanvas = document.createElement('canvas');
         const offCtx = offCanvas.getContext('2d');
 
@@ -1620,7 +1744,7 @@ function importQuestionsObjectToCustomPapers(parsed, fallbackName) {
         if (!Array.isArray(opts) && opts && typeof opts === 'object') {
             opts = Object.entries(opts).map(([k, v]) => ({ key: k, text: String(v) }));
         }
-        return {
+        const baseObj = {
             id: `${pid}_${idx + 1}`,
             paperId: pid,
             serialNumber: idx + 1,
@@ -1637,6 +1761,9 @@ function importQuestionsObjectToCustomPapers(parsed, fallbackName) {
             hasTip: Boolean(q.tip || q.hasTip),
             teacherId: stState.activeTeacherId || null
         };
+        return (typeof GKTStore !== 'undefined' && typeof GKTStore.autoClassifyQuestion === 'function')
+            ? GKTStore.autoClassifyQuestion(baseObj, { domain, module: mod })
+            : baseObj;
     });
     customPapers[pid] = {
         id: pid,
@@ -1650,7 +1777,9 @@ function importQuestionsObjectToCustomPapers(parsed, fallbackName) {
         questions: normQs,
         createdAt: Date.now()
     };
-    GKTStore.saveCustomPapers(customPapers);
+    GKTStore.saveCustomPapersAsync(customPapers).catch(e => {
+        console.error('保存讲义题库失败:', e);
+    });
 }
 
 async function importLocalQuestionsJsonFile(relPath, fileName) {

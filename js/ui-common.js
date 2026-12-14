@@ -143,12 +143,40 @@
         return html;
     }
 
+    function renderMath(rootEl) {
+        const el = rootEl || document.body;
+        if (!el) return;
+        const run = () => {
+            if (typeof window.renderMathInElement !== 'function') return false;
+            try {
+                window.renderMathInElement(el, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false,
+                    strict: 'ignore',
+                    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+                });
+                return true;
+            } catch (e) {
+                return false;
+            }
+        };
+        if (!run()) {
+            window.addEventListener('load', () => run(), { once: true });
+        }
+    }
+
     window.GKTUI = {
         escapeHtml,
         copyText,
         showToast,
         extractJsonFromAiText,
         renderNavbar,
+        renderMath,
         NAV_ITEMS
     };
 

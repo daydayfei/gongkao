@@ -77,19 +77,18 @@ function loadLocalState() {
     questionPatches = (snap.questionPatches && typeof snap.questionPatches === 'object') ? snap.questionPatches : {};
 }
 
-function persistManageState(autoSync = true) {
+function persistManageState(autoSync = true, extraPatch = null) {
+    GKTStore.saveCustomPapersAsync(customPapers).catch(() => {
+        alert('保存自定义试卷失败：本地存储异常，请检查浏览器存储权限或空间！');
+    });
     try {
-        GKTStore.saveCustomPapers(customPapers);
-    } catch (e) {
-        alert('保存自定义试卷失败：本地存储空间不足，建议导出分片包后清理旧卷！');
-    }
-    try {
-        // 仅合并管理后台字段，保留 index.html 写入的最新 userAnswers/flaggedQuestions/questionNotes
-        GKTStore.mergeAndSaveUserData({
+        const patchObj = {
             customTeachers,
             paperOverrides,
-            questionPatches
-        });
+            questionPatches,
+            ...(extraPatch || {})
+        };
+        GKTStore.mergeAndSaveUserData(patchObj);
     } catch (e) {
         alert('保存管理配置失败：本地存储空间不足！');
     }
@@ -430,6 +429,8 @@ function exportLatestCatalogJSON() {
                 total: p.total || 0
             };
             if (p.isModulePool) out.isModulePool = true;
+            if (p.isYearPoolRef) out.isYearPoolRef = true;
+            if (p.excludeFromPool) out.excludeFromPool = true;
             if (p.fullTotal) out.fullTotal = p.fullTotal;
             if (p.sourcePapers) {
                 out.sourcePapers = p.sourcePapers;
@@ -596,6 +597,9 @@ function renderQuestionsManagerList() {
             </div>
         </div>`;
     }).join('');
+    if (typeof GKTUI !== 'undefined' && typeof GKTUI.renderMath === 'function') {
+        GKTUI.renderMath(listBox);
+    }
 }
 
 // 多版本答案编辑器渲染与操作
@@ -959,7 +963,7 @@ function deleteManageOrg(id) {
     Object.values(customPapers).forEach(cp => { if (cp.teacherId === id) cp.teacherId = null; });
     Object.values(paperOverrides).forEach(ov => { if (ov.teacherId === id) ov.teacherId = null; });
     if (editingOrgId === id) editingOrgId = null;
-    persistManageState();
+    persistManageState(true, { deletedTeacherIds: { [id]: Date.now() } });
     renderManageOrgsList();
     showToast('已删除档案并解绑关联试卷');
 }
@@ -1204,14 +1208,20 @@ function appendQuestionsToCustomPaper(targetId, questions) {
     let maxSn = cp.questions.reduce((m, q) => Math.max(m, Number(q.serialNumber) || 0), 0);
     questions.forEach((q, idx) => {
         maxSn++;
-        cp.questions.push({
+        const item = {
             ...q,
             id: q.id || `${targetId}_imp_${Date.now()}_${idx}`,
             paperId: targetId,
             serialNumber: maxSn,
             domain: q.domain || cp.domain || 'xingce',
-            module: q.module || cp.module || '综合'
-        });
+            module: q.module || cp.module || '综合',
+            region: q.region || cp.region || null,
+            year: q.year || cp.year || null
+        };
+        if (typeof GKTStore !== 'undefined' && GKTStore.autoClassifyQuestion) {
+            GKTStore.autoClassifyQuestion(item);
+        }
+        cp.questions.push(item);
     });
     cp.total = cp.questions.filter(q => !q._deleted && !q.deleted).length;
     persistManageState();
@@ -1244,20 +1254,26 @@ function processImportedPaperPayload(imported, fallbackName) {
     const newId = 'custom_paper_' + Date.now();
     const newName = imported.name || fallbackName;
 
-    const normQs = questions.map((q, i) => ({
-        ...q,
-        id: q.id || `${newId}_${i + 1}`,
-        paperId: newId,
-        serialNumber: Number(q.serialNumber) || (i + 1),
-        domain,
-        module: q.module || mod,
-        examKind,
-        paperType,
-        region: q.region || region,
-        year: q.year || year,
-        paperLevel: q.paperLevel || paperLevel,
-        teacherId
-    }));
+    const normQs = questions.map((q, i) => {
+        const item = {
+            ...q,
+            id: q.id || `${newId}_${i + 1}`,
+            paperId: newId,
+            serialNumber: Number(q.serialNumber) || (i + 1),
+            domain,
+            module: q.module || mod,
+            examKind,
+            paperType,
+            region: q.region || region,
+            year: q.year || year,
+            paperLevel: q.paperLevel || paperLevel,
+            teacherId
+        };
+        if (typeof GKTStore !== 'undefined' && GKTStore.autoClassifyQuestion) {
+            GKTStore.autoClassifyQuestion(item);
+        }
+        return item;
+    });
 
     customPapers[newId] = {
         id: newId, name: newName, domain, module: mod, examKind, paperType,
@@ -1343,8 +1359,8 @@ window.addEventListener('gkt-custom-papers-updated', () => {
     loadLocalState();
     renderStoragePill();
     updateTopCounts();
-    if (typeof activeManageTab !== 'undefined' && activeManageTab === 'papers') {
-        renderManagePapersList();
+    if (typeof activeTab !== 'undefined' && activeTab === 'papers') {
+        renderAllPapersList();
     }
 });
 
@@ -1355,9 +1371,9 @@ window.addEventListener('storage', (ev) => {
         loadLocalState();
         renderStoragePill();
         updateTopCounts();
-        if (typeof activeManageTab !== 'undefined') {
-            if (activeManageTab === 'papers') renderManagePapersList();
-            else if (activeManageTab === 'orgs') renderManageOrgsList();
+        if (typeof activeTab !== 'undefined') {
+            if (activeTab === 'papers') renderAllPapersList();
+            else if (activeTab === 'orgs') renderManageOrgsList();
         }
     }
 });

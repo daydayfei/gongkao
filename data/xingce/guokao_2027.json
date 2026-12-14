@@ -18,7 +18,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "新思想",
+        "党史党建"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -66,7 +68,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "党史党建",
+        "法治与治理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -108,7 +112,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "经济与科技政策",
+        "时政要闻"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -150,7 +156,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "法治与治理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -192,7 +199,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "经济与科技政策",
+        "时政要闻"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -234,7 +243,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "法治与治理",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -282,7 +293,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "时政要闻"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -324,7 +336,7 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -366,7 +378,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -408,7 +421,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "法治与治理",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -450,7 +465,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "经济与科技政策",
+        "时政要闻"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -492,7 +509,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "新思想",
+        "时政要闻"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -534,7 +552,7 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -576,7 +594,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "新思想",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -618,7 +638,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "新思想",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -665,7 +687,7 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -707,7 +729,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -749,7 +772,7 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -791,7 +814,8 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -833,7 +857,9 @@
       "module": "政治理论",
       "subModule": "",
       "tags": [
-        "2027国考行政执法"
+        "马原哲学",
+        "新思想",
+        "经济与科技政策"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -879,9 +905,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "法律常识",
       "tags": [
-        "2027国考行政执法"
+        "行政法"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -921,9 +947,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "法律常识",
       "tags": [
-        "2027国考行政执法"
+        "行政法"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -963,9 +989,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "法律常识",
       "tags": [
-        "2027国考行政执法"
+        "民法"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1005,9 +1031,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "法律常识",
       "tags": [
-        "2027国考行政执法"
+        "民法"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1047,9 +1073,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "法律常识",
       "tags": [
-        "2027国考行政执法"
+        "法律常识"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1089,9 +1115,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "科技与生活",
       "tags": [
-        "2027国考行政执法"
+        "物理化学"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1131,9 +1157,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "地理国情与天文",
       "tags": [
-        "2027国考行政执法"
+        "自然地理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1173,9 +1199,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "历史人文"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1215,9 +1241,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "历史人文"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1257,9 +1283,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "地理国情与天文",
       "tags": [
-        "2027国考行政执法"
+        "自然地理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1299,9 +1325,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "文学与艺术"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1341,9 +1367,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "历史人文"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1383,9 +1409,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "历史人文"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1425,9 +1451,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "科技与生活",
       "tags": [
-        "2027国考行政执法"
+        "物理化学"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1467,9 +1493,9 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "tags": [
-        "2027国考行政执法"
+        "文学与艺术"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1512,7 +1538,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1555,7 +1581,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1598,7 +1624,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1641,7 +1667,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1684,7 +1710,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1727,7 +1753,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1770,7 +1796,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1813,7 +1839,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1856,7 +1882,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1899,7 +1925,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—成语辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1942,7 +1968,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词辨析",
-        "2027国考行政执法"
+        "实词成语辨析"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1985,7 +2011,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语实词辨析",
-        "2027国考行政执法"
+        "语句填空"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2028,7 +2054,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语辨析",
-        "2027国考行政执法"
+        "语句填空"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2071,7 +2097,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语辨析",
-        "2027国考行政执法"
+        "语句填空"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2114,7 +2140,7 @@
       "subModule": "词语填空",
       "tags": [
         "逻辑填空—实词和成语辨析",
-        "2027国考行政执法"
+        "语句填空"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2157,7 +2183,7 @@
       "subModule": "中心理解",
       "tags": [
         "中心理解题",
-        "2027国考行政执法"
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2200,7 +2226,7 @@
       "subModule": "",
       "tags": [
         "细节理解题",
-        "2027国考行政执法"
+        "细节理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2243,7 +2269,7 @@
       "subModule": "中心理解",
       "tags": [
         "中心理解题",
-        "2027国考行政执法"
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2286,7 +2312,7 @@
       "subModule": "",
       "tags": [
         "语句衔接题",
-        "2027国考行政执法"
+        "语句填空"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2329,7 +2355,7 @@
       "subModule": "中心理解",
       "tags": [
         "标题填入题",
-        "2027国考行政执法"
+        "片段阅读"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2372,8 +2398,8 @@
       "subModule": "语句排序",
       "tags": [
         "语句排序题",
-        "2027国考行政执法",
-        "言语 · 片段阅读与语句表达"
+        "言语 · 片段阅读与语句表达",
+        "语句排序"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2383,7 +2409,7 @@
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
-      "stem": "①高温时，橡胶分子链的运动会加剧，导致橡胶变软、弹性下降，甚至出现融化流淌的现象；低温时，分子链的活动受限，橡胶会变硬变脆，丧失柔韧性\n\n②在如此巨大的温差变化下，橡胶轮胎面临着严峻的考验\n\n③月球表面的温度环境极为极端，月表温度白天可达150℃，而夜间又低至-150℃\n\n④而金属丝网轮胎则可以承受更大的温差，它的材料具有很好的耐热性和耐寒性，不会因为温度变化而失去弹性和强度\n\n⑤橡胶是一种高分子材料，其物理性能对温度极为敏感\n\n⑥这种因温度变化而产生的性能波动，会使橡胶轮胎在月球表面迅速老化龟裂，轮胎的使用寿命大打折扣，无法满足月球车长期稳定运行的需求\n\n将以上6个句子重新排列，语序正确的一项是（）。",
+      "stem": "①高温时，橡胶分子链的运动会加剧，导致橡胶变软、弹性下降，甚至出现融化流淌的现象；低温时，分子链的活动受限，橡胶会变硬变脆，丧失柔韧性\n\n②在如此巨大的温差变化下，橡胶轮胎面临着严峻的考验\n\n③月球表面的温度环境极为极端，月表温度白天可达$150^\\circ\\text{C}$，而夜间又低至$-150^\\circ\\text{C}$\n\n④而金属丝网轮胎则可以承受更大的温差，它的材料具有很好的耐热性和耐寒性，不会因为温度变化而失去弹性和强度\n\n⑤橡胶是一种高分子材料，其物理性能对温度极为敏感\n\n⑥这种因温度变化而产生的性能波动，会使橡胶轮胎在月球表面迅速老化龟裂，轮胎的使用寿命大打折扣，无法满足月球车长期稳定运行的需求\n\n将以上6个句子重新排列，语序正确的一项是（）。",
       "stemImages": [],
       "options": [
         {
@@ -2416,8 +2442,8 @@
       "subModule": "语句排序",
       "tags": [
         "语句排序题",
-        "2027国考行政执法",
-        "言语 · 片段阅读与语句表达"
+        "言语 · 片段阅读与语句表达",
+        "语句排序"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2460,7 +2486,7 @@
       "subModule": "中心理解",
       "tags": [
         "中心理解题",
-        "2027国考行政执法"
+        "片段阅读"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2503,7 +2529,7 @@
       "subModule": "",
       "tags": [
         "结语推断题",
-        "2027国考行政执法"
+        "接语选择"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2546,7 +2572,7 @@
       "subModule": "中心理解",
       "tags": [
         "标题填入题",
-        "2027国考行政执法"
+        "片段阅读"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2589,7 +2615,7 @@
       "subModule": "中心理解",
       "tags": [
         "中心理解题",
-        "2027国考行政执法"
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2632,7 +2658,7 @@
       "subModule": "中心理解",
       "tags": [
         "中心理解题",
-        "2027国考行政执法"
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2672,10 +2698,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "",
+      "subModule": "中心理解",
       "tags": [
         "细节理解题",
-        "2027国考行政执法"
+        "片段阅读"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2718,7 +2744,7 @@
       "subModule": "",
       "tags": [
         "词句理解题",
-        "2027国考行政执法"
+        "细节理解"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2761,7 +2787,7 @@
       "subModule": "中心理解",
       "tags": [
         "标题填入题",
-        "2027国考行政执法"
+        "标题填入"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2801,10 +2827,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "和差倍比与方程",
       "tags": [
         "简单计算",
-        "2027国考行政执法"
+        "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2844,10 +2870,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "周期日期与其他",
       "tags": [
         "简单计算",
-        "2027国考行政执法"
+        "年龄问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2890,7 +2916,7 @@
       "subModule": "几何问题",
       "tags": [
         "几何问题",
-        "2027国考行政执法"
+        "工程问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2921,7 +2947,7 @@
         }
       ],
       "answer": "A",
-      "analysis": "【答案】A\n本题考查几何问题。\n\n先观察三边比例关系：90∶120∶150 = 3∶4∶5，符合直角三角形的特点，斜边长150米。\n\n①斜边（150米）上的中线：直角三角形斜边中线等于斜边一半，即150 ÷ 2 = 75米。\n\n②90米边的中线：√902² + 120² = √45² + 120² = √16425 ≈ 128.16米。\n\n③120米边的中线：√1202² + 90² = √60² + 90² = √11700 ≈ 108.17米。\n\n对比三种情况可知，最短的中线是斜边上的中线，长75米。\n\n因此，本题答案为A项。",
+      "analysis": "【答案】A\n本题考查几何问题。\n\n先观察三边比例关系：90∶120∶150 = 3∶4∶5，符合直角三角形的特点，斜边长150米。\n\n①斜边（150米）上的中线：直角三角形斜边中线等于斜边一半，即150 ÷ 2 = 75米。\n\n②90米边的中线：$\\sqrt{902}$² + $120^2$ = $\\sqrt{45}$² + $120^2$ = $\\sqrt{16425}$ ≈ 128.16米。\n\n③120米边的中线：$\\sqrt{1202}$² + $90^2$ = $\\sqrt{60}$² + $90^2$ = $\\sqrt{11700}$ ≈ 108.17米。\n\n对比三种情况可知，最短的中线是斜边上的中线，长75米。\n\n因此，本题答案为A项。",
       "analysisImages": []
     },
     {
@@ -2933,7 +2959,7 @@
       "subModule": "行程问题",
       "tags": [
         "行程问题",
-        "2027国考行政执法"
+        "相遇追及"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2964,7 +2990,7 @@
         }
       ],
       "answer": "C",
-      "analysis": "【答案】C\n本题考查行程问题。\n\n设甲的加速度为a。甲出发t分钟后的位移为 12at²。\n\n首先，由于8:30乙追上甲。8:30时甲已走30分钟，位移为 12a × 30² = 450a；乙已走10分钟，位移为10v（乙的速度为v）。\n\n两者相等可得：10v = 450a，即v = 45a。设甲出发t分钟时甲追上乙，此时甲的路程 = 乙的路程（乙比甲少走20分钟）：12at² = v(t − 20) = 45a(t − 20)，整理得t²-90t + 1800 = 0，即(t − 30)(t − 60) = 0。\n\nt = 30对应8:30（是乙追上甲的时刻），t = 60对应甲出发后60分钟，即9:00甲追上乙。\n\n因此，本题答案为C项。",
+      "analysis": "【答案】C\n本题考查行程问题。\n\n设甲的加速度为a。甲出发t分钟后的位移为 12at²。\n\n首先，由于8:30乙追上甲。8:30时甲已走30分钟，位移为 12a × $30^2$ = 450a；乙已走10分钟，位移为10v（乙的速度为v）。\n\n两者相等可得：10v = 450a，即v = 45a。设甲出发t分钟时甲追上乙，此时甲的路程 = 乙的路程（乙比甲少走20分钟）：12at² = v(t − 20) = 45a(t − 20)，整理得$t^2$-90t + 1800 = 0，即(t − 30)(t − 60) = 0。\n\nt = 30对应8:30（是乙追上甲的时刻），t = 60对应甲出发后60分钟，即9:00甲追上乙。\n\n因此，本题答案为C项。",
       "analysisImages": []
     },
     {
@@ -2976,7 +3002,7 @@
       "subModule": "几何问题",
       "tags": [
         "几何问题",
-        "2027国考行政执法"
+        "平面几何"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2986,7 +3012,7 @@
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
-      "stem": "一个半圆形人工湖面积为50π平方千米。圆弧上P、Q 两点直线距离为10 千米，且PQ 与直径AB 平行。问梯形APQB 的面积为多少平方千米？（）",
+      "stem": "一个半圆形人工湖面积为$50\\pi$平方千米。圆弧上P、Q 两点直线距离为10 千米，且PQ 与直径AB 平行。问梯形APQB 的面积为多少平方千米？（）",
       "stemImages": [
         "images/xingce/guokao/gk27-070_stem_1.png"
       ],
@@ -2997,7 +3023,7 @@
         },
         {
           "key": "B",
-          "text": "50√3"
+          "text": "$50\\sqrt{3}$"
         },
         {
           "key": "C",
@@ -3005,11 +3031,11 @@
         },
         {
           "key": "D",
-          "text": "75√3"
+          "text": "$75\\sqrt{3}$"
         }
       ],
       "answer": "D",
-      "analysis": "【答案】D\n本题考查几何问题。\n\n根据半圆面积为 12πr² = 50π，解得r = 10，故直径AB = 20。\n\n设圆心为O。PQ为弦，弦长10，半径10。取PQ中点M，则OM⊥PQ，由垂径定理：OM = √r² - PQ2² = √10² - 5² = 5√3，即梯形的高为5√3。\n\n而梯形APQB的上底PQ = 10，下底AB = 20，高 = 5√3，梯形面积为S = 12 × (10 + 20) × 5√3 = 75√3。\n\n因此，本题答案为D项。",
+      "analysis": "【答案】D\n本题考查几何问题。\n\n根据半圆面积为 $12\\pir$² = $50\\pi$，解得r = 10，故直径AB = 20。\n\n设圆心为O。PQ为弦，弦长10，半径10。取PQ中点M，则OM⊥PQ，由垂径定理：OM = √$r^2$ - PQ2² = $\\sqrt{10}$² - $5^2$ = $5\\sqrt{3}$，即梯形的高为$5\\sqrt{3}$。\n\n而梯形APQB的上底PQ = 10，下底AB = 20，高 = $5\\sqrt{3}$，梯形面积为S = 12 × (10 + 20) × $5\\sqrt{3}$ = $75\\sqrt{3}$。\n\n因此，本题答案为D项。",
       "analysisImages": [
         "images/xingce/guokao/gk27-070_ans_1.png"
       ]
@@ -3022,8 +3048,7 @@
       "module": "数量关系",
       "subModule": "排列组合与概率",
       "tags": [
-        "概率问题",
-        "2027国考行政执法"
+        "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3063,10 +3088,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "周期日期与其他",
       "tags": [
         "星期日期问题",
-        "2027国考行政执法"
+        "周期日期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3106,10 +3131,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "和差倍比与方程",
       "tags": [
         "函数问题",
-        "2027国考行政执法"
+        "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3149,10 +3174,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "排列组合与概率",
       "tags": [
         "排列组合问题",
-        "2027国考行政执法"
+        "排列组合"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3192,10 +3217,10 @@
       "paperId": "guokao_2027",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "",
+      "subModule": "排列组合与概率",
       "tags": [
         "排列组合问题",
-        "2027国考行政执法"
+        "排列组合"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3238,7 +3263,7 @@
       "subModule": "平面图推",
       "tags": [
         "平移",
-        "2027国考行政执法"
+        "位置规律"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3284,8 +3309,7 @@
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "笔画数",
-        "2027国考行政执法"
+        "笔画数"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3332,7 +3356,7 @@
       "subModule": "平面图推",
       "tags": [
         "样式规律",
-        "2027国考行政执法"
+        "位置规律"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3377,7 +3401,7 @@
       "subModule": "平面图推",
       "tags": [
         "位置规律",
-        "2027国考行政执法"
+        "平面图推"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3422,7 +3446,7 @@
       "subModule": "空间图推",
       "tags": [
         "折纸盒",
-        "2027国考行政执法"
+        "六面体"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3467,7 +3491,7 @@
       "subModule": "平面图推",
       "tags": [
         "平移",
-        "2027国考行政执法"
+        "位置规律"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3512,7 +3536,7 @@
       "subModule": "空间图推",
       "tags": [
         "视图",
-        "2027国考行政执法"
+        "六面体"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3559,7 +3583,7 @@
       "subModule": "空间图推",
       "tags": [
         "立体拼接",
-        "2027国考行政执法"
+        "六面体"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3606,7 +3630,7 @@
       "subModule": "平面图推",
       "tags": [
         "线数量",
-        "2027国考行政执法"
+        "平面图推"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3651,7 +3675,7 @@
       "subModule": "平面图推",
       "tags": [
         "面数量",
-        "2027国考行政执法"
+        "对称性"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3696,7 +3720,7 @@
       "subModule": "定义判断",
       "tags": [
         "单定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3739,7 +3763,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3782,7 +3806,7 @@
       "subModule": "定义判断",
       "tags": [
         "单定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3825,7 +3849,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3852,11 +3876,11 @@
         },
         {
           "key": "D",
-          "text": "某人使用同一体温计多次测量体温，读数分别为36.5℃、36.6℃、36.4℃"
+          "text": "某人使用同一体温计多次测量体温，读数分别为$36.5^\\circ\\text{C}$、$36.6^\\circ\\text{C}$、$36.4^\\circ\\text{C}$"
         }
       ],
       "answer": "A",
-      "analysis": "【答案】A\n本题考查多定义。\n\n“测量正确度”关键词：“多次重复测量所得值的平均值”“与一个参考量值间的一致程度”；“测量精密度”关键词：“同一类或类似被测对象重复测量所得的测得值间的一致程度”。\n\nA项，用同一台秤称量同一标准砝码并计算多次测量结果的平均值，考察的是多次测量平均值与标准砝码这一参考量值的一致程度，体现测量正确度，当选。\n\nB项，只给出某次实验的单个测得数值，并非多次重复测量的平均值，不符合测量正确度的关键词，排除。\n\nC项，用同一测量仪测得几人的身高，是类似被测对象测得值间的一致程度，体现的是测量精密度，排除。\n\nD项，同一体温计多次测量读数36.5℃、36.6℃、36.4℃，仅反映测得值间的接近程度，未与参考量值比较，体现的是测量精密度，排除。\n\n因此，本题答案为A项。",
+      "analysis": "【答案】A\n本题考查多定义。\n\n“测量正确度”关键词：“多次重复测量所得值的平均值”“与一个参考量值间的一致程度”；“测量精密度”关键词：“同一类或类似被测对象重复测量所得的测得值间的一致程度”。\n\nA项，用同一台秤称量同一标准砝码并计算多次测量结果的平均值，考察的是多次测量平均值与标准砝码这一参考量值的一致程度，体现测量正确度，当选。\n\nB项，只给出某次实验的单个测得数值，并非多次重复测量的平均值，不符合测量正确度的关键词，排除。\n\nC项，用同一测量仪测得几人的身高，是类似被测对象测得值间的一致程度，体现的是测量精密度，排除。\n\nD项，同一体温计多次测量读数$36.5^\\circ\\text{C}$、$36.6^\\circ\\text{C}$、$36.4^\\circ\\text{C}$，仅反映测得值间的接近程度，未与参考量值比较，体现的是测量精密度，排除。\n\n因此，本题答案为A项。",
       "analysisImages": []
     },
     {
@@ -3868,7 +3892,7 @@
       "subModule": "定义判断",
       "tags": [
         "单定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3911,7 +3935,7 @@
       "subModule": "定义判断",
       "tags": [
         "单定义",
-        "2027国考行政执法"
+        "日常结论"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3954,7 +3978,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3997,7 +4021,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4040,7 +4064,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4083,7 +4107,7 @@
       "subModule": "定义判断",
       "tags": [
         "多定义",
-        "2027国考行政执法"
+        "定义判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4126,7 +4150,7 @@
       "subModule": "类比推理",
       "tags": [
         "对应关系",
-        "2027国考行政执法"
+        "类比推理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4169,7 +4193,7 @@
       "subModule": "类比推理",
       "tags": [
         "对应关系",
-        "2027国考行政执法"
+        "日常结论"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4212,7 +4236,7 @@
       "subModule": "类比推理",
       "tags": [
         "对应关系",
-        "2027国考行政执法"
+        "日常结论"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4255,7 +4279,7 @@
       "subModule": "类比推理",
       "tags": [
         "集合关系—包含关系",
-        "2027国考行政执法"
+        "类比推理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4298,7 +4322,7 @@
       "subModule": "类比推理",
       "tags": [
         "集合关系—交叉关系和包含关系",
-        "2027国考行政执法"
+        "平面图推"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4343,7 +4367,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "假言命题",
-        "2027国考行政执法"
+        "翻译推理"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4386,7 +4410,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "逻辑论证之削弱",
-        "2027国考行政执法"
+        "论证削弱"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4429,7 +4453,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "逻辑论证之加强",
-        "2027国考行政执法"
+        "论证加强"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4472,7 +4496,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "逻辑论证之加强",
-        "2027国考行政执法"
+        "前提假设"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4514,8 +4538,7 @@
       "module": "判断推理",
       "subModule": "逻辑判断",
       "tags": [
-        "原因解释",
-        "2027国考行政执法"
+        "原因解释"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4558,7 +4581,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "分析推理—排列组合",
-        "2027国考行政执法"
+        "组合排列"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4590,7 +4613,11 @@
       ],
       "answer": "C",
       "analysis": "【答案】C\n本题考查分析推理—排列组合。\n\nA项，孔可在10月1日值班，如：孔、李、姜、张、宋、王、陈，排除。\n\nB项，张可在10月1日值班，如：张、宋、王、孔、李、姜、陈，排除。\n\nC项，姜在10月1日值班不可能，因为李必须在姜前一天值班，姜若在1日则李需在0日值班，当选。\n\nD项，李可在10月1日值班，如：李、姜、王、孔、张、宋、陈，排除。\n\n因此，本题答案为C项。",
-      "analysisImages": []
+      "analysisImages": [],
+      "material": {
+        "text": "某单位10月1日至7日的国庆长假期间，每天安排王、张、李、陈、孔、宋和姜7人中的1\n人值班，每人值班1天。已知：\n（1）张值班早于宋；\n（2）李正好在姜前一天值班；\n（3）孔和宋的值班日期不相邻；\n（4）陈在10月1日或者10月7日值班；\n（5）10月4日值班的是张或者孔之一。",
+        "images": []
+      }
     },
     {
       "id": "gk27-107",
@@ -4601,7 +4628,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "分析推理—排列组合",
-        "2027国考行政执法"
+        "组合排列"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4633,7 +4660,11 @@
       ],
       "answer": "A",
       "analysis": "【答案】A\n本题考查分析推理—排列组合。\n\nA项，张10月5日值班可以成立，如：王、李、姜、孔、张、宋、陈，满足全部条件。\n\nB项，姜10月5日值班，则李10月4日值班，但10月4日只能是张或孔，矛盾。\n\nC项，李10月3日值班，则姜10月4日值班，与10月4日只能是张或孔矛盾。\n\nD项，张10月7日值班，无法早于宋值班，与“张早于宋”矛盾。\n\n因此，本题答案为A项。",
-      "analysisImages": []
+      "analysisImages": [],
+      "material": {
+        "text": "某单位10月1日至7日的国庆长假期间，每天安排王、张、李、陈、孔、宋和姜7人中的1\n人值班，每人值班1天。已知：\n（1）张值班早于宋；\n（2）李正好在姜前一天值班；\n（3）孔和宋的值班日期不相邻；\n（4）陈在10月1日或者10月7日值班；\n（5）10月4日值班的是张或者孔之一。",
+        "images": []
+      }
     },
     {
       "id": "gk27-108",
@@ -4644,7 +4675,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "分析推理—排列组合",
-        "2027国考行政执法"
+        "组合排列"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4676,7 +4707,11 @@
       ],
       "answer": "B",
       "analysis": "【答案】B\n本题考查分析推理—排列组合。若李10月6日值班，则姜10月7日值班；陈只能在1日或7日，7日已被姜占据，故陈10月1日值班。10月4日只能是张或孔：若为孔，则宋不能是3日或5日，且张早于宋、剩余位置不足，无法安排；故10月4日只能是张。张早于宋，宋只能在5日。\n\nA项孔可在2日或3日，不必然。\n\nB项宋一定在5日。\n\nC项王可在2日或3日，不必然。\n\nD项张在4日，排除。\n\n因此，本题答案为B项。",
-      "analysisImages": []
+      "analysisImages": [],
+      "material": {
+        "text": "某单位10月1日至7日的国庆长假期间，每天安排王、张、李、陈、孔、宋和姜7人中的1\n人值班，每人值班1天。已知：\n（1）张值班早于宋；\n（2）李正好在姜前一天值班；\n（3）孔和宋的值班日期不相邻；\n（4）陈在10月1日或者10月7日值班；\n（5）10月4日值班的是张或者孔之一。",
+        "images": []
+      }
     },
     {
       "id": "gk27-109",
@@ -4687,7 +4722,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "分析推理—排列组合",
-        "2027国考行政执法"
+        "组合排列"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4719,7 +4754,11 @@
       ],
       "answer": "D",
       "analysis": "【答案】D\n本题考查分析推理—排列组合。若姜正好在张前一天值班，结合李在姜前一天，可知李、姜、张三人连续值班，顺序为李→姜→张，且张早于宋。\n\nA项，张10月6日值班，则姜5日、李4日，但10月4日只能是张或孔，矛盾。\n\nB项，李10月5日值班，则姜6日、张7日，张之后无法安排宋。\n\nC项，王10月2日值班不可能，因为连续三人组无法安排李、姜、张而空出2日给王。\n\nD项，孔10月1日值班可以成立，如：孔、李、姜、张、宋、王、陈。\n\n因此，本题答案为D项。",
-      "analysisImages": []
+      "analysisImages": [],
+      "material": {
+        "text": "某单位10月1日至7日的国庆长假期间，每天安排王、张、李、陈、孔、宋和姜7人中的1\n人值班，每人值班1天。已知：\n（1）张值班早于宋；\n（2）李正好在姜前一天值班；\n（3）孔和宋的值班日期不相邻；\n（4）陈在10月1日或者10月7日值班；\n（5）10月4日值班的是张或者孔之一。",
+        "images": []
+      }
     },
     {
       "id": "gk27-110",
@@ -4730,7 +4769,7 @@
       "subModule": "逻辑判断",
       "tags": [
         "分析推理—排列组合",
-        "2027国考行政执法"
+        "组合排列"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4762,7 +4801,11 @@
       ],
       "answer": "C",
       "analysis": "【答案】C\n本题考查分析推理—排列组合。若王10月2日值班：\n\nA项，姜10月3日值班，则李10月2日值班，与王冲突。\n\nB项，陈只能在10月1日或10月7日值班，不可能在10月3日。\n\nC项，孔10月3日值班可以成立，如：陈、王、孔、张、宋、李、姜。\n\nD项，宋10月3日值班时，孔不能是2日或4日；2日已是王，4日又必须是张或孔，只能是张，但张4日不早于宋3日，矛盾。\n\n因此，本题答案为C项。",
-      "analysisImages": []
+      "analysisImages": [],
+      "material": {
+        "text": "某单位10月1日至7日的国庆长假期间，每天安排王、张、李、陈、孔、宋和姜7人中的1\n人值班，每人值班1天。已知：\n（1）张值班早于宋；\n（2）李正好在姜前一天值班；\n（3）孔和宋的值班日期不相邻；\n（4）陈在10月1日或者10月7日值班；\n（5）10月4日值班的是张或者孔之一。",
+        "images": []
+      }
     }
   ]
 }

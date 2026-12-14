@@ -307,8 +307,17 @@ body.view-knowledge #knowledge-view-wrapper {
 /* 历年试卷与专题列表 */
 .home-paper-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+@media (max-width: 1024px) {
+    .home-paper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .home-paper-item {
@@ -316,7 +325,7 @@ body.view-knowledge #knowledge-view-wrapper {
     flex-direction: column;
     justify-content: space-between;
     gap: 6px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
@@ -461,10 +470,92 @@ body.view-knowledge #knowledge-view-wrapper {
 }
 
 /* 右侧刷题历史列表 */
+.home-history-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.home-history-tab {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.4;
+}
+
+.home-history-tab:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.home-history-tab.active {
+    background: #1e3a8a;
+    border-color: #1e3a8a;
+    color: #ffffff;
+}
+
+.home-history-tab .tab-cnt {
+    opacity: 0.78;
+    font-size: 10.5px;
+    margin-left: 1px;
+}
+
+#home-history-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
 .home-history-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    flex: 1;
+    min-height: 0;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+@media (min-width: 1025px) {
+    .home-top-grid {
+        align-items: stretch;
+    }
+    .home-right-card {
+        height: 0;
+        min-height: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .home-right-card .home-history-list {
+        max-height: none;
+    }
+}
+
+.home-history-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 3px;
+}
+
+.home-history-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .home-history-item {
@@ -1372,4 +1463,159 @@ body.view-home .brand-text {
         padding: 5px 8px;
         font-size: 12px;
     }
+}
+
+
+/* KaTeX 行内公式排版对齐 */
+.katex {
+    font-size: 1.05em;
+}
+.opt-text .katex,
+.q-stem .katex,
+.analysis-content .katex {
+    vertical-align: middle;
+}
+
+/* 首页顶部备考目标倒计时进度条卡片（四档情绪主题） */
+.home-goal-card {
+    --goal-accent: #2563eb;
+    --goal-accent-soft: #eff6ff;
+    --goal-border: #e2e8f0;
+    --goal-bg: #ffffff;
+    --goal-fill-end: #60a5fa;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--goal-bg);
+    border: 1px solid var(--goal-border);
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.home-goal-card.goal-sprint {
+    --goal-accent: #d97706;
+    --goal-accent-soft: #fef3c7;
+    --goal-border: #fde68a;
+    --goal-bg: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
+    --goal-fill-end: #f59e0b;
+}
+.home-goal-card.goal-urgent {
+    --goal-accent: #dc2626;
+    --goal-accent-soft: #fee2e2;
+    --goal-border: #fecaca;
+    --goal-bg: linear-gradient(135deg, #fef2f2 0%, #ffffff 70%);
+    --goal-fill-end: #f87171;
+}
+.home-goal-card.goal-today {
+    --goal-accent: #16a34a;
+    --goal-accent-soft: #dcfce7;
+    --goal-border: #bbf7d0;
+    --goal-bg: linear-gradient(135deg, #f0fdf4 0%, #ffffff 70%);
+    --goal-fill-end: #4ade80;
+}
+.home-goal-card.goal-done {
+    --goal-accent: #64748b;
+    --goal-accent-soft: #f1f5f9;
+    --goal-border: #e2e8f0;
+    --goal-fill-end: #94a3b8;
+}
+.home-goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.home-goal-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.home-goal-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+}
+.home-goal-stage {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--goal-accent-soft);
+    color: var(--goal-accent);
+}
+.home-goal-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.home-goal-remain {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+}
+.home-goal-remain strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--goal-accent);
+    margin: 0 2px;
+    font-variant-numeric: tabular-nums;
+}
+.home-goal-edit {
+    font-size: 12px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    transition: all 0.14s;
+}
+.home-goal-edit:hover {
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+.home-goal-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    margin: 9px 0 6px;
+    overflow: visible;
+}
+.home-goal-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--goal-accent) 0%, var(--goal-fill-end) 100%);
+    transition: width 0.35s ease;
+}
+.home-goal-dot {
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid var(--goal-accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+}
+.home-goal-card.goal-urgent .home-goal-dot {
+    animation: goalPulse 1.6s infinite;
+}
+@keyframes goalPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    70% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.home-goal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
 }

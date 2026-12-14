@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人中心 · 公考通</title>
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-    <link rel="stylesheet" href="css/desktop.css?v=54">
-    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <link rel="stylesheet" href="css/desktop.css?v=60">
+    <link rel="stylesheet" href="css/unified-v2.css?v=15">
     <style>
         body {
             background: #f8fafc;
@@ -646,6 +646,10 @@
             height: 11px;
             border-radius: 2.5px;
         }
+@media (max-width: 960px) and (min-width: 769px) {
+            .pf-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .pf-form-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
         .pf-hm-tooltip {
             position: fixed;
             z-index: 250;
@@ -759,6 +763,91 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* 关于本项目面板样式 */
+        .pf-about-lead {
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: #334155;
+            margin: 0 0 12px;
+        }
+        .pf-about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .pf-about-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .pf-about-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .pf-about-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .pf-about-item-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+        .pf-about-item-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .pf-about-item-badge {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .pf-about-item-desc {
+            font-size: 12.5px;
+            line-height: 1.7;
+            color: #475569;
+            margin: 0;
+        }
+        .pf-about-item-desc a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .pf-about-item-desc a:hover {
+            text-decoration: underline;
+        }
+        .pf-about-note {
+            font-size: 12.5px;
+            line-height: 1.7;
+            color: #475569;
+            background: #f8fafc;
+            border-left: 3px solid #2563eb;
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 12px;
+        }
     </style>
 </head>
 <body>
@@ -827,6 +916,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
                 <span>同步与备份</span>
             </button>
+            <button type="button" class="pf-side-item" data-tab="about" onclick="switchProfileTab('about')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>关于本项目</span>
+            </button>
         </nav>
     </aside>
 
@@ -837,7 +930,6 @@
         <section class="pf-panel active" id="panel-overview">
             <div class="pf-panel-header">
                 <h1 class="pf-panel-title">备考概览</h1>
-                <p class="pf-panel-desc">每日备考活跃热力图、核心进度指标、目标倒计时与最近刷题断点</p>
             </div>
 
             <!-- 每日备考热力图卡片（近 16 周） -->
@@ -869,8 +961,7 @@
 
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">累计进度指标</h2>
-                    <span class="pf-card-sub">聚焦正确率与复盘沉淀</span>
+                    <h2 class="pf-card-title">累计进度</h2>
                 </div>
                 <div class="pf-kpi-grid">
                     <div class="pf-kpi-item">
@@ -894,14 +985,17 @@
 
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">备考目标与考试日期</h2>
-                    <span class="pf-card-sub">保存后同步更新左侧名片与首页状态条</span>
+                    <h2 class="pf-card-title">备考目标</h2>
                 </div>
                 <div class="pf-countdown-inline" id="pf-goal-countdown">暂未设置考试日期</div>
-                <div class="pf-form-grid">
+                <div class="pf-form-grid-3">
                     <div class="pf-field">
                         <label for="pf-goal-name">目标考试名称</label>
                         <input type="text" id="pf-goal-name" class="pf-input" placeholder="如：2027 浙江省考 C卷 + 公安">
+                    </div>
+                    <div class="pf-field">
+                        <label for="pf-goal-start">备考开始日期</label>
+                        <input type="date" id="pf-goal-start" class="pf-input">
                     </div>
                     <div class="pf-field">
                         <label for="pf-goal-date">目标考试日期</label>
@@ -915,9 +1009,9 @@
 
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">最近刷题历史</h2>
-                    <span class="pf-card-sub">最多保留最近 5 条，点击直接继续刷题</span>
+                    <h2 class="pf-card-title">刷题历史</h2>
                 </div>
+                <div class="home-history-tabs" id="pf-history-tabs" style="margin-bottom:10px;"></div>
                 <div class="pf-history-list" id="pf-history-list"></div>
             </div>
         </section>
@@ -926,7 +1020,6 @@
         <section class="pf-panel" id="panel-assets">
             <div class="pf-panel-header">
                 <h1 class="pf-panel-title">个人资产</h1>
-                <p class="pf-panel-desc">集中管理错题、收藏标记、个人复盘笔记与 AI 诊断报告</p>
             </div>
 
             <div class="pf-assets-grid">
@@ -934,44 +1027,40 @@
                     <div class="pf-asset-top">
                         <div>
                             <div class="pf-asset-name">我的错题本</div>
-                            <div class="pf-asset-desc">按学科与一级模块聚类未掌握错题，支持一键重刷与打包诊断</div>
                         </div>
                         <div class="pf-asset-num" id="asset-wrongs" style="color:#dc2626;">0</div>
                     </div>
-                    <div class="pf-asset-foot">进入错题模式 →</div>
+                    <div class="pf-asset-foot">进入错题 →</div>
                 </a>
 
                 <a href="index.html?view=flagged" class="pf-asset-card">
                     <div class="pf-asset-top">
                         <div>
                             <div class="pf-asset-name">我的收藏夹</div>
-                            <div class="pf-asset-desc">聚合全站标星或存疑的题目，随时开启专项集中复习</div>
                         </div>
                         <div class="pf-asset-num" id="asset-flags" style="color:#d97706;">0</div>
                     </div>
-                    <div class="pf-asset-foot">进入收藏复习 →</div>
+                    <div class="pf-asset-foot">进入收藏 →</div>
                 </a>
 
                 <a href="index.html?view=notes" class="pf-asset-card">
                     <div class="pf-asset-top">
                         <div>
                             <div class="pf-asset-name">我的复盘笔记</div>
-                            <div class="pf-asset-desc">汇总所有题目中记录的复盘心得与自定义标签，支持检索跳转</div>
                         </div>
                         <div class="pf-asset-num" id="asset-notes" style="color:#0284c7;">0</div>
                     </div>
-                    <div class="pf-asset-foot">查看笔记汇总 →</div>
+                    <div class="pf-asset-foot">查看笔记 →</div>
                 </a>
 
                 <a href="review.html" class="pf-asset-card">
                     <div class="pf-asset-top">
                         <div>
                             <div class="pf-asset-name">AI 诊断报告库</div>
-                            <div class="pf-asset-desc">查看实时学情总览与导入的 Markdown 诊断报告，对照原题复盘</div>
                         </div>
                         <div class="pf-asset-num" id="asset-reports" style="color:#2563eb;">0</div>
                     </div>
-                    <div class="pf-asset-foot">前往诊断工作台 →</div>
+                    <div class="pf-asset-foot">前往复盘 →</div>
                 </a>
             </div>
         </section>
@@ -980,13 +1069,11 @@
         <section class="pf-panel" id="panel-ai">
             <div class="pf-panel-header">
                 <h1 class="pf-panel-title">偏好与 AI</h1>
-                <p class="pf-panel-desc">定制默认刷题入口、AI 提示词模板及本机私密 API 配置</p>
             </div>
 
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">基础刷题默认偏好</h2>
-                    <span class="pf-card-sub">保存后将在首页大厅与导出弹窗自动生效</span>
+                    <h2 class="pf-card-title">默认偏好</h2>
                 </div>
                 <div class="pf-form-grid-3">
                     <div class="pf-field">
@@ -1002,6 +1089,7 @@
                         <select id="pref-region" class="pf-select">
                             <option value="全部">全部</option>
                             <option value="浙江">浙江</option>
+                            <option value="福建">福建</option>
                             <option value="国考">国考</option>
                         </select>
                     </div>
@@ -1020,8 +1108,7 @@
 
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">自定义 AI Prompt 模板</h2>
-                    <span class="pf-card-sub">题库管理制卷与错题打包将统一读取此处模板</span>
+                    <h2 class="pf-card-title">AI Prompt 模板</h2>
                 </div>
                 <div style="display:flex; flex-direction:column; gap:18px;">
                     <div class="pf-field">
@@ -1111,7 +1198,6 @@
         <section class="pf-panel" id="panel-sync">
             <div class="pf-panel-header">
                 <h1 class="pf-panel-title">同步与备份</h1>
-                <p class="pf-panel-desc">掌控云同步空间码、离线仅本地模式与全量个人数据备份主权</p>
             </div>
 
             <div class="pf-card">
@@ -1128,10 +1214,7 @@
                 </div>
 
                 <div class="pf-switch-row" onclick="toggleLocalOnlySetting()">
-                    <div>
-                        <div style="font-size:13.5px; font-weight:700; color:#0f172a;">仅本地模式（关闭自动云同步）</div>
-                        <div style="font-size:12px; color:#64748b; margin-top:2px;">开启后所有读写仅保留在当前浏览器，不再向 /api/progress 发起同步请求</div>
-                    </div>
+                    <div style="font-size:13.5px; font-weight:700; color:#0f172a;">仅本地模式</div>
                     <span class="ui-switch" id="pf-switch-local-only"></span>
                 </div>
 
@@ -1168,14 +1251,133 @@
             </details>
         </section>
 
+        <!-- 面板 5：关于本项目 -->
+        <section class="pf-panel" id="panel-about">
+            <div class="pf-panel-header">
+                <h1 class="pf-panel-title">关于本项目</h1>
+                <p class="pf-panel-desc">系统定位、内置试题来源、解析体系与本地隐私架构说明</p>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">项目简介</h2>
+                </div>
+                <p class="pf-about-lead">
+                    <strong>公考通</strong> 是一套面向国家公务员考试、浙江省考（含 C 卷与公安专业科目）及社会招警考试的<strong>纯前端、零构建、本地优先（Local-First）</strong>三科一体化备考工作台。
+                </p>
+                <p class="pf-about-lead" style="margin-bottom:8px;">
+                    全站围绕「听课提炼名师方法论 → 多维筛选 / 整卷 / 纸质极速录卡刷题 → AI 助教按名师思路讲题 → 错题打包诊断与分屏复盘」搭建完整闭环，由首页大厅、学习中心、诊断复盘、题库管理、个人中心 5 个独立页面协同驱动。
+                </p>
+                <div class="pf-about-tags">
+                    <span class="pf-about-tag">行测 / 公安 / 申论三科一体</span>
+                    <span class="pf-about-tag">纯前端零构建 PWA</span>
+                    <span class="pf-about-tag">IndexedDB + 本机文件系统</span>
+                    <span class="pf-about-tag">支持自备 AI API / 零成本手动流</span>
+                </div>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">试题来源与题库构成</h2>
+                </div>
+                <ul class="pf-about-list">
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">行测 · 近十年历年真题与模块题池</span>
+                            <span class="pf-about-item-badge">浙江 / 福建 / 国考 2017–2027</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            收录 <strong>2017–2026 年近十年</strong> 浙江（A类 / B类 / C类）、福建（统考）与国考（副省级 / 地市级 / 行政执法）全部行测真题套卷，以及 2027 年国考行政执法卷与时政核心专题 33 题。其中 2022–2026 年浙江 C 卷依据粉笔回忆版 PDF 精校并复用 6 大模块题池；其余近十年全卷整理自开源仓库 <a href="https://github.com/ProfessorZhi/gwy-zhenti" target="_blank" rel="noopener noreferrer">ProfessorZhi/gwy-zhenti</a>（配图按需经 jsDelivr CDN 加载以保持本地轻量）。
+                        </p>
+                    </li>
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">行测 · 名师专题题库</span>
+                            <span class="pf-about-item-badge">政治 · 小黑 5 套共 500 题</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            内置小黑老师政治理论精讲 5 套专题卷（国省考历年精选、《求是》重要文章、“十五五”规划纲要、“十五五”专项规划、新思想马原各 100 题），均按模块与年份结构化入库，并支持在「题库管理」中自由新增机构/名师与自导入 JSON 题库。
+                        </p>
+                    </li>
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">公安专业科目题库</span>
+                            <span class="pf-about-item-badge">真题 2 套 + 模拟/时政 4 套</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            收录 2025、2026 年浙江省考公安专业科目回忆版真题（各 80 题，覆盖单选、多选与情境分析题），以及 2027 年度公安专业科目模拟卷（一 / 二 / 四，各 100 题）和警考通时政专题 70 题，按职业素养、公安基础知识、法律基础知识、业务能力与警务技能 4 大一级模块标注。
+                        </p>
+                    </li>
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">申论真题与公共知识素材库</span>
+                            <span class="pf-about-item-badge">浙 / 闽 / 国考近十年 70+ 套 + 背诵素材</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            除精校版浙江省考申论 C 卷（2022–2026，附定制 SOP 与高分范文）外，已全量收录 2017–2026 年浙江（A/B/C类）、福建（省市/县乡/县级/乡镇/通用/行政执法/统考）及国考（副省级/地市级/行政执法）共 65 套申论真题（均含完整给定材料与粉笔参考答案），并配套 39 条常识考点、11 个时政专题导学卡及申论 SOP / 案例 / 金句素材库。
+                        </p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">解析来源与内容规范</h2>
+                </div>
+                <ul class="pf-about-list">
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">客观题解析与名师逐字稿</span>
+                            <span class="pf-about-item-badge">原版精析 + 板书配图</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            行测与公安客观题保留粉笔及机构原版答案解析、高清图表与本地静态配图；小黑政治理论题库融合名师原声逐字稿与手写板书图，并对 ①②③④ 组合选择题标注逐项正误判定。部分真题附带考场速解技巧（<code>tip</code>），难度统一采用 <strong>S（最难）/ A（较难）/ B（适中）/ C（送分）</strong> 四档标尺。
+                        </p>
+                    </li>
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">申论多版本答案体系</span>
+                            <span class="pf-about-item-badge">官方 / AI 模型 / 个人版严格区分</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            申论解析区采用横向多版本标签页展示，明确区分「官方/机构参考答案」「AI 模型生成答案（强制标注具体模型名，如 DeepSeek / Gemini）」与「个人修订版」，避免不同来源的参考思路混杂，且随时可在刷题页或「题库管理」中补充新版本。
+                        </p>
+                    </li>
+                    <li class="pf-about-item">
+                        <div class="pf-about-item-head">
+                            <span class="pf-about-item-title">AI 助教与个人复盘沉淀</span>
+                            <span class="pf-about-item-badge">名师 Skill 注入 + 随时纠错</span>
+                        </div>
+                        <p class="pf-about-item-desc">
+                            在「学习中心」通过课程字幕或讲义提炼出的名师总 Skill，会自动挂载到刷题页右侧「问名师」抽屉中辅助讲题；提炼出的口诀与错因可一键回填为本题速解技巧或复盘笔记。如发现任意内置题目存在笔误或答案争议，可在「题库管理」中通过轻量级单题补丁（<code>questionPatches</code>）在线订正。
+                        </p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="pf-card">
+                <div class="pf-card-head">
+                    <h2 class="pf-card-title">数据存储、隐私与使用声明</h2>
+                </div>
+                <p class="pf-about-lead" style="margin-bottom:8px;">
+                    <strong>本地优先与数据主权：</strong>自导入试卷存储在浏览器 <code>IndexedDB</code> 中，作答记录、错题、笔记与热力图保存在本地并可选同步至个人 Cloudflare KV 空间（亦支持开启「仅本地模式」完全断网运行）；学习中心的课程 PDF、字幕与解析产物直接读写在用户授权的本机硬盘目录，不经任何第三方服务器中转。
+                </p>
+                <p class="pf-about-lead" style="margin-bottom:0;">
+                    <strong>API Key 绝对隔离：</strong>你在「偏好与 AI」中填写的自定义 API Key 仅保存在本机浏览器的独立键 <code>gongkaotong_local_ai_config</code> 中，绝不上传云端，也不会包含在全量备份导出的 JSON 文件里。
+                </p>
+                <div class="pf-about-note">
+                    免责声明：本系统及内置整理试题、解析与学习素材仅用于个人公考备考学习与复习研究，不作任何商业用途。真题回忆版及各类解析内容仅供参考，请以官方最新政策法规与考试大纲为准。
+                </div>
+            </div>
+        </section>
+
     </main>
 </div>
 
 <div class="pf-hm-tooltip" id="pf-hm-tooltip"></div>
-<div class="pf-toast" id="pf-toast"></div>
 
-<script src="js/ui-common.js?v=7"></script>
-<script src="js/store.js?v=5"></script>
-<script src="js/profile.js?v=5"></script>
+<script src="js/ui-common.js?v=8"></script>
+<script src="js/store.js?v=10"></script>
+<script src="js/profile.js?v=10"></script>
 </body>
 </html>

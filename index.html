@@ -11,9 +11,12 @@
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>公考通 · 公安 / 行测 / 申论三科一体化智能备考系统</title>
-    <link rel="stylesheet" href="css/desktop.css?v=54">
+    <link rel="stylesheet" href="css/desktop.css?v=60">
     <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <link rel="stylesheet" href="css/unified-v2.css?v=15">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
 <body class="view-home">
 
@@ -161,33 +164,6 @@
                         <span class="ui-switch on" id="switch-show-ans"></span>
                     </div>
                     <div class="popover-divider"></div>
-                    <div class="popover-group-label">题库与辅助</div>
-                    <a class="popover-item" href="study.html" style="text-decoration:none; color:inherit;">
-                        <span class="popover-item-left">
-                            <span>学习中心（课表 / 方法卡 / 素材库）</span>
-                        </span>
-                    </a>
-                    <a class="popover-item" href="profile.html" style="text-decoration:none; color:inherit;">
-                        <span class="popover-item-left">
-                            <span>个人中心（目标 / 备份 / 偏好）</span>
-                        </span>
-                    </a>
-                    <a class="popover-item" href="review.html" style="text-decoration:none; color:inherit;">
-                        <span class="popover-item-left">
-                            <span>错题诊断与 2027 预测</span>
-                        </span>
-                    </a>
-                    <a class="popover-item" href="manage.html?tab=papers" style="text-decoration:none; color:inherit;">
-                        <span class="popover-item-left">
-                            <span>题库与机构管理后台</span>
-                        </span>
-                    </a>
-                    <button type="button" class="popover-item" onclick="closeNavSettingsPopover(); toggleShortcutBar();">
-                        <span class="popover-item-left">
-                            <span>键盘快捷键指南</span>
-                        </span>
-                    </button>
-                    <div class="popover-divider"></div>
                     <div class="popover-group-label">云同步空间码 (KV 隔离)</div>
                     <div class="popover-item" style="flex-direction:column; align-items:stretch; gap:6px; cursor:default;">
                         <div style="display:flex; gap:6px; align-items:center;">
@@ -224,6 +200,10 @@
             </div>
         </div>
         <div class="m-header-right">
+            <!-- 0. 透明草稿纸 -->
+            <button class="m-icon-btn" id="m-btn-scratchpad" onclick="toggleScratchpad()" title="草稿纸">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </button>
             <!-- 0. 问名师 / AI 助教 -->
             <button class="m-icon-btn" id="m-btn-ai-tutor" onclick="openAiTutorDrawerForCurrent()" title="问名师 · AI 助教">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -362,12 +342,40 @@
 <!-- 桌面端分屏浮层答题卡遮罩与右下角悬浮工具（仅 >768px 刷题页生效） -->
 <div class="desktop-sheet-backdrop" onclick="toggleDesktopSheetPopover(false)"></div>
 <div class="practice-float-tools" id="practice-float-tools">
+    <button type="button" class="float-tool-btn float-scratch-btn" id="btn-float-scratchpad" onclick="toggleScratchpad()" title="打开透明草稿纸">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        <span>草稿</span>
+    </button>
     <button type="button" class="float-tool-btn float-sheet-btn" id="btn-float-desktop-sheet" onclick="toggleDesktopSheetPopover()" title="打开或收起答题卡">
-        <span>📋</span><span>答题卡</span>
+        <span>答题卡</span>
     </button>
     <button type="button" class="float-tool-btn float-top-btn" id="btn-practice-back-top" onclick="scrollPracticeToTop()" title="回到顶部" aria-label="回到顶部">
         ↑
     </button>
+</div>
+
+<!-- 仿粉笔透明手写草稿层 -->
+<div class="scratchpad-overlay" id="scratchpad-overlay" aria-label="透明草稿纸">
+    <canvas id="scratchpad-canvas"></canvas>
+    <div class="scratchpad-toolbar" id="scratchpad-toolbar" onpointerdown="event.stopPropagation()">
+        <div class="sp-group">
+            <button type="button" class="sp-color-dot active" data-color="#2563eb" style="background:#2563eb;" onclick="setScratchpadColor('#2563eb', this)" title="蓝色笔"></button>
+            <button type="button" class="sp-color-dot" data-color="#dc2626" style="background:#dc2626;" onclick="setScratchpadColor('#dc2626', this)" title="红色笔"></button>
+            <button type="button" class="sp-color-dot" data-color="#0f172a" style="background:#0f172a;" onclick="setScratchpadColor('#0f172a', this)" title="黑色笔"></button>
+        </div>
+        <span class="sp-sep"></span>
+        <div class="sp-group">
+            <button type="button" class="sp-btn active" id="sp-size-thin" onclick="setScratchpadSize(2.2)">细</button>
+            <button type="button" class="sp-btn" id="sp-size-thick" onclick="setScratchpadSize(4.5)">粗</button>
+            <button type="button" class="sp-btn" id="sp-tool-eraser" onclick="toggleScratchpadEraser()">橡皮</button>
+        </div>
+        <span class="sp-sep"></span>
+        <div class="sp-group">
+            <button type="button" class="sp-btn" onclick="undoScratchpadStroke()">撤销</button>
+            <button type="button" class="sp-btn" onclick="clearScratchpadCanvas()">清空</button>
+            <button type="button" class="sp-btn sp-btn-close" onclick="toggleScratchpad(false)">退出草稿</button>
+        </div>
+    </div>
 </div>
 
 <!-- 底部键盘快捷键提示条 (可一键关闭，并支持按F键标记) -->
@@ -465,81 +473,80 @@
 <!-- 题库与机构管理已迁移至独立后台 manage.html -->
 
 
-<!-- 极速抽卡组卷 Modal -->
+<!-- 智能组卷 Modal -->
 <div class="modal-overlay" id="card-draw-modal" onclick="closeCardDrawModal(event)">
-    <div class="card-draw-modal-card" onclick="event.stopPropagation()">
+    <div class="card-draw-modal-card" onclick="event.stopPropagation()" style="max-width:500px;">
         <div class="draw-modal-header">
-            <h3>极速抽卡</h3>
+            <h3>快速组卷</h3>
             <button class="draw-modal-close" onclick="closeCardDrawModal()">✕</button>
         </div>
 
-        <!-- 1. 范围（支持跨科 / 按模块 / 按难度） -->
-        <div class="draw-field-label">学科与范围</div>
-        <div class="draw-cat-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-            <div class="draw-cat-card active" id="draw-cat-xingce" onclick="setDrawCategory('xingce')">
-                <div class="draw-cat-title"><span class="draw-cat-icon">📐</span> 行测</div>
-                <div class="draw-cat-sub" id="draw-cat-xingce-count">0题</div>
+        <!-- 1. 学科选择 -->
+        <div class="draw-field-label">学科</div>
+        <div class="draw-cat-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="draw-cat-card active" id="draw-cat-xingce" onclick="setDrawCategory('xingce')" style="padding:10px 8px;">
+                <div class="draw-cat-title">行测</div>
             </div>
-            <div class="draw-cat-card" id="draw-cat-police" onclick="setDrawCategory('police')">
-                <div class="draw-cat-title"><span class="draw-cat-icon">🛡️</span> 公安</div>
-                <div class="draw-cat-sub" id="draw-cat-police-count">0题</div>
-            </div>
-            <div class="draw-cat-card" id="draw-cat-wrong" onclick="setDrawCategory('错题')">
-                <div class="draw-cat-title"><span class="draw-cat-icon">🎯</span> 错题</div>
-                <div class="draw-cat-sub" id="draw-cat-wrong-count">0题</div>
+            <div class="draw-cat-card" id="draw-cat-police" onclick="setDrawCategory('police')" style="padding:10px 8px;">
+                <div class="draw-cat-title">公安专业</div>
             </div>
         </div>
 
-        <div class="draw-pills-wrap">
-            <div class="draw-paper-pills" id="draw-paper-pills">
-                <!-- 动态填充模块或错题分类 -->
+        <!-- 2. 题量规格 -->
+        <div class="draw-field-label" style="margin-top:12px;">规格</div>
+        <div class="draw-cat-grid" style="grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+            <div class="draw-cat-card active" id="draw-preset-mini30" onclick="setDrawPreset('mini30')" style="padding:10px 8px;">
+                <div class="draw-cat-title" style="font-size:14px;" id="draw-preset-mini-title">30 题</div>
+            </div>
+            <div class="draw-cat-card" id="draw-preset-half60" onclick="setDrawPreset('half60')" style="padding:10px 8px;">
+                <div class="draw-cat-title" style="font-size:14px;" id="draw-preset-half-title">60 题</div>
+            </div>
+            <div class="draw-cat-card" id="draw-preset-custom" onclick="setDrawPreset('custom')" style="padding:10px 8px;">
+                <div class="draw-cat-title" style="font-size:14px;">自选模块</div>
             </div>
         </div>
 
-        <!-- 难度过滤（仅行测有难度标签时生效） -->
-        <div id="draw-diff-wrap" style="margin-top:8px;">
-            <div class="draw-field-label">难度（可选）</div>
-            <div class="draw-paper-pills" id="draw-diff-pills">
-                <span class="draw-paper-pill active" onclick="setDrawDifficulty('all')">全部难度</span>
-                <span class="draw-paper-pill" onclick="setDrawDifficulty('S')">S级·最难</span>
-                <span class="draw-paper-pill" onclick="setDrawDifficulty('A')">A级·较难</span>
-                <span class="draw-paper-pill" onclick="setDrawDifficulty('B')">B级·适中</span>
-                <span class="draw-paper-pill" onclick="setDrawDifficulty('C')">C级·送分</span>
+        <!-- 比例预览 或 自选模块面板 -->
+        <div id="draw-ratio-preview" style="margin-top:8px; padding:7px 11px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; font-size:12px; color:#64748b; line-height:1.5;"></div>
+
+        <div id="draw-custom-mod-wrap" style="display:none; margin-top:8px;">
+            <div class="draw-paper-pills" id="draw-custom-mod-pills"></div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:8px; font-size:12.5px; color:#475569;">
+                <span>每模块：</span>
+                <button type="button" class="btn-count-pill active" id="draw-permod-5" onclick="setDrawPerMod(5)">5 题</button>
+                <button type="button" class="btn-count-pill" id="draw-permod-10" onclick="setDrawPerMod(10)">10 题</button>
             </div>
         </div>
 
-        <!-- 2. 题数 -->
-        <div class="draw-field-label">题数</div>
-        <div class="draw-stepper-wrap">
-            <div class="draw-stepper-box">
-                <button type="button" class="btn-stepper" onclick="adjustDrawCount(-5)">−</button>
-                <span class="draw-count-display" id="draw-count-val">20</span>
-                <button type="button" class="btn-stepper" onclick="adjustDrawCount(5)">+</button>
+        <!-- 3. 地区与策略 -->
+        <div id="draw-region-wrap" style="margin-top:12px;">
+            <div class="draw-field-label">地区</div>
+            <div class="draw-paper-pills" id="draw-region-pills"></div>
+        </div>
+
+        <div class="draw-field-label" style="margin-top:12px;">选项</div>
+        <div class="draw-paper-pills" id="draw-strategy-pills">
+            <span class="draw-paper-pill active" id="draw-opt-unanswered" onclick="toggleDrawOption('preferUnanswered')">✓ 优先未做</span>
+            <span class="draw-paper-pill" id="draw-opt-mixwrong" onclick="toggleDrawOption('mixWrong')">混入 20% 错题</span>
+        </div>
+
+        <!-- 4. 模式 -->
+        <div class="draw-field-label" style="margin-top:12px;">模式</div>
+        <div class="draw-mode-grid" style="grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+            <div class="draw-mode-card active" id="draw-mode-practice" onclick="setDrawMode('practice')" style="padding:10px 8px;">
+                <div class="draw-mode-title" style="font-size:13.5px;">刷题</div>
             </div>
-            <div class="draw-count-pills">
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(5)">5</button>
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(10)">10</button>
-                <button type="button" class="btn-count-pill" onclick="setDrawCount(15)">15</button>
-                <button type="button" class="btn-count-pill active" onclick="setDrawCount(20)">20</button>
+            <div class="draw-mode-card" id="draw-mode-exam" onclick="setDrawMode('exam')" style="padding:10px 8px;">
+                <div class="draw-mode-title" style="font-size:13.5px;">模考</div>
+            </div>
+            <div class="draw-mode-card exam-mode" id="draw-mode-sprint" onclick="setDrawMode('sprint')" style="padding:10px 8px;">
+                <div class="draw-mode-title" style="font-size:13.5px;">冲刺 (50s)</div>
             </div>
         </div>
 
-        <!-- 3. 模式 -->
-        <div class="draw-field-label">模式</div>
-        <div class="draw-mode-grid">
-            <div class="draw-mode-card" id="draw-mode-practice" onclick="setDrawMode('practice')">
-                <div class="draw-mode-title">练习</div>
-                <div class="draw-mode-sub">无倒计时</div>
-            </div>
-            <div class="draw-mode-card active exam-mode" id="draw-mode-exam" onclick="setDrawMode('exam')">
-                <div class="draw-mode-title">模考</div>
-                <div class="draw-mode-sub">50秒/题</div>
-            </div>
-        </div>
-
-        <div style="margin-top:22px;">
-            <button class="draw-start-btn" onclick="startCardDraw()">
-                开始抽卡
+        <div style="margin-top:16px;">
+            <button class="draw-start-btn" id="btn-start-smart-draw" onclick="startCardDraw()">
+                开始组卷
             </button>
         </div>
     </div>
@@ -581,44 +588,30 @@
         <div class="modal-body" style="padding: 20px 24px;">
             <!-- 版本一：纯试题自测版 -->
             <div id="export-pane-v1">
-                <div style="background:#eff6ff; border: 1px solid #bfdbfe; border-radius:8px; padding:12px 14px; margin-bottom:16px;">
-                    <strong style="color:#1d4ed8; font-size:13.5px; display:block; margin-bottom:4px;">🎯 考生全真模考专属版</strong>
-                    <p style="font-size:12.5px; color:#3b82f6; margin:0; line-height:1.5;">
-                        正文<strong>仅保留题目与选项</strong>，没有任何答案提示或解析干扰；所有题目的标准参考答案将<strong>统一规整在最后一页《答案速查表》</strong>，非常适合考生打印做卷自测。
-                    </p>
-                </div>
-
                 <div style="display:flex; flex-direction:column; gap:10px;">
                     <a id="btn-v1-pdf" href="#" download class="btn btn-primary" style="justify-content:center; text-decoration:none; padding:10px 16px; font-size:14px;">
-                        📥 下载【纯试题自测版】Word 精排 PDF 文件
+                        下载 PDF（纯试题）
                     </a>
                     <a id="btn-v1-docx" href="#" download class="btn" style="justify-content:center; text-decoration:none; padding:9px 16px; font-size:13.5px; color:#334155; border:1px solid #cbd5e1;">
-                        📝 下载【纯试题自测版】Word 文档 (.docx，可编辑排版)
+                        下载 Word (.docx)
                     </a>
                     <button class="btn" onclick="triggerBrowserPrintVersion('v1')" style="justify-content:center; padding:9px 16px; font-size:13.5px; background:#f8fafc; border:1px dashed #94a3b8; color:#475569;">
-                        🖨️ 浏览器直接打印此版本 (自动隐藏解析并附卷尾答案)
+                        浏览器打印（卷尾附答案表）
                     </button>
                 </div>
             </div>
 
             <!-- 版本二：题干+解析完整版 -->
             <div id="export-pane-v2" style="display:none;">
-                <div style="background:#f0fdf4; border: 1px solid #bbf7d0; border-radius:8px; padding:12px 14px; margin-bottom:16px;">
-                    <strong style="color:#15803d; font-size:13.5px; display:block; margin-bottom:4px;">💡 名师深度精讲与答疑版</strong>
-                    <p style="font-size:12.5px; color:#16a34a; margin:0; line-height:1.5;">
-                        每道题目下方均完整包含<strong>标准答案、官方文字解析、名师原声常识推导与命题挖坑拆解</strong>，并附高清手写讲义笔记配图，适合考点精读与查漏补缺。
-                    </p>
-                </div>
-
                 <div style="display:flex; flex-direction:column; gap:10px;">
                     <a id="btn-v2-pdf" href="#" download class="btn btn-primary" style="justify-content:center; text-decoration:none; padding:10px 16px; font-size:14px; background:#16a34a; border-color:#16a34a;">
-                        📥 下载【题干+解析精讲版】Word 精排 PDF 文件
+                        下载 PDF（含解析）
                     </a>
                     <a id="btn-v2-docx" href="#" download class="btn" style="justify-content:center; text-decoration:none; padding:9px 16px; font-size:13.5px; color:#334155; border:1px solid #cbd5e1;">
-                        📝 下载【题干+解析精讲版】Word 文档 (.docx，含配图)
+                        下载 Word (.docx)
                     </a>
                     <button class="btn" onclick="triggerBrowserPrintVersion('v2')" style="justify-content:center; padding:9px 16px; font-size:13.5px; background:#f8fafc; border:1px dashed #94a3b8; color:#475569;">
-                        🖨️ 浏览器直接打印此版本 (含全套解析与名师精讲)
+                        浏览器打印（含解析）
                     </button>
                 </div>
             </div>
@@ -720,77 +713,75 @@
 </aside>
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
-<!-- 右侧「问名师 / AI 助教」非侵入式抽屉 -->
+<!-- 右侧「问名师 / AI 助教」侧栏（桌面端并排不遮挡题目） -->
 <div class="ai-tutor-backdrop" id="ai-tutor-backdrop" onclick="closeAiTutorDrawer()"></div>
 <aside class="ai-tutor-drawer" id="ai-tutor-drawer" aria-label="问名师 AI 助教">
+    <div class="ai-tutor-resizer" id="ai-tutor-resizer" title="拖动调节宽度（双击恢复默认）"></div>
     <div class="ai-tutor-head">
-        <div class="ai-tutor-head-title">问名师 · AI 助教</div>
-        <button type="button" class="ai-tutor-close" onclick="closeAiTutorDrawer()" title="关闭抽屉 (Esc)">✕</button>
+        <div class="ai-tutor-head-left">
+            <span class="ai-tutor-head-title">问名师</span>
+            <span class="ai-tutor-q-tag" id="ai-tutor-q-tag">第 1 题</span>
+        </div>
+        <button type="button" class="ai-tutor-close" onclick="closeAiTutorDrawer()" title="关闭 (Esc)">✕</button>
     </div>
 
     <div class="ai-tutor-controls">
-        <div class="ai-tutor-teacher-row">
-            <label for="ai-tutor-teacher-select" style="font-size:12px; font-weight:700; color:#475569; white-space:nowrap;">指导老师</label>
-            <select id="ai-tutor-teacher-select" class="ai-tutor-select" onchange="onAiTutorTeacherChange()"></select>
+        <div class="ai-tutor-toolbar">
+            <select id="ai-tutor-teacher-select" class="ai-tutor-select" onchange="onAiTutorTeacherChange()" aria-label="选择老师"></select>
+            <button type="button" class="ai-tutor-spoiler-chip" id="ai-tutor-spoiler-btn" onclick="toggleAiTutorAntiSpoiler()" title="未作答时仅给思路不暴露答案">
+                <span>防剧透</span>
+                <span class="ui-switch on" id="ai-tutor-spoiler-switch"></span>
+            </button>
         </div>
-        <div class="ai-tutor-meta-row">
-            <span class="ai-tutor-badge" id="ai-tutor-method-badge">默认公考教练</span>
-            <span class="ai-tutor-q-tag" id="ai-tutor-q-tag">第 1 题</span>
-        </div>
-        <div class="ai-tutor-spoiler-row" onclick="toggleAiTutorAntiSpoiler()">
-            <div>
-                <div style="font-size:12.5px; font-weight:700; color:#0f172a;">防剧透模式（仅给破题思路）</div>
-                <div style="font-size:11px; color:#64748b;">未作答默认开启，不直接暴露正确答案字母</div>
-            </div>
-            <span class="ui-switch on" id="ai-tutor-spoiler-switch"></span>
-        </div>
-        <div class="ai-tutor-quick-pills" id="ai-tutor-quick-pills">
-            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('给我破题切入点')">给我破题切入点</button>
-            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('有没有考场 50 秒速解法')">考场 50 秒速解法</button>
-            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('剖析我的错选与干扰项陷阱')">剖析错选与陷阱</button>
-            <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('帮我总结成 1 句避坑口诀')">总结 1 句避坑口诀</button>
-        </div>
+        <div class="ai-tutor-skill-line" id="ai-tutor-method-badge" style="display:none;"></div>
     </div>
 
     <div class="ai-tutor-body" id="ai-tutor-body">
-        <!-- 本地 API 对话流（配置了 API Key 时显示） -->
-        <div id="ai-tutor-chat-section" style="display:none; flex-direction:column; gap:10px;">
+        <!-- 本地 API 对话流 -->
+        <div id="ai-tutor-chat-section" style="display:none; flex-direction:column; gap:10px; flex:1;">
             <div class="ai-tutor-messages" id="ai-tutor-messages"></div>
         </div>
 
-        <!-- 零成本外部 AI 协同区（始终可用；未配置 API 时为主界面） -->
-        <div class="ai-tutor-manual-card" id="ai-tutor-manual-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <span style="font-size:12.5px; font-weight:800; color:#0f172a;">零成本外部 AI 协同</span>
-                <a href="profile.html#ai" style="font-size:11.5px; color:#2563eb; text-decoration:none; font-weight:600;">去配本机 API →</a>
+        <!-- 外部 AI 协同区（未配 API 时默认显示；已配 API 时默认折叠） -->
+        <div class="ai-tutor-manual-card" id="ai-tutor-manual-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span style="font-size:12.5px; font-weight:700; color:#0f172a;">外部 AI 协同</span>
+                <a href="profile.html#ai" style="font-size:11.5px; color:#2563eb; text-decoration:none; font-weight:600;">配置 API →</a>
             </div>
-            <div style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:10px;" id="ai-tutor-manual-hint">
-                一键打包「老师方法卡 + 当前题干材料选项 + 你的作答 + 防剧透约束」发给外部 AI，再将精华回填到本题。
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;" onclick="copyAiTutorFullPackage()">复制完整提问包</button>
-            <label for="ai-tutor-backfill-input" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">回填 AI 回答（一键沉淀至本题）</label>
-            <textarea id="ai-tutor-backfill-input" class="ai-tutor-textarea" placeholder="把外部 AI 给出的秒杀口诀或错因分析粘贴到这里..."></textarea>
+            <button type="button" class="btn btn-sm btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;" id="btn-ai-copy-pkg" onclick="copyAiTutorFullPackage()">复制提问包</button>
+            <textarea id="ai-tutor-backfill-input" class="ai-tutor-textarea" placeholder="粘贴外部 AI 回答，一键存回本题..."></textarea>
             <div style="display:flex; gap:8px; margin-top:8px;">
-                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center; color:#1d4ed8; border-color:#bfdbfe; background:#eff6ff;" onclick="saveBackfillAsTip()">存为本题速解技巧</button>
-                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center;" onclick="saveBackfillAsNote()">存进复盘笔记</button>
+                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center; color:#1d4ed8; border-color:#bfdbfe; background:#eff6ff;" onclick="saveBackfillAsTip()">存为速解</button>
+                <button type="button" class="btn btn-sm" style="flex:1; justify-content:center;" onclick="saveBackfillAsNote()">存进笔记</button>
             </div>
         </div>
     </div>
 
-    <!-- 本地 API 底部输入框（仅配置 API 时显示） -->
-    <div class="ai-tutor-input-bar" id="ai-tutor-input-bar" style="display:none;">
-        <input type="text" id="ai-tutor-input" class="ai-tutor-input" placeholder="输入你的疑问，按 Enter 发送..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendAiTutorMessage(); }">
-        <button type="button" class="btn btn-sm btn-primary" id="btn-ai-tutor-send" onclick="sendAiTutorMessage()">发送</button>
-        <button type="button" class="btn btn-sm" id="btn-ai-tutor-stop" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopAiTutorGeneration()">停止生成</button>
+    <!-- 快捷提问与输入区 -->
+    <div class="ai-tutor-footer">
+        <div class="ai-tutor-quick-bar">
+            <div class="ai-tutor-quick-pills" id="ai-tutor-quick-pills">
+                <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('给我破题切入点')">破题思路</button>
+                <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('有没有考场 50 秒速解法')">50s 速解</button>
+                <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('剖析我的错选与干扰项陷阱')">错因陷阱</button>
+                <button type="button" class="ai-quick-pill" onclick="selectAiTutorQuickPrompt('帮我总结成 1 句避坑口诀')">避坑口诀</button>
+            </div>
+            <button type="button" class="ai-manual-toggle-btn" id="btn-ai-manual-toggle" style="display:none;" onclick="toggleAiTutorManualCard()" title="展开/收起外部 AI 复制回填">外部AI</button>
+        </div>
+        <div class="ai-tutor-input-bar" id="ai-tutor-input-bar" style="display:none;">
+            <input type="text" id="ai-tutor-input" class="ai-tutor-input" placeholder="输入问题，Enter 发送..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendAiTutorMessage(); }">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-ai-tutor-send" onclick="sendAiTutorMessage()">发送</button>
+            <button type="button" class="btn btn-sm" id="btn-ai-tutor-stop" style="display:none; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="stopAiTutorGeneration()">停止</button>
+        </div>
     </div>
 </aside>
 
-<script src="js/ui-common.js?v=7"></script>
-<script src="js/store.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/ui-common.js?v=8"></script>
+<script src="js/store.js?v=10"></script>
+<script src="js/app.js?v=18"></script>
 <script src="js/print-export.js?v=5"></script>
-<script src="js/answer-sheet.js?v=5"></script>
-<script src="js/ai-tutor.js?v=5"></script>
-<script src="js/hub.js?v=5"></script>
+<script src="js/answer-sheet.js?v=7"></script>
+<script src="js/ai-tutor.js?v=9"></script>
+<script src="js/hub.js?v=18"></script>
 </body>
 </html>

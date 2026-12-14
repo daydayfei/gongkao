@@ -1,7 +1,7 @@
 // 公考通 · 独立个人中心控制器 (js/profile.js)
 // 双栏博客/设置中心布局，与 index.html / manage.html / review.html 共享 js/store.js，严格隔离本地 API Key
 
-const PROFILE_TABS = ['overview', 'assets', 'ai', 'sync'];
+const PROFILE_TABS = ['overview', 'assets', 'ai', 'sync', 'about'];
 const DEFAULT_PROFILE_CARD = {
     nickname: '考公上岸人',
     bio: '2027 省考一战成硕',
@@ -32,7 +32,7 @@ function showPfToast(msg, type = 'info') {
 }
 
 // ========================================================
-// 1. URL Hash 导航切换（#overview / #assets / #ai / #sync）
+// 1. URL Hash 导航切换（#overview / #assets / #ai / #sync / #about）
 // ========================================================
 function resolveTabFromHash() {
     const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
@@ -401,10 +401,23 @@ function computeCountdownDisplay(goal) {
     }
 }
 
+function getTodayDateStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
 function saveProfileGoal() {
     const examName = (document.getElementById('pf-goal-name')?.value || '').trim();
+    const startDateInput = (document.getElementById('pf-goal-start')?.value || '').trim();
     const examDate = (document.getElementById('pf-goal-date')?.value || '').trim();
-    const profileGoal = { examName, examDate, updatedAt: Date.now() };
+    const prev = (GKTStore.readUserDataSnapshot().profileGoal) || {};
+    const startDate = startDateInput || prev.startDate || getTodayDateStr();
+    const profileGoal = { examName, startDate, examDate, updatedAt: Date.now() };
+    const startIn = document.getElementById('pf-goal-start');
+    if (startIn && !startIn.value) startIn.value = startDate;
     GKTStore.mergeAndSaveUserData({ profileGoal });
     GKTStore.pushCloudProgress({ profileGoal }).catch(() => {});
     computeCountdownDisplay(profileGoal);
@@ -419,8 +432,10 @@ function renderDashboardAndAssets() {
     // 1. 目标回填
     const goal = data.profileGoal || {};
     const nameIn = document.getElementById('pf-goal-name');
+    const startIn = document.getElementById('pf-goal-start');
     const dateIn = document.getElementById('pf-goal-date');
     if (nameIn) nameIn.value = goal.examName || '';
+    if (startIn) startIn.value = goal.startDate || (goal.updatedAt ? new Date(goal.updatedAt).toISOString().slice(0, 10) : '');
     if (dateIn) dateIn.value = goal.examDate || '';
     computeCountdownDisplay(goal);
 
@@ -468,19 +483,60 @@ function renderDashboardAndAssets() {
     document.getElementById('asset-notes').innerText = String(notesCnt);
     document.getElementById('asset-reports').innerText = String(reportsCnt);
 
-    // 3. 最近 5 条刷题历史
+    // 3. 分类型刷题历史（真题/模拟/专题/随机抽题各自 10 条）
+    renderProfileHistoryList(data);
+}
+
+let pfHistoryTab = '全部';
+function setPfHistoryTab(tab) {
+    pfHistoryTab = tab || '全部';
+    renderProfileHistoryList(GKTStore.readUserDataSnapshot());
+}
+
+function renderProfileHistoryList(data) {
     const histBox = document.getElementById('pf-history-list');
-    const hist = Array.isArray(data.practiceHistory) ? data.practiceHistory.slice(0, 5) : [];
+    const allHist = Array.isArray(data && data.practiceHistory) ? data.practiceHistory : [];
     const modeMap = { browse: '背题', exam: '模考', practice: '刷题', wrong: '错题', answer_sheet: '极速录卡' };
+    const tabs = ['全部', '真题', '模拟', '专题', '随机抽题'];
+    const bucketOf = (h) => (typeof GKTStore !== 'undefined' && GKTStore.getHistoryBucket)
+        ? GKTStore.getHistoryBucket(h, null)
+        : '专题';
+
+    const tabCounts = { '全部': allHist.length, '真题': 0, '模拟': 0, '专题': 0, '随机抽题': 0 };
+    allHist.forEach(h => {
+        const b = bucketOf(h);
+        if (tabCounts[b] !== undefined) tabCounts[b]++;
+    });
+
+    const tabsEl = document.getElementById('pf-history-tabs');
+    if (tabsEl) {
+        tabsEl.innerHTML = tabs.map(t =>
+            `<button type="button" class="home-history-tab ${pfHistoryTab === t ? 'active' : ''}" onclick="setPfHistoryTab('${t}')">${t}${tabCounts[t] > 0 ? ` <span class="tab-cnt">${tabCounts[t]}</span>` : ''}</button>`
+        ).join('');
+    }
+
     if (histBox) {
-        if (hist.length === 0) {
-            histBox.innerHTML = `<div style="font-size:13px; color:#94a3b8; padding:18px; text-align:center; background:#f8fafc; border-radius:10px;">暂无刷题历史，前往首页开始做题后将自动记录断点</div>`;
+        const filtered = [];
+        allHist.forEach((h, origIdx) => {
+            if (pfHistoryTab === '全部' || bucketOf(h) === pfHistoryTab) {
+                filtered.push({ h, origIdx });
+            }
+        });
+        const list = filtered.slice(0, 10);
+        if (list.length === 0) {
+            histBox.innerHTML = `<div style="font-size:13px; color:#94a3b8; padding:18px; text-align:center; background:#f8fafc; border-radius:10px;">暂无「${escapeHtml(pfHistoryTab)}」刷题记录（每类各自独立保留 10 条）</div>`;
         } else {
-            histBox.innerHTML = hist.map((h, idx) => {
+            histBox.innerHTML = list.map(({ h, origIdx }) => {
                 const cleanTitle = String(h.title || '刷题记录').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/gu, '').trim() || '刷题记录';
+                const badge = (typeof GKTStore !== 'undefined' && GKTStore.getHistorySourceBadge)
+                    ? GKTStore.getHistorySourceBadge(h, null)
+                    : { label: '练习', bg: '#f1f5f9', color: '#475569' };
                 return `
-                <a href="index.html?resume=${idx}" class="pf-history-row">
-                    <span style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(cleanTitle)}</span>
+                <a href="index.html?resume=${origIdx}" class="pf-history-row">
+                    <span style="display:inline-flex; align-items:center; gap:7px; min-width:0; flex:1;">
+                        <span style="font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; background:${badge.bg}; color:${badge.color}; flex-shrink:0;">${escapeHtml(badge.label)}</span>
+                        <span style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(cleanTitle)}</span>
+                    </span>
                     <span style="font-size:12px; color:#2563eb; font-weight:700; white-space:nowrap;">${modeMap[h.mode] || '刷题'} · 第 ${h.currentIndex || 1}/${h.total || '?'} 题</span>
                 </a>`;
             }).join('');
@@ -644,8 +700,17 @@ function handleImportFullBackup(event) {
 }
 
 function dangerClearAnswersOnly() {
-    const word = prompt('此操作将清空全部试卷作答进度与错题记录（保留自定义题库、机构与复盘笔记）。\n请输入大写 CLEAR 确认：');
+    const word = prompt('此操作将清空全部试卷作答进度、热力图与错题记录（保留自定义题库、机构与复盘笔记）。\n请输入大写 CLEAR 确认：');
     if (word !== 'CLEAR') return;
+    const prev = GKTStore.readUserDataSnapshot();
+    const nowTs = Date.now();
+    const nextResetAt = { ...(prev.paperResetAt || {}) };
+    Object.keys(prev.userAnswers || {}).forEach(pid => { nextResetAt[pid] = nowTs; });
+    const prevWrongs = GKTStore.readWrongsSnapshot();
+    const tombWrongs = {};
+    Object.keys(prevWrongs).forEach(k => {
+        tombWrongs[k] = { ...(prevWrongs[k] || {}), deletedAt: nowTs, updatedAt: nowTs };
+    });
     GKTStore.mergeAndSaveUserData({
         userAnswers: {},
         answerTimestamps: {},
@@ -653,9 +718,12 @@ function dangerClearAnswersOnly() {
         examSubmitted: {},
         examRemainingTime: {},
         questionTimeSpent: {},
+        paperResetAt: nextResetAt,
+        dailyActivity: {},
         practiceHistory: []
     });
-    localStorage.setItem(STORAGE_KEY_WRONGS, '{}');
+    localStorage.setItem(STORAGE_KEY_WRONGS, JSON.stringify(tombWrongs));
+    GKTStore.pushCloudProgress().catch(() => {});
     initProfilePage();
     showPfToast('已清空全部作答进度（题库与笔记已保留）');
 }

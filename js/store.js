@@ -272,6 +272,196 @@ function getMergedTeachersFrom(builtinTeachers, customTeachersList, papersSource
 // =========================================================================
 // 公共 Store 对象：跨页面安全读写、防覆盖合并、分片加载器、云同步与 AI 打包
 // =========================================================================
+function getHistorySourceBadge(h, papersMap) {
+    const st = String((h && h.sourceType) || '').trim();
+    const pid = String((h && h.paperId) || '').trim();
+    const key = String((h && h.key) || '').trim();
+    const title = String((h && h.title) || '');
+    const mode = String((h && h.mode) || '');
+
+    let label = '';
+    if (st === 'wrong' || mode === 'wrong' || key === 'wrong_center') {
+        label = '错题';
+    } else if (st === 'flagged' || pid === 'paper_flagged_view') {
+        label = '收藏';
+    } else if (st === 'random' || pid === 'paper_card_draw' || key.startsWith('card_draw_') || title.includes('极速抽卡') || title.includes('随机抽题')) {
+        label = '随机抽题';
+    } else if (st === 'filter' || pid === 'paper_filtered_view' || key.startsWith('filter_') || (h && h.filterState)) {
+        label = '随机抽题';
+    } else if (st === '真题' || st === '模拟' || st === '专题') {
+        label = st;
+    } else {
+        const p = papersMap && pid ? papersMap[pid] : null;
+        if (p) {
+            label = inferPaperExamKind(p);
+        } else if (/真题|[ABC][类卷]|副省级|地市级|行政执法|省市卷|县乡卷/.test(title)) {
+            label = '真题';
+        } else if (/模拟|模考|押题/.test(title)) {
+            label = '模拟';
+        } else {
+            label = '专题';
+        }
+    }
+
+    const styles = {
+        '真题': { bg: '#dbeafe', color: '#1d4ed8' },
+        '模拟': { bg: '#e0e7ff', color: '#4338ca' },
+        '专题': { bg: '#dcfce7', color: '#15803d' },
+        '随机抽题': { bg: '#f3e8ff', color: '#7e22ce' },
+        '错题': { bg: '#fee2e2', color: '#b91c1c' },
+        '收藏': { bg: '#fef3c7', color: '#b45309' }
+    };
+    const stObj = styles[label] || { bg: '#f1f5f9', color: '#475569' };
+    return { label, bg: stObj.bg, color: stObj.color };
+}
+
+function getHistoryBucket(h, papersMap) {
+    const lbl = getHistorySourceBadge(h, papersMap).label;
+    if (lbl === '真题' || lbl === '模拟' || lbl === '专题' || lbl === '随机抽题') return lbl;
+    return '其他';
+}
+
+function trimPracticeHistoryPerCategory(list, perCatLimit = 10, papersMap = null) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const sorted = list
+        .filter(h => h && h.key)
+        .slice()
+        .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+    const counts = {};
+    const out = [];
+    for (const h of sorted) {
+        if (seen.has(h.key)) continue;
+        seen.add(h.key);
+        const bucket = getHistoryBucket(h, papersMap);
+        counts[bucket] = (counts[bucket] || 0) + 1;
+        if (counts[bucket] <= perCatLimit) {
+            out.push(h);
+        }
+    }
+    return out;
+}
+
+function autoClassifyQuestion(q) {
+    if (!q || typeof q !== 'object') return q;
+    const domain = q.domain || 'xingce';
+    if (domain !== 'xingce') return q;
+
+    const mod = String(q.module || '').trim();
+    const stem = String(q.stem || q.name || '');
+    const analysis = String(q.analysis || q.answerExplanation || '');
+    const txt = stem + '\n' + analysis;
+    const opts = Array.isArray(q.options) ? q.options : [];
+    const stemImgs = Array.isArray(q.stemImages) ? q.stemImages : [];
+    const hasMat = !!(q.material || q.materialId);
+
+    const noisyTagRe = /^(?:20\d{2}\s*(?:国考|浙江|福建|省考|联考|行政执法|副省|地市).*|(?:浙江|国考|福建)行测.*)$/;
+    const cleanTags = (Array.isArray(q.tags) ? q.tags : [])
+        .map(t => String(t || '').trim())
+        .filter(t => t && !noisyTagRe.test(t));
+
+    let curSub = String(q.subModule || '').trim();
+    const inferredTags = [];
+
+    if (mod === '政治理论') {
+        curSub = '';
+        if (/马克思|唯物|辩证|矛盾|量变|质变|实践|真理|生产力|生产关系|经济基础|上层建筑|哲学/.test(txt)) inferredTags.push('马原哲学');
+        if (/二十大|二十届|全会|习近平|新思想|中国式现代化|高质量发展|新质生产力|两个确立/.test(txt)) inferredTags.push('新思想');
+        if (/从严治党|党建|党性|党内法规|民主集中制|政绩观|基层党组织|群众路线/.test(txt)) inferredTags.push('党史党建');
+        if (/法治|依法治国|以德治国|平安中国|基层治理|国家安全|应急管理|多党合作|政协/.test(txt)) inferredTags.push('法治与治理');
+        if (/财政|货币|经济|产业|十五五|就业|科技强国|基础研究|绿色|双碳|美丽中国|对外开放/.test(txt)) inferredTags.push('经济与科技政策');
+        if (inferredTags.length === 0) inferredTags.push('政治理论');
+    } else if (mod === '常识判断') {
+        if (!curSub) {
+            if (/《[^》]*(?:法|法典|条例|规定|办法|诉讼)》|宪法|民法典|刑法|行政处罚|行政许可|行政复议|行政诉讼|著作权|专利|商标|劳动合同|犯罪|违法/.test(txt)) {
+                curSub = '法律常识'; inferredTags.push('法律常识');
+            } else if (/GDP|CPI|PPI|通货膨胀|货币政策|财政政策|利率|汇率|关税|顺差|逆差|贸易|股票|债券|社保|医保|公积金|养老保险|民营经济/.test(txt)) {
+                curSub = '经济与管理'; inferredTags.push('经济常识');
+            } else if (/赤道|经度|纬度|节气|气候|季风|洋流|高原|盆地|平原|山脉|河流|湖泊|地震|火山|板块|土壤|植被|太阳|月球|行星|恒星|潮汐/.test(txt)) {
+                curSub = '地理国情与天文'; inferredTags.push('地理国情');
+            } else if (/朝代|先秦|秦|汉|唐|宋|元|明|清|民国|近代|古籍|诗经|唐诗|宋词|典故|成语|书法|绘画|乐器|戏曲|非遗|建筑|园林|石窟|文物|孔子|老子|庄子|孙中山|红军|抗战/.test(txt)) {
+                curSub = '人文历史'; inferredTags.push('历史人文');
+            } else {
+                curSub = '科技与生活'; inferredTags.push('科技与生活');
+            }
+        }
+    } else if (mod === '言语理解与表达') {
+        if (hasMat) inferredTags.push('篇章阅读');
+        const avgOptLen = opts.reduce((acc, o) => acc + String(o.text || o.content || '').trim().length, 0) / Math.max(1, opts.length);
+        if (/重新排列|语序正确|排序正确/.test(stem)) {
+            if (!curSub) curSub = '语句排序';
+            inferredTags.push('语句排序');
+        } else if (/(?:依次)?填入[画划]横线部分|填入文中[画划]横线/.test(stem)) {
+            if (avgOptLen <= 11 && !opts.some(o => /[，。]/.test(String(o.text || '')))) {
+                if (!curSub) curSub = '词语填空';
+                inferredTags.push('实词成语辨析');
+            } else {
+                inferredTags.push('语句填空');
+            }
+        } else if (/接下来最(?:可能|不可能)|下文最可能/.test(stem)) {
+            inferredTags.push('接语选择');
+        } else if (/意在说明|主要说明|主要介绍|主要强调|核心思想|主旨|概括|标题|中心意思|主要解释/.test(stem)) {
+            if (!curSub) curSub = '中心理解';
+            inferredTags.push(/标题/.test(stem) ? '标题填入' : '中心理解');
+        } else if (/相符|不相符|说法正确|说法错误|不符合这段文字|可以推出|没有提及|未提及|文中提到|印证/.test(stem)) {
+            inferredTags.push('细节理解');
+        } else if (!curSub) {
+            curSub = '中心理解';
+            inferredTags.push('片段阅读');
+        }
+    } else if (mod === '判断推理') {
+        if (!curSub) {
+            if (/根据上述定义|属于上述定义|符合上述定义|不符合上述定义/.test(stem)) {
+                curSub = '定义判断'; inferredTags.push('定义判断');
+            } else if (stemImgs.length > 0 || /填入问号处|呈现一定的规律性|六个图形分为两类|外表面展开图|多面体|三视图|截面|拼合而成|纸盒/.test(stem)) {
+                if (/正方体|纸盒|展开图|多面体|立体|三视图|左视图|主视图|俯视图|截面|魔方|拼合/.test(txt)) {
+                    curSub = '空间图推'; inferredTags.push('空间重构');
+                } else {
+                    curSub = '平面图推'; inferredTags.push('平面图推');
+                }
+            } else if ((/对于\s*[（(]\s*[）)]\s*相当于|[:：].*[:：]/.test(stem) && stem.length <= 65) || (stem.length <= 35 && /[:：]/.test(stem))) {
+                curSub = '类比推理'; inferredTags.push('类比推理');
+            } else {
+                curSub = '逻辑判断';
+                if (/削弱|质疑|反驳/.test(stem)) inferredTags.push('论证削弱');
+                else if (/支持|加强/.test(stem)) inferredTags.push('论证加强');
+                else if (/前提|假设/.test(stem)) inferredTags.push('前提假设');
+                else if (/如果.*那么|只有.*才|除非.*否则|不能推出/.test(txt)) inferredTags.push('翻译推理');
+                else inferredTags.push('逻辑判断');
+            }
+        }
+    } else if (mod === '数量关系') {
+        if (!curSub) {
+            if (/填入括号|缺失的数字|数列/.test(stem)) { curSub = '数字推理'; inferredTags.push('数字推理'); }
+            else if (/牛吃草|抽水机|检票口/.test(txt)) { curSub = '牛吃草问题'; inferredTags.push('牛吃草'); }
+            else if (/工程队|施工|完工|合作.*天|单独完成|效率|工作量/.test(stem)) { curSub = '工程问题'; inferredTags.push('工程问题'); }
+            else if (/速度|匀速|加速|追上|相遇|相向|同向|出发|往返|航行|钟表|时针|分针/.test(stem)) { curSub = '行程问题'; inferredTags.push('行程问题'); }
+            else if (/定价|售价|成本|利润|打.*折|降价|涨价|促销|折扣|盈利|亏损|补贴|报酬/.test(stem)) { curSub = '经济利润'; inferredTags.push('经济利润'); }
+            else if (/概率|多少种.*(?:可能|方法|方案|选法|排法)|随机抽取|随机选择|选派|排列/.test(stem)) { curSub = '排列组合与概率'; inferredTags.push(/概率/.test(stem) ? '概率问题' : '排列组合'); }
+            else if (/三角形|正方形|长方形|矩形|圆形|圆柱|圆锥|球体|正方体|长方体|梯形|菱形|面积|体积|周长|边长|半径|直径|对角线/.test(stem)) { curSub = '几何问题'; inferredTags.push('几何问题'); }
+            else if (/至少.*(?:才能保证|需要|多少)|至多|最大(?:值|利润|面积)|最小(?:值|可能)|最多.*多少|最少.*多少/.test(stem)) { curSub = '最值与构造'; inferredTags.push('最值问题'); }
+            else if (/浓度|溶液|年龄|岁|星期|周[一二三四五六日]|容斥|三集合|两集合|周期/.test(stem)) { curSub = '周期日期与其他'; inferredTags.push('周期日期与其他'); }
+            else { curSub = '和差倍比与方程'; inferredTags.push('和差倍比'); }
+        }
+    } else if (mod === '资料分析') {
+        if (!curSub) {
+            if (/能够从上述资料中推出|不能从上述资料中推出|下列说法正确|下列说法错误|无法从上述资料中推出/.test(stem)) { curSub = '综合分析'; inferredTags.push('综合判断'); }
+            else if (/占.*比重|比重.*(?:上升|下降|变化)|饼图|占比/.test(stem)) { curSub = '比重问题'; inferredTags.push('比重问题'); }
+            else if (/平均每|场均|月均|日均|均价|人均|多少倍/.test(stem)) { curSub = '平均数与倍数'; inferredTags.push(/倍/.test(stem) ? '倍数计算' : '平均数'); }
+            else if (/同比增[长加]了?多少|环比增量|同比增量|增量最大|增量最小|增加了\s*[（(]|减少了\s*[（(]/.test(stem)) { curSub = '增长量'; inferredTags.push('一般增长量'); }
+            else if (/增速最快|增速最慢|增长率|同比增速|环比增速|增速比|增幅/.test(stem)) { curSub = '增长率'; inferredTags.push('一般增长率'); }
+            else if (/从小到大|从大到小|最高的是|最低的是|最大的是|最小的是|差值最小|有几个|变化趋势|柱状图|折线图|之和|总和/.test(stem)) { curSub = '简单计算'; inferredTags.push('简单计算与比较'); }
+            else { curSub = '现期与基期'; inferredTags.push('现期与基期'); }
+        }
+    }
+
+    const mergedTags = [...cleanTags];
+    inferredTags.forEach(t => { if (t && !mergedTags.includes(t)) mergedTags.push(t); });
+    q.subModule = curSub;
+    q.tags = mergedTags.slice(0, 3);
+    return q;
+}
+
 window.GKTStore = {
     STORAGE_KEY_PAPERS,
     STORAGE_KEY_DATA,
@@ -294,6 +484,10 @@ window.GKTStore = {
     setLocalOnlyMode,
     getOrgIcon,
     inferPaperExamKind,
+    autoClassifyQuestion,
+    getHistorySourceBadge,
+    getHistoryBucket,
+    trimPracticeHistoryPerCategory,
     getQuestionPatchKey,
     applyQuestionPatch,
     getNormalizedAnswersList,
@@ -763,7 +957,7 @@ window.GKTStore = {
             questionTimeSpent: (src.questionTimeSpent && typeof src.questionTimeSpent === 'object') ? src.questionTimeSpent : {},
             questionNotes: (src.questionNotes && typeof src.questionNotes === 'object') ? src.questionNotes : {},
             customTeachers: Array.isArray(src.customTeachers) ? src.customTeachers : [],
-            practiceHistory: Array.isArray(src.practiceHistory) ? src.practiceHistory.slice(0, 5) : [],
+            practiceHistory: Array.isArray(src.practiceHistory) ? trimPracticeHistoryPerCategory(src.practiceHistory, 10) : [],
             paperOverrides: (src.paperOverrides && typeof src.paperOverrides === 'object') ? src.paperOverrides : {},
             questionPatches: (src.questionPatches && typeof src.questionPatches === 'object') ? src.questionPatches : {},
             aiReviewReports: Array.isArray(src.aiReviewReports) ? src.aiReviewReports : [],
@@ -1004,12 +1198,22 @@ window.GKTStore = {
         if (patch && typeof patch === 'object') {
             for (const key in patch) {
                 if (patch[key] === undefined) continue;
-                if (key === 'customTeachers' && Array.isArray(patch.customTeachers)) {
+                if (key === 'deletedTeacherIds' && patch.deletedTeacherIds && typeof patch.deletedTeacherIds === 'object') {
+                    merged.deletedTeacherIds = { ...(latest.deletedTeacherIds || {}), ...patch.deletedTeacherIds };
+                } else if (key === 'customTeachers' && Array.isArray(patch.customTeachers)) {
                     merged.customTeachers = this._mergeByIdList(latest.customTeachers, patch.customTeachers);
                 } else {
                     merged[key] = patch[key];
                 }
             }
+        }
+        // 应用机构/名师删除墓碑，防止被删除的档案在合并时复活
+        if (merged.deletedTeacherIds && Array.isArray(merged.customTeachers)) {
+            merged.customTeachers = merged.customTeachers.filter(t => {
+                if (!t || !t.id) return false;
+                const delAt = Number(merged.deletedTeacherIds[t.id]) || 0;
+                return !(delAt > 0 && delAt >= (Number(t.updatedAt) || 0));
+            });
         }
         const safe = this.migrateUserDataIfNeeded(merged);
         try {
@@ -1120,16 +1324,40 @@ window.GKTStore = {
         if (remote.profilePrefs && Object.keys(remote.profilePrefs).length > 0) {
             const nextPrefs = { ...(local.profilePrefs || {}) };
             for (const pk in remote.profilePrefs) {
-                if (remote.profilePrefs[pk] !== undefined && remote.profilePrefs[pk] !== '' && (nextPrefs[pk] === undefined || nextPrefs[pk] === '')) {
-                    nextPrefs[pk] = remote.profilePrefs[pk];
+                const rv = remote.profilePrefs[pk];
+                if (pk === 'preferredTeachersByModule' && rv && typeof rv === 'object') {
+                    const localMap = (nextPrefs.preferredTeachersByModule && typeof nextPrefs.preferredTeachersByModule === 'object')
+                        ? { ...nextPrefs.preferredTeachersByModule } : {};
+                    for (const mk in rv) {
+                        if (rv[mk] && !localMap[mk]) {
+                            localMap[mk] = rv[mk];
+                            changed = true;
+                        }
+                    }
+                    nextPrefs.preferredTeachersByModule = localMap;
+                } else if (rv !== undefined && rv !== '' && (nextPrefs[pk] === undefined || nextPrefs[pk] === '')) {
+                    nextPrefs[pk] = rv;
                     changed = true;
                 }
             }
             out.profilePrefs = nextPrefs;
         }
 
-        // 4. customTeachers / aiReviewReports 按 id 去重合并
-        const mergedTeachers = this._mergeByIdList(local.customTeachers, remote.customTeachers);
+        // 4. customTeachers / aiReviewReports 按 id 去重合并（支持 deletedTeacherIds 墓碑防复活）
+        const nextDeletedTeachers = { ...(local.deletedTeacherIds || {}) };
+        for (const tid in (remote.deletedTeacherIds || {})) {
+            const rts = Number(remote.deletedTeacherIds[tid]) || 0;
+            if (rts > (Number(nextDeletedTeachers[tid]) || 0)) {
+                nextDeletedTeachers[tid] = rts;
+                changed = true;
+            }
+        }
+        out.deletedTeacherIds = nextDeletedTeachers;
+        const mergedTeachers = this._mergeByIdList(local.customTeachers, remote.customTeachers).filter(t => {
+            if (!t || !t.id) return false;
+            const delAt = Number(nextDeletedTeachers[t.id]) || 0;
+            return !(delAt > 0 && delAt >= (Number(t.updatedAt) || 0));
+        });
         if (mergedTeachers.length !== (local.customTeachers || []).length) {
             out.customTeachers = mergedTeachers;
             changed = true;
@@ -1141,7 +1369,7 @@ window.GKTStore = {
         if (mergedReports.length !== (local.aiReviewReports || []).length) changed = true;
         out.aiReviewReports = mergedReports;
 
-        // 5. practiceHistory 按 key 合并保留最新 5 条
+        // 5. practiceHistory 按 key 合并，每类（真题/模拟/专题/随机抽题/其他）各自保留最新 10 条
         const hMap = {};
         (local.practiceHistory || []).forEach(h => { if (h && h.key) hMap[h.key] = h; });
         (remote.practiceHistory || []).forEach(rh => {
@@ -1152,7 +1380,7 @@ window.GKTStore = {
                 changed = true;
             }
         });
-        out.practiceHistory = Object.values(hMap).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0)).slice(0, 5);
+        out.practiceHistory = trimPracticeHistoryPerCategory(Object.values(hMap), 10);
 
         // 6. paperOverrides & questionPatches 按 updatedAt 合并
         ['paperOverrides', 'questionPatches'].forEach(field => {
@@ -1313,12 +1541,35 @@ window.GKTStore = {
                 rawQs = merged;
             } else if (meta.dataFile) {
                 try {
-                    const res = await fetch(meta.dataFile, { cache: 'no-cache' });
-                    if (!res.ok) return [];
-                    const data = await res.json();
+                    if (!this._rawFileCache) this._rawFileCache = {};
+                    let data = this._rawFileCache[meta.dataFile];
+                    if (!data) {
+                        const res = await fetch(meta.dataFile, { cache: 'no-cache' });
+                        if (!res.ok) return [];
+                        data = await res.json();
+                        this._rawFileCache[meta.dataFile] = data;
+                    }
                     let list = [];
                     if (Array.isArray(data.questions)) {
                         list = data.questions;
+                    } else if (data.questionsById && data.paperDefs && data.paperDefs[paperId]) {
+                        const pDef = data.paperDefs[paperId];
+                        const matsById = data.materialsById || {};
+                        list = (pDef.refs || []).map(ref => {
+                            const baseQ = data.questionsById[ref.id];
+                            if (!baseQ) return null;
+                            const hydrated = {
+                                ...baseQ,
+                                id: ref.id,
+                                serialNumber: ref.serialNumber,
+                                paperId,
+                                module: ref.module || baseQ.module
+                            };
+                            if (ref.materialId && matsById[ref.materialId]) {
+                                hydrated.material = matsById[ref.materialId];
+                            }
+                            return hydrated;
+                        }).filter(Boolean);
                     } else if (Array.isArray(data.papers)) {
                         let seq = 0;
                         data.papers.forEach(sp => {

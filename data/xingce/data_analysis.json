@@ -70,7 +70,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "增长量计算"
+        "增长量计算",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -122,7 +123,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "两期比重"
+        "两期比重",
+        "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -226,7 +228,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "现期倍数"
+        "现期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -278,7 +281,8 @@
       "module": "资料分析",
       "subModule": "现期与基期",
       "tags": [
-        "基期计算"
+        "基期计算",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -327,7 +331,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "现期倍数"
+        "现期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -376,7 +381,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "基期比重"
+        "基期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -425,7 +431,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -473,7 +480,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "综合判断"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -521,7 +530,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "现期倍数"
+        "现期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -572,7 +582,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -623,7 +634,8 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "简单加减计算"
+        "简单加减计算",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -674,7 +686,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -724,7 +737,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "现期与基期"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -774,7 +789,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "增长量比较"
+        "增长量比较",
+        "一般增长量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -825,7 +841,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "现期倍数"
+        "现期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -927,7 +944,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "两期比重"
+        "两期比重",
+        "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -978,7 +996,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "增长量比较"
+        "增长量比较",
+        "一般增长量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1033,7 +1052,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1084,7 +1104,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1186,7 +1207,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1236,7 +1258,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "现期与基期"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -1286,7 +1310,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1338,7 +1363,8 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "简单加减计算"
+        "简单加减计算",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1390,7 +1416,8 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "直接找数"
+        "直接找数",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1442,7 +1469,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "年均增长量"
+        "年均增长量",
+        "一般增长量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1494,7 +1522,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "两期比重"
+        "两期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1547,7 +1576,8 @@
       "subModule": "现期与基期",
       "tags": [
         "基期和差",
-        "统计表"
+        "统计表",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1599,7 +1629,8 @@
       "subModule": "平均数与倍数",
       "tags": [
         "现期平均数",
-        "统计表"
+        "统计表",
+        "平均数"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1651,7 +1682,8 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表"
+        "统计表",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1703,7 +1735,8 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "统计表"
+        "统计表",
+        "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1759,7 +1792,8 @@
       "subModule": "综合分析",
       "tags": [
         "综合分析",
-        "统计表"
+        "统计表",
+        "综合判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1811,7 +1845,8 @@
       "subModule": "现期与基期",
       "tags": [
         "统计表",
-        "基期计算"
+        "基期计算",
+        "基期量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1863,7 +1898,8 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表"
+        "统计表",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1967,7 +2003,8 @@
       "subModule": "平均数与倍数",
       "tags": [
         "现期倍数",
-        "统计表"
+        "统计表",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2074,7 +2111,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2123,7 +2161,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "基期倍数"
+        "基期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2172,7 +2211,8 @@
       "module": "资料分析",
       "subModule": "现期与基期",
       "tags": [
-        "排序类"
+        "排序类",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2221,7 +2261,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "基期比重"
+        "基期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2269,7 +2310,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "现期与基期"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -2318,7 +2361,8 @@
       "subModule": "简单计算",
       "tags": [
         "统计表",
-        "直接找数"
+        "直接找数",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2370,7 +2414,8 @@
       "subModule": "比重问题",
       "tags": [
         "两期比重",
-        "统计表"
+        "统计表",
+        "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2422,7 +2467,8 @@
       "subModule": "简单计算",
       "tags": [
         "统计表",
-        "简单加减计算"
+        "简单加减计算",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2474,7 +2520,8 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表"
+        "统计表",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2526,7 +2573,8 @@
       "subModule": "综合分析",
       "tags": [
         "综合分析",
-        "统计表"
+        "统计表",
+        "综合判断"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2577,7 +2625,8 @@
       "module": "资料分析",
       "subModule": "增长率",
       "tags": [
-        "间隔增长率"
+        "间隔增长率",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2675,7 +2724,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "现期倍数"
+        "现期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2724,7 +2774,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "基期比重"
+        "基期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2772,7 +2823,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "综合判断"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -2820,7 +2873,8 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "简单加减计算"
+        "简单加减计算",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2872,7 +2926,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "年均增长量"
+        "年均增长量",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2924,7 +2979,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "基期倍数"
+        "基期倍数",
+        "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3027,7 +3083,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "综合判断"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -3078,7 +3136,8 @@
       "module": "资料分析",
       "subModule": "增长量",
       "tags": [
-        "增长量计算"
+        "增长量计算",
+        "一般增长量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3129,7 +3188,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3180,7 +3240,8 @@
       "module": "资料分析",
       "subModule": "增长率",
       "tags": [
-        "一般增长率"
+        "一般增长率",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3231,7 +3292,8 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "直接找数"
+        "直接找数",
+        "简单计算与比较"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3283,7 +3345,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "综合判断"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -3333,7 +3397,8 @@
       "module": "资料分析",
       "subModule": "平均数与倍数",
       "tags": [
-        "比值计算"
+        "比值计算",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3385,7 +3450,8 @@
       "module": "资料分析",
       "subModule": "增长率",
       "tags": [
-        "一般增长率"
+        "一般增长率",
+        "间隔增长率"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3437,7 +3503,8 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重"
+        "现期比重",
+        "现期与基期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3468,7 +3535,7 @@
         }
       ],
       "answer": "C",
-      "analysis": "💡 考场秒杀 / 放缩定界思路答案：C\n核心切入：化除为乘+高阶项定界\n收入 = 8191 ÷ (1 - 4.5%)，先用 11 − r ≈ 1 + r 估下界：8191 × 1.045 ≈ 8559.6（B项陷阱）；\n因 11 − r 严格大于 1 + r，还需补上 r² 项（8191 × 0.045² ≈ 16.6），真实值 ≈ 8576 → 秒避B坑选C（8577）。\n⚠️ 考场避坑：B项8559是专门针对“误用 8191 × (1 + 4.5%)”设的精确陷阱；另注意结余率分母是基金收入而非基金支出。\n\n📖 粉笔原版解析（保留对照）\n【答案】C\n表中“？”为2019年基金收入，结合材料给出2019年基金支出以及结余率，可判定本题为现期比重问题。定位统计表，2019年基金支出为8191亿元，结余率为4.5%。根据公式结余率 = (基金收入-基金支出)/基金收入，将数据代入公式可得4.5% = (基金收入-8191)/基金收入，则基金收入 = 81911 − 4.5% = 81910.955 ≈ 8577，与C项最接近。\n\n故正确答案为C。",
+      "analysis": "💡 考场秒杀 / 放缩定界思路答案：C\n核心切入：化除为乘+高阶项定界\n收入 = 8191 ÷ (1 - 4.5%)，先用 11 − r ≈ 1 + r 估下界：8191 × 1.045 ≈ 8559.6（B项陷阱）；\n因 11 − r 严格大于 1 + r，还需补上 $r^2$ 项（8191 × 0.$045^2$ ≈ 16.6），真实值 ≈ 8576 → 秒避B坑选C（8577）。\n⚠️ 考场避坑：B项8559是专门针对“误用 8191 × (1 + 4.5%)”设的精确陷阱；另注意结余率分母是基金收入而非基金支出。\n\n📖 粉笔原版解析（保留对照）\n【答案】C\n表中“？”为2019年基金收入，结合材料给出2019年基金支出以及结余率，可判定本题为现期比重问题。定位统计表，2019年基金支出为8191亿元，结余率为4.5%。根据公式结余率 = (基金收入-基金支出)/基金收入，将数据代入公式可得4.5% = (基金收入-8191)/基金收入，则基金收入 = 81911 − 4.5% = 81910.955 ≈ 8577，与C项最接近。\n\n故正确答案为C。",
       "analysisImages": [],
       "material": {
         "passageId": "da-2022-p2",
@@ -3489,7 +3556,8 @@
       "module": "资料分析",
       "subModule": "现期与基期",
       "tags": [
-        "现期计算"
+        "现期计算",
+        "一般增长率"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3540,7 +3608,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "综合判断"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
@@ -3644,7 +3714,8 @@
       "module": "资料分析",
       "subModule": "现期与基期",
       "tags": [
-        "基期计算"
+        "基期计算",
+        "基期量"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3790,7 +3861,9 @@
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
-      "tags": [],
+      "tags": [
+        "现期与基期"
+      ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",

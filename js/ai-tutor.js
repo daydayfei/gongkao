@@ -9,19 +9,236 @@ const aiTutorState = {
     teacherId: '',
     antiSpoiler: true,
     selectedQuickPrompt: '给我破题切入点',
+    manualCardExpanded: false,
     messages: [],
     sending: false,
     abortController: null
 };
 
+const AI_TUTOR_PREF_KEY = 'gongkaotong_preferred_teachers_by_module';
+
+function getAiTutorModuleKey(q, curPaper) {
+    const domainId = (q && q.domain) || (curPaper && curPaper.domain) || (typeof hubState !== 'undefined' ? hubState.domain : 'xingce');
+    const mod = (q && q.module) || (curPaper && curPaper.module) || '综合';
+    return `${domainId}:${mod}`;
+}
+
+function loadPreferredTeachersByModule() {
+    let map = {};
+    try {
+        const raw = localStorage.getItem(AI_TUTOR_PREF_KEY);
+        if (raw) map = JSON.parse(raw) || {};
+    } catch (e) {}
+    if (typeof GKTStore !== 'undefined') {
+        const snap = GKTStore.readUserDataSnapshot();
+        const cloudMap = snap && snap.profilePrefs && snap.profilePrefs.preferredTeachersByModule;
+        if (cloudMap && typeof cloudMap === 'object') {
+            map = { ...cloudMap, ...map };
+        }
+    }
+    return map;
+}
+
+function savePreferredTeacherForModule(modKey, teacherId) {
+    if (!modKey) return;
+    const map = loadPreferredTeachersByModule();
+    if (teacherId) map[modKey] = teacherId;
+    else delete map[modKey];
+    try {
+        localStorage.setItem(AI_TUTOR_PREF_KEY, JSON.stringify(map));
+    } catch (e) {}
+    if (typeof GKTStore !== 'undefined' && GKTStore.saveUserDataPatch) {
+        GKTStore.saveUserDataPatch((ud) => {
+            const prefs = ud.profilePrefs || {};
+            return {
+                profilePrefs: {
+                    ...prefs,
+                    preferredTeachersByModule: { ...(prefs.preferredTeachersByModule || {}), [modKey]: teacherId || '' }
+                }
+            };
+        });
+    }
+}
+
+function getTeacherSkillScore(teacherId) {
+    if (!teacherId || typeof GKTStore === 'undefined') return 0;
+    const ms = GKTStore.getTeacherMasterSkill ? GKTStore.getTeacherMasterSkill(teacherId) : null;
+    if (ms && ms.content) return 3;
+    const cards = GKTStore.getTeacherMethodCards ? GKTStore.getTeacherMethodCards(teacherId) : [];
+    if (cards && cards.length > 0) return 2;
+    return 0;
+}
+
+function resolvePreferredTeacherId(q, curPaper, teachers) {
+    if (!Array.isArray(teachers) || teachers.length === 0) return '';
+    const modKey = getAiTutorModuleKey(q, curPaper);
+    const savedMap = loadPreferredTeachersByModule();
+
+    // 1. 用户曾为当前模块选定过的首选老师
+    if (savedMap[modKey] && teachers.some(t => t.id === savedMap[modKey])) {
+        return savedMap[modKey];
+    }
+
+    // 2. 当前题目或试卷直接关联的老师（如专题卷）
+    const explicitTid = (q && q.teacherId) || (curPaper && curPaper.teacherId) || '';
+    if (explicitTid && teachers.some(t => t.id === explicitTid)) {
+        return explicitTid;
+    }
+
+    // 3. 按当前题目一级模块自动匹配（优先有总 Skill / 方法卡 / 自定义老师）
+    const qMod = (q && q.module) || (curPaper && curPaper.module) || '';
+    const pickBest = (list) => {
+        if (!list.length) return '';
+        const sorted = list.slice().sort((a, b) => {
+            const sa = getTeacherSkillScore(a.id) + (a._isBuiltin ? 0 : 1);
+            const sb = getTeacherSkillScore(b.id) + (b._isBuiltin ? 0 : 1);
+            return sb - sa;
+        });
+        return sorted[0].id;
+    };
+
+    if (qMod) {
+        const exact = teachers.filter(t => t.module && t.module === qMod);
+        if (exact.length > 0) return pickBest(exact);
+        const fuzzy = teachers.filter(t => t.module && (qMod.includes(t.module) || t.module.includes(qMod)));
+        if (fuzzy.length > 0) return pickBest(fuzzy);
+    }
+
+    // 4. 政治类常识题若无常识老师，自动回落匹配政治理论老师
+    if (qMod === '常识判断') {
+        const stem = typeof getQuestionStem === 'function' ? getQuestionStem(q) : String((q && q.stem) || '');
+        if (/习近平|党中央|全会|新时代|马克思主义|中国特色社会主义|党建|二十大/.test(stem)) {
+            const polTeachers = teachers.filter(t => t.module && t.module.includes('政治'));
+            if (polTeachers.length > 0) return pickBest(polTeachers);
+        }
+    }
+
+    return '';
+}
+
 function renderAiTutorMarkdown(md) {
-    let html = escapeHtml(String(md || ''));
-    html = html.replace(/`([^`]+)`/g, '<code style="background:#e2e8f0; padding:1px 5px; border-radius:4px; font-size:12px;">$1</code>');
-    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/^\s*[-*]\s+(.+)$/gm, '<div style="padding-left:12px; text-indent:-10px;">• $1</div>');
-    html = html.replace(/^\s*(\d+)\.\s+(.+)$/gm, '<div style="padding-left:14px; text-indent:-14px;"><strong>$1.</strong> $2</div>');
-    html = html.replace(/\n/g, '<br>');
-    return html;
+    const raw = String(md || '').replace(/\r\n/g, '\n');
+    const lines = raw.split('\n');
+    const blocks = [];
+    let i = 0;
+
+    const fmtInline = (s) => {
+        let h = escapeHtml(s);
+        h = h.replace(/`([^`]+)`/g, '<code class="ai-md-code">$1</code>');
+        h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        h = h.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+        return h;
+    };
+
+    const isPipeRow = (ln) => /^\s*\|.*\|\s*$/.test(ln);
+    const isSepRow = (ln) => /^\s*\|[\s:\-\|]+\|\s*$/.test(ln) && /-/.test(ln);
+    const splitPipe = (ln) => ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+
+    while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // 空行跳过
+        if (!trimmed) {
+            i++;
+            continue;
+        }
+
+        // 代码块 ```
+        if (/^```/.test(trimmed)) {
+            const codeLines = [];
+            i++;
+            while (i < lines.length && !/^```/.test(lines[i].trim())) {
+                codeLines.push(lines[i]);
+                i++;
+            }
+            if (i < lines.length) i++;
+            blocks.push(`<pre class="ai-md-pre"><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+            continue;
+        }
+
+        // 分割线 --- / *** / ___
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            blocks.push('<hr class="ai-md-hr">');
+            i++;
+            continue;
+        }
+
+        // 标题 # ~ ####
+        const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+            const lvl = hMatch[1].length;
+            blocks.push(`<div class="ai-md-h ai-md-h${lvl}">${fmtInline(hMatch[2])}</div>`);
+            i++;
+            continue;
+        }
+
+        // 引用块 >
+        if (/^>\s?/.test(trimmed)) {
+            const qLines = [];
+            while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+                qLines.push(fmtInline(lines[i].trim().replace(/^>\s?/, '')));
+                i++;
+            }
+            blocks.push(`<blockquote class="ai-md-quote">${qLines.join('<br>')}</blockquote>`);
+            continue;
+        }
+
+        // 表格
+        if (isPipeRow(line) && i + 1 < lines.length && isSepRow(lines[i + 1])) {
+            const headers = splitPipe(line);
+            i += 2;
+            const bodyRows = [];
+            while (i < lines.length && isPipeRow(lines[i])) {
+                bodyRows.push(splitPipe(lines[i]));
+                i++;
+            }
+            const th = headers.map(c => `<th>${fmtInline(c)}</th>`).join('');
+            const tb = bodyRows.map(r => `<tr>${r.map(c => `<td>${fmtInline(c)}</td>`).join('')}</tr>`).join('');
+            blocks.push(`<div class="ai-md-table-wrap"><table class="ai-md-table"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`);
+            continue;
+        }
+
+        // 无序列表 - / * / •
+        if (/^\s*[-*•]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) {
+                items.push(`<li>${fmtInline(lines[i].replace(/^\s*[-*•]\s+/, ''))}</li>`);
+                i++;
+            }
+            blocks.push(`<ul class="ai-md-ul">${items.join('')}</ul>`);
+            continue;
+        }
+
+        // 有序列表 1.
+        if (/^\s*\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+                items.push(`<li>${fmtInline(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+                i++;
+            }
+            blocks.push(`<ol class="ai-md-ol">${items.join('')}</ol>`);
+            continue;
+        }
+
+        // 普通段落（连续普通行合并）
+        const pLines = [];
+        while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(#{1,4}\s|```|>\s?|(-{3,}|\*{3,}|_{3,})$)/.test(lines[i].trim()) &&
+            !/^\s*([-*•]|\d+\.)\s+/.test(lines[i]) &&
+            !(isPipeRow(lines[i]) && i + 1 < lines.length && isSepRow(lines[i + 1]))
+        ) {
+            pLines.push(fmtInline(lines[i]));
+            i++;
+        }
+        if (pLines.length > 0) {
+            blocks.push(`<p class="ai-md-p">${pLines.join('<br>')}</p>`);
+        }
+    }
+
+    return blocks.join('');
 }
 
 function getAiTutorTeacherListForCurrentDomain() {
@@ -48,6 +265,12 @@ function openAiTutorDrawer(serialNumber) {
     const q = getQuestionBySerialInCurrentView(serialNumber);
     if (!q) return;
 
+    // 切题或重开前先中止旧请求，防异步响应串台
+    if (aiTutorState.abortController) {
+        try { aiTutorState.abortController.abort(); } catch (e) {}
+        aiTutorState.abortController = null;
+    }
+
     const curPaper = allPapers[currentPaperId] || {};
     const myAns = (userAnswers[currentPaperId] && userAnswers[currentPaperId][serialNumber]) || [];
     const isAnswered = myAns.length > 0 && (!q.is_multi || (multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][serialNumber]));
@@ -60,26 +283,27 @@ function openAiTutorDrawer(serialNumber) {
     // 未作答默认开启防剧透，已作答或背题/错题模式默认关闭
     aiTutorState.antiSpoiler = (currentMode === 'practice' || currentMode === 'exam') && !isAnswered;
 
-    // 填充老师下拉框，优先自动选中当前试卷或题目关联的 teacherId
-    const teachers = getAiTutorTeacherListForCurrentDomain();
+    // 按当前题目模块排序并自动匹配首选老师
+    const qMod = q.module || curPaper.module || '';
+    const teachers = getAiTutorTeacherListForCurrentDomain().slice().sort((a, b) => {
+        const aMatch = (qMod && a.module && (a.module === qMod || qMod.includes(a.module))) ? 1 : 0;
+        const bMatch = (qMod && b.module && (b.module === qMod || qMod.includes(b.module))) ? 1 : 0;
+        if (aMatch !== bMatch) return bMatch - aMatch;
+        return getTeacherSkillScore(b.id) - getTeacherSkillScore(a.id);
+    });
     const sel = document.getElementById('ai-tutor-teacher-select');
-    const preferredTid = q.teacherId || curPaper.teacherId || '';
+    aiTutorState.teacherId = resolvePreferredTeacherId(q, curPaper, teachers);
+    aiTutorState.manualCardExpanded = false;
+
     if (sel) {
         sel.innerHTML = `<option value="">默认公考教练</option>` +
-            teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}${t.module ? `（${escapeHtml(t.module)}）` : ''}</option>`).join('');
-        if (preferredTid && teachers.some(t => t.id === preferredTid)) {
-            aiTutorState.teacherId = preferredTid;
-        } else if (aiTutorState.teacherId && teachers.some(t => t.id === aiTutorState.teacherId)) {
-            // 保留上次选中的同科老师
-        } else {
-            aiTutorState.teacherId = '';
-        }
+            teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}${t.module ? ` · ${escapeHtml(t.module)}` : ''}</option>`).join('');
         sel.value = aiTutorState.teacherId;
     }
 
     const qTag = document.getElementById('ai-tutor-q-tag');
     if (qTag) {
-        qTag.textContent = `第 ${q.serialNumber} 题 · ${q.module || curPaper.module || '综合'}`;
+        qTag.textContent = `第 ${q.serialNumber} 题 · ${qMod || '综合'}`;
     }
 
     const backfillEl = document.getElementById('ai-tutor-backfill-input');
@@ -87,12 +311,19 @@ function openAiTutorDrawer(serialNumber) {
 
     refreshAiTutorDrawerUI();
 
+    document.body.classList.add('ai-tutor-open');
     document.getElementById('ai-tutor-backdrop')?.classList.add('open');
     document.getElementById('ai-tutor-drawer')?.classList.add('open');
 }
 
 function closeAiTutorDrawer() {
+    if (aiTutorState.abortController) {
+        try { aiTutorState.abortController.abort(); } catch (e) {}
+        aiTutorState.abortController = null;
+    }
+    aiTutorState.sending = false;
     aiTutorState.open = false;
+    document.body.classList.remove('ai-tutor-open');
     document.getElementById('ai-tutor-backdrop')?.classList.remove('open');
     document.getElementById('ai-tutor-drawer')?.classList.remove('open');
 }
@@ -100,6 +331,9 @@ function closeAiTutorDrawer() {
 function onAiTutorTeacherChange() {
     const sel = document.getElementById('ai-tutor-teacher-select');
     aiTutorState.teacherId = sel ? sel.value : '';
+    const curPaper = allPapers[currentPaperId] || {};
+    const modKey = getAiTutorModuleKey(aiTutorState.questionObj, curPaper);
+    savePreferredTeacherForModule(modKey, aiTutorState.teacherId);
     aiTutorState.messages = [];
     refreshAiTutorDrawerUI();
 }
@@ -109,39 +343,52 @@ function toggleAiTutorAntiSpoiler() {
     refreshAiTutorDrawerUI();
 }
 
+function toggleAiTutorManualCard() {
+    aiTutorState.manualCardExpanded = !aiTutorState.manualCardExpanded;
+    refreshAiTutorDrawerUI();
+}
+
 function refreshAiTutorDrawerUI() {
     const badge = document.getElementById('ai-tutor-method-badge');
     const sw = document.getElementById('ai-tutor-spoiler-switch');
     const chatSec = document.getElementById('ai-tutor-chat-section');
+    const manualCard = document.getElementById('ai-tutor-manual-card');
+    const manualToggle = document.getElementById('btn-ai-manual-toggle');
     const inputBar = document.getElementById('ai-tutor-input-bar');
     const hasApi = typeof GKTStore !== 'undefined' && GKTStore.hasLocalAiConfig();
 
     if (sw) sw.classList.toggle('on', Boolean(aiTutorState.antiSpoiler));
 
     if (badge) {
+        let skillText = '';
         if (aiTutorState.teacherId && typeof GKTStore !== 'undefined') {
             const masterSkill = GKTStore.getTeacherMasterSkill ? GKTStore.getTeacherMasterSkill(aiTutorState.teacherId) : null;
             if (masterSkill && masterSkill.content) {
-                badge.textContent = masterSkill.chapterCount > 0
-                    ? `已挂载总 Skill（基于 ${masterSkill.chapterCount} 讲提炼）`
-                    : `已挂载该老师总 Skill（约 ${masterSkill.content.length} 字）`;
+                skillText = masterSkill.chapterCount > 0
+                    ? `已挂载总 Skill（${masterSkill.chapterCount} 讲）`
+                    : `已挂载总 Skill`;
             } else {
                 const cards = GKTStore.getTeacherMethodCards(aiTutorState.teacherId);
-                badge.textContent = cards.length > 0
-                    ? `未生成总 Skill（已兜底挂载 ${cards.length} 条方法卡 · 可去学习中心汇总）`
-                    : '未生成总 Skill（可前往学习中心用字幕/讲义提炼）';
+                if (cards.length > 0) skillText = `已挂载 ${cards.length} 条方法卡`;
             }
-        } else {
-            badge.textContent = '默认公考教练';
         }
+        badge.textContent = skillText;
+        badge.style.display = skillText ? 'block' : 'none';
     }
 
     document.querySelectorAll('#ai-tutor-quick-pills .ai-quick-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.includes(aiTutorState.selectedQuickPrompt.slice(0, 4)));
+        btn.classList.toggle('active', btn.textContent.includes(aiTutorState.selectedQuickPrompt.slice(0, 2)));
     });
 
     if (chatSec) chatSec.style.display = hasApi ? 'flex' : 'none';
     if (inputBar) inputBar.style.display = hasApi ? 'flex' : 'none';
+    if (manualToggle) {
+        manualToggle.style.display = hasApi ? 'inline-flex' : 'none';
+        manualToggle.classList.toggle('active', aiTutorState.manualCardExpanded);
+    }
+    if (manualCard) {
+        manualCard.style.display = (!hasApi || aiTutorState.manualCardExpanded) ? 'block' : 'none';
+    }
 
     renderAiTutorMessages();
 }
@@ -150,7 +397,7 @@ function renderAiTutorMessages() {
     const box = document.getElementById('ai-tutor-messages');
     if (!box) return;
     if (aiTutorState.messages.length === 0) {
-        box.innerHTML = `<div style="font-size:12.5px; color:#64748b; padding:10px 12px; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1;">点击上方快捷提问胶囊，或在底部输入你的疑问，AI 将结合所选老师的独家方法卡为你拆解本题。</div>`;
+        box.innerHTML = `<div style="font-size:12.5px; color:#94a3b8; text-align:center; padding:32px 12px;">点下方快捷提问，或直接输入问题</div>`;
         return;
     }
     box.innerHTML = aiTutorState.messages.map((m, idx) => {
@@ -161,13 +408,16 @@ function renderAiTutorMessages() {
             <div class="ai-msg-bubble assistant">
                 <div>${renderAiTutorMarkdown(m.content)}</div>
                 <div class="ai-msg-actions">
-                    <button type="button" class="btn btn-sm" style="font-size:11.5px; padding:3px 9px; color:#1d4ed8; border-color:#bfdbfe; background:#eff6ff;" onclick="saveAiReplyAsTip(${idx})">存为本题速解技巧</button>
-                    <button type="button" class="btn btn-sm" style="font-size:11.5px; padding:3px 9px;" onclick="saveAiReplyAsNote(${idx})">存进复盘笔记</button>
+                    <button type="button" class="btn btn-sm" style="font-size:11.5px; padding:3px 9px; color:#1d4ed8; border-color:#bfdbfe; background:#eff6ff;" onclick="saveAiReplyAsTip(${idx})">存为速解</button>
+                    <button type="button" class="btn btn-sm" style="font-size:11.5px; padding:3px 9px;" onclick="saveAiReplyAsNote(${idx})">存进笔记</button>
                 </div>
             </div>`;
     }).join('');
     if (aiTutorState.sending) {
-        box.innerHTML += `<div class="ai-msg-bubble assistant" style="color:#64748b;">正在结合方法卡思考中...</div>`;
+        box.innerHTML += `<div class="ai-msg-bubble assistant" style="color:#64748b;">思考中...</div>`;
+    }
+    if (typeof GKTUI !== 'undefined' && typeof GKTUI.renderMath === 'function') {
+        GKTUI.renderMath(box);
     }
     const body = document.getElementById('ai-tutor-body');
     if (body) body.scrollTop = body.scrollHeight;
@@ -239,22 +489,27 @@ function copyAiTutorFullPackage() {
     const qPrompt = aiTutorState.selectedQuickPrompt || '给我破题切入点';
     const fullText = `${sys}\n\n【我的问题】：${qPrompt}`;
     const done = () => {
-        const hint = document.getElementById('ai-tutor-manual-hint');
-        if (hint) {
-            const old = hint.textContent;
-            hint.textContent = '✓ 已复制完整提问包！去外部 AI 粘贴后，可将干货回填到下方输入框。';
-            setTimeout(() => { hint.textContent = old; }, 2600);
+        const btn = document.getElementById('btn-ai-copy-pkg');
+        if (btn) {
+            const old = btn.textContent;
+            btn.textContent = '✓ 已复制';
+            setTimeout(() => { btn.textContent = old; }, 2000);
+        } else if (window.GKTUI) {
+            GKTUI.showToast('已复制提问包', 'success');
         }
     };
+    const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = fullText;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullText).then(done).catch(() => {
-            const ta = document.createElement('textarea');
-            ta.value = fullText;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); done(); } catch (e) {}
-            document.body.removeChild(ta);
-        });
+        navigator.clipboard.writeText(fullText).then(done).catch(fallbackCopy);
+    } else {
+        fallbackCopy();
     }
 }
 
@@ -296,8 +551,8 @@ async function sendAiTutorMessage(overrideText = null) {
         ];
         const reply = await GKTStore.callLocalAiChat(apiMessages, {
             temperature: 0.4,
-            maxTokens: 1600,
-            timeoutMs: 60000,
+            maxTokens: 4096,
+            timeoutMs: 90000,
             signal: aiTutorState.abortController.signal
         });
         aiTutorState.messages.push({ role: 'assistant', content: reply });
@@ -375,8 +630,69 @@ function saveBackfillAsNote() {
     saveTextToCurrentQuestionNote(txt);
 }
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && aiTutorState.open) {
-        closeAiTutorDrawer();
+// Escape 关闭统一由 js/app.js 的 setupKeyboardListeners 按层级（草稿 → 问名师 → 弹窗）处理
+
+// 桌面端「问名师」侧栏宽度拖拽调节（左侧题目区实时自适应剩余宽度）
+(function initAiTutorResizer() {
+    const STORAGE_KEY_W = 'gongkaotong_ai_drawer_width';
+    const DEFAULT_W = 420;
+    const MIN_W = 320;
+
+    function clampWidth(w) {
+        const maxW = Math.max(MIN_W, Math.min(760, Math.floor(window.innerWidth * 0.62)));
+        return Math.max(MIN_W, Math.min(maxW, Math.round(w)));
     }
-});
+
+    function applyWidth(w, save) {
+        const cw = clampWidth(w);
+        document.documentElement.style.setProperty('--ai-drawer-width', cw + 'px');
+        if (save) {
+            try { localStorage.setItem(STORAGE_KEY_W, String(cw)); } catch (e) {}
+        }
+    }
+
+    try {
+        const saved = Number(localStorage.getItem(STORAGE_KEY_W));
+        if (saved && saved >= MIN_W) applyWidth(saved, false);
+    } catch (e) {}
+
+    function bind() {
+        const handle = document.getElementById('ai-tutor-resizer');
+        if (!handle || handle.dataset.bound) return;
+        handle.dataset.bound = '1';
+
+        let dragging = false;
+        handle.addEventListener('pointerdown', (e) => {
+            if (window.innerWidth <= 1024) return;
+            dragging = true;
+            document.body.classList.add('ai-tutor-resizing');
+            handle.setPointerCapture?.(e.pointerId);
+            e.preventDefault();
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            applyWidth(window.innerWidth - e.clientX, false);
+        });
+
+        const stopDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            document.body.classList.remove('ai-tutor-resizing');
+            const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ai-drawer-width'), 10) || DEFAULT_W;
+            applyWidth(cur, true);
+        };
+        window.addEventListener('pointerup', stopDrag);
+        window.addEventListener('pointercancel', stopDrag);
+
+        handle.addEventListener('dblclick', () => {
+            applyWidth(DEFAULT_W, true);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bind);
+    } else {
+        bind();
+    }
+})();

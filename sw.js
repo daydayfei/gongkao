@@ -1,25 +1,26 @@
-const CACHE_NAME = 'gongkaotong-cache-v63';
+const CACHE_NAME = 'gongkaotong-cache-v91';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './practice.html',
   './study.html',
   './manage.html',
   './profile.html',
   './review.html',
-  './css/desktop.css?v=54',
+  './css/desktop.css?v=60',
   './css/mobile.css',
-  './css/unified-v2.css?v=7',
-  './js/ui-common.js?v=7',
-  './js/store.js?v=5',
+  './css/unified-v2.css?v=15',
+  './js/ui-common.js?v=8',
+  './js/store.js?v=10',
   './js/local-fs.js?v=5',
-  './js/app.js?v=5',
+  './js/app.js?v=18',
   './js/print-export.js?v=5',
-  './js/answer-sheet.js?v=5',
-  './js/ai-tutor.js?v=5',
-  './js/hub.js?v=5',
-  './js/manage.js?v=5',
-  './js/profile.js?v=5',
-  './js/study.js?v=5',
+  './js/answer-sheet.js?v=7',
+  './js/ai-tutor.js?v=9',
+  './js/hub.js?v=18',
+  './js/manage.js?v=8',
+  './js/profile.js?v=10',
+  './js/study.js?v=6',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -49,7 +50,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isCoreAsset = event.request.mode === 'navigate' || /\.(html|js|css)$/.test(reqUrl.pathname) || reqUrl.pathname === '/';
+  const isSameOrigin = reqUrl.origin === self.location.origin;
+  const isCoreAsset = isSameOrigin && (event.request.mode === 'navigate' || /\.(html|js|css|json)$/.test(reqUrl.pathname) || reqUrl.pathname === '/');
 
   event.respondWith(
     fetch(isCoreAsset ? new Request(event.request, { cache: 'no-cache' }) : event.request)

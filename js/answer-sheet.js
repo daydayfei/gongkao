@@ -151,6 +151,7 @@ function submitAnswerSheetMode() {
     const questions = getQuestions();
     if (!questions || !questions.length) return;
     const curAns = userAnswers[currentPaperId] || {};
+    const alreadySubmitted = !!examSubmitted[currentPaperId];
     let correctCount = 0;
     let wrongCount = 0;
     const modStatsMap = {};
@@ -161,27 +162,32 @@ function submitAnswerSheetMode() {
             if (!multiSubmitted[currentPaperId]) multiSubmitted[currentPaperId] = {};
             multiSubmitted[currentPaperId][s] = true;
         }
-        const isRight = checkIsCorrect(q);
+        const hasKey = (typeof hasOfficialAnswer === 'function') ? hasOfficialAnswer(q) : true;
+        const isRight = hasKey && checkIsCorrect(q);
         const hasAns = (curAns[s] || []).length > 0;
-        if (isRight) correctCount++;
-        else wrongCount++;
+        if (hasKey) {
+            if (isRight) correctCount++;
+            else wrongCount++;
 
-        // 自动将错题（含未填错题或错选题）归入全局错题本
-        if (hasAns || !isRight) {
-            updateWrongRecord(q, isRight);
+            // 防重复提交叠加错题计数
+            if (!alreadySubmitted && (hasAns || !isRight)) {
+                updateWrongRecord(q, isRight);
+            }
         }
 
         const m = q.module || '综合';
         if (!modStatsMap[m]) modStatsMap[m] = { module: m, total: 0, correct: 0, wrong: 0 };
-        modStatsMap[m].total++;
-        if (isRight) modStatsMap[m].correct++;
-        else modStatsMap[m].wrong++;
+        if (hasKey) {
+            modStatsMap[m].total++;
+            if (isRight) modStatsMap[m].correct++;
+            else modStatsMap[m].wrong++;
+        }
     });
 
     examSubmitted[currentPaperId] = true;
     persistUserData();
     const answeredInSheet = questions.filter(q => (curAns[q.serialNumber] || []).length > 0).length;
-    if (answeredInSheet > 0 && typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
+    if (!alreadySubmitted && answeredInSheet > 0 && typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
         GKTStore.recordDailyActivity({ answered: answeredInSheet, correct: correctCount });
     }
     renderSheet();

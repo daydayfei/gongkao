@@ -26,6 +26,55 @@ function isSafeImageUrl(url) {
     return /^(?:https?:\/\/|\/|images\/|\.\/|data:image\/(?:png|jpeg|jpg|gif|webp);base64,)/i.test(String(url || '').trim());
 }
 
+function formatMaterialTextHtml(rawText, hasImages) {
+    const src = String(rawText || '').trim();
+    if (!src) return '';
+    const lines = src.split(/\r?\n/);
+    const outBlocks = [];
+    let textBuf = [];
+
+    const flushText = () => {
+        if (!textBuf.length) return;
+        const joined = textBuf.join('\n').trim();
+        textBuf = [];
+        if (!joined) return;
+        const rendered = renderMarkdownImagesInEscapedHtml(escapeHtml(joined), {
+            wrapClass: 'material-img-wrap',
+            imgClass: 'zoomable-img'
+        }).replace(/\n/g, '<br>');
+        outBlocks.push(`<div class="material-para">${rendered}</div>`);
+    };
+
+    const isPipeRow = (ln) => /^\s*\|.*\|\s*$/.test(ln);
+    const isSepRow = (ln) => /^\s*\|[\s:\-\|]+\|\s*$/.test(ln) && /-/.test(ln);
+    const parseCells = (ln) => ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+
+    let i = 0;
+    while (i < lines.length) {
+        if (isPipeRow(lines[i]) && i + 1 < lines.length && isSepRow(lines[i + 1])) {
+            flushText();
+            const headerCells = parseCells(lines[i]);
+            i += 2;
+            const bodyRows = [];
+            while (i < lines.length && isPipeRow(lines[i])) {
+                bodyRows.push(parseCells(lines[i]));
+                i++;
+            }
+            // 下方已有原版表格配图时，剥离冗余手打 Markdown 表格
+            if (!hasImages) {
+                const thHtml = headerCells.map(c => `<th>${escapeHtml(c)}</th>`).join('');
+                const tbHtml = bodyRows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+                outBlocks.push(`<div class="material-table-scroll"><table class="material-md-table"><thead><tr>${thHtml}</tr></thead><tbody>${tbHtml}</tbody></table></div>`);
+            }
+        } else {
+            textBuf.push(lines[i]);
+            i++;
+        }
+    }
+    flushText();
+    return outBlocks.join('');
+}
+
 function renderMarkdownImagesInEscapedHtml(escapedHtml, opts = {}) {
     if (!escapedHtml || !escapedHtml.includes('![')) return escapedHtml || '';
     const wrapClass = opts.wrapClass || 'stem-img-wrap';
@@ -73,7 +122,7 @@ let appCatalog = [];       // data/catalog.json
 let appTaxonomy = null;    // data/taxonomy.json
 let appTeachers = [];      // data/teachers.json
 let customTeachers = [];   // 用户自建机构/名师档案（随本地与云同步备份）
-let practiceHistory = [];  // 刷题历史（最多保留最近 5 条，随本地与云同步备份）
+let practiceHistory = [];  // 刷题历史（真题/模拟/专题/随机抽题各自独立保留 10 条，随本地与云同步备份）
 let paperOverrides = {};   // 运行时试卷元数据覆写层（支持覆写内置与自定义卷属性及 hidden）
 let questionPatches = {};  // 轻量级单题增量补丁 { [patchKey]: { stem?, options?, answer?, analysis?, tip?, answers?, deleted? } }
 let aiReviewReports = [];  // 外部 AI 诊断报告列表（随本地与云同步）
@@ -221,24 +270,71 @@ function getQuestionItemJudgments(q) {
     const explicit = q.itemJudgments || q.item_judgments || null;
     if (explicit && Object.keys(explicit).length > 0) return explicit;
 
-    // 运行时兜底：若题干含 ①-⑩ 且解析中明确写出“①正确/②错误”等判定，自动提取 ✔/✖
+    // 运行时兜底：若题干含 ①-⑩，自动从解析句式或组合选项中提取 ✔/✖（排除排序题）
     const stem = getQuestionStem(q);
-    const analysis = getQuestionAnalysis(q);
-    if (!stem || !analysis) return null;
+    if (!stem) return null;
+    if (/排序|语序|先后顺序|重新排列|正确顺序/.test(stem)) return null;
     const markers = [...new Set(stem.match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [])];
     if (markers.length < 2) return null;
-    const re = /([①②③④⑤⑥⑦⑧⑨⑩](?:[、，,与和]?[①②③④⑤⑥⑦⑧⑨⑩])*)\s*(?:项|句|说法|表述|观点|内容)?\s*(正确|错误|不正确|符合题意|不符合题意|符合|不符合|当选|不当选|相符|不相符|一致|不一致)/g;
+
+    const analysis = getQuestionAnalysis(q);
     const inferred = {};
-    let m;
-    while ((m = re.exec(analysis)) !== null) {
-        const mks = m[1].match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [];
-        const isTrue = ['正确', '符合题意', '符合', '当选', '相符', '一致'].includes(m[2]);
-        mks.forEach(mk => {
-            if (markers.includes(mk) && inferred[mk] === undefined) {
-                inferred[mk] = isTrue;
+    const posWords = new Set(['正确', '均正确', '都正确', '符合题意', '符合', '当选', '相符', '一致', '体现', '均体现']);
+
+    if (analysis) {
+        // 1) 紧邻写法：如 “①正确”“②③错误”“①体现”“④未体现”
+        const reAdjacent = /([①②③④⑤⑥⑦⑧⑨⑩](?:[、，,与和]?[①②③④⑤⑥⑦⑧⑨⑩])*)\s*(?:项|句|说法|表述|观点|内容)?\s*(均正确|都正确|均错误|都错误|正确|错误|不正确|有误|表述有误|符合题意|不符合题意|符合|不符合|当选|不当选|相符|不相符|一致|不一致|均体现|体现|未体现|不体现)/g;
+        let m;
+        while ((m = reAdjacent.exec(analysis)) !== null) {
+            const mks = m[1].match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [];
+            const isTrue = posWords.has(m[2]);
+            mks.forEach(mk => {
+                if (markers.includes(mk) && inferred[mk] === undefined) {
+                    inferred[mk] = isTrue;
+                }
+            });
+        }
+
+        // 2) 句末判定写法：如 “①明确“两个确立”的决定性意义，正确；”
+        const cleanedAnalysis = analysis.replace(/【答案】[^【\n]*|【解析】/g, '\n');
+        const clauses = cleanedAnalysis.split(/[；;。\n]+/);
+        const reClauseStart = /^[^\u4e00-\u9fa5①-⑩]*([①②③④⑤⑥⑦⑧⑨⑩](?:[、，,与和]?[①②③④⑤⑥⑦⑧⑨⑩])*)/;
+        const reClauseEnd = /(?:，|,|\s)(均正确|都正确|均错误|都错误|正确|错误|不正确|有误|表述有误|符合题意|不符合题意|符合|不符合|当选|不当选|相符|不相符|一致|不一致|均体现|体现|未体现|不体现)[！!]*$/;
+        clauses.forEach(rawClause => {
+            const c = rawClause.trim();
+            if (!c) return;
+            const sm = c.match(reClauseStart);
+            const em = c.match(reClauseEnd);
+            if (sm && em) {
+                const mks = sm[1].match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || [];
+                const isTrue = posWords.has(em[1]);
+                mks.forEach(mk => {
+                    if (markers.includes(mk) && inferred[mk] === undefined) {
+                        inferred[mk] = isTrue;
+                    }
+                });
             }
         });
     }
+
+    // 3) 组合选项兜底：如答案选项本身为 “①③” 或 “①②③”，自动标出入选 ✔ 与未选 ✖
+    if (Object.keys(inferred).length < markers.length && hasOfficialAnswer(q)) {
+        const ansKey = getQuestionAnswer(q);
+        const optObj = (q.options || []).find(o => String(o.key || o.option || '').trim().toUpperCase() === ansKey);
+        const optText = optObj ? String(optObj.text || optObj.content || '').trim() : '';
+        if (optText && /^[①②③④⑤⑥⑦⑧⑨⑩\s、，,]+$/.test(optText)) {
+            const picked = new Set(optText.match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || []);
+            const isNegativeAsk = /不正确|错误|不属于|不符合|未体现|没有体现/.test(stem);
+            if (picked.size > 0 && picked.size < markers.length) {
+                markers.forEach(mk => {
+                    if (inferred[mk] === undefined) {
+                        inferred[mk] = isNegativeAsk ? !picked.has(mk) : picked.has(mk);
+                    }
+                });
+            }
+        }
+    }
+
     return Object.keys(inferred).length >= 2 ? inferred : null;
 }
 
@@ -452,13 +548,38 @@ async function ensurePaperLoaded(paperId) {
     if (!meta.dataFile) return existing || null;
 
     try {
-        const res = await fetch(meta.dataFile, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`HTTP ${res.status} (${meta.dataFile})`);
-        const data = await res.json();
+        // 按 dataFile 缓存原始分片 JSON（同年份 A/B/C 或副省/地市/执法共用一份去重池文件，切换零二次请求）
+        if (!window._gktRawFileCache) window._gktRawFileCache = {};
+        let data = window._gktRawFileCache[meta.dataFile];
+        if (!data) {
+            const res = await fetch(meta.dataFile, { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`HTTP ${res.status} (${meta.dataFile})`);
+            data = await res.json();
+            window._gktRawFileCache[meta.dataFile] = data;
+        }
 
         let rawQs = [];
         if (Array.isArray(data.questions)) {
             rawQs = data.questions;
+        } else if (data.questionsById && data.paperDefs && data.paperDefs[paperId]) {
+            // 按年份去重池（如 data/xingce/zhenti/gk_2026.json）：按原卷题号引用拼装，跨卷共享唯一题目 id
+            const pDef = data.paperDefs[paperId];
+            const matsById = data.materialsById || {};
+            rawQs = (pDef.refs || []).map(ref => {
+                const baseQ = data.questionsById[ref.id];
+                if (!baseQ) return null;
+                const hydrated = {
+                    ...baseQ,
+                    id: ref.id,
+                    serialNumber: ref.serialNumber,
+                    paperId: paperId,
+                    module: ref.module || baseQ.module
+                };
+                if (ref.materialId && matsById[ref.materialId]) {
+                    hydrated.material = matsById[ref.materialId];
+                }
+                return hydrated;
+            }).filter(Boolean);
         } else if (Array.isArray(data.papers)) {
             // 申论真题集（data/shenlun/papers_zj.json）展平为可浏览题目列表，同时挂载材料
             let seq = 0;
@@ -478,7 +599,6 @@ async function ensurePaperLoaded(paperId) {
         const normQs = rawQs.map((q, i) => normalizeQuestionSchema(q, meta, i + 1));
         const loadedPaper = applyPaperOverrideToObj({
             ...meta,
-            ...data,
             id: paperId,
             category: inferLegacyCategory(meta),
             questions: normQs,
@@ -658,7 +778,7 @@ function loadStorageData() {
             questionTimeSpent = parsed.questionTimeSpent || {};
             questionNotes = parsed.questionNotes || {};
             customTeachers = Array.isArray(parsed.customTeachers) ? parsed.customTeachers : [];
-            practiceHistory = Array.isArray(parsed.practiceHistory) ? parsed.practiceHistory.slice(0, 5) : [];
+            practiceHistory = Array.isArray(parsed.practiceHistory) ? GKTStore.trimPracticeHistoryPerCategory(parsed.practiceHistory, 10, allPapers) : [];
             paperOverrides = (parsed.paperOverrides && typeof parsed.paperOverrides === 'object') ? parsed.paperOverrides : {};
             questionPatches = (parsed.questionPatches && typeof parsed.questionPatches === 'object') ? parsed.questionPatches : {};
             aiReviewReports = Array.isArray(parsed.aiReviewReports) ? parsed.aiReviewReports : [];
@@ -1035,9 +1155,7 @@ async function fetchCloudProgressOnBoot(preservePosition = false) {
                         merged = true;
                     }
                 });
-                practiceHistory = Object.values(hMap)
-                    .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))
-                    .slice(0, 5);
+                practiceHistory = GKTStore.trimPracticeHistoryPerCategory(Object.values(hMap), 10, allPapers);
             }
 
             if (result.paperOverrides && typeof result.paperOverrides === 'object') {
@@ -1119,7 +1237,7 @@ async function fetchCloudProgressOnBoot(preservePosition = false) {
                         questionTimeSpent,
                         questionNotes,
                         customTeachers: GKTStore._mergeByIdList(fullMergeRes.data.customTeachers, customTeachers),
-                        practiceHistory: (practiceHistory || []).slice(0, 5),
+                        practiceHistory: GKTStore.trimPracticeHistoryPerCategory(practiceHistory || [], 10, allPapers),
                         paperOverrides,
                         questionPatches,
                         aiReviewReports,
@@ -1160,7 +1278,7 @@ async function fetchCloudProgressOnBoot(preservePosition = false) {
                     }
                 }
             }
-            lastCloudSyncPayload = JSON.stringify(buildSyncPayload());
+            lastCloudSyncPayload = JSON.stringify(GKTStore.readUserDataSnapshot());
         }
         updateSyncIndicator('synced', '已同步');
     } catch (e) {
@@ -1205,7 +1323,7 @@ function persistUserData() {
                 questionTimeSpent,
                 questionNotes,
                 customTeachers,
-                practiceHistory: (practiceHistory || []).slice(0, 5),
+                practiceHistory: GKTStore.trimPracticeHistoryPerCategory(practiceHistory || [], 10, allPapers),
                 paperOverrides,
                 questionPatches,
                 aiReviewReports,
@@ -1234,19 +1352,26 @@ function persistUserData() {
 
 window.addEventListener('gkt-custom-papers-updated', () => {
     const latestCustom = GKTStore.readCustomPapersSnapshot() || {};
+    const catalogIds = new Set((appCatalog || []).map(c => c.id));
+    // 同步清理已删除的自定义试卷
+    for (const pid of Object.keys(customPapers)) {
+        if (!latestCustom[pid] && !catalogIds.has(pid)) {
+            delete allPapers[pid];
+        }
+    }
     customPapers = {};
     for (const pid in latestCustom) {
         if (latestCustom[pid] && latestCustom[pid].id && pid !== 'paper_card_draw') {
             customPapers[pid] = latestCustom[pid];
-            allPapers[pid] = applyPaperOverrideToObj({ ...latestCustom[pid], _loaded: true }, pid);
+            allPapers[pid] = applyPaperOverrideToObj({ ...latestCustom[pid], _loaded: true, _isCustom: true }, pid);
         }
     }
-    if (typeof activeAppView !== 'undefined' && activeAppView === 'home' && typeof renderHomePaperSectionOnly === 'function') {
-        renderHomePaperSectionOnly();
+    if (typeof activeAppView !== 'undefined' && activeAppView === 'home' && typeof renderHomeHubView === 'function') {
+        renderHomeHubView();
     }
 });
 
-// 跨标签页同步：当 study.html / manage.html / profile.html / review.html 更新数据时，静默刷新内存共享资产
+// 跨标签页同步：当 study.html / manage.html / profile.html / review.html 更新数据时，静默刷新内存共享资产与首页多维筛选
 window.addEventListener('storage', (ev) => {
     if (!ev || !ev.key) return;
     if (ev.key === STORAGE_KEY_DATA) {
@@ -1255,6 +1380,14 @@ window.addEventListener('storage', (ev) => {
         paperOverrides = latest.paperOverrides || paperOverrides;
         questionPatches = latest.questionPatches || questionPatches;
         aiReviewReports = Array.isArray(latest.aiReviewReports) ? latest.aiReviewReports : aiReviewReports;
+        for (const pid in allPapers) {
+            if (allPapers[pid] && !allPapers[pid]._isVirtualFilter && pid !== 'paper_card_draw') {
+                allPapers[pid] = applyPaperOverrideToObj(allPapers[pid], pid);
+            }
+        }
+        if (typeof activeAppView !== 'undefined' && activeAppView === 'home' && typeof renderHomeHubView === 'function') {
+            renderHomeHubView();
+        }
         if (typeof aiTutorState !== 'undefined' && aiTutorState.open) {
             refreshAiTutorDrawerUI();
         }
@@ -1676,22 +1809,19 @@ function resetCurrentQuestionTimer(event, displayIdx, serialNum) {
         event.stopPropagation();
         event.preventDefault();
     }
-    if (!questionTimeSpent[currentPaperId]) {
-        questionTimeSpent[currentPaperId] = {};
-    }
-    questionTimeSpent[currentPaperId][serialNum] = 0;
-    updateCircleDisplay(displayIdx, 0);
+    // 模考模式整卷倒计时不响应重置，避免误操作
+    if (currentMode === 'exam') return;
+    const qs = getQuestions();
+    const q = (qs && qs[displayIdx - 1]) ? qs[displayIdx - 1] : getQuestionBySerialInCurrentView(serialNum);
+    const realSerial = q ? q.serialNumber : serialNum;
+    const timeTarget = q ? getEffectiveTimeTarget(q) : { pid: currentPaperId, serial: realSerial };
 
-    // 如果此前已作答，点击重置计时同步清除作答，允许重新计时挑战
-    if (userAnswers[currentPaperId] && userAnswers[currentPaperId][serialNum]) {
-        delete userAnswers[currentPaperId][serialNum];
-    }
-    if (multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][serialNum]) {
-        delete multiSubmitted[currentPaperId][serialNum];
-    }
+    if (!questionTimeSpent[timeTarget.pid]) questionTimeSpent[timeTarget.pid] = {};
+    questionTimeSpent[timeTarget.pid][timeTarget.serial] = 0;
+    if (!questionTimeSpent[currentPaperId]) questionTimeSpent[currentPaperId] = {};
+    questionTimeSpent[currentPaperId][realSerial] = 0;
+    updateCircleDisplay(displayIdx, 0);
     persistUserData();
-    renderQuestions();
-    renderSheet();
 }
 
 function recordCurrentQuestionPace() {
@@ -1935,9 +2065,17 @@ function getQuestions() {
 }
 
 function closeTopmostOverlayOnEscape() {
+    if (typeof scratchpadState !== 'undefined' && scratchpadState.open && typeof toggleScratchpad === 'function') {
+        toggleScratchpad(false);
+        return true;
+    }
     const lightbox = document.getElementById('image-lightbox-modal');
     if (lightbox && lightbox.classList.contains('active')) {
         closeImageLightbox();
+        return true;
+    }
+    if (typeof aiTutorState !== 'undefined' && aiTutorState.open && typeof closeAiTutorDrawer === 'function') {
+        closeAiTutorDrawer();
         return true;
     }
     const scoreModal = document.getElementById('score-modal');
@@ -2080,7 +2218,7 @@ function rerenderSingleQuestionCard(serialNumber) {
         renderQuestions();
         return;
     }
-    if ((typeof filterFlaggedOnly !== 'undefined' && filterFlaggedOnly) || (typeof filterWrongOnly !== 'undefined' && filterWrongOnly)) {
+    if (onlyFlagFilter || onlyWrongFilter) {
         renderQuestions();
         return;
     }
@@ -2103,7 +2241,9 @@ function rerenderSingleQuestionCard(serialNumber) {
     const q = questions[qIdx];
     const isSubmitted = !!examSubmitted[currentPaperId];
     const curPaperAns = userAnswers[currentPaperId] || {};
-    const html = renderSingleQuestionCard(q, displayIdx, isSubmitted, curPaperAns);
+    const curFlags = flaggedQuestions[currentPaperId] || {};
+    const curTimes = questionTimeSpent[currentPaperId] || {};
+    const html = renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFlags, curTimes);
     const tmp = document.createElement('div');
     tmp.innerHTML = html.trim();
     const newEl = tmp.firstElementChild;
@@ -2115,6 +2255,7 @@ function rerenderSingleQuestionCard(serialNumber) {
         newEl.classList.add('active-focus');
     }
     oldEl.replaceWith(newEl);
+    if (typeof GKTUI !== 'undefined' && GKTUI.renderMath) GKTUI.renderMath(newEl);
 }
 
 function toggleFlagQuestion(serialNumber) {
@@ -2173,6 +2314,15 @@ function updateFocusCard(num, smoothScroll = true) {
     recordCurrentQuestionPace();
     currentQuestionIndex = num;
     activeQuestionEnterTime = Date.now();
+    if (typeof syncPracticeUrlParams === 'function') syncPracticeUrlParams();
+
+    // 桌面端并排开启「问名师」时，切题自动跟随切换到新题目
+    if (isDifferentQuestion && typeof aiTutorState !== 'undefined' && aiTutorState.open && typeof openAiTutorDrawer === 'function') {
+        const nextQ = questions[num - 1];
+        if (nextQ && nextQ.serialNumber !== aiTutorState.serialNumber) {
+            openAiTutorDrawer(nextQ.serialNumber);
+        }
+    }
 
     // 若目标题不在当前分页/移动端单题 DOM 中，自动跳页并重渲染该页/该题
     let targetQ = document.getElementById('q-' + num);
@@ -2379,6 +2529,7 @@ async function switchMode(mode) {
     renderQuestions();
     renderSheet();
     updateFocusCard(1, false);
+    if (typeof syncPracticeUrlParams === 'function') syncPracticeUrlParams();
     persistUserData();
 }
 
@@ -2499,7 +2650,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     }
 
     let statusClass = '';
-    if (isEvaluated) {
+    if (isEvaluated && hasOfficialAnswer(q)) {
         statusClass = isRight ? ' status-correct' : ' status-wrong';
     }
     if (displayIdx === currentQuestionIndex) statusClass += ' active-focus';
@@ -2749,7 +2900,9 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
             const panesHtml = versions.map((v, idx) => {
                 const isHtml = /<(?:p|div|br|strong|span|ul|ol|li|table)\b/i.test(v.content || '');
-                const contentHtml = isHtml ? v.content : formatTranscriptHtml(v.content || '');
+                const contentHtml = isHtml
+                    ? ((typeof GKTStore !== 'undefined' && GKTStore.sanitizeSafeHtml) ? GKTStore.sanitizeSafeHtml(v.content || '') : escapeHtml(v.content || ''))
+                    : formatTranscriptHtml(v.content || '');
                 const aiBanner = v.sourceType === 'ai'
                     ? `<div class="ans-ver-ai-banner">🤖 AI 模型生成：<strong>${escapeHtml(v.modelName || '未标注模型')}</strong>${v.createdAt ? ` · ${escapeHtml(v.createdAt)}` : ''}</div>`
                     : '';
@@ -2993,11 +3146,10 @@ function renderQuestions() {
         const pgBar = document.getElementById('questions-pagination-bar');
         if (pgBar) pgBar.innerHTML = '';
         if (currentMode === 'wrong') {
-            const catName = wrongCategoryFilter === '政治' ? '行测/政治' : (wrongCategoryFilter === '公安' ? '公安专业' : '全部');
-            container.innerHTML = wrongHeaderHtml + `<div style="text-align:center; padding:50px 20px; color:#64748b; font-size:15px; background:#fff; border-radius:12px; margin:16px 0;">
-                <div style="font-size:36px; margin-bottom:10px;">🎉</div>
-                <strong>当前暂无【${catName}】错题记录！</strong>
-                <p style="font-size:13px; color:#94a3b8; margin:6px 0 0 0;">请在刷题或模拟考试中作答，做错的题目会自动沉淀在此处供随时查看复习。</p>
+            const domLabelMap = { xingce: '行测', police: '公安', shenlun: '申论', all: '全部' };
+            const catName = wrongModuleFilter || domLabelMap[wrongDomainFilter] || '全部';
+            container.innerHTML = wrongHeaderHtml + `<div style="text-align:center; padding:44px 20px; color:#64748b; font-size:14.5px; background:#fff; border-radius:12px; margin:16px 0;">
+                <strong>当前暂无【${escapeHtml(catName)}】错题记录</strong>
             </div>`;
             return;
         }
@@ -3119,7 +3271,7 @@ function renderQuestions() {
                                 </div>
                             </div>
                             <div class="material-col-body" id="${matId}" style="font-size:${materialFontSize}px;">
-                                ${curMat.text ? `<div class="material-text-content">${renderMarkdownImagesInEscapedHtml(escapeHtml(curMat.text), { wrapClass: 'material-img-wrap', imgClass: 'zoomable-img' }).replace(/\n/g, '<br>')}</div>` : ''}
+                                ${curMat.text ? `<div class="material-text-content">${formatMaterialTextHtml(curMat.text, matImgs.length > 0)}</div>` : ''}
                                 ${matImgsHtml}
                             </div>
                         </div>
@@ -3157,6 +3309,7 @@ function renderQuestions() {
 
     container.innerHTML = (currentMode === 'wrong' ? wrongHeaderHtml : '') + html;
     applyScenarioSplitRatio();
+    if (typeof GKTUI !== 'undefined' && GKTUI.renderMath) GKTUI.renderMath(container);
 }
 
 
@@ -3164,6 +3317,7 @@ function renderQuestions() {
 function isFullExamPaper(paper) {
     if (currentMode === 'wrong') return false;
     if (!paper) return false;
+    if (paper.groupByModule) return true;
     if (paper.isCardDraw || paper._isVirtualFilter) return false;
     const pid = paper.id || currentPaperId;
     if (pid === 'paper_filtered_view' || pid === 'paper_flagged_view' || pid === 'paper_card_draw') return false;
@@ -3228,7 +3382,7 @@ function renderSheet() {
             isItemEvaluated = (!q.is_multi ? myAns.length > 0 : !!(multiSubmitted[currentPaperId] && multiSubmitted[currentPaperId][s]));
         }
 
-        if (showGrading && isItemEvaluated && !checkIsCorrect(q)) {
+        if (showGrading && isItemEvaluated && hasOfficialAnswer(q) && !checkIsCorrect(q)) {
             cls += ' wrong';
         }
 
@@ -3332,7 +3486,10 @@ function handleOptionClick(serialNumber, optChar, isMulti) {
         stopSprintCountdown();
         stopLiveQuestionTimer();
         const isRight = checkIsCorrect(q);
-        updateWrongRecord(q, isRight);
+        // 模考模式统一在 submitExam() 判分入错题本，避免选选项+交卷双倍叠加 wrongCount
+        if (currentMode !== 'exam') {
+            updateWrongRecord(q, isRight);
+        }
 
         persistUserData();
         if (!wasAlreadyAnswered && typeof GKTStore !== 'undefined' && GKTStore.recordDailyActivity) {
@@ -3444,6 +3601,7 @@ function retryQuestion(serialNumber) {
 
 // 错题记录更新（轻量指针模式：只存 id/paperId/serialNumber 等元数据，绝不拷贝 qObj）
 function updateWrongRecord(q, isRight) {
+    if (!hasOfficialAnswer(q)) return;
     const origPid = getOriginPaperId(q);
     const origSerial = getOriginSerial(q);
     const uniqueKey = q.wrongUniqueKey || q.id || `${origPid}_${origSerial}`;
@@ -3481,6 +3639,10 @@ function getCorrectList(q) {
     return ans.replace(/[^A-Za-z]/g, '').split('');
 }
 
+function hasOfficialAnswer(q) {
+    return getCorrectList(q).length > 0;
+}
+
 function checkIsCorrect(q) {
     const mySelected = getEffectiveAnsForQuestion(q);
     const user = mySelected.slice().sort().join('');
@@ -3508,15 +3670,20 @@ function submitExam() {
     stopTimer();
 
     let correctCount = 0;
+    let gradableCount = 0;
     let slowCount = 0;
     let flagTotal = 0;
     let flagCorrect = 0;
 
     questions.forEach(q => {
-        const isRight = checkIsCorrect(q);
-        if (isRight) correctCount++;
-        // 错题维护
-        updateWrongRecord(q, isRight);
+        const hasKey = hasOfficialAnswer(q);
+        const isRight = hasKey && checkIsCorrect(q);
+        if (hasKey) {
+            gradableCount++;
+            if (isRight) correctCount++;
+            // 错题维护（仅对有标准答案的题目判错入库）
+            updateWrongRecord(q, isRight);
+        }
 
         // 存疑诊断
         if (curFlags[q.serialNumber]) {
@@ -3530,10 +3697,10 @@ function submitExam() {
         }
     });
 
-    const fullScore = questions.length;
+    const fullScore = gradableCount > 0 ? gradableCount : questions.length;
     const score = correctCount;
-    const wrongCount = fullScore - correctCount;
-    const rate = Math.round((correctCount / fullScore) * 100);
+    const wrongCount = Math.max(0, fullScore - correctCount);
+    const rate = fullScore > 0 ? Math.round((correctCount / fullScore) * 100) : 0;
     const examDuration = getPaperExamDuration(allPapers[currentPaperId]);
     const totalSecs = Math.max(0, examDuration - (examRemainingTime[currentPaperId] || 0));
     const avgSecs = Math.round(totalSecs / fullScore);
@@ -3733,7 +3900,7 @@ function syncScenarioSubNavOnScroll(colEl) {
     const nav = colEl.querySelector('.scenario-sub-nav');
     const navH = nav ? nav.offsetHeight : 0;
     const scrollPos = colEl.scrollTop + navH + 24;
-    const cards = colEl.querySelectorAll('.question-card[id^="q-"]');
+    const cards = colEl.querySelectorAll('.question-item[id^="q-"]');
     if (!cards.length) return;
 
     let activeIdx = Number(cards[0].id.replace('q-', ''));
@@ -4409,15 +4576,38 @@ function renderQuestionNotesSection(serialNumber, noteObj) {
 // ========================================================
 // 4. 极速抽卡组卷与 50 秒冲刺引擎
 // ========================================================
+const SMART_DRAW_XINGCE_MODS = ['政治理论', '常识判断', '言语理解与表达', '数量关系', '判断推理', '资料分析'];
+const SMART_DRAW_POLICE_MODS = ['单项选择题', '多项选择题', '情境分析题'];
+
+function ensureSmartDrawDefaults() {
+    if (!cardDrawConfig.preset) cardDrawConfig.preset = 'mini30';
+    if (!cardDrawConfig.region) cardDrawConfig.region = 'all';
+    if (cardDrawConfig.preferUnanswered === undefined) cardDrawConfig.preferUnanswered = true;
+    if (cardDrawConfig.mixWrong === undefined) cardDrawConfig.mixWrong = false;
+    if (!cardDrawConfig.perMod) cardDrawConfig.perMod = 5;
+    if (!Array.isArray(cardDrawConfig.selectedMods) || cardDrawConfig.selectedMods.length === 0) {
+        cardDrawConfig.selectedMods = cardDrawConfig.cat === 'police'
+            ? [...SMART_DRAW_POLICE_MODS]
+            : ['言语理解与表达', '判断推理', '资料分析'];
+    }
+    if (!['practice', 'exam', 'sprint'].includes(cardDrawConfig.mode)) {
+        cardDrawConfig.mode = 'practice';
+    }
+}
+
 function openCardDrawModal() {
     stopAllTimersAndCountdowns();
     if (typeof hubState !== 'undefined' && (hubState.domain === 'police' || hubState.domain === 'xingce')) {
-        cardDrawConfig.cat = hubState.domain;
-    } else if (cardDrawConfig.cat !== 'police' && cardDrawConfig.cat !== 'xingce' && cardDrawConfig.cat !== '错题') {
+        if (cardDrawConfig.cat !== hubState.domain) {
+            cardDrawConfig.cat = hubState.domain;
+            cardDrawConfig.selectedMods = hubState.domain === 'police'
+                ? [...SMART_DRAW_POLICE_MODS]
+                : ['言语理解与表达', '判断推理', '资料分析'];
+        }
+    } else if (cardDrawConfig.cat !== 'police' && cardDrawConfig.cat !== 'xingce') {
         cardDrawConfig.cat = 'xingce';
     }
-    cardDrawConfig.paper = 'all';
-    cardDrawConfig.difficulty = cardDrawConfig.difficulty || 'all';
+    ensureSmartDrawDefaults();
     updateCardDrawModalUI();
     document.getElementById('card-draw-modal').style.display = 'flex';
 }
@@ -4430,31 +4620,43 @@ function closeCardDrawModal(event) {
 
 function setDrawCategory(cat) {
     cardDrawConfig.cat = cat;
-    cardDrawConfig.paper = 'all';
-    cardDrawConfig.difficulty = 'all';
+    cardDrawConfig.region = 'all';
+    cardDrawConfig.selectedMods = cat === 'police'
+        ? [...SMART_DRAW_POLICE_MODS]
+        : ['言语理解与表达', '判断推理', '资料分析'];
     updateCardDrawModalUI();
 }
 
-function setDrawPaper(pId) {
-    cardDrawConfig.paper = pId;
+function setDrawPreset(preset) {
+    cardDrawConfig.preset = preset;
     updateCardDrawModalUI();
 }
 
-function setDrawDifficulty(diff) {
-    cardDrawConfig.difficulty = diff;
+function setDrawPerMod(n) {
+    cardDrawConfig.perMod = n;
     updateCardDrawModalUI();
 }
 
-function adjustDrawCount(delta) {
-    let next = cardDrawConfig.count + delta;
-    if (next < 5) next = 5;
-    if (next > 50) next = 50;
-    cardDrawConfig.count = next;
+function toggleDrawCustomMod(modName) {
+    ensureSmartDrawDefaults();
+    const list = cardDrawConfig.selectedMods;
+    const idx = list.indexOf(modName);
+    if (idx >= 0) {
+        if (list.length > 1) list.splice(idx, 1);
+    } else {
+        list.push(modName);
+    }
     updateCardDrawModalUI();
 }
 
-function setDrawCount(c) {
-    cardDrawConfig.count = c;
+function setDrawRegion(rg) {
+    cardDrawConfig.region = rg;
+    updateCardDrawModalUI();
+}
+
+function toggleDrawOption(key) {
+    ensureSmartDrawDefaults();
+    cardDrawConfig[key] = !cardDrawConfig[key];
     updateCardDrawModalUI();
 }
 
@@ -4464,172 +4666,376 @@ function setDrawMode(mode) {
 }
 
 function updateCardDrawModalUI() {
+    ensureSmartDrawDefaults();
+    const isPolice = cardDrawConfig.cat === 'police';
+
     const xingceCard = document.getElementById('draw-cat-xingce');
     const policeCard = document.getElementById('draw-cat-police');
-    const wrongCard = document.getElementById('draw-cat-wrong');
-    const wrongCountEl = document.getElementById('draw-cat-wrong-count');
-    const allWrongs = getActiveWrongsList();
-    if (wrongCountEl) wrongCountEl.innerText = allWrongs.length + '题';
+    if (xingceCard) xingceCard.className = 'draw-cat-card' + (!isPolice ? ' active' : '');
+    if (policeCard) policeCard.className = 'draw-cat-card' + (isPolice ? ' active' : '');
 
-    let xingceTotal = 0, policeTotal = 0;
-    for (let pid in allPapers) {
-        const p = allPapers[pid];
-        if (!p || p.isCardDraw || pid === 'paper_filtered_view') continue;
-        const len = (p.questions && p.questions.length) || p.total || 0;
-        if (p.domain === 'police') policeTotal += len;
-        else if (p.domain === 'xingce') xingceTotal += len;
-    }
-    const xCountEl = document.getElementById('draw-cat-xingce-count');
-    const pCountEl = document.getElementById('draw-cat-police-count');
-    if (xCountEl) xCountEl.innerText = xingceTotal + '题';
-    if (pCountEl) pCountEl.innerText = policeTotal + '题';
+    const miniTitle = document.getElementById('draw-preset-mini-title');
+    const halfTitle = document.getElementById('draw-preset-half-title');
+    if (miniTitle) miniTitle.innerText = isPolice ? '25 题' : '30 题';
+    if (halfTitle) halfTitle.innerText = isPolice ? '50 题' : '60 题';
 
-    if (xingceCard) xingceCard.className = 'draw-cat-card' + (cardDrawConfig.cat === 'xingce' ? ' active' : '');
-    if (policeCard) policeCard.className = 'draw-cat-card' + (cardDrawConfig.cat === 'police' ? ' active' : '');
-    if (wrongCard) wrongCard.className = 'draw-cat-card' + (cardDrawConfig.cat === '错题' ? ' active' : '');
-
-    // 模块/错题细分胶囊
-    const pillsContainer = document.getElementById('draw-paper-pills');
-    if (pillsContainer) {
-        let pillsHtml = '';
-        if (cardDrawConfig.cat === '错题') {
-            const polWCount = allWrongs.filter(w => isPoliticalQuestion(w)).length;
-            const secWCount = allWrongs.filter(w => isSecurityQuestion(w)).length;
-            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全部错题 (${allWrongs.length})</span>`;
-            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'pol' ? 'active' : ''}" onclick="setDrawPaper('pol')">📐 行测/政治错题 (${polWCount})</span>`;
-            pillsHtml += `<span class="draw-paper-pill ${cardDrawConfig.paper === 'sec' ? 'active' : ''}" onclick="setDrawPaper('sec')">🛡️ 公安错题 (${secWCount})</span>`;
-        } else {
-            pillsHtml = `<span class="draw-paper-pill ${cardDrawConfig.paper === 'all' ? 'active' : ''}" onclick="setDrawPaper('all')">全科随机抽</span>`;
-            const mods = (typeof getTaxonomyModules === 'function') ? getTaxonomyModules(cardDrawConfig.cat) : [];
-            mods.forEach(m => {
-                const isActive = cardDrawConfig.paper === 'mod:' + m.name;
-                pillsHtml += `<span class="draw-paper-pill ${isActive ? 'active' : ''}" onclick="setDrawPaper('mod:${escapeHtml(m.name)}')">${escapeHtml(m.name)}</span>`;
-            });
-        }
-        pillsContainer.innerHTML = pillsHtml;
-    }
-
-    // 难度区（行测显示，公安/错题隐藏）
-    const diffWrap = document.getElementById('draw-diff-wrap');
-    if (diffWrap) {
-        diffWrap.style.display = cardDrawConfig.cat === 'xingce' ? 'block' : 'none';
-        const diffPills = document.getElementById('draw-diff-pills');
-        if (diffPills) {
-            const defs = [
-                { k: 'all', t: '全部难度' },
-                { k: 'S', t: 'S级·最难' },
-                { k: 'A', t: 'A级·较难' },
-                { k: 'B', t: 'B级·适中' },
-                { k: 'C', t: 'C级·送分' }
-            ];
-            diffPills.innerHTML = defs.map(d => `<span class="draw-paper-pill ${cardDrawConfig.difficulty === d.k ? 'active' : ''}" onclick="setDrawDifficulty('${d.k}')">${d.t}</span>`).join('');
-        }
-    }
-
-    // 题数更新
-    const countVal = document.getElementById('draw-count-val');
-    if (countVal) countVal.innerText = cardDrawConfig.count;
-    document.querySelectorAll('.btn-count-pill').forEach(b => {
-        const val = parseInt(b.innerText);
-        b.className = 'btn-count-pill' + (val === cardDrawConfig.count ? ' active' : '');
+    ['mini30', 'half60', 'custom'].forEach(p => {
+        const el = document.getElementById('draw-preset-' + p);
+        if (el) el.className = 'draw-cat-card' + (cardDrawConfig.preset === p ? ' active' : '');
     });
 
-    // 模式更新
-    const prCard = document.getElementById('draw-mode-practice');
-    const exCard = document.getElementById('draw-mode-exam');
-    if (prCard && exCard) {
-        prCard.className = 'draw-mode-card' + (cardDrawConfig.mode === 'practice' ? ' active' : '');
-        exCard.className = 'draw-mode-card exam-mode' + (cardDrawConfig.mode === 'exam' ? ' active' : '');
+    const previewEl = document.getElementById('draw-ratio-preview');
+    const customWrap = document.getElementById('draw-custom-mod-wrap');
+    if (cardDrawConfig.preset === 'custom') {
+        if (previewEl) previewEl.style.display = 'none';
+        if (customWrap) customWrap.style.display = 'block';
+        const mods = isPolice ? SMART_DRAW_POLICE_MODS : SMART_DRAW_XINGCE_MODS;
+        const pillsEl = document.getElementById('draw-custom-mod-pills');
+        if (pillsEl) {
+            pillsEl.innerHTML = mods.map(m => {
+                const active = cardDrawConfig.selectedMods.includes(m);
+                return `<span class="draw-paper-pill ${active ? 'active' : ''}" onclick="toggleDrawCustomMod('${escapeHtml(m)}')">${active ? '✓ ' : ''}${escapeHtml(m)}</span>`;
+            }).join('');
+        }
+        const b5 = document.getElementById('draw-permod-5');
+        const b10 = document.getElementById('draw-permod-10');
+        if (b5) b5.className = 'btn-count-pill' + (cardDrawConfig.perMod === 5 ? ' active' : '');
+        if (b10) b10.className = 'btn-count-pill' + (cardDrawConfig.perMod === 10 ? ' active' : '');
+    } else {
+        if (customWrap) customWrap.style.display = 'none';
+        if (previewEl) {
+            previewEl.style.display = 'block';
+            if (isPolice) {
+                previewEl.innerText = cardDrawConfig.preset === 'mini30'
+                    ? '单选 12 · 多选 8 · 情境 5'
+                    : '单选 25 · 多选 15 · 情境 10';
+            } else {
+                previewEl.innerText = cardDrawConfig.preset === 'mini30'
+                    ? '政治 3 · 常识 3 · 言语 7 · 数量 4 · 判断 8 · 资料 5'
+                    : '政治 5 · 常识 5 · 言语 15 · 数量 8 · 判断 17 · 资料 10';
+            }
+        }
+    }
+
+    const rgWrap = document.getElementById('draw-region-wrap');
+    if (rgWrap) {
+        rgWrap.style.display = isPolice ? 'none' : 'block';
+        const rgPills = document.getElementById('draw-region-pills');
+        if (rgPills) {
+            const rgs = [
+                { k: 'all', t: '不限地区' },
+                { k: '浙江', t: '仅浙江' },
+                { k: '国考', t: '仅国考' },
+                { k: '福建', t: '仅福建' }
+            ];
+            rgPills.innerHTML = rgs.map(r => `<span class="draw-paper-pill ${cardDrawConfig.region === r.k ? 'active' : ''}" onclick="setDrawRegion('${r.k}')">${r.t}</span>`).join('');
+        }
+    }
+
+    const unEl = document.getElementById('draw-opt-unanswered');
+    const mwEl = document.getElementById('draw-opt-mixwrong');
+    if (unEl) {
+        unEl.className = 'draw-paper-pill' + (cardDrawConfig.preferUnanswered ? ' active' : '');
+        unEl.innerText = (cardDrawConfig.preferUnanswered ? '✓ ' : '') + '优先未做';
+    }
+    if (mwEl) {
+        mwEl.className = 'draw-paper-pill' + (cardDrawConfig.mixWrong ? ' active' : '');
+        mwEl.innerText = (cardDrawConfig.mixWrong ? '✓ ' : '') + '混入 20% 错题';
+    }
+
+    ['practice', 'exam', 'sprint'].forEach(m => {
+        const el = document.getElementById('draw-mode-' + m);
+        if (el) el.className = 'draw-mode-card' + (m === 'sprint' ? ' exam-mode' : '') + (cardDrawConfig.mode === m ? ' active' : '');
+    });
+
+    const startBtn = document.getElementById('btn-start-smart-draw');
+    if (startBtn) {
+        let est = 30;
+        if (cardDrawConfig.preset === 'custom') {
+            est = cardDrawConfig.selectedMods.length * cardDrawConfig.perMod;
+        } else if (isPolice) {
+            est = cardDrawConfig.preset === 'mini30' ? 25 : 50;
+        } else {
+            est = cardDrawConfig.preset === 'mini30' ? 30 : 60;
+        }
+        startBtn.innerText = `开始组卷（${est} 题）`;
     }
 }
 
-async function startCardDraw() {
-    let pool = [];
-    if (cardDrawConfig.cat === '错题') {
-        const wrongs = getActiveWrongsList();
-        await ensureWrongPapersLoaded();
-        wrongs.forEach(w => {
-            const isPol = isPoliticalQuestion(w);
-            const isSec = isSecurityQuestion(w);
-            const qObj = getQuestionByPointer(w.paperId, w.serialNumber, w.id);
-            if (!qObj) return;
-            if (cardDrawConfig.paper === 'all') {
-                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
-            } else if (cardDrawConfig.paper === 'pol' && isPol) {
-                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
-            } else if (cardDrawConfig.paper === 'sec' && isSec) {
-                pool.push({ ...qObj, originPaperId: w.paperId, originSerialNumber: w.serialNumber || qObj.serialNumber });
+function shuffleArrayInPlace(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function isQuestionAlreadyAnswered(q) {
+    const pid = q.originPaperId || q.paperId;
+    const sn = q.originSerialNumber || q.serialNumber;
+    const pAns = pid && userAnswers[pid];
+    return !!(pAns && Array.isArray(pAns[sn]) && pAns[sn].length > 0);
+}
+
+// 通用智能抽题核心：支持优先未做新题、混入错题、以及资料分析/情境题整篇材料不拆散
+function smartSampleQuestions(candidates, targetCount, opts = {}) {
+    if (!Array.isArray(candidates) || candidates.length === 0 || targetCount <= 0) return [];
+    const preferUnanswered = opts.preferUnanswered !== false;
+    const keepMaterialIntact = !!opts.keepMaterialIntact;
+    const wrongIdSet = opts.wrongIdSet || null;
+    const wrongRatio = opts.mixWrong ? 0.2 : 0;
+
+    if (keepMaterialIntact) {
+        const groupMap = new Map();
+        const standalone = [];
+        candidates.forEach(q => {
+            if (q.matKey) {
+                const gk = q.matKey;
+                if (!groupMap.has(gk)) groupMap.set(gk, []);
+                groupMap.get(gk).push(q);
+                return;
+            }
+            const mat = getQuestionMaterial(q);
+            if (mat && (mat.passageId || mat.text || (mat.images && mat.images.length > 0))) {
+                const gk = `${q.originPaperId || q.paperId || ''}|${mat.passageId || String(mat.text || '').slice(0, 45) || (mat.images || []).join(',')}`;
+                if (!groupMap.has(gk)) groupMap.set(gk, []);
+                groupMap.get(gk).push(q);
+            } else {
+                standalone.push(q);
             }
         });
-        if (pool.length === 0) {
-            alert('当前错题库中暂无符合条件的错题！请先在刷题或模考中作答。');
-            return;
+        const groups = Array.from(groupMap.values()).map(g => {
+            g.sort((a, b) => (Number(a.originSerialNumber || a.serialNumber) || 0) - (Number(b.originSerialNumber || b.serialNumber) || 0));
+            const unansweredCnt = g.filter(x => !isQuestionAlreadyAnswered(x)).length;
+            const hasWrong = !!(wrongRatio > 0 && wrongIdSet && g.some(x => wrongIdSet.has(x.id || `${x.originPaperId}_${x.originSerialNumber}`)));
+            return { items: g, unansweredCnt, hasWrong };
+        });
+        const wrongGroups = wrongRatio > 0 ? shuffleArrayInPlace(groups.filter(g => g.hasWrong)) : [];
+        const restGroups = groups.filter(g => !wrongGroups.includes(g));
+        const freshGroups = shuffleArrayInPlace(restGroups.filter(g => g.unansweredCnt > 0));
+        const usedGroups = shuffleArrayInPlace(restGroups.filter(g => g.unansweredCnt === 0));
+        const orderedGroups = [
+            ...wrongGroups.slice(0, Math.max(1, Math.round((targetCount / 5) * wrongRatio))),
+            ...(preferUnanswered ? [...freshGroups, ...usedGroups] : shuffleArrayInPlace([...restGroups]))
+        ];
+
+        const picked = [];
+        for (const g of orderedGroups) {
+            if (picked.length >= targetCount) break;
+            if (picked.length === 0 || picked.length + g.items.length <= targetCount + 2) {
+                picked.push(...g.items);
+            }
         }
-    } else {
-        const domainPool = (typeof loadDomainQuestionPool === 'function')
-            ? await loadDomainQuestionPool(cardDrawConfig.cat)
-            : [];
-        const selectedMod = (cardDrawConfig.paper && cardDrawConfig.paper.startsWith('mod:'))
-            ? cardDrawConfig.paper.slice(4)
-            : '';
-        pool = domainPool.filter(q => {
-            if (selectedMod && q.module !== selectedMod) return false;
-            if (cardDrawConfig.cat === 'xingce' && cardDrawConfig.difficulty && cardDrawConfig.difficulty !== 'all') {
-                if (q.difficulty !== cardDrawConfig.difficulty) return false;
-            }
-            return true;
-        });
+        if (picked.length < targetCount && standalone.length > 0) {
+            picked.push(...smartSampleQuestions(standalone, targetCount - picked.length, { ...opts, keepMaterialIntact: false }));
+        }
+        return picked;
     }
 
-    if (pool.length === 0) {
-        alert('选定范围内未找到符合条件的题目！请调整模块或难度筛选。');
+    const picked = [];
+    const pickedIds = new Set();
+    const takeFrom = (arr, limit) => {
+        for (const q of arr) {
+            if (picked.length >= limit) break;
+            const k = q.id || `${q.originPaperId}_${q.originSerialNumber}`;
+            if (pickedIds.has(k)) continue;
+            pickedIds.add(k);
+            picked.push(q);
+        }
+    };
+
+    if (wrongRatio > 0 && wrongIdSet && wrongIdSet.size > 0) {
+        const wrongLimit = Math.max(1, Math.round(targetCount * wrongRatio));
+        const wrongCands = shuffleArrayInPlace(candidates.filter(q => wrongIdSet.has(q.id || `${q.originPaperId}_${q.originSerialNumber}`)));
+        takeFrom(wrongCands, Math.min(wrongLimit, targetCount));
+    }
+
+    if (preferUnanswered) {
+        const fresh = shuffleArrayInPlace(candidates.filter(q => !isQuestionAlreadyAnswered(q)));
+        const done = shuffleArrayInPlace(candidates.filter(q => isQuestionAlreadyAnswered(q)));
+        takeFrom(fresh, targetCount);
+        takeFrom(done, targetCount);
+    } else {
+        takeFrom(shuffleArrayInPlace([...candidates]), targetCount);
+    }
+    return picked;
+}
+
+async function startCardDraw() {
+    ensureSmartDrawDefaults();
+    const isPolice = cardDrawConfig.cat === 'police';
+    const domainPool = (typeof loadDomainFilterIndex === 'function')
+        ? await loadDomainFilterIndex(cardDrawConfig.cat)
+        : ((typeof loadDomainQuestionPool === 'function') ? await loadDomainQuestionPool(cardDrawConfig.cat) : []);
+
+    const scopedPool = domainPool.filter(q => {
+        if (!isPolice && cardDrawConfig.region && cardDrawConfig.region !== 'all') {
+            if (String(q.region || '') !== cardDrawConfig.region) return false;
+        }
+        return true;
+    });
+
+    if (scopedPool.length === 0) {
+        alert('选定范围内暂无可用题目，请调整地区或学科设置。');
         return;
     }
 
-    // 随机乱序洗牌抽取指定题数
-    for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+    const activeWrongs = getActiveWrongsList();
+    const wrongIdSet = new Set(activeWrongs.map(w => w.id || `${w.paperId}_${w.serialNumber}`));
+    const sampleOpts = {
+        preferUnanswered: cardDrawConfig.preferUnanswered,
+        mixWrong: cardDrawConfig.mixWrong,
+        wrongIdSet
+    };
+
+    const selected = [];
+    if (isPolice) {
+        const isScenarioQ = (q) => !!(q.hasMat || getQuestionMaterial(q));
+        const singles = scopedPool.filter(q => !q.is_multi && !isScenarioQ(q));
+        const multis = scopedPool.filter(q => q.is_multi && !isScenarioQ(q));
+        const scenarios = scopedPool.filter(q => isScenarioQ(q));
+
+        let plan = [];
+        if (cardDrawConfig.preset === 'mini30') {
+            plan = [['单项选择题', singles, 12, false], ['多项选择题', multis, 8, false], ['情境分析题', scenarios, 5, true]];
+        } else if (cardDrawConfig.preset === 'half60') {
+            plan = [['单项选择题', singles, 25, false], ['多项选择题', multis, 15, false], ['情境分析题', scenarios, 10, true]];
+        } else {
+            const per = cardDrawConfig.perMod || 5;
+            if (cardDrawConfig.selectedMods.includes('单项选择题')) plan.push(['单项选择题', singles, per, false]);
+            if (cardDrawConfig.selectedMods.includes('多项选择题')) plan.push(['多项选择题', multis, per, false]);
+            if (cardDrawConfig.selectedMods.includes('情境分析题')) plan.push(['情境分析题', scenarios, per, true]);
+        }
+        plan.forEach(([, list, cnt, keepMat]) => {
+            selected.push(...smartSampleQuestions(list, cnt, { ...sampleOpts, keepMaterialIntact: keepMat }));
+        });
+    } else {
+        let modPlan = [];
+        if (cardDrawConfig.preset === 'mini30') {
+            modPlan = [
+                ['政治理论', 3], ['常识判断', 3], ['言语理解与表达', 7],
+                ['数量关系', 4], ['判断推理', 8], ['资料分析', 5]
+            ];
+        } else if (cardDrawConfig.preset === 'half60') {
+            modPlan = [
+                ['政治理论', 5], ['常识判断', 5], ['言语理解与表达', 15],
+                ['数量关系', 8], ['判断推理', 17], ['资料分析', 10]
+            ];
+        } else {
+            const per = cardDrawConfig.perMod || 5;
+            SMART_DRAW_XINGCE_MODS.forEach(m => {
+                if (cardDrawConfig.selectedMods.includes(m)) modPlan.push([m, per]);
+            });
+        }
+
+        modPlan.forEach(([modName, cnt]) => {
+            const modList = scopedPool.filter(q => q.module === modName);
+            if (modName === '资料分析') {
+                selected.push(...smartSampleQuestions(modList, cnt, { ...sampleOpts, keepMaterialIntact: true }));
+            } else if (modName === '判断推理' && cnt >= 8) {
+                const canon = (q) => (typeof resolveCanonicalSubModule === 'function')
+                    ? resolveCanonicalSubModule('xingce', '判断推理', q.subModule)
+                    : (q.subModule || '');
+                const tutui = modList.filter(q => { const c = canon(q); return c === '平面图推' || c === '空间图推'; });
+                const dingyi = modList.filter(q => canon(q) === '定义判断');
+                const leibi = modList.filter(q => canon(q) === '类比推理');
+                const luoji = modList.filter(q => canon(q) === '逻辑判断');
+                const q1 = Math.floor(cnt / 4);
+                const q2 = Math.floor(cnt / 4);
+                const q3 = Math.floor(cnt / 4);
+                const q4 = cnt - q1 - q2 - q3;
+                const subPicked = [
+                    ...smartSampleQuestions(tutui, q1, sampleOpts),
+                    ...smartSampleQuestions(dingyi, q2, sampleOpts),
+                    ...smartSampleQuestions(leibi, q3, sampleOpts),
+                    ...smartSampleQuestions(luoji, q4, sampleOpts)
+                ];
+                if (subPicked.length < cnt) {
+                    const hasSet = new Set(subPicked.map(x => x.id));
+                    const rest = modList.filter(x => !hasSet.has(x.id));
+                    subPicked.push(...smartSampleQuestions(rest, cnt - subPicked.length, sampleOpts));
+                }
+                selected.push(...subPicked);
+            } else {
+                selected.push(...smartSampleQuestions(modList, cnt, sampleOpts));
+            }
+        });
     }
 
-    const drawCount = Math.min(cardDrawConfig.count, pool.length);
-    const selectedQuestions = pool.slice(0, drawCount).map((q, idx) => ({
+    if (selected.length === 0) {
+        alert('未抽取到符合条件的题目，请放宽地区或模块条件后再试。');
+        return;
+    }
+
+    const hydratedSelected = (typeof hydrateQuestionsFromIndex === 'function')
+        ? await hydrateQuestionsFromIndex(selected)
+        : selected;
+
+    const selectedQuestions = hydratedSelected.map((q, idx) => ({
         ...q,
         originPaperId: q.originPaperId || q.paperId || currentPaperId,
         originSerialNumber: q.originSerialNumber || q.serialNumber,
         serialNumber: idx + 1
     }));
 
-    const catLabel = cardDrawConfig.cat === '错题' ? '错题专项' : (cardDrawConfig.cat === 'police' ? '公安专业' : '行测');
-    const modLabel = (cardDrawConfig.paper && cardDrawConfig.paper.startsWith('mod:')) ? ' · ' + cardDrawConfig.paper.slice(4) : '';
-    const diffLabel = (cardDrawConfig.cat === 'xingce' && cardDrawConfig.difficulty !== 'all') ? ` · ${cardDrawConfig.difficulty}级` : '';
+    const catLabel = isPolice ? '公安' : '行测';
+    const presetLabel = cardDrawConfig.preset === 'mini30' ? '微模考' : (cardDrawConfig.preset === 'half60' ? '半卷拉练' : '自选拼卷');
+    const regionLabel = (!isPolice && cardDrawConfig.region !== 'all') ? `·${cardDrawConfig.region}` : '';
+    const modeLabel = cardDrawConfig.mode === 'sprint' ? '50s冲刺' : (cardDrawConfig.mode === 'exam' ? '模考' : '刷题');
+    const paperTitle = `智能组卷 · ${catLabel}${regionLabel}${presetLabel} (${selectedQuestions.length}题)`;
 
     const paperId = 'paper_card_draw';
-    allPapers[paperId] = {
+    const targetMode = cardDrawConfig.mode === 'exam' ? 'exam' : 'practice';
+    const drawPaperObj = {
         id: paperId,
-        name: `极速抽卡 · ${catLabel}${modLabel}${diffLabel} (${drawCount}题 · ${cardDrawConfig.mode === 'exam' ? '50s考试模式' : '练习模式'})`,
-        domain: cardDrawConfig.cat === 'police' ? 'police' : 'xingce',
-        total: drawCount,
+        name: paperTitle,
+        domain: isPolice ? 'police' : 'xingce',
+        total: selectedQuestions.length,
         questions: selectedQuestions,
         category: '抽卡',
         isCardDraw: true,
-        cardDrawMode: cardDrawConfig.mode,
+        groupByModule: true,
+        cardDrawMode: cardDrawConfig.mode === 'sprint' ? 'exam' : 'practice',
         _loaded: true
     };
+    const drawHistEntry = {
+        key: `smart_draw_${cardDrawConfig.cat}_${cardDrawConfig.preset}_${cardDrawConfig.region}_${modeLabel}`,
+        title: paperTitle,
+        domain: drawPaperObj.domain,
+        mode: targetMode,
+        sourceType: 'random',
+        paperId: paperId,
+        currentIndex: 1,
+        total: selectedQuestions.length
+    };
 
-    // 重置抽卡试卷的临时作答态（抽卡卷仅驻留内存，绝不写入 STORAGE_KEY_PAPERS）
+    closeCardDrawModal();
+    if (typeof IS_PRACTICE_PAGE !== 'undefined' && !IS_PRACTICE_PAGE && typeof launchQueueInPracticePage === 'function') {
+        if (launchQueueInPracticePage(drawPaperObj, targetMode, 1, drawHistEntry)) {
+            return;
+        }
+    }
+
+    allPapers[paperId] = drawPaperObj;
     userAnswers[paperId] = {};
     answerTimestamps[paperId] = {};
     multiSubmitted[paperId] = {};
     flaggedQuestions[paperId] = {};
     questionTimeSpent[paperId] = {};
     questionNotes[paperId] = {};
+    examSubmitted[paperId] = false;
 
-    closeCardDrawModal();
     initPaperSelector();
     if (typeof enterPracticeViewUI === 'function') enterPracticeViewUI();
     await switchPaper(paperId, true);
-    await switchMode('practice');
+    await switchMode(targetMode);
+    if (typeof recordPracticeHistory === 'function') {
+        recordPracticeHistory(drawHistEntry);
+    }
+    if (typeof syncPracticeUrlParams === 'function') syncPracticeUrlParams();
+    if (cardDrawConfig.mode === 'sprint') {
+        startSprintCountdown();
+    }
 }
 
 function playUrgencyBeep() {
@@ -5111,3 +5517,171 @@ function quickAddAnswerVersion(patchKey, displayIdx) {
 
 
 // 刷题页右侧「问名师 / AI 助教」抽屉已拆出至 js/ai-tutor.js
+
+// =========================================================================
+// 仿粉笔透明手写草稿纸（Canvas 高清适配 + PointerEvent 手写/触控 + 撤销/橡皮）
+// =========================================================================
+const scratchpadState = {
+    open: false,
+    inited: false,
+    drawing: false,
+    activePointerId: null,
+    color: '#2563eb',
+    size: 2.2,
+    eraser: false,
+    strokes: [],
+    currentStroke: null
+};
+
+function redrawScratchpadCanvas() {
+    const canvas = document.getElementById('scratchpad-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const allStrokes = scratchpadState.currentStroke
+        ? [...scratchpadState.strokes, scratchpadState.currentStroke]
+        : scratchpadState.strokes;
+
+    for (const st of allStrokes) {
+        if (!st || !st.points || st.points.length === 0) continue;
+        ctx.save();
+        ctx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = st.eraser ? 'rgba(0,0,0,1)' : st.color;
+        ctx.lineWidth = st.eraser ? 18 : st.size;
+        ctx.beginPath();
+        const pts = st.points;
+        if (pts.length === 1) {
+            ctx.arc(pts[0].x, pts[0].y, (ctx.lineWidth / 2), 0, Math.PI * 2);
+            ctx.fillStyle = ctx.strokeStyle;
+            ctx.fill();
+        } else {
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length - 1; i++) {
+                const midX = (pts[i].x + pts[i + 1].x) / 2;
+                const midY = (pts[i].y + pts[i + 1].y) / 2;
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+            }
+            const last = pts[pts.length - 1];
+            ctx.lineTo(last.x, last.y);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+    ctx.restore();
+}
+
+function resizeScratchpadCanvas() {
+    const canvas = document.getElementById('scratchpad-canvas');
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    redrawScratchpadCanvas();
+}
+
+function initScratchpadEvents() {
+    if (scratchpadState.inited) return;
+    const canvas = document.getElementById('scratchpad-canvas');
+    if (!canvas) return;
+    scratchpadState.inited = true;
+
+    canvas.addEventListener('pointerdown', (e) => {
+        if (!scratchpadState.open || e.button === 2) return;
+        if (scratchpadState.drawing && scratchpadState.activePointerId !== null && scratchpadState.activePointerId !== e.pointerId) return;
+        scratchpadState.drawing = true;
+        scratchpadState.activePointerId = e.pointerId;
+        canvas.setPointerCapture?.(e.pointerId);
+        scratchpadState.currentStroke = {
+            color: scratchpadState.color,
+            size: scratchpadState.size,
+            eraser: scratchpadState.eraser,
+            points: [{ x: e.clientX, y: e.clientY }]
+        };
+        redrawScratchpadCanvas();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (!scratchpadState.drawing || !scratchpadState.currentStroke) return;
+        if (scratchpadState.activePointerId !== null && e.pointerId !== scratchpadState.activePointerId) return;
+        scratchpadState.currentStroke.points.push({ x: e.clientX, y: e.clientY });
+        redrawScratchpadCanvas();
+    });
+
+    const finishStroke = (e) => {
+        if (!scratchpadState.drawing) return;
+        if (e && scratchpadState.activePointerId !== null && e.pointerId !== scratchpadState.activePointerId) return;
+        scratchpadState.drawing = false;
+        scratchpadState.activePointerId = null;
+        if (scratchpadState.currentStroke && scratchpadState.currentStroke.points.length > 0) {
+            scratchpadState.strokes.push(scratchpadState.currentStroke);
+        }
+        scratchpadState.currentStroke = null;
+        redrawScratchpadCanvas();
+    };
+
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+    window.addEventListener('resize', () => {
+        if (scratchpadState.open) resizeScratchpadCanvas();
+    });
+}
+
+function toggleScratchpad(forceState) {
+    const overlay = document.getElementById('scratchpad-overlay');
+    if (!overlay) return;
+    const next = typeof forceState === 'boolean' ? forceState : !scratchpadState.open;
+    scratchpadState.open = next;
+    overlay.classList.toggle('open', next);
+    const btn = document.getElementById('btn-float-scratchpad');
+    if (btn) btn.classList.toggle('active', next);
+    const mBtn = document.getElementById('m-btn-scratchpad');
+    if (mBtn) mBtn.classList.toggle('active', next);
+    if (next) {
+        initScratchpadEvents();
+        resizeScratchpadCanvas();
+    }
+}
+
+function setScratchpadColor(hex, btnEl) {
+    scratchpadState.color = hex;
+    scratchpadState.eraser = false;
+    document.querySelectorAll('#scratchpad-toolbar .sp-color-dot').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    document.getElementById('sp-tool-eraser')?.classList.remove('active');
+}
+
+function setScratchpadSize(sz) {
+    scratchpadState.size = sz;
+    scratchpadState.eraser = false;
+    document.getElementById('sp-size-thin')?.classList.toggle('active', sz < 3);
+    document.getElementById('sp-size-thick')?.classList.toggle('active', sz >= 3);
+    document.getElementById('sp-tool-eraser')?.classList.remove('active');
+}
+
+function toggleScratchpadEraser() {
+    scratchpadState.eraser = !scratchpadState.eraser;
+    document.getElementById('sp-tool-eraser')?.classList.toggle('active', scratchpadState.eraser);
+}
+
+function undoScratchpadStroke() {
+    if (scratchpadState.strokes.length === 0) return;
+    scratchpadState.strokes.pop();
+    redrawScratchpadCanvas();
+}
+
+function clearScratchpadCanvas() {
+    scratchpadState.strokes = [];
+    scratchpadState.currentStroke = null;
+    redrawScratchpadCanvas();
+}

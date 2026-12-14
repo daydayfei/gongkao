@@ -26,7 +26,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -69,7 +70,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "党的历史"
+        "党的历史",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -118,7 +120,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "其他法律法规"
+        "其他法律法规",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -161,7 +164,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "近现代史"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -207,7 +211,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "其他法律法规"
+        "其他法律法规",
+        "综合常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -250,7 +255,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "中国地理"
+        "中国地理",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -293,7 +299,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文学常识"
+        "文学常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -336,7 +343,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "天文地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -379,7 +387,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "生活常识"
+        "生活常识",
+        "生物医学"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -422,7 +431,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "中国地理"
+        "中国地理",
+        "经济常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -468,7 +478,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -511,7 +522,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "党的历史"
+        "党的历史",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -557,7 +569,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -600,7 +613,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "民法典"
+        "民法典",
+        "民法"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -643,7 +657,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宪法"
+        "宪法",
+        "宪法与国家机构"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -686,7 +701,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -729,7 +745,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "科技理论与成就"
+        "科技理论与成就",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -772,7 +789,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "近现代史"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -815,7 +833,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文学常识"
+        "文学常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -858,7 +877,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "生活常识"
+        "生活常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -892,7 +912,7 @@
       "serialNumber": 1,
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "科技与生活",
       "paperType": "real",
       "examKind": "真题",
       "teacherId": null,
@@ -902,7 +922,8 @@
       "difficulty": "",
       "tags": [
         "重要会议讲话",
-        "其他建设"
+        "其他建设",
+        "综合常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -942,7 +963,7 @@
       "serialNumber": 2,
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "paperType": "real",
       "examKind": "真题",
       "teacherId": null,
@@ -952,7 +973,8 @@
       "difficulty": "",
       "tags": [
         "重要事件",
-        "其他建设"
+        "其他建设",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1003,7 +1025,8 @@
       "difficulty": "",
       "tags": [
         "重要事件",
-        "其他建设"
+        "其他建设",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1089,7 +1112,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "民法典"
+        "民法典",
+        "民法"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1132,7 +1156,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1175,7 +1200,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1218,7 +1244,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "党的历史"
+        "党的历史",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1261,7 +1288,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1304,7 +1332,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "物理化学"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1347,7 +1376,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1390,7 +1420,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "中国地理"
+        "中国地理",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1433,7 +1464,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1476,7 +1508,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "中国历史"
+        "中国历史",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1519,7 +1552,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "世界历史"
+        "世界历史",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1562,7 +1596,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "化学常识"
+        "化学常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1605,7 +1640,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1648,7 +1684,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "天文地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1697,7 +1734,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1740,7 +1778,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1774,7 +1813,7 @@
       "serialNumber": 16,
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "paperType": "real",
       "examKind": "真题",
       "teacherId": null,
@@ -1784,7 +1823,8 @@
       "difficulty": "",
       "tags": [
         "重要文件",
-        "党章党纪"
+        "党章党纪",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1834,7 +1874,8 @@
       "difficulty": "",
       "tags": [
         "重要会议讲话",
-        "其他建设"
+        "其他建设",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1877,7 +1918,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "行政法"
+        "行政法",
+        "宪法与国家机构"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1920,7 +1962,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "其他法律法规"
+        "其他法律法规",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -1963,7 +2006,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "其他法律法规"
+        "其他法律法规",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2006,7 +2050,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "行政法"
+        "行政法",
+        "刑法"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2049,7 +2094,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "党的历史"
+        "党的历史",
+        "自然地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2098,7 +2144,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2141,7 +2188,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2184,7 +2232,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "宏观经济与调控政策"
+        "宏观经济与调控政策",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2227,7 +2276,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "科技理论与成就"
+        "科技理论与成就",
+        "天文地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2270,7 +2320,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文学常识"
+        "文学常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2313,7 +2364,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "中国历史"
+        "中国历史",
+        "地理国情"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2356,7 +2408,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "天文地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2399,7 +2452,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2446,7 +2500,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "物理化学"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2489,7 +2544,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "生物常识"
+        "生物常识",
+        "生物医学"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2532,7 +2588,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "天文地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2575,7 +2632,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2618,7 +2676,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "生活常识"
+        "生活常识",
+        "自然地理"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2662,7 +2721,8 @@
       "difficulty": "",
       "tags": [
         "重要会议讲话",
-        "其他建设"
+        "其他建设",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2711,7 +2771,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "其他建设"
+        "其他建设",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2761,7 +2822,8 @@
       "difficulty": "",
       "tags": [
         "重要会议讲话",
-        "社会建设"
+        "社会建设",
+        "宪法与国家机构"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2810,7 +2872,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "市场经济"
+        "市场经济",
+        "法律常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2861,7 +2924,8 @@
       "difficulty": "",
       "tags": [
         "经济建设",
-        "重要文件"
+        "重要文件",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2903,7 +2967,7 @@
       "serialNumber": 26,
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "",
+      "subModule": "人文历史",
       "paperType": "real",
       "examKind": "真题",
       "teacherId": null,
@@ -2913,7 +2977,8 @@
       "difficulty": "",
       "tags": [
         "重要文件",
-        "社会建设"
+        "社会建设",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -2957,7 +3022,8 @@
       "difficulty": "",
       "tags": [
         "重要事件",
-        "其他建设"
+        "其他建设",
+        "经济常识"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3007,7 +3073,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "行政法"
+        "行政法",
+        "民法"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3050,7 +3117,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3093,7 +3161,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文学常识"
+        "文学常识",
+        "文学与艺术"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3136,7 +3205,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "文化常识"
+        "文化常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3179,7 +3249,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "市场经济"
+        "市场经济",
+        "宏观经济"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3222,7 +3293,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "物理化学"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3265,7 +3337,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "物理常识"
+        "物理常识",
+        "历史人文"
       ],
       "is_multi": false,
       "type_label": "单选题",
@@ -3308,7 +3381,8 @@
       "paperLevel": "C卷",
       "difficulty": "",
       "tags": [
-        "科技理论与成就"
+        "科技理论与成就",
+        "生物医学"
       ],
       "is_multi": false,
       "type_label": "单选题",

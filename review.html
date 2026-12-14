@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>公考通 · 错题诊断与 2027 命题预测</title>
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <link rel="stylesheet" href="css/unified-v2.css?v=15">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
     <style>
         :root {
             --bg: #f1f5f9;
@@ -146,8 +149,8 @@
             max-width: 640px;
             min-width: 360px;
             position: sticky;
-            top: 120px;
-            max-height: calc(100vh - 136px);
+            top: 72px;
+            max-height: calc(100vh - 88px);
             flex-direction: column;
             background: #f8fafc;
             border: 1px solid var(--border);
@@ -529,7 +532,7 @@
             .mobile-panel-toggle.show { display: inline-flex; align-items: center; gap: 5px; }
             .cards-pane {
                 position: fixed;
-                top: 54px;
+                top: 56px;
                 right: 0;
                 bottom: 0;
                 left: 0;
@@ -920,16 +923,14 @@
     </div>
 </div>
 
-<script src="js/ui-common.js?v=7"></script>
-<script src="js/store.js?v=5"></script>
+<script src="js/ui-common.js?v=8"></script>
+<script src="js/store.js?v=10"></script>
 <script>
-const DEFAULT_ANSWER_SNAPSHOT = {"paper_zj2025":{"1":["A"],"2":["B"],"3":["B"],"4":["B"],"5":["B"],"6":["A"],"7":["C"],"8":["D"],"9":["B"],"10":["D"],"11":["D"],"12":["D"],"13":["A"],"14":["A"],"15":["A"],"16":["A"],"17":["C"],"18":["B"],"19":["D"],"20":["C"],"21":["C"],"22":["A"],"23":["D"],"24":["A"],"25":["D"],"26":["D"],"27":["A"],"28":["C"],"29":["C"],"30":["A"],"31":["D"],"32":["B"],"33":["C"],"34":["B"],"35":["B"],"36":["C"],"37":["A"],"38":["D"],"39":["B"],"40":["C"],"41":["A","B","D"],"42":["A","B","C","D"],"43":["A","B"],"44":["A","B"],"45":["A","B","D"],"46":["A","B","C"],"47":["B","C","D"],"48":["A","B","C"],"49":["A","B","D"],"50":["A","C","D"],"51":["A","D"],"52":["A","B","C"],"53":["A","B","C"],"54":["A","C","D"],"55":["A","C","D"],"56":["A","B","D"],"57":["B","C"],"58":["A","B","C","D"],"59":["A","B","C","D"],"60":["C","D"],"61":["A","C"],"62":["A","B","D"],"63":["B"],"64":["D"],"65":["C"],"66":["A","B","C","D"],"67":["D"],"68":["A","B","D"],"69":["D"],"70":["A","B"],"71":["A","B","C"],"72":["B"],"73":["B"],"74":["C","D"],"75":["D"],"76":["A","B","C","D"],"77":["B","C","D"],"78":["A","B","C","D"],"79":["A","B","C"],"80":["C"]},"paper_zj2026":{"1":["B"],"2":["C"],"3":["A"],"4":["D"],"5":["C"],"6":["A"],"7":["C"],"8":["A"],"9":["A"],"10":["C"],"11":["A"],"12":["B"],"13":["B"],"14":["A"],"15":["C"],"16":["B"],"17":["B"],"18":["D"],"19":["A"],"20":["D"],"21":["C"],"22":["D"],"23":["D"],"24":["D"],"25":["B"],"26":["C"],"27":["D"],"28":["C"],"29":["A"],"30":["B"],"31":["B"],"32":["B"],"33":["C"],"34":["C"],"35":["A"],"36":["A"],"37":["C"],"38":["A"],"39":["D"],"40":["B"],"41":["A","B","C","D"],"42":["A","B","C","D"],"43":["A","B","C","D"],"44":["A","B","C","D"],"45":["B","C","D"],"46":["A","B","D"],"47":["A","B","C","D"],"48":["A","D"],"49":["B","C"],"50":["C","D"],"51":["A","D"],"52":["A","C"],"53":["B","C","D"],"54":["A","B","C"],"55":["C","D"],"56":["B","D"],"57":["B","C","D"],"59":["B","C"],"60":["A","B"],"61":["C"],"62":["C"],"63":["A","B","C"],"64":["A","B","C"],"65":["A","C"],"66":["C","D"],"67":["B"],"68":["D"],"69":["B"],"70":["D"],"71":["C","D"],"72":["B","C"],"73":["A"],"74":["A","B","C"],"75":["A","B","C","D"],"76":["A","B","C","D"],"77":["B"],"78":["A","C"],"79":["A","B","C"],"80":["D"]}};
-
 let reviewCatalog = [];
 let reviewCustomPapers = {};
 let reviewPaperOverrides = {};
 let reviewQuestionPatches = {};
-let userAnswerMap = JSON.parse(JSON.stringify(DEFAULT_ANSWER_SNAPSHOT));
+let userAnswerMap = {};
 let globalWrongBank = {};
 let aiReviewReports = [];
 let activeAiReportId = '';
@@ -938,6 +939,11 @@ const openCards = []; // [{ paperId, qNum }]
 
 // escapeHtml 由 js/ui-common.js (window.escapeHtml) 统一提供
 
+function getLocalDateStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function loadLocalReviewState() {
     const snap = GKTStore.readUserDataSnapshot();
     reviewCustomPapers = GKTStore.readCustomPapersSnapshot();
@@ -945,9 +951,7 @@ function loadLocalReviewState() {
     reviewPaperOverrides = (snap.paperOverrides && typeof snap.paperOverrides === 'object') ? snap.paperOverrides : {};
     reviewQuestionPatches = (snap.questionPatches && typeof snap.questionPatches === 'object') ? snap.questionPatches : {};
     aiReviewReports = Array.isArray(snap.aiReviewReports) ? snap.aiReviewReports : [];
-    if (snap.userAnswers && typeof snap.userAnswers === 'object') {
-        userAnswerMap = { ...DEFAULT_ANSWER_SNAPSHOT, ...snap.userAnswers };
-    }
+    userAnswerMap = (snap.userAnswers && typeof snap.userAnswers === 'object') ? { ...snap.userAnswers } : {};
     if (aiReviewReports.length > 0 && !activeAiReportId) {
         activeAiReportId = aiReviewReports[0].id;
     }
@@ -1133,7 +1137,8 @@ function renderLightweightMarkdown(mdText) {
     const flushTable = () => {
         if (!inTable || tableRows.length === 0) { inTable = false; tableRows = []; return; }
         const headerCells = tableRows[0];
-        const bodyRows = tableRows.slice(2); // skip separator row
+        const hasSepRow = tableRows.length > 1 && tableRows[1].every(c => /^[:\-\s]+$/.test(c));
+        const bodyRows = tableRows.slice(hasSepRow ? 2 : 1);
         html += `<table><thead><tr>${headerCells.map(c => `<th>${formatInlineMd(c)}</th>`).join('')}</tr></thead><tbody>`;
         bodyRows.forEach(r => {
             html += `<tr>${r.map(c => `<td>${formatInlineMd(c)}</td>`).join('')}</tr>`;
@@ -1145,8 +1150,8 @@ function renderLightweightMarkdown(mdText) {
 
     const formatInlineMd = (raw) => {
         let s = escapeHtml(raw);
-        // 自动将 [[paperId:题号]] 渲染为可点击的 .q-ref 徽章
-        s = s.replace(/\[\[([a-zA-Z0-9_-]+)[:：](\d+)\]\]/g, (_, pid, qn) => {
+        // 自动将 [[paperId:题号]] 渲染为可点击的 .q-ref 徽章（兼容含点的 paperId）
+        s = s.replace(/\[\[([a-zA-Z0-9_.-]+)[:：](\d+)\]\]/g, (_, pid, qn) => {
             return `<button type="button" class="q-ref" data-paper="${pid}" data-q="${qn}">${escapeHtml(getPaperShortLabel(pid))} · 第${qn}题</button>`;
         });
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -1194,7 +1199,7 @@ function renderLightweightMarkdown(mdText) {
 }
 
 function openImportReportModal() {
-    document.getElementById('imp-rep-title').value = `AI 诊断报告 · ${new Date().toISOString().slice(0, 10)}`;
+    document.getElementById('imp-rep-title').value = `AI 诊断报告 · ${getLocalDateStr()}`;
     document.getElementById('imp-rep-md').value = '';
     document.getElementById('import-report-modal').style.display = 'flex';
 }
@@ -1211,7 +1216,7 @@ async function saveImportedAiReport() {
         id: 'ai_rep_' + Date.now(),
         title,
         content,
-        createdAt: new Date().toISOString().slice(0, 10),
+        createdAt: getLocalDateStr(),
         updatedAt: Date.now()
     };
     aiReviewReports.unshift(rep);
@@ -1289,11 +1294,26 @@ function renderCardHtml(paperId, qNum) {
     const isRight = corrAns && myAns === corrAns;
     const yearCls = paperId === 'paper_zj2025' ? 'y2025' : 'y2026';
 
+    const formatSafeField = (val) => {
+        const str = String(val || '');
+        if (/<(?:p|div|br|strong|span|ul|ol|li|table|img)\b/i.test(str) && typeof GKTStore !== 'undefined' && GKTStore.sanitizeSafeHtml) {
+            return GKTStore.sanitizeSafeHtml(str);
+        }
+        return escapeHtml(str).replace(/\n/g, '<br>');
+    };
+    const renderImgList = (imgs) => (Array.isArray(imgs) && imgs.length > 0)
+        ? `<div style="display:flex; flex-direction:column; gap:6px; margin:8px 0;">${imgs.filter(Boolean).map(src => `<img src="${escapeHtml(src)}" style="max-width:100%; border-radius:6px; border:1px solid #e2e8f0;" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>`
+        : '';
+
     let matHtml = '';
     const matText = (q.material && q.material.text) || q.materialName || '';
-    if (matText) {
-        matHtml = `<details class="q-material"><summary>查看材料</summary><div class="q-material-body">${escapeHtml(matText)}</div></details>`;
+    const matImgs = (q.material && Array.isArray(q.material.images)) ? q.material.images : (q.materialImgUrl ? [q.materialImgUrl] : []);
+    if (matText || matImgs.length > 0) {
+        matHtml = `<details class="q-material"><summary>查看材料</summary><div class="q-material-body">${matText ? formatSafeField(matText) : ''}${renderImgList(matImgs)}</div></details>`;
     }
+
+    const stemImgsHtml = renderImgList(q.stemImages || (q.pictureUrl ? [q.pictureUrl] : []));
+    const ansImgsHtml = renderImgList(q.analysisImages || (q.answerUrl ? [q.answerUrl] : []));
 
     let tblHtml = '';
     if (q.tableData && Array.isArray(q.tableData.headers) && Array.isArray(q.tableData.rows)) {
@@ -1305,12 +1325,13 @@ function renderCardHtml(paperId, qNum) {
     const optsHtml = (q.options || []).map(opt => {
         const ch = opt.key || opt.option || opt.label || '';
         const txt = opt.text !== undefined ? opt.text : (opt.content || '');
+        const optImgs = renderImgList(opt.images || (opt.image ? [opt.image] : []));
         const isCorrOpt = corrAns.includes(ch);
         const isMyWrong = myArr.includes(ch) && !isCorrOpt;
         let cls = 'q-opt';
         if (isCorrOpt) cls += ' is-correct';
         else if (isMyWrong) cls += ' is-user-wrong';
-        return `<div class="${cls}"><span class="q-opt-tag">${escapeHtml(ch)}</span><span>${escapeHtml(txt)}</span></div>`;
+        return `<div class="${cls}"><span class="q-opt-tag">${escapeHtml(ch)}</span><span>${formatSafeField(txt)}${optImgs}</span></div>`;
     }).join('');
 
     const expText = q.analysis || q.cleanExplanation || q.explanation || '';
@@ -1326,14 +1347,15 @@ function renderCardHtml(paperId, qNum) {
                 <button type="button" class="q-close-btn" onclick="closeQuestionCard('${paperId}', ${qNum})" aria-label="关闭">&times;</button>
             </div>
             ${matHtml}
-            <div class="q-stem">${escapeHtml(q.stem || q.name || '')}</div>
+            <div class="q-stem">${formatSafeField(q.stem || q.name || '')}</div>
+            ${stemImgsHtml}
             ${tblHtml}
             <div class="q-options">${optsHtml}</div>
             <div class="q-ans-bar">
                 <span>你的答案：<strong class="${isRight ? 'ans-val-right' : 'ans-val-wrong'}">${escapeHtml(myAns)}</strong></span>
                 <span>正确答案：<strong class="ans-val-right">${escapeHtml(corrAns || '-')}</strong></span>
             </div>
-            <div class="q-exp">${escapeHtml(expText)}</div>
+            <div class="q-exp">${formatSafeField(expText)}${ansImgsHtml}</div>
         </div>`;
 }
 
@@ -1360,6 +1382,9 @@ function renderStackedCards(scrollToId) {
     mobToggle.classList.toggle('show', openCards.length > 0);
 
     stack.innerHTML = openCards.map(c => renderCardHtml(c.paperId, c.qNum)).join('');
+    if (typeof GKTUI !== 'undefined' && typeof GKTUI.renderMath === 'function') {
+        GKTUI.renderMath(stack);
+    }
     updateChipStates();
 
     if (scrollToId) {
@@ -1403,6 +1428,13 @@ document.addEventListener('click', (e) => {
         const pid = chip.dataset.paper;
         const qn = parseInt(chip.dataset.q, 10);
         if (pid && !isNaN(qn)) openQuestionCard(pid, qn);
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const m = document.getElementById('import-report-modal');
+        if (m && m.style.display === 'flex') closeImportReportModal();
     }
 });
 

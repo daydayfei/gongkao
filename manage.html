@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>题库、试卷与机构管理后台 · 公考通</title>
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/desktop.css?v=54">
-    <link rel="stylesheet" href="css/unified-v2.css?v=7">
+    <link rel="stylesheet" href="css/desktop.css?v=60">
+    <link rel="stylesheet" href="css/unified-v2.css?v=15">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
     <style>
         body {
             background: #f1f5f9;
@@ -425,13 +428,10 @@
             <!-- AI 快速制卷区：标准 Prompt 一键复制 + 剪贴板容错直贴导入 -->
             <div class="mgr-card" style="border-color:#bfdbfe; background:linear-gradient(135deg, #f8fbff 0%, #ffffff 70%);">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-                    <h3 style="margin:0; font-size:15px; color:#1e3a8a;">AI 快速制卷与剪贴板导入</h3>
-                    <button type="button" class="btn btn-sm btn-primary" onclick="copyAiPaperPrompt(this)">复制标准制卷 Prompt</button>
+                    <h3 style="margin:0; font-size:15px; color:#1e3a8a;">剪贴板 JSON 导入</h3>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="copyAiPaperPrompt(this)">复制制卷 Prompt</button>
                 </div>
-                <p style="font-size:12.5px; color:#475569; margin:0 0 10px; line-height:1.6;">
-                    将粉笔模考或讲义文本发给外部 AI 转成标准 JSON 后直接粘贴至此（自动剥离 Markdown 代码块、尾逗号，兼容对象格式选项 <code>{"A":"..."}</code>）。入库目标遵循下方「导入方式」设置。
-                </p>
-                <textarea class="mgr-textarea" id="mgr-ai-paste-input" rows="5" placeholder="直接粘贴 AI 生成的 JSON 文本..."></textarea>
+                <textarea class="mgr-textarea" id="mgr-ai-paste-input" rows="5" placeholder="粘贴 JSON 文本..."></textarea>
                 <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
                     <button type="button" class="btn btn-sm" onclick="document.getElementById('mgr-ai-paste-input').value=''">清空</button>
                     <button type="button" class="btn btn-sm btn-primary" onclick="handleAiClipboardImport()">清洗并导入</button>
@@ -447,7 +447,7 @@
 
                 <div id="mgr-imp-append-box" style="display:none; margin-bottom:12px;">
                     <div class="teacher-form-group" style="margin-bottom:0;">
-                        <label>目标试卷（支持自定义卷及内置卷，追加后自动重排题号）</label>
+                        <label>目标试卷</label>
                         <select id="mgr-imp-append-select"></select>
                     </div>
                 </div>
@@ -455,11 +455,11 @@
                 <div id="mgr-imp-new-box">
                     <div class="pm-form-grid-2">
                         <div class="teacher-form-group" style="margin-bottom:0;">
-                            <label>归属学科</label>
+                            <label>学科</label>
                             <select id="mgr-imp-domain" onchange="syncManageImportOptions()">
-                                <option value="xingce" selected>📐 行测</option>
-                                <option value="police">🛡️ 公安专业科目</option>
-                                <option value="shenlun">✍️ 申论</option>
+                                <option value="xingce" selected>行测</option>
+                                <option value="police">公安专业科目</option>
+                                <option value="shenlun">申论</option>
                             </select>
                         </div>
                         <div class="teacher-form-group" style="margin-bottom:0;">
@@ -469,11 +469,11 @@
                     </div>
                     <div class="pm-form-grid-2">
                         <div class="teacher-form-group" style="margin-bottom:0;">
-                            <label>试卷类型 (examKind)</label>
+                            <label>试卷类型</label>
                             <select id="mgr-imp-kind">
-                                <option value="真题">📄 历年真题</option>
-                                <option value="模拟" selected>📝 模拟 / 押题</option>
-                                <option value="专题">📚 机构 / 名师专题</option>
+                                <option value="真题">历年真题</option>
+                                <option value="模拟" selected>模拟 / 押题</option>
+                                <option value="专题">机构 / 名师专题</option>
                             </select>
                         </div>
                         <div class="teacher-form-group" style="margin-bottom:0;">
@@ -538,10 +538,8 @@
         </section>
     </main>
 
-    <div class="mgr-toast" id="mgr-toast"></div>
-
-    <script src="js/ui-common.js?v=7"></script>
-    <script src="js/store.js?v=5"></script>
-    <script src="js/manage.js?v=5"></script>
+    <script src="js/ui-common.js?v=8"></script>
+    <script src="js/store.js?v=10"></script>
+    <script src="js/manage.js?v=8"></script>
 </body>
 </html>
