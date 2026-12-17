@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gongkaotong-cache-v105';
+const CACHE_NAME = 'gongkaotong-cache-v106';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -18,7 +18,7 @@ const ASSETS_TO_CACHE = [
   './js/answer-sheet.js?v=7',
   './js/ai-tutor.js?v=9',
   './js/quant-drill.js?v=1',
-  './js/hub.js?v=23',
+  './js/hub.js?v=24',
   './js/manage.js?v=12',
   './js/profile.js?v=11',
   './js/study.js?v=6',

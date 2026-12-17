@@ -36,7 +36,8 @@ try {
 // ========================================================
 // 1. 视图路由（首页大厅 <-> 沉浸式刷题页 <-> 知识/素材视图）
 // ========================================================
-const IS_PRACTICE_PAGE = /(?:^|\/)practice\.html$/i.test(window.location.pathname || '');
+const IS_PRACTICE_PAGE = /(?:^|\/)practice(?:\.html)?\/?$/i.test(window.location.pathname || '')
+    || (typeof document !== 'undefined' && document.body && document.body.classList.contains('view-practice'));
 const PRACTICE_QUEUE_SESSION_KEY = 'gkt_practice_queue_v1';
 
 function buildPracticePageUrl(opts = {}) {
@@ -74,7 +75,7 @@ function syncPracticeUrlParams() {
         const params = new URLSearchParams();
         if (currentMode === 'wrong') {
             params.set('mode', 'wrong');
-        } else if (currentPaperId === 'paper_card_draw' || currentPaperId === 'paper_filtered_view' || currentPaperId === 'paper_flagged_view') {
+        } else if (currentPaperId === 'paper_card_draw' || currentPaperId === 'paper_filtered_view' || currentPaperId === 'paper_flagged_view' || currentPaperId === 'paper_quant_drill') {
             params.set('queue', '1');
             if (currentMode) params.set('mode', currentMode);
         } else if (currentPaperId) {
@@ -84,7 +85,8 @@ function syncPracticeUrlParams() {
         if (currentQuestionIndex > 1) {
             params.set('q', String(currentQuestionIndex));
         }
-        const nextUrl = `practice.html${params.toString() ? '?' + params.toString() : ''}`;
+        const basePath = window.location.pathname || 'practice.html';
+        const nextUrl = `${basePath}${params.toString() ? '?' + params.toString() : ''}`;
         history.replaceState(null, '', nextUrl);
     } catch (e) {}
 }
