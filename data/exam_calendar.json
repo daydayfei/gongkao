@@ -1,0 +1,92 @@
+[
+  {
+    "id": "exam_fj_2027",
+    "region": "福建",
+    "abbr": "闽",
+    "cls": "rb-fj",
+    "name": "2027 福建省考（联考）",
+    "date": "2027-03-13",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_zj_2028",
+    "region": "浙江",
+    "abbr": "浙",
+    "cls": "rb-zj",
+    "name": "2028 浙江省考",
+    "date": "2027-12-12",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_gk_2028",
+    "region": "国考",
+    "abbr": "国",
+    "cls": "rb-gk",
+    "name": "2028 国家公务员考试",
+    "date": "2027-11-28",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_liankao_2027",
+    "region": "联考",
+    "abbr": "联",
+    "cls": "rb-indigo",
+    "name": "2027 全国春季省考联考",
+    "date": "2027-03-13",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_gd_2027",
+    "region": "广东",
+    "abbr": "粤",
+    "cls": "rb-amber",
+    "name": "2027 广东省考",
+    "date": "2027-03-14",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_js_2028",
+    "region": "江苏",
+    "abbr": "苏",
+    "cls": "rb-indigo",
+    "name": "2028 江苏省考",
+    "date": "2027-12-05",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_sd_2028",
+    "region": "山东",
+    "abbr": "鲁",
+    "cls": "rb-indigo",
+    "name": "2028 山东省考",
+    "date": "2027-12-05",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_sh_2028",
+    "region": "上海",
+    "abbr": "沪",
+    "cls": "rb-zj",
+    "name": "2028 上海市考",
+    "date": "2027-12-05",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_bj_2028",
+    "region": "北京",
+    "abbr": "京",
+    "cls": "rb-gk",
+    "name": "2028 北京市考",
+    "date": "2027-12-05",
+    "status": "estimated"
+  },
+  {
+    "id": "exam_sc_2028",
+    "region": "四川",
+    "abbr": "川",
+    "cls": "rb-amber",
+    "name": "2028 四川省考",
+    "date": "2027-12-05",
+    "status": "estimated"
+  }
+]

@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>题库、试卷与机构管理后台 · 公考通</title>
-    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icons/favicon.png?v=3" type="image/png">
     <link rel="stylesheet" href="css/desktop.css?v=60">
-    <link rel="stylesheet" href="css/unified-v2.css?v=15">
+    <link rel="stylesheet" href="css/unified-v2.css?v=19">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -119,22 +119,330 @@
             border-color: #2563eb;
             box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
         }
+        /* Windows 资源管理器风格：视图/分组/排序控制条 + 4档缩放 + 可折叠分组 */
+        .mgr-explorer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12.5px;
+            color: #475569;
+        }
+        .mgr-explorer-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .mgr-explorer-field {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .mgr-explorer-field span {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .mgr-explorer-select {
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            cursor: pointer;
+        }
+        .mgr-explorer-select:focus { border-color: #2563eb; }
+        .mgr-view-seg {
+            display: inline-flex;
+            align-items: center;
+            background: #e2e8f0;
+            padding: 2px;
+            border-radius: 8px;
+            gap: 2px;
+        }
+        .mgr-view-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .mgr-view-btn:hover { color: #0f172a; }
+        .mgr-view-btn.active {
+            background: #ffffff;
+            color: #1d4ed8;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+        }
+        .mgr-group-block {
+            margin-bottom: 16px;
+        }
+        .mgr-group-block:last-child { margin-bottom: 0; }
+        .mgr-group-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .mgr-group-chevron {
+            font-size: 11px;
+            color: #64748b;
+            transition: transform 0.15s;
+            width: 14px;
+            text-align: center;
+        }
+        .mgr-group-block.collapsed .mgr-group-chevron {
+            transform: rotate(-90deg);
+        }
+        .mgr-group-block.collapsed .mgr-papers-grid,
+        .mgr-group-block.collapsed .mgr-detail-list {
+            display: none;
+        }
+        .mgr-group-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        .mgr-group-cnt {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+        .mgr-group-line {
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        /* 4 档缩放视图：大(3列) / 中(4列) / 小(5列) / 列表(详细信息) */
+        .mgr-papers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .mgr-papers-grid.view-lg {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .mgr-papers-grid.view-md {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .mgr-papers-grid.view-sm {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
         .mgr-paper-row {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 12px 15px;
-            margin-bottom: 8px;
+            padding: 10px 11px;
             background: #ffffff;
-            transition: border-color 0.15s ease, background 0.15s ease;
+            transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
+        .view-lg .mgr-paper-row { padding: 13px 14px; gap: 10px; }
+        .view-sm .mgr-paper-row { padding: 7px 9px; border-radius: 8px; gap: 4px; }
         .mgr-paper-row:hover {
             border-color: #93c5fd;
             background: #f8fbff;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.07);
         }
         .mgr-paper-row.is-hidden {
-            opacity: 0.65;
+            opacity: 0.62;
             background: #f8fafc;
             border-style: dashed;
+        }
+        .mgr-paper-row.is-editing {
+            grid-column: 1 / -1;
+            border-color: #93c5fd;
+            background: #f8fbff;
+        }
+        .mgr-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+        }
+        .mgr-row-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            border: 1px solid transparent;
+            margin-top: 1px;
+        }
+        .view-lg .mgr-row-circle { width: 38px; height: 38px; font-size: 15px; }
+        .view-sm .mgr-row-circle { width: 22px; height: 22px; font-size: 11px; }
+        .mgr-row-circle.rb-zj { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+        .mgr-row-circle.rb-gk { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+        .mgr-row-circle.rb-fj { background: #d1fae5; color: #059669; border-color: #a7f3d0; }
+        .mgr-row-circle.rb-indigo { background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; }
+        .mgr-row-circle.rb-amber { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+        .mgr-row-circle.rb-default { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+        .mgr-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .mgr-row-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.38;
+            word-break: break-word;
+        }
+        .view-lg .mgr-row-title { font-size: 14px; }
+        .view-sm .mgr-row-title {
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mgr-card-meta-slot {
+            position: relative;
+            margin-top: 5px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+        }
+        .mgr-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: opacity 0.14s ease;
+        }
+        .view-lg .mgr-card-meta { font-size: 12px; }
+        .mgr-done-pill {
+            color: #2563eb;
+            font-weight: 700;
+        }
+        /* 第 2 行原地切换：悬停时淡出题量文字、原地淡入操作按钮（零抖动、绝不遮挡第 1 行标题） */
+        .mgr-col-actions {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.14s ease;
+        }
+        .mgr-col-actions .btn-sm {
+            padding: 1px 7px;
+            font-size: 11px;
+            line-height: 1.6;
+            border-radius: 5px;
+            background: #ffffff;
+            white-space: nowrap;
+        }
+        .mgr-col-actions .btn-sm.btn-primary {
+            background: #2563eb;
+        }
+        .mgr-paper-row:hover .mgr-card-meta,
+        .mgr-paper-row:focus-within .mgr-card-meta,
+        .mgr-paper-row.is-editing .mgr-card-meta {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .mgr-paper-row:hover .mgr-col-actions,
+        .mgr-paper-row:focus-within .mgr-col-actions,
+        .mgr-paper-row.is-editing .mgr-col-actions {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .mgr-paper-row.is-editing .mgr-card-meta-slot {
+            height: auto;
+        }
+        .mgr-paper-row.is-editing .mgr-col-actions {
+            position: static;
+        }
+        /* 详细信息列表视图 */
+        .mgr-detail-list {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .mgr-detail-row {
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+            transition: background 0.12s;
+        }
+        .mgr-detail-row:last-child { border-bottom: none; }
+        .mgr-detail-row:hover { background: #f8fbff; }
+        .mgr-detail-row.is-hidden { opacity: 0.62; background: #f8fafc; }
+        .mgr-detail-main {
+            display: grid;
+            grid-template-columns: minmax(200px, 2fr) 64px 72px 110px 76px 190px;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 12px;
+            font-size: 12.5px;
+            color: #475569;
+        }
+        .mgr-detail-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.14s;
+        }
+        .mgr-detail-row:hover .mgr-detail-actions,
+        .mgr-detail-row:focus-within .mgr-detail-actions,
+        .mgr-detail-row.is-editing .mgr-detail-actions {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .mgr-detail-row .pm-edit-box {
+            margin: 0 12px 10px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+        }
+        .mgr-paper-row .pm-edit-box {
+            margin-top: 4px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+        }
+        .mgr-orgs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
         }
         .mgr-q-row {
             border: 1px solid #e2e8f0;
@@ -148,23 +456,18 @@
             border-color: #93c5fd;
             background: #f8fbff;
         }
-        /* 桌面端：行内操作按钮默认隐藏，鼠标移入该行或处于编辑态时才平滑显现 */
-        .mgr-paper-row .pm-item-actions,
         .mgr-q-row .pm-item-actions {
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.14s ease;
         }
-        .mgr-paper-row:hover .pm-item-actions,
-        .mgr-paper-row:focus-within .pm-item-actions,
-        .mgr-paper-row.is-editing .pm-item-actions,
         .mgr-q-row:hover .pm-item-actions,
         .mgr-q-row:focus-within .pm-item-actions {
             opacity: 1;
             pointer-events: auto;
         }
         @media (hover: none) {
-            .mgr-paper-row .pm-item-actions,
+            .mgr-col-actions,
             .mgr-q-row .pm-item-actions {
                 opacity: 1;
                 pointer-events: auto;
@@ -205,29 +508,31 @@
             background: #0f172a;
             color: #e2e8f0;
         }
-        .mgr-toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: #0f172a;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.2s ease;
-            z-index: 999;
-        }
-        .mgr-toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+        @media screen and (max-width: 1100px) {
+            .mgr-papers-grid.view-sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .mgr-papers-grid.view-md { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .mgr-papers-grid.view-lg,
+            .mgr-orgs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media screen and (max-width: 768px) {
             .mgr-container { padding: 0 12px; }
+            .mgr-papers-grid.view-lg,
+            .mgr-papers-grid.view-md,
+            .mgr-orgs-grid { grid-template-columns: 1fr; }
+            .mgr-papers-grid.view-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .mgr-col-actions {
+                position: static;
+                transform: none;
+                display: flex;
+                justify-content: flex-end;
+                opacity: 1;
+                pointer-events: auto;
+                padding: 6px 0 0;
+                border-top: 1px dashed #e2e8f0;
+                background: transparent;
+            }
+            .mgr-detail-main { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+            .mgr-detail-actions { opacity: 1; pointer-events: auto; margin-left: auto; }
             .mgr-form-grid-4 { grid-template-columns: 1fr 1fr; }
             .mgr-storage-pill { width: 100%; }
         }
@@ -291,6 +596,38 @@
                     <div class="mgr-filter-group">
                         <button type="button" class="btn btn-sm" onclick="exportLatestCatalogJSON()" title="导出合并覆写后的最新 catalog.json">导出 catalog.json</button>
                         <button type="button" class="btn btn-sm btn-primary" onclick="switchManageTab('import')">导入新试卷</button>
+                    </div>
+                </div>
+
+                <!-- 仿 Windows 我的电脑：分组 / 排序 / 4 档视图缩放 -->
+                <div class="mgr-explorer-bar">
+                    <div class="mgr-explorer-left">
+                        <label class="mgr-explorer-field">
+                            <span>分组</span>
+                            <select class="mgr-explorer-select" id="mgr-group-by" onchange="setManageExplorerPref('groupBy', this.value)">
+                                <option value="kind" selected>按类型</option>
+                                <option value="domain">按学科</option>
+                                <option value="region">按地区</option>
+                                <option value="year">按年份</option>
+                                <option value="none">不分组</option>
+                            </select>
+                        </label>
+                        <label class="mgr-explorer-field">
+                            <span>排序</span>
+                            <select class="mgr-explorer-select" id="mgr-sort-by" onchange="setManageExplorerPref('sortBy', this.value)">
+                                <option value="year_desc" selected>年份 新→旧</option>
+                                <option value="year_asc">年份 旧→新</option>
+                                <option value="total_desc">题量 多→少</option>
+                                <option value="name_asc">名称 A→Z</option>
+                            </select>
+                        </label>
+                        <span id="mgr-papers-count-summary" style="font-size:12px; color:#64748b;"></span>
+                    </div>
+                    <div class="mgr-view-seg" role="group" aria-label="视图缩放">
+                        <button type="button" class="mgr-view-btn" data-view="lg" onclick="setManageExplorerPref('viewMode', 'lg')" title="大图标">大</button>
+                        <button type="button" class="mgr-view-btn active" data-view="md" onclick="setManageExplorerPref('viewMode', 'md')" title="中图标">中</button>
+                        <button type="button" class="mgr-view-btn" data-view="sm" onclick="setManageExplorerPref('viewMode', 'sm')" title="小图标">小</button>
+                        <button type="button" class="mgr-view-btn" data-view="detail" onclick="setManageExplorerPref('viewMode', 'detail')" title="详细信息">列表</button>
                     </div>
                 </div>
 
@@ -419,7 +756,7 @@
                     </div>
                 </div>
 
-                <div class="pm-list-wrap" id="mgr-orgs-list" style="margin-top:14px;"></div>
+                <div class="mgr-orgs-grid" id="mgr-orgs-list" style="margin-top:14px;"></div>
             </div>
         </section>
 
@@ -538,8 +875,8 @@
         </section>
     </main>
 
-    <script src="js/ui-common.js?v=8"></script>
-    <script src="js/store.js?v=10"></script>
-    <script src="js/manage.js?v=8"></script>
+    <script src="js/ui-common.js?v=10"></script>
+    <script src="js/store.js?v=12"></script>
+    <script src="js/manage.js?v=12"></script>
 </body>
 </html>

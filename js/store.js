@@ -961,6 +961,9 @@ window.GKTStore = {
             paperOverrides: (src.paperOverrides && typeof src.paperOverrides === 'object') ? src.paperOverrides : {},
             questionPatches: (src.questionPatches && typeof src.questionPatches === 'object') ? src.questionPatches : {},
             aiReviewReports: Array.isArray(src.aiReviewReports) ? src.aiReviewReports : [],
+            studyPlans: Array.isArray(src.studyPlans) ? src.studyPlans : [],
+            deletedPlanIds: (src.deletedPlanIds && typeof src.deletedPlanIds === 'object') ? src.deletedPlanIds : {},
+            quantDrill: (src.quantDrill && typeof src.quantDrill === 'object') ? src.quantDrill : {},
             dailyActivity: (src.dailyActivity && typeof src.dailyActivity === 'object') ? src.dailyActivity : {},
             profileCard: (src.profileCard && typeof src.profileCard === 'object') ? src.profileCard : {},
             profileGoal: (src.profileGoal && typeof src.profileGoal === 'object') ? src.profileGoal : {},
@@ -1369,6 +1372,24 @@ window.GKTStore = {
         if (mergedReports.length !== (local.aiReviewReports || []).length) changed = true;
         out.aiReviewReports = mergedReports;
 
+        // 4b. studyPlans 按 id 合并（带 deletedPlanIds 墓碑防删除复活）
+        const nextDelPlans = { ...(local.deletedPlanIds || {}) };
+        for (const pid in (remote.deletedPlanIds || {})) {
+            const rts = Number(remote.deletedPlanIds[pid]) || 0;
+            if (rts > (Number(nextDelPlans[pid]) || 0)) {
+                nextDelPlans[pid] = rts;
+                changed = true;
+            }
+        }
+        out.deletedPlanIds = nextDelPlans;
+        const mergedPlans = this._mergeByIdList(local.studyPlans, remote.studyPlans).filter(p => {
+            if (!p || !p.id) return false;
+            const delAt = Number(nextDelPlans[p.id]) || 0;
+            return !(delAt > 0 && delAt >= (Number(p.updatedAt) || 0));
+        }).sort((a, b) => String(a.start || '').localeCompare(String(b.start || '')));
+        if (mergedPlans.length !== (local.studyPlans || []).length) changed = true;
+        out.studyPlans = mergedPlans;
+
         // 5. practiceHistory 按 key 合并，每类（真题/模拟/专题/随机抽题/其他）各自保留最新 10 条
         const hMap = {};
         (local.practiceHistory || []).forEach(h => { if (h && h.key) hMap[h.key] = h; });
@@ -1382,8 +1403,8 @@ window.GKTStore = {
         });
         out.practiceHistory = trimPracticeHistoryPerCategory(Object.values(hMap), 10);
 
-        // 6. paperOverrides & questionPatches 按 updatedAt 合并
-        ['paperOverrides', 'questionPatches'].forEach(field => {
+        // 6. paperOverrides & questionPatches & quantDrill 按 updatedAt 合并
+        ['paperOverrides', 'questionPatches', 'quantDrill'].forEach(field => {
             const nextMap = { ...(local[field] || {}) };
             for (const k in (remote[field] || {})) {
                 const rv = remote[field][k];

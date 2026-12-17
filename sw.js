@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gongkaotong-cache-v91';
+const CACHE_NAME = 'gongkaotong-cache-v105';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,20 +9,22 @@ const ASSETS_TO_CACHE = [
   './review.html',
   './css/desktop.css?v=60',
   './css/mobile.css',
-  './css/unified-v2.css?v=15',
-  './js/ui-common.js?v=8',
-  './js/store.js?v=10',
+  './css/unified-v2.css?v=19',
+  './js/ui-common.js?v=10',
+  './js/store.js?v=12',
   './js/local-fs.js?v=5',
-  './js/app.js?v=18',
+  './js/app.js?v=19',
   './js/print-export.js?v=5',
   './js/answer-sheet.js?v=7',
   './js/ai-tutor.js?v=9',
-  './js/hub.js?v=18',
-  './js/manage.js?v=8',
-  './js/profile.js?v=10',
+  './js/quant-drill.js?v=1',
+  './js/hub.js?v=23',
+  './js/manage.js?v=12',
+  './js/profile.js?v=11',
   './js/study.js?v=6',
   './manifest.json',
-  './icons/favicon.svg',
+  './icons/logo.png',
+  './icons/favicon.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];

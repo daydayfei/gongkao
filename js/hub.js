@@ -1027,6 +1027,55 @@ function setHubPaperYear(yr) {
     renderHomePaperSectionOnly();
 }
 
+function getRegionBadgeMeta(region) {
+    const r = String(region || '').trim().replace(/(?:省|市|自治区|特别行政区|省考)$/g, '');
+    const map = {
+        '浙江': { abbr: '浙', cls: 'rb-zj' },
+        '国考': { abbr: '国', cls: 'rb-gk' },
+        '全国': { abbr: '国', cls: 'rb-gk' },
+        '福建': { abbr: '闽', cls: 'rb-fj' },
+        '联考': { abbr: '联', cls: 'rb-indigo' },
+        '北京': { abbr: '京', cls: 'rb-gk' },
+        '天津': { abbr: '津', cls: 'rb-zj' },
+        '上海': { abbr: '沪', cls: 'rb-zj' },
+        '重庆': { abbr: '渝', cls: 'rb-amber' },
+        '河北': { abbr: '冀', cls: 'rb-indigo' },
+        '山西': { abbr: '晋', cls: 'rb-amber' },
+        '辽宁': { abbr: '辽', cls: 'rb-zj' },
+        '吉林': { abbr: '吉', cls: 'rb-fj' },
+        '黑龙江': { abbr: '黑', cls: 'rb-indigo' },
+        '江苏': { abbr: '苏', cls: 'rb-indigo' },
+        '安徽': { abbr: '皖', cls: 'rb-fj' },
+        '江西': { abbr: '赣', cls: 'rb-fj' },
+        '山东': { abbr: '鲁', cls: 'rb-indigo' },
+        '河南': { abbr: '豫', cls: 'rb-amber' },
+        '湖北': { abbr: '鄂', cls: 'rb-zj' },
+        '湖南': { abbr: '湘', cls: 'rb-gk' },
+        '广东': { abbr: '粤', cls: 'rb-amber' },
+        '海南': { abbr: '琼', cls: 'rb-fj' },
+        '四川': { abbr: '川', cls: 'rb-amber' },
+        '贵州': { abbr: '黔', cls: 'rb-fj' },
+        '云南': { abbr: '滇', cls: 'rb-fj' },
+        '陕西': { abbr: '陕', cls: 'rb-gk' },
+        '甘肃': { abbr: '甘', cls: 'rb-amber' },
+        '青海': { abbr: '青', cls: 'rb-zj' },
+        '内蒙古': { abbr: '蒙', cls: 'rb-fj' },
+        '广西': { abbr: '桂', cls: 'rb-fj' },
+        '西藏': { abbr: '藏', cls: 'rb-indigo' },
+        '宁夏': { abbr: '宁', cls: 'rb-indigo' },
+        '新疆': { abbr: '新', cls: 'rb-amber' },
+        '香港': { abbr: '港', cls: 'rb-gk' },
+        '澳门': { abbr: '澳', cls: 'rb-fj' },
+        '台湾': { abbr: '台', cls: 'rb-zj' }
+    };
+    if (map[r]) return map[r];
+    if (!r) return { abbr: '真', cls: 'rb-default' };
+    const palette = ['rb-zj', 'rb-gk', 'rb-fj', 'rb-indigo', 'rb-amber'];
+    let hash = 0;
+    for (let i = 0; i < r.length; i++) hash = (hash * 31 + r.charCodeAt(i)) >>> 0;
+    return { abbr: r.slice(0, 1), cls: palette[hash % palette.length] };
+}
+
 function getPaperRegionRank(region) {
     const r = String(region || '').trim();
     if (r === '浙江') return 1;
@@ -1127,18 +1176,28 @@ function buildHomePaperSectionInnerHtml() {
         if (shownReals.length > 0) {
             paperGridHtml = shownReals.map(p => {
                 const displayTitle = formatRealPaperTitle(p);
-                const countStr = p.fullTotal && p.total < p.fullTotal
-                    ? `已收录 ${p.total}/${p.fullTotal} 题`
-                    : `${p.total || (p.questions && p.questions.length) || 0} 题`;
-                const subTag = p.missingNote
-                    ? `<span class="home-paper-tag" style="background:#e0f2fe; color:#0369a1;">${escapeHtml(p.missingNote)}</span>`
-                    : `<span class="home-paper-tag">${escapeHtml(p.region || '真题')}真题</span>`;
+                const totalCnt = p.total || (p.questions && p.questions.length) || 0;
+                const doneCnt = (userAnswers && userAnswers[p.id])
+                    ? Object.values(userAnswers[p.id]).filter(a => Array.isArray(a) && a.length > 0).length
+                    : 0;
+                const badge = getRegionBadgeMeta(p.region);
+                const countStr = p.fullTotal && totalCnt < p.fullTotal
+                    ? `${totalCnt}/${p.fullTotal} 题`
+                    : `${totalCnt} 题`;
+                const progressHtml = doneCnt > 0
+                    ? `<span class="home-paper-done">已做 ${doneCnt}/${totalCnt}</span>`
+                    : (p.missingNote
+                        ? `<span class="home-paper-tag" style="background:#e0f2fe; color:#0369a1;">${escapeHtml(p.missingNote)}</span>`
+                        : `<span class="home-paper-sub-year">${p.year ? `${p.year}` : ''}</span>`);
                 return `
-                <button type="button" class="home-paper-item" onclick="enterPaperPractice('${p.id}')">
-                    <div class="home-paper-name">${escapeHtml(displayTitle)}</div>
-                    <div class="home-paper-meta">
-                        ${subTag}
-                        <span>${countStr}</span>
+                <button type="button" class="home-paper-item real-item" onclick="enterPaperPractice('${p.id}')">
+                    <span class="region-circle-badge ${badge.cls}" aria-hidden="true">${escapeHtml(badge.abbr)}</span>
+                    <div class="home-paper-body">
+                        <div class="home-paper-name">${escapeHtml(displayTitle)}</div>
+                        <div class="home-paper-meta">
+                            ${progressHtml}
+                            <span>${countStr}</span>
+                        </div>
                     </div>
                 </button>`;
             }).join('');
@@ -1463,6 +1522,358 @@ async function startCardDrawFromCurrentFilter() {
     syncPracticeUrlParams();
 }
 
+const HOME_PLAN_COLORS = [
+    { id: 'blue', label: '基础夯实', hex: '#2563eb', soft: '#dbeafe' },
+    { id: 'purple', label: '专项刷题', hex: '#7c3aed', soft: '#ede9fe' },
+    { id: 'amber', label: '套卷模考', hex: '#d97706', soft: '#fef3c7' },
+    { id: 'green', label: '查漏补缺', hex: '#059669', soft: '#d1fae5' },
+    { id: 'red', label: '考前冲刺', hex: '#dc2626', soft: '#fee2e2' }
+];
+
+const homeGoalCalState = {
+    open: false,
+    dragging: false,
+    dragStart: '',
+    dragEnd: '',
+    selStart: '',
+    selEnd: '',
+    draftColor: 'blue',
+    draftTitle: ''
+};
+
+function getResolvedGoalMeta() {
+    if (typeof GKTStore === 'undefined') return null;
+    const snap = GKTStore.readUserDataSnapshot();
+    const goal = snap.profileGoal || {};
+    if (!goal.examName && !goal.examDate) return null;
+    const msPerDay = 1000 * 60 * 60 * 24;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const fmtDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    let startObj = null;
+    let targetObj = null;
+    if (goal.examDate) {
+        targetObj = new Date(goal.examDate + 'T00:00:00');
+        if (goal.startDate) startObj = new Date(goal.startDate + 'T00:00:00');
+        else if (goal.updatedAt) { startObj = new Date(goal.updatedAt); startObj.setHours(0, 0, 0, 0); }
+        if (!startObj || isNaN(startObj.getTime()) || startObj.getTime() >= targetObj.getTime()) {
+            startObj = new Date(Math.min(today.getTime(), targetObj.getTime() - 90 * msPerDay));
+            startObj.setHours(0, 0, 0, 0);
+        }
+    }
+    return {
+        goal,
+        today,
+        todayStr: fmtDate(today),
+        startObj,
+        startStr: startObj ? fmtDate(startObj) : '',
+        targetObj,
+        targetStr: targetObj ? fmtDate(targetObj) : ''
+    };
+}
+
+function getStudyPlansList() {
+    if (typeof GKTStore === 'undefined') return [];
+    const snap = GKTStore.readUserDataSnapshot();
+    return Array.isArray(snap.studyPlans) ? snap.studyPlans : [];
+}
+
+function getNormalizedRange(a, b) {
+    if (!a && !b) return ['', ''];
+    if (!b) return [a, a];
+    if (!a) return [b, b];
+    return a <= b ? [a, b] : [b, a];
+}
+
+function countDaysInclusive(s, e) {
+    if (!s || !e) return 0;
+    const d1 = new Date(s + 'T00:00:00');
+    const d2 = new Date(e + 'T00:00:00');
+    return Math.max(1, Math.round((d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24)) + 1);
+}
+
+function buildHomeGoalCalendarHtml() {
+    if (!homeGoalCalState.open) return '';
+    const meta = getResolvedGoalMeta();
+    const activity = (typeof GKTStore !== 'undefined' && GKTStore.ensureDailyActivityInitialized)
+        ? (GKTStore.ensureDailyActivityInitialized() || {})
+        : {};
+    const plans = getStudyPlansList();
+
+    // 生成从备考起始月到考试目标月的全部月份列表（最多 12 个月，保证大局全览不卡顿）
+    const now = new Date();
+    let fromY = (meta && meta.startObj) ? meta.startObj.getFullYear() : now.getFullYear();
+    let fromM = (meta && meta.startObj) ? meta.startObj.getMonth() : now.getMonth();
+    let toY = (meta && meta.targetObj) ? meta.targetObj.getFullYear() : now.getFullYear();
+    let toM = (meta && meta.targetObj) ? meta.targetObj.getMonth() : now.getMonth() + 2;
+
+    const months = [];
+    let cy = fromY, cm = fromM;
+    while ((cy < toY || (cy === toY && cm <= toM)) && months.length < 12) {
+        months.push({ y: cy, m: cm });
+        cm++;
+        if (cm > 11) { cm = 0; cy++; }
+    }
+    if (months.length === 0) months.push({ y: now.getFullYear(), m: now.getMonth() });
+
+    const todayStr = meta ? meta.todayStr : '';
+    const startStr = meta ? meta.startStr : '';
+    const targetStr = meta ? meta.targetStr : '';
+    const [selA, selB] = getNormalizedRange(homeGoalCalState.selStart, homeGoalCalState.selEnd);
+
+    const colorMap = {};
+    HOME_PLAN_COLORS.forEach(c => { colorMap[c.id] = c; });
+
+    let totalActiveDays = 0;
+    const monthCardsHtml = months.map(({ y, m }) => {
+        const firstDay = new Date(y, m, 1);
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+            cells.push('<div class="hgc-mcell empty"></div>');
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+            const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const rec = activity[key] || null;
+            const ans = (rec && rec.answered) || 0;
+            const notes = (rec && rec.notes) || 0;
+            const lessons = (rec && rec.lessons) || 0;
+            const isActive = (ans + notes + lessons) > 0;
+            const inSpan = (!startStr || key >= startStr) && (!targetStr || key <= targetStr);
+            if (isActive && inSpan) totalActiveDays++;
+
+            const isToday = key === todayStr;
+            const isStart = key === startStr;
+            const isTarget = key === targetStr;
+            const isSelected = selA && selB && key >= selA && key <= selB;
+
+            // 查找覆盖该日的阶段规划（取最后一条展示顶部色条）
+            const matchedPlans = plans.filter(p => p.start && p.end && key >= p.start && key <= p.end);
+            const topPlan = matchedPlans.length > 0 ? matchedPlans[matchedPlans.length - 1] : null;
+            const pColor = topPlan ? (colorMap[topPlan.color] || HOME_PLAN_COLORS[0]) : null;
+
+            const cls = ['hgc-mcell'];
+            if (!inSpan) cls.push('out-span');
+            if (isActive) cls.push('is-active');
+            if (isToday) cls.push('is-today');
+            if (isStart) cls.push('is-start');
+            if (isTarget) cls.push('is-target');
+            if (isSelected) cls.push('is-selected');
+
+            const barStyle = pColor ? `style="--plan-hex:${pColor.hex}; --plan-soft:${pColor.soft};"` : '';
+            const planBarHtml = pColor ? `<span class="hgc-plan-bar"></span>` : '';
+            const dotHtml = isActive ? `<span class="hgc-mdot"></span>` : '';
+            const markHtml = isTarget ? '<span class="hgc-mtag exam">考</span>' : (isStart ? '<span class="hgc-mtag start">起</span>' : '');
+
+            const tips = [key];
+            if (isTarget) tips.push('考试日');
+            if (isStart) tips.push('备考起点');
+            if (matchedPlans.length > 0) tips.push('规划：' + matchedPlans.map(p => p.title).join(' / '));
+            if (isActive) tips.push(`刷题${ans}道`);
+
+            cells.push(`
+                <div class="${cls.join(' ')}" data-date="${key}" ${barStyle} title="${escapeHtml(tips.join(' · '))}"
+                     onpointerdown="onGoalCalPointerDown('${key}', event)"
+                     onpointerenter="onGoalCalPointerEnter('${key}')">
+                    ${planBarHtml}
+                    <span class="hgc-mday">${d}</span>
+                    ${markHtml}
+                    ${dotHtml}
+                </div>`);
+        }
+        return `
+            <div class="hgc-month-card">
+                <div class="hgc-month-card-title">${y}年 ${m + 1}月</div>
+                <div class="hgc-mweekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                <div class="hgc-mgrid">${cells.join('')}</div>
+            </div>`;
+    }).join('');
+
+    const cols = months.length <= 2 ? months.length : (months.length === 3 ? 3 : 4);
+
+    // 选定区间后的行内规划编辑器
+    let editorHtml = '';
+    if (selA && selB) {
+        const spanDays = countDaysInclusive(selA, selB);
+        const rangeLabel = selA === selB ? `${selA}（单日）` : `${selA} ~ ${selB}（${spanDays} 天）`;
+        const presetsHtml = HOME_PLAN_COLORS.map(c => `
+            <button type="button" class="hgc-preset-pill ${homeGoalCalState.draftColor === c.id ? 'active' : ''}"
+                    style="--c-hex:${c.hex}; --c-soft:${c.soft};"
+                    onclick="pickGoalPlanPreset('${c.id}', '${c.label}')">
+                <i style="background:${c.hex};"></i>${c.label}
+            </button>`).join('');
+        editorHtml = `
+            <div class="hgc-plan-editor">
+                <div class="hgc-plan-editor-top">
+                    <span class="hgc-plan-range-badge">${rangeLabel}</span>
+                    <div class="hgc-preset-list">${presetsHtml}</div>
+                </div>
+                <div class="hgc-plan-editor-row">
+                    <input type="text" id="hgc-plan-title-input" class="hgc-plan-input"
+                           value="${escapeHtml(homeGoalCalState.draftTitle)}"
+                           placeholder="输入该阶段目标或当日任务（如：主攻资料分析+数量 / 第一次模考）..."
+                           oninput="homeGoalCalState.draftTitle = this.value"
+                           onkeydown="if(event.key==='Enter'){ event.preventDefault(); saveGoalStudyPlan(); }">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveGoalStudyPlan()">保存规划</button>
+                    <button type="button" class="btn btn-sm" onclick="clearGoalCalSelection()">取消</button>
+                </div>
+            </div>`;
+    }
+
+    // 已有阶段规划列表
+    const plansListHtml = plans.length > 0 ? `
+        <div class="hgc-plans-list">
+            ${plans.map(p => {
+                const c = colorMap[p.color] || HOME_PLAN_COLORS[0];
+                const dCnt = countDaysInclusive(p.start, p.end);
+                const rangeTxt = p.start === p.end ? p.start.slice(5) : `${p.start.slice(5)}~${p.end.slice(5)}`;
+                return `
+                    <div class="hgc-plan-chip" style="border-color:${c.soft}; background:${c.soft}40;" onclick="highlightGoalPlanRange('${p.start}', '${p.end}')">
+                        <span class="hgc-plan-chip-dot" style="background:${c.hex};"></span>
+                        <span class="hgc-plan-chip-title">${escapeHtml(p.title)}</span>
+                        <span class="hgc-plan-chip-date">${rangeTxt} · ${dCnt}天</span>
+                        <button type="button" class="hgc-plan-chip-del" onclick="event.stopPropagation(); deleteGoalStudyPlan('${escapeHtml(p.id)}')" title="删除规划">×</button>
+                    </div>`;
+            }).join('')}
+        </div>` : '';
+
+    return `
+        <div class="home-goal-calendar" id="home-goal-calendar-panel">
+            <div class="hgc-multi-grid" style="--hgc-cols:${cols};">
+                ${monthCardsHtml}
+            </div>
+            ${editorHtml}
+            ${plansListHtml}
+            <div class="hgc-foot">
+                <span>全程共 <strong>${months.length}</strong> 个月 · 已打卡 <strong>${totalActiveDays}</strong> 天 · 拖拽或点击日期可规划阶段目标</span>
+                <div class="hgc-legend">
+                    <span><i class="hgc-leg-dot active"></i>已打卡</span>
+                    <span><i class="hgc-leg-dot today"></i>今日</span>
+                    <span><i class="hgc-leg-dot exam"></i>考试日</span>
+                </div>
+            </div>
+        </div>`;
+}
+
+function updateGoalCalDragVisuals() {
+    const panel = document.getElementById('home-goal-calendar-panel');
+    if (!panel) return;
+    const [a, b] = getNormalizedRange(homeGoalCalState.dragStart, homeGoalCalState.dragEnd);
+    panel.querySelectorAll('.hgc-mcell[data-date]').forEach(el => {
+        const d = el.dataset.date;
+        el.classList.toggle('is-selected', Boolean(a && b && d >= a && d <= b));
+    });
+}
+
+function onGoalCalPointerDown(dateStr, ev) {
+    if (ev && ev.button !== 0) return;
+    homeGoalCalState.dragging = true;
+    homeGoalCalState.dragStart = dateStr;
+    homeGoalCalState.dragEnd = dateStr;
+    updateGoalCalDragVisuals();
+}
+
+function onGoalCalPointerEnter(dateStr) {
+    if (!homeGoalCalState.dragging) return;
+    homeGoalCalState.dragEnd = dateStr;
+    updateGoalCalDragVisuals();
+}
+
+window.addEventListener('pointerup', () => {
+    if (!homeGoalCalState.dragging) return;
+    homeGoalCalState.dragging = false;
+    const [a, b] = getNormalizedRange(homeGoalCalState.dragStart, homeGoalCalState.dragEnd);
+    homeGoalCalState.selStart = a;
+    homeGoalCalState.selEnd = b;
+    refreshHomeGoalCalendarPanel();
+    setTimeout(() => {
+        document.getElementById('hgc-plan-title-input')?.focus();
+    }, 30);
+});
+
+function pickGoalPlanPreset(colorId, label) {
+    homeGoalCalState.draftColor = colorId;
+    if (!homeGoalCalState.draftTitle || HOME_PLAN_COLORS.some(c => c.label === homeGoalCalState.draftTitle)) {
+        homeGoalCalState.draftTitle = label;
+    }
+    refreshHomeGoalCalendarPanel();
+    const inp = document.getElementById('hgc-plan-title-input');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+function clearGoalCalSelection() {
+    homeGoalCalState.selStart = '';
+    homeGoalCalState.selEnd = '';
+    homeGoalCalState.draftTitle = '';
+    refreshHomeGoalCalendarPanel();
+}
+
+function highlightGoalPlanRange(s, e) {
+    homeGoalCalState.selStart = s;
+    homeGoalCalState.selEnd = e;
+    refreshHomeGoalCalendarPanel();
+}
+
+function saveGoalStudyPlan() {
+    const [a, b] = getNormalizedRange(homeGoalCalState.selStart, homeGoalCalState.selEnd);
+    if (!a || !b) return;
+    const inp = document.getElementById('hgc-plan-title-input');
+    const title = ((inp ? inp.value : homeGoalCalState.draftTitle) || '').trim();
+    if (!title) {
+        if (window.GKTUI) GKTUI.showToast('请输入规划内容或点击上方阶段预设', 'warn');
+        inp?.focus();
+        return;
+    }
+    const plans = getStudyPlansList().slice();
+    plans.push({
+        id: 'plan_' + Date.now(),
+        start: a,
+        end: b,
+        title,
+        color: homeGoalCalState.draftColor || 'blue',
+        updatedAt: Date.now()
+    });
+    plans.sort((x, y) => String(x.start).localeCompare(String(y.start)));
+    GKTStore.saveUserDataPatch({ studyPlans: plans });
+    GKTStore.pushCloudProgress({ studyPlans: plans }).catch(() => {});
+    homeGoalCalState.selStart = '';
+    homeGoalCalState.selEnd = '';
+    homeGoalCalState.draftTitle = '';
+    refreshHomeGoalCalendarPanel();
+    if (window.GKTUI) GKTUI.showToast('阶段规划已保存', 'success');
+}
+
+function deleteGoalStudyPlan(planId) {
+    const plans = getStudyPlansList().filter(p => p.id !== planId);
+    const delPatch = { [planId]: Date.now() };
+    GKTStore.saveUserDataPatch((latest) => ({
+        studyPlans: plans,
+        deletedPlanIds: { ...(latest.deletedPlanIds || {}), ...delPatch }
+    }));
+    GKTStore.pushCloudProgress({ studyPlans: plans }).catch(() => {});
+    refreshHomeGoalCalendarPanel();
+}
+
+function refreshHomeGoalCalendarPanel() {
+    const slot = document.getElementById('home-goal-calendar-slot');
+    if (slot) slot.innerHTML = buildHomeGoalCalendarHtml();
+    const btn = document.getElementById('btn-home-goal-cal');
+    if (btn) {
+        btn.classList.toggle('active', homeGoalCalState.open);
+        btn.textContent = homeGoalCalState.open ? '收起全局日历 ▴' : '全局日历 ▾';
+    }
+}
+
+function toggleHomeGoalCalendar() {
+    homeGoalCalState.open = !homeGoalCalState.open;
+    if (!homeGoalCalState.open) {
+        homeGoalCalState.selStart = '';
+        homeGoalCalState.selEnd = '';
+    }
+    refreshHomeGoalCalendarPanel();
+}
+
 function setHubHistoryTab(tab) {
     hubState.historyTab = tab || '全部';
     const box = document.getElementById('home-history-section');
@@ -1763,10 +2174,12 @@ async function renderHomeHubView() {
                         </div>
                         <div class="home-goal-right">
                             ${remainHtml ? `<span class="home-goal-remain">${remainHtml}</span>` : ''}
+                            <button type="button" class="home-goal-edit ${homeGoalCalState.open ? 'active' : ''}" id="btn-home-goal-cal" onclick="toggleHomeGoalCalendar()">${homeGoalCalState.open ? '收起全局日历 ▴' : '全局日历 ▾'}</button>
                             <a href="profile.html#overview" class="home-goal-edit">设置</a>
                         </div>
                     </div>
                     ${barHtml}
+                    <div id="home-goal-calendar-slot">${buildHomeGoalCalendarHtml()}</div>
                 </div>`;
         }
     }
@@ -1782,9 +2195,15 @@ async function renderHomeHubView() {
                         <h2>快速刷题</h2>
                         <p>30 题 · 60 题 · 自选模块</p>
                     </div>
-                    <button type="button" class="btn-quick-start" onclick="openCardDrawModal()">
-                        开始组卷
-                    </button>
+                    <div class="home-quick-actions">
+                        ${hubState.domain === 'xingce' ? `
+                        <button type="button" class="btn-quant-drill-entry" onclick="openQuantDrillModal()" title="25 秒限时读题建框架，不陷入计算">
+                            数量 25s 建模
+                        </button>` : ''}
+                        <button type="button" class="btn-quick-start" onclick="openCardDrawModal()">
+                            开始组卷
+                        </button>
+                    </div>
                 </div>
 
                 <!-- 2. 试卷与专题（真题 | 模考 | 专题，独立局部刷新） -->

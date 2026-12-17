@@ -168,6 +168,53 @@ function switchManageTab(tab) {
 // ========================================================
 // 3. Tab 1: 全库试卷管理
 // ========================================================
+const MGR_VIEW_PREF_KEY = 'gongkaotong_mgr_explorer_prefs';
+const mgrExplorerPrefs = (() => {
+    const def = { groupBy: 'kind', sortBy: 'year_desc', viewMode: 'md' };
+    try {
+        const raw = localStorage.getItem(MGR_VIEW_PREF_KEY);
+        if (raw) return { ...def, ...(JSON.parse(raw) || {}) };
+    } catch (e) {}
+    return def;
+})();
+const mgrCollapsedGroups = {};
+
+function syncManageExplorerControlsUI() {
+    const gEl = document.getElementById('mgr-group-by');
+    const sEl = document.getElementById('mgr-sort-by');
+    if (gEl) gEl.value = mgrExplorerPrefs.groupBy;
+    if (sEl) sEl.value = mgrExplorerPrefs.sortBy;
+    document.querySelectorAll('.mgr-view-btn[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === mgrExplorerPrefs.viewMode);
+    });
+}
+
+function setManageExplorerPref(key, val) {
+    mgrExplorerPrefs[key] = val;
+    try { localStorage.setItem(MGR_VIEW_PREF_KEY, JSON.stringify(mgrExplorerPrefs)); } catch (e) {}
+    syncManageExplorerControlsUI();
+    renderAllPapersList();
+}
+
+function toggleManageGroupCollapse(groupKey) {
+    mgrCollapsedGroups[groupKey] = !mgrCollapsedGroups[groupKey];
+    const el = document.querySelector(`.mgr-group-block[data-gkey="${CSS.escape(groupKey)}"]`);
+    if (el) el.classList.toggle('collapsed', !!mgrCollapsedGroups[groupKey]);
+}
+
+function getManagePaperCircle(p, kind) {
+    if (kind === '模拟') return { abbr: '模', cls: 'rb-amber' };
+    if (kind === '专题') return { abbr: '专', cls: 'rb-indigo' };
+    const r = String(p.region || '').trim().replace(/(?:省|市|自治区|省考)$/g, '');
+    const map = {
+        '浙江': { abbr: '浙', cls: 'rb-zj' }, '国考': { abbr: '国', cls: 'rb-gk' }, '全国': { abbr: '国', cls: 'rb-gk' },
+        '福建': { abbr: '闽', cls: 'rb-fj' }, '江苏': { abbr: '苏', cls: 'rb-indigo' }, '广东': { abbr: '粤', cls: 'rb-amber' },
+        '山东': { abbr: '鲁', cls: 'rb-indigo' }, '北京': { abbr: '京', cls: 'rb-gk' }, '上海': { abbr: '沪', cls: 'rb-zj' },
+        '四川': { abbr: '川', cls: 'rb-amber' }, '联考': { abbr: '联', cls: 'rb-indigo' }
+    };
+    return map[r] || { abbr: (r ? r.slice(0, 1) : '真'), cls: 'rb-default' };
+}
+
 function renderAllPapersList() {
     const box = document.getElementById('mgr-papers-list');
     if (!box) return;
@@ -177,6 +224,9 @@ function renderAllPapersList() {
     const kw = (document.getElementById('filter-keyword')?.value || '').trim().toLowerCase();
 
     const allOrgs = getMergedTeachers();
+    const userAnsMap = (GKTStore.readUserDataSnapshot().userAnswers) || {};
+    syncManageExplorerControlsUI();
+
     const papers = getAllMergedPapers().filter(p => {
         if (fDom !== 'all' && p.domain !== fDom) return false;
         if (fKind !== 'all' && inferPaperExamKind(p) !== fKind) return false;
@@ -193,16 +243,70 @@ function renderAllPapersList() {
         return true;
     });
 
+    const sumEl = document.getElementById('mgr-papers-count-summary');
+    if (sumEl) sumEl.textContent = `共 ${papers.length} 套`;
+
     if (papers.length === 0) {
         box.innerHTML = `<div class="pm-empty-tip">未找到符合条件的试卷</div>`;
         return;
     }
 
-    box.innerHTML = papers.map(p => {
+    // 排序
+    const sortBy = mgrExplorerPrefs.sortBy || 'year_desc';
+    papers.sort((a, b) => {
+        const ya = Number(a.year) || 0;
+        const yb = Number(b.year) || 0;
+        const ta = Number(a.total) || 0;
+        const tb = Number(b.total) || 0;
+        if (sortBy === 'year_asc') return (ya - yb) || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+        if (sortBy === 'total_desc') return (tb - ta) || (yb - ya);
+        if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+        // default year_desc
+        return (yb - ya) || String(a.region || '').localeCompare(String(b.region || ''), 'zh-CN') || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+    });
+
+    // 分组
+    const groupBy = mgrExplorerPrefs.groupBy || 'kind';
+    const groupMap = new Map();
+    const getGroupKey = (p) => {
+        if (groupBy === 'none') return '全部试卷';
+        if (groupBy === 'kind') return inferPaperExamKind(p);
+        if (groupBy === 'domain') return (DOMAIN_META[p.domain] || DOMAIN_META.xingce).shortName;
+        if (groupBy === 'region') return p.region || '其他地区';
+        if (groupBy === 'year') return p.year ? `${p.year} 年` : '未标年份';
+        return '全部试卷';
+    };
+    papers.forEach(p => {
+        const gk = getGroupKey(p);
+        if (!groupMap.has(gk)) groupMap.set(gk, []);
+        groupMap.get(gk).push(p);
+    });
+
+    const groupEntries = Array.from(groupMap.entries());
+    if (groupBy === 'kind') {
+        const ord = { '真题': 1, '模拟': 2, '专题': 3 };
+        groupEntries.sort((a, b) => (ord[a[0]] || 9) - (ord[b[0]] || 9));
+    } else if (groupBy === 'domain') {
+        const ord = { '行测': 1, '公安': 2, '申论': 3 };
+        groupEntries.sort((a, b) => (ord[a[0]] || 9) - (ord[b[0]] || 9));
+    } else if (groupBy === 'region') {
+        const ord = { '浙江': 1, '国考': 2, '福建': 3, '全国': 4 };
+        groupEntries.sort((a, b) => (ord[a[0]] || 99) - (ord[b[0]] || 99));
+    } else if (groupBy === 'year') {
+        groupEntries.sort((a, b) => (parseInt(b[0], 10) || 0) - (parseInt(a[0], 10) || 0));
+    }
+
+    const viewMode = mgrExplorerPrefs.viewMode || 'md';
+
+    const renderSingleItem = (p) => {
         const dMeta = DOMAIN_META[p.domain] || DOMAIN_META.xingce;
         const kind = inferPaperExamKind(p);
         const orgObj = p.teacherId ? allOrgs.find(t => t.id === p.teacherId) : null;
         const isEditing = editingPaperId === p.id;
+        const circle = getManagePaperCircle(p, kind);
+        const doneCnt = userAnsMap[p.id]
+            ? Object.values(userAnsMap[p.id]).filter(a => Array.isArray(a) && a.length > 0).length
+            : 0;
         let editHtml = '';
 
         if (isEditing) {
@@ -216,11 +320,11 @@ function renderAllPapersList() {
                 </div>
                 <div class="pm-form-grid-3" style="margin-bottom:8px;">
                     <div class="teacher-form-group" style="margin-bottom:0;">
-                        <label>归属学科</label>
+                        <label>学科</label>
                         <select id="ep-domain-${p.id}" onchange="syncEditDomainOptions('${p.id}')">
-                            <option value="xingce" ${p.domain === 'xingce' ? 'selected' : ''}>📐 行测</option>
-                            <option value="police" ${p.domain === 'police' ? 'selected' : ''}>🛡️ 公安</option>
-                            <option value="shenlun" ${p.domain === 'shenlun' ? 'selected' : ''}>✍️ 申论</option>
+                            <option value="xingce" ${p.domain === 'xingce' ? 'selected' : ''}>行测</option>
+                            <option value="police" ${p.domain === 'police' ? 'selected' : ''}>公安</option>
+                            <option value="shenlun" ${p.domain === 'shenlun' ? 'selected' : ''}>申论</option>
                         </select>
                     </div>
                     <div class="teacher-form-group" style="margin-bottom:0;">
@@ -231,7 +335,7 @@ function renderAllPapersList() {
                         </select>
                     </div>
                     <div class="teacher-form-group" style="margin-bottom:0;">
-                        <label>试卷类型 (examKind)</label>
+                        <label>试卷类型</label>
                         <select id="ep-kind-${p.id}">
                             <option value="真题" ${kind === '真题' ? 'selected' : ''}>真题</option>
                             <option value="模拟" ${kind === '模拟' ? 'selected' : ''}>模拟</option>
@@ -257,46 +361,95 @@ function renderAllPapersList() {
                     <label>归属机构 / 名师</label>
                     <select id="ep-org-${p.id}">
                         <option value="">不归属机构/名师</option>
-                        ${domOrgs.map(t => `<option value="${escapeHtml(t.id)}" ${p.teacherId === t.id ? 'selected' : ''}>${getOrgIcon(t)} ${escapeHtml(t.name)}</option>`).join('')}
+                        ${domOrgs.map(t => `<option value="${escapeHtml(t.id)}" ${p.teacherId === t.id ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('')}
                     </select>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px;">
                     <button type="button" class="btn btn-sm" onclick="toggleEditPaper(null)">取消</button>
-                    <button type="button" class="btn btn-sm btn-primary" onclick="savePaperMetaEdit('${p.id}')">✓ 保存属性</button>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="savePaperMetaEdit('${p.id}')">保存属性</button>
                 </div>
             </div>`;
         }
 
+        const actionsHtml = `
+            <a href="practice.html?paper=${encodeURIComponent(p.id)}" class="btn btn-sm btn-primary" style="text-decoration:none;">开刷</a>
+            <button type="button" class="btn btn-sm" onclick="toggleEditPaper('${p.id}')">${isEditing ? '收起' : '编辑'}</button>
+            <button type="button" class="btn btn-sm" onclick="openPaperQuestionsManager('${p.id}')">题目</button>
+            ${p.hidden
+                ? `<button type="button" class="btn btn-sm" style="color:#16a34a;" onclick="toggleHidePaper('${p.id}')">恢复</button>`
+                : `<button type="button" class="btn btn-sm" style="color:#dc2626;" onclick="${p._isCustom ? `deleteCustomPaperFromManage('${p.id}')` : `toggleHidePaper('${p.id}')`}">删除</button>`}`;
+
+        const statusBadges = [
+            p._isCustom ? `<span class="pm-badge green">自导入</span>` : '',
+            p.isModulePool ? `<span class="pm-badge">题池</span>` : '',
+            p.hidden ? `<span class="pm-badge" style="background:#fee2e2; color:#dc2626;">已隐藏</span>` : ''
+        ].filter(Boolean).join('');
+
+        if (viewMode === 'detail') {
+            const regionOrg = orgObj ? orgObj.name : (p.region || '-');
+            const yrLvl = [p.year || '', p.paperLevel || ''].filter(Boolean).join(' · ') || '-';
+            return `
+            <div class="mgr-detail-row ${p.hidden ? 'is-hidden' : ''} ${isEditing ? 'is-editing' : ''}">
+                <div class="mgr-detail-main">
+                    <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                        <span class="mgr-row-circle ${circle.cls}" style="width:24px; height:24px; font-size:11px; margin-top:0;">${escapeHtml(circle.abbr)}</span>
+                        <span class="mgr-row-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
+                        ${statusBadges}
+                    </div>
+                    <div><span class="pm-badge blue">${dMeta.shortName}</span></div>
+                    <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(regionOrg)}</div>
+                    <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(yrLvl)}</div>
+                    <div style="font-weight:700; color:#0f172a; font-variant-numeric:tabular-nums;">${p.total || 0}题${doneCnt > 0 ? `<span class="mgr-done-pill" style="margin-left:3px;">(${doneCnt})</span>` : ''}</div>
+                    <div class="mgr-detail-actions">${actionsHtml}</div>
+                </div>
+                ${editHtml}
+            </div>`;
+        }
+
+        const metaParts = [dMeta.shortName, orgObj ? orgObj.name : '', `${p.total || 0}题`].filter(Boolean).join(' · ');
         return `
         <div class="mgr-paper-row ${p.hidden ? 'is-hidden' : ''} ${isEditing ? 'is-editing' : ''}">
-            <div class="pm-item-top">
-                <div style="min-width:0; flex:1;">
-                    <div class="pm-item-title">${escapeHtml(p.name)}</div>
-                    <div class="pm-item-badges">
-                        ${p._isCustom ? `<span class="pm-badge green">自导入</span>` : ''}
-                        ${p.isModulePool ? `<span class="pm-badge">底层题池</span>` : ''}
-                        ${p._hasOverride ? `<span class="pm-badge amber">已覆写</span>` : ''}
-                        ${p.hidden ? `<span class="pm-badge" style="background:#fee2e2; color:#dc2626;">已隐藏</span>` : ''}
-                        <span class="pm-badge blue">${dMeta.shortName}</span>
-                        <span class="pm-badge">${escapeHtml(kind)}</span>
-                        ${p.year ? `<span class="pm-badge">${p.year}年</span>` : ''}
-                        ${p.region ? `<span class="pm-badge">${escapeHtml(p.region)}</span>` : ''}
-                        ${p.paperLevel ? `<span class="pm-badge">${escapeHtml(p.paperLevel)}</span>` : ''}
-                        ${orgObj ? `<span class="pm-badge amber">${escapeHtml(orgObj.name)}</span>` : ''}
-                        <span class="pm-badge green">${p.total || 0} 题</span>
+            <div class="mgr-card-top">
+                <span class="mgr-row-circle ${circle.cls}">${escapeHtml(circle.abbr)}</span>
+                <div class="mgr-card-info">
+                    <div class="mgr-row-title" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+                    <div class="mgr-card-meta-slot">
+                        <div class="mgr-card-meta">
+                            <span>${escapeHtml(metaParts)}</span>
+                            ${doneCnt > 0 ? `<span class="mgr-done-pill">已做${doneCnt}</span>` : ''}
+                            ${statusBadges}
+                        </div>
+                        <div class="mgr-col-actions">${actionsHtml}</div>
                     </div>
-                </div>
-                <div class="pm-item-actions">
-                    <a href="index.html?paper=${encodeURIComponent(p.id)}" class="btn btn-sm btn-primary" style="text-decoration:none;">开刷</a>
-                    <button type="button" class="btn btn-sm" onclick="toggleEditPaper('${p.id}')">${isEditing ? '收起' : '编辑'}</button>
-                    <button type="button" class="btn btn-sm" onclick="openPaperQuestionsManager('${p.id}')">题目</button>
-                    ${p._isBuiltin && p._hasOverride ? `<button type="button" class="btn btn-sm" style="color:#b45309;" onclick="resetBuiltinOverride('${p.id}')">重置</button>` : ''}
-                    ${p.hidden
-                        ? `<button type="button" class="btn btn-sm" style="color:#16a34a;" onclick="toggleHidePaper('${p.id}')">恢复</button>`
-                        : `<button type="button" class="btn btn-sm" style="color:#dc2626;" onclick="${p._isCustom ? `deleteCustomPaperFromManage('${p.id}')` : `toggleHidePaper('${p.id}')`}">删除</button>`}
                 </div>
             </div>
             ${editHtml}
+        </div>`;
+    };
+
+    if (groupBy === 'none') {
+        const inner = papers.map(renderSingleItem).join('');
+        box.innerHTML = viewMode === 'detail'
+            ? `<div class="mgr-detail-list">${inner}</div>`
+            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`;
+        return;
+    }
+
+    box.innerHTML = groupEntries.map(([gName, gList]) => {
+        const collapsed = !!mgrCollapsedGroups[gName];
+        const inner = gList.map(renderSingleItem).join('');
+        const bodyHtml = viewMode === 'detail'
+            ? `<div class="mgr-detail-list">${inner}</div>`
+            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`;
+        return `
+        <div class="mgr-group-block ${collapsed ? 'collapsed' : ''}" data-gkey="${escapeHtml(gName)}">
+            <div class="mgr-group-head" onclick="toggleManageGroupCollapse('${escapeHtml(gName)}')">
+                <span class="mgr-group-chevron">▾</span>
+                <span class="mgr-group-title">${escapeHtml(gName)}</span>
+                <span class="mgr-group-cnt">${gList.length}</span>
+                <span class="mgr-group-line"></span>
+            </div>
+            ${bodyHtml}
         </div>`;
     }).join('');
 }

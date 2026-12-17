@@ -295,26 +295,30 @@ function renderDailyActivityHeatmap() {
     if (el30d) el30d.textContent = String(recent30Answered);
     if (elLessons) elLessons.textContent = String(totalLessons);
 
-    // 2. 构建近 16 周网格（周一为第 1 行，周日为第 7 行）
+    // 2. 构建近 26 周网格（周一为第 1 行，周日为第 7 行，铺满卡片且月份不截断不重叠）
+    const WEEKS = 26;
     const dayOfWeekMon0 = (today.getDay() + 6) % 7; // Mon=0..Sun=6
     const endOfWeek = new Date(today);
     endOfWeek.setDate(today.getDate() + (6 - dayOfWeekMon0));
     const startDay = new Date(endOfWeek);
-    startDay.setDate(endOfWeek.getDate() - (16 * 7 - 1));
+    startDay.setDate(endOfWeek.getDate() - (WEEKS * 7 - 1));
 
     const monthLabels = [];
     let lastMonth = -1;
+    let lastLabelCol = -10;
     const cellsHtml = [];
 
-    for (let w = 0; w < 16; w++) {
+    for (let w = 0; w < WEEKS; w++) {
         const weekStart = new Date(startDay);
         weekStart.setDate(startDay.getDate() + w * 7);
         const m = weekStart.getMonth() + 1;
-        if (m !== lastMonth) {
+        if (m !== lastMonth && (w - lastLabelCol) >= 3) {
             monthLabels.push(`<span>${m}月</span>`);
             lastMonth = m;
+            lastLabelCol = w;
         } else {
             monthLabels.push('<span></span>');
+            if (m !== lastMonth) lastMonth = m;
         }
 
         for (let d = 0; d < 7; d++) {
@@ -409,6 +413,103 @@ function getTodayDateStr() {
     return `${y}-${m}-${day}`;
 }
 
+let _examCalendarCache = null;
+
+async function loadExamCalendarData() {
+    if (_examCalendarCache) return _examCalendarCache;
+    try {
+        const res = await fetch('data/exam_calendar.json', { cache: 'no-cache' });
+        if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+                _examCalendarCache = list;
+                return list;
+            }
+        }
+    } catch (e) {}
+    return [];
+}
+
+function resolveExamUpcomingDate(item) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const msPerDay = 1000 * 60 * 60 * 24;
+    let target = new Date(item.date + 'T00:00:00');
+    let dateStr = item.date;
+    let nameStr = item.name;
+    let status = item.status || 'estimated';
+    // 若配置日期已过去，自动顺延到下一年并标注预计
+    while (!isNaN(target.getTime()) && target.getTime() < today.getTime()) {
+        const nextY = target.getFullYear() + 1;
+        target.setFullYear(nextY);
+        dateStr = `${nextY}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`;
+        nameStr = nameStr.replace(/20\d{2}/, String(nextY));
+        status = 'estimated';
+    }
+    const diffDays = Math.ceil((target.getTime() - today.getTime()) / msPerDay);
+    return { ...item, resolvedDate: dateStr, resolvedName: nameStr, resolvedStatus: status, diffDays };
+}
+
+async function renderExamGoalBubbles(curGoal) {
+    const wrap = document.getElementById('pf-goal-bubbles');
+    if (!wrap) return;
+    const rawList = await loadExamCalendarData();
+    const resolved = rawList
+        .map(resolveExamUpcomingDate)
+        .sort((a, b) => a.diffDays - b.diffDays);
+
+    const curName = (curGoal && curGoal.examName) || '';
+    const curDate = (curGoal && curGoal.examDate) || '';
+    let matchedPreset = false;
+
+    const html = resolved.map(it => {
+        const isActive = (curDate && curDate === it.resolvedDate && curName.includes(it.region)) || curName === it.resolvedName;
+        if (isActive) matchedPreset = true;
+        const statusMark = it.resolvedStatus === 'confirmed' ? '' : '预计 ';
+        return `
+            <button type="button" class="pf-goal-bubble ${isActive ? 'active' : ''}" onclick="selectExamGoalPreset('${escapeHtml(it.id)}')">
+                <span class="pf-goal-bubble-circle ${escapeHtml(it.cls || 'rb-custom')}">${escapeHtml(it.abbr || '考')}</span>
+                <span class="pf-goal-bubble-info">
+                    <span class="pf-goal-bubble-name">${escapeHtml(it.region)}</span>
+                    <span class="pf-goal-bubble-days">${statusMark}剩 ${it.diffDays} 天</span>
+                </span>
+            </button>`;
+    }).join('');
+
+    const customBtn = `
+        <button type="button" class="pf-goal-bubble ${(!matchedPreset && (curName || curDate)) ? 'active' : ''}" onclick="focusCustomGoalInput()">
+            <span class="pf-goal-bubble-circle rb-custom">+</span>
+            <span class="pf-goal-bubble-info">
+                <span class="pf-goal-bubble-name">自定义</span>
+                <span class="pf-goal-bubble-days">自由填写</span>
+            </span>
+        </button>`;
+
+    wrap.innerHTML = html + customBtn;
+}
+
+async function selectExamGoalPreset(examId) {
+    const list = await loadExamCalendarData();
+    const found = list.find(x => x.id === examId);
+    if (!found) return;
+    const it = resolveExamUpcomingDate(found);
+    const nameIn = document.getElementById('pf-goal-name');
+    const startIn = document.getElementById('pf-goal-start');
+    const dateIn = document.getElementById('pf-goal-date');
+    if (nameIn) nameIn.value = it.resolvedName;
+    if (dateIn) dateIn.value = it.resolvedDate;
+    if (startIn && !startIn.value) startIn.value = getTodayDateStr();
+    saveProfileGoal();
+}
+
+function focusCustomGoalInput() {
+    const nameIn = document.getElementById('pf-goal-name');
+    if (nameIn) {
+        nameIn.focus();
+        nameIn.select();
+    }
+}
+
 function saveProfileGoal() {
     const examName = (document.getElementById('pf-goal-name')?.value || '').trim();
     const startDateInput = (document.getElementById('pf-goal-start')?.value || '').trim();
@@ -421,6 +522,7 @@ function saveProfileGoal() {
     GKTStore.mergeAndSaveUserData({ profileGoal });
     GKTStore.pushCloudProgress({ profileGoal }).catch(() => {});
     computeCountdownDisplay(profileGoal);
+    renderExamGoalBubbles(profileGoal);
     showPfToast('备考目标已保存');
 }
 
@@ -429,7 +531,7 @@ function renderDashboardAndAssets() {
     const wrongs = GKTStore.readWrongsSnapshot();
     const kbMap = GKTStore.readJsonStorage(STORAGE_KEY_KB_MASTERED, {});
 
-    // 1. 目标回填
+    // 1. 目标回填 + 渲染省市考试气泡选择器
     const goal = data.profileGoal || {};
     const nameIn = document.getElementById('pf-goal-name');
     const startIn = document.getElementById('pf-goal-start');
@@ -438,6 +540,7 @@ function renderDashboardAndAssets() {
     if (startIn) startIn.value = goal.startDate || (goal.updatedAt ? new Date(goal.updatedAt).toISOString().slice(0, 10) : '');
     if (dateIn) dateIn.value = goal.examDate || '';
     computeCountdownDisplay(goal);
+    renderExamGoalBubbles(goal);
 
     // 2. 四项核心进度指标（严禁包含任何耗时统计）
     let answeredCnt = 0;

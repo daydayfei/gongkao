@@ -2142,6 +2142,11 @@ function setupKeyboardListeners() {
         const questions = getQuestions();
         const q = questions[currentQuestionIndex - 1];
 
+        // 数量 25 秒建模快练独立模式快捷键
+        if (currentMode === 'quant_drill' && typeof handleQuantDrillKeydown === 'function') {
+            if (handleQuantDrillKeydown(e)) return;
+        }
+
         // 极速录卡独立模式：双键位盲打（A/B/C/D + 1/2/3/4 + 小键盘 Numpad1-4 + Enter/Space + Backspace/方向键）
         if (currentMode === 'answer_sheet') {
             const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'Numpad1': 'A', 'Numpad2': 'B', 'Numpad3': 'C', 'Numpad4': 'D' };
@@ -2214,7 +2219,7 @@ function setupKeyboardListeners() {
 // 切换当前题存疑标记
 // 单卡局部重绘：仅替换当前题卡 DOM，彻底消除 130 题整卷点选闪烁与材料区重绘（动态筛选视图或未命中节点时安全回退全量渲染）
 function rerenderSingleQuestionCard(serialNumber) {
-    if (currentMode === 'answer_sheet') {
+    if (currentMode === 'answer_sheet' || currentMode === 'quant_drill') {
         renderQuestions();
         return;
     }
@@ -2462,6 +2467,9 @@ async function switchMode(mode) {
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
     const activeTab = document.getElementById('tab-' + mode);
     if (activeTab) activeTab.classList.add('active');
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.toggle('quant-drill-active', mode === 'quant_drill');
+    }
 
     const toggleBtn = document.getElementById('btn-toggle-ans');
     const timerEl = document.getElementById('exam-timer');
@@ -2508,6 +2516,16 @@ async function switchMode(mode) {
         modeText.innerText = '极速录卡';
         if (toggleBtn) toggleBtn.classList.toggle('disabled', true);
         setAnsToggleBtnText('📝 录卡中');
+        if (timerEl) timerEl.style.display = 'none';
+        if (examControls) examControls.style.display = 'none';
+        hideShortcutBar();
+        stopTimer();
+        stopLiveQuestionTimer();
+        stopPracticeCountdown();
+    } else if (mode === 'quant_drill') {
+        modeText.innerText = '建模快练';
+        if (toggleBtn) toggleBtn.classList.toggle('disabled', true);
+        setAnsToggleBtnText('建模快练');
         if (timerEl) timerEl.style.display = 'none';
         if (examControls) examControls.style.display = 'none';
         hideShortcutBar();
@@ -3099,6 +3117,12 @@ function renderQuestions() {
     const isSubmitted = !!examSubmitted[currentPaperId];
     const curFlags = flaggedQuestions[currentPaperId] || {};
     const curTimes = questionTimeSpent[currentPaperId] || {};
+
+    // 数量 25 秒建模快练独立模式
+    if (currentMode === 'quant_drill' && !isPrintingFullPaper && typeof renderQuantDrillView === 'function') {
+        renderQuantDrillView(container, questions, false);
+        return;
+    }
 
     // 极速录卡独立模式：隐藏冗长题干与解析，按模块/题型渲染紧凑键盘录卡网格
     if (currentMode === 'answer_sheet' && !isPrintingFullPaper) {
@@ -5059,6 +5083,7 @@ function stopSprintCountdown() { stopAllTimersAndCountdowns(); }
 // 中央全局计时器治理引擎 (全面杜绝计时器后台泄漏与跨页面跑秒)
 // ========================================================
 function stopAllTimersAndCountdowns() {
+    if (typeof stopQuantDrillTimer === 'function') stopQuantDrillTimer();
     // 1. 彻底清除 50 秒极速抽卡倒计时
     if (sprintTimerInterval) {
         clearInterval(sprintTimerInterval);

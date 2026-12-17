@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人中心 · 公考通</title>
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
     <link rel="stylesheet" href="css/desktop.css?v=60">
-    <link rel="stylesheet" href="css/unified-v2.css?v=15">
+    <link rel="stylesheet" href="css/unified-v2.css?v=19">
     <style>
         body {
             background: #f8fafc;
@@ -572,38 +572,110 @@
         }
         .pf-hm-weekdays {
             display: grid;
-            grid-template-rows: repeat(7, 14px);
+            grid-template-rows: repeat(7, 15px);
             gap: 4px;
-            font-size: 10.5px;
+            font-size: 11px;
             color: #94a3b8;
-            line-height: 14px;
-            padding-top: 18px;
+            line-height: 15px;
+            padding-top: 22px;
             user-select: none;
         }
         .pf-hm-months {
             display: grid;
-            grid-template-columns: repeat(16, 14px);
+            grid-template-columns: repeat(26, 15px);
             gap: 4px;
-            height: 14px;
-            margin-bottom: 4px;
-            font-size: 10.5px;
-            color: #94a3b8;
-            line-height: 14px;
+            height: 16px;
+            margin-bottom: 6px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 16px;
+        }
+        .pf-hm-months span {
+            white-space: nowrap;
+            overflow: visible;
         }
         .pf-hm-cells {
             display: grid;
             grid-auto-flow: column;
-            grid-template-rows: repeat(7, 14px);
-            grid-auto-columns: 14px;
+            grid-template-rows: repeat(7, 15px);
+            grid-auto-columns: 15px;
             gap: 4px;
         }
         .pf-hm-cell {
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
             border-radius: 3.5px;
             background: #f1f5f9;
             cursor: pointer;
             transition: transform 0.1s, outline 0.1s;
+        }
+
+        /* 备考目标：省市气泡圆圈快捷选择器 */
+        .pf-goal-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .pf-goal-bubble {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 7px;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+        .pf-goal-bubble:hover {
+            border-color: #93c5fd;
+            background: #f8fbff;
+            transform: translateY(-1px);
+        }
+        .pf-goal-bubble.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+        }
+        .pf-goal-bubble-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            border: 1px solid transparent;
+        }
+        .pf-goal-bubble-circle.rb-zj { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+        .pf-goal-bubble-circle.rb-gk { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+        .pf-goal-bubble-circle.rb-fj { background: #d1fae5; color: #059669; border-color: #a7f3d0; }
+        .pf-goal-bubble-circle.rb-indigo { background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; }
+        .pf-goal-bubble-circle.rb-amber { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+        .pf-goal-bubble-circle.rb-custom { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+        .pf-goal-bubble-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .pf-goal-bubble-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .pf-goal-bubble-days {
+            font-size: 11px;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+            margin-top: 2px;
+        }
+        .pf-goal-bubble.active .pf-goal-bubble-days {
+            color: #1d4ed8;
+            font-weight: 600;
         }
         .pf-hm-cell:hover,
         .pf-hm-cell.active {
@@ -935,7 +1007,7 @@
             <!-- 每日备考热力图卡片（近 16 周） -->
             <div class="pf-card">
                 <div class="pf-card-head">
-                    <h2 class="pf-card-title">每日备考热力图（近 16 周）</h2>
+                    <h2 class="pf-card-title">每日备考热力图（近 26 周）</h2>
                     <div class="pf-hm-pills" id="pf-hm-pills">
                         <span class="pf-hm-pill">连续打卡 <strong id="hm-streak">0</strong> 天</span>
                         <span class="pf-hm-pill">近 30 天刷题 <strong id="hm-30d">0</strong> 道</span>
@@ -988,6 +1060,7 @@
                     <h2 class="pf-card-title">备考目标</h2>
                 </div>
                 <div class="pf-countdown-inline" id="pf-goal-countdown">暂未设置考试日期</div>
+                <div class="pf-goal-bubbles" id="pf-goal-bubbles"></div>
                 <div class="pf-form-grid-3">
                     <div class="pf-field">
                         <label for="pf-goal-name">目标考试名称</label>
@@ -1376,8 +1449,8 @@
 
 <div class="pf-hm-tooltip" id="pf-hm-tooltip"></div>
 
-<script src="js/ui-common.js?v=8"></script>
-<script src="js/store.js?v=10"></script>
-<script src="js/profile.js?v=10"></script>
+<script src="js/ui-common.js?v=10"></script>
+<script src="js/store.js?v=12"></script>
+<script src="js/profile.js?v=11"></script>
 </body>
 </html>
