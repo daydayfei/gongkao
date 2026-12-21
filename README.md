@@ -33,18 +33,19 @@
 
 ---
 
-## 核心页面与功能架构（6 页职责分离）
+## 核心页面与功能架构（7 页职责分离）
 
-全站共用 `js/store.js` 数据底座与 `js/ui-common.js` 公共组件层，打通「**听课提炼名师 Skill → 多维筛选 / 整卷 / 25s 数量建模 / 纸质极速录卡 → 透明草稿纸与 AI 名师并排讲题 → 错题打包诊断与分屏复盘 → 热力图与全景阶段规划**」完整闭环：
+全站共用 `js/store.js` 数据底座与 `js/ui-common.js` 公共组件层，打通「**广场追更与本地网盘课看课 → 随堂讲义 / GPU 极速转写 / 博主知识蒸馏 → 多维筛选 / 整卷 / 25s 数量建模 / 纸质极速录卡 → 透明草稿纸与 AI 名师并排讲题 → 错题打包诊断与分屏复盘 → 热力图与全景阶段规划**」完整闭环：
 
 | 页面 | 定位 | 核心能力 |
 | --- | --- | --- |
-| **[index.html](index.html)** | 首页大厅 | 三科切换（行测 / 公安 / 申论）、全周期多月备考日历与拖拽阶段规划、省份徽章真题/模考/专题三栏、仿粉笔比例微模考（30/60 题）、多维筛选轻量索引组卷、分类刷题历史 |
-| **[practice.html](practice.html)** | 独立沉浸刷题页 | 6 种模式（背题 / 刷题 / 模考 / 极速录卡 / 错题 / 数量 25s 建模快练）、桌面端资料/情境左右分屏、透明手写草稿纸（Canvas）、右侧可调宽「问名师」AI 抽屉（按模块自动匹配首选老师）、双版本打印导出 |
+| **[index.html](index.html)** | 首页大厅 | 首页首行三科切换（行测 / 公安 / 申论）、全周期多月备考日历与拖拽阶段规划、「广场 · 续学与动态」一键深链续播、省份徽章真题/模考/专题三栏、仿粉笔比例微模考（30/60 题）、多维筛选轻量索引组卷、分类刷题历史 |
+| **[practice.html](practice.html)** | 独立沉浸刷题页 | 6 种模式（背题 / 刷题 / 模考 / 极速录卡 / 错题 / 数量 25s 建模快练）、桌面端资料/情境左右分屏、透明手写草稿纸（Canvas）、右侧可调宽「问名师」AI 抽屉（按模块自动匹配首选老师）、设置菜单内置全站快捷跳转、双版本打印导出 |
 | **[study.html](study.html)** | 学习中心 | 基于 File System Access API 挂载本机文件夹工作区；支持 `.srt`/`.vtt`/`.txt` 字幕、PDF（`pdf.js` 懒加载 + `Tesseract.js` 本地 OCR）与 PPTX 解析；两级名师 Skill 提炼自动同步至刷题 AI 抽屉；内置常识/公安/申论公共素材库 |
+| **[radar.html](radar.html)** | 广场（追更与体系课） | 双模式工作台：**在线追更**（抖音视频/长图文专栏、B 站高清视频、2026+《求是》期刊无损抓取、多博主聚合与知识蒸馏池）+ **本地体系课**（一键扫描本地网盘课程目录生成交互思维导图与目录清单、断点续播、右侧原生 HTML 随堂讲义与可点击选项、联动专题题库）；左右分屏影院剧场支持倍速播放、实时流式转写与点击文稿句子跳转进度 |
 | **[review.html](review.html)** | 诊断复盘中心 | 全站实时学情与错题总览、导入多份外部 AI 生成的 Markdown 诊断报告、自动将正文 `[[paperId:题号]]` 转为右侧分屏原题对照（支持配图与 KaTeX 公式） |
 | **[manage.html](manage.html)** | 题库与机构后台 | 资源管理器式分组/排序/四档视图缩放、内置分片卷与自导入卷统一维护、单题轻量增量补丁（`questionPatches`）、AI 剪贴板直贴制卷与 JSON 容错清洗、申论多模型答案维护 |
-| **[profile.html](profile.html)** | 个人中心 | 博客风双栏档案、26 周每日活跃热力图、全国多省考试倒计时气泡、个人资产聚合、Cloudflare KV 云同步与「仅本地模式」、全量 JSON 备份恢复、自定义 AI Prompt 模板与本地 BYO-API 配置 |
+| **[profile.html](profile.html)** | 个人中心 | 博客风双栏档案、26 周每日活跃热力图、全国多省考试倒计时气泡、个人资产聚合、Cloudflare KV 云同步与「仅本地模式」、全量 JSON 备份恢复、自定义 AI Prompt 模板与本地 BYO-API 独立开关配置 |
 
 ---
 
@@ -60,13 +61,18 @@
 - **纸质极速录卡**：适配打印纸质刷题后键盘盲打录答案（`A-D` / `1-4` / 小键盘 `Numpad1-4`，每列 5 题紧凑排布），批量判分并一键打包错题喂给 AI。
 - **单卡局部重绘**：130 题整卷作答、收藏、记笔记仅局部更新当前题卡，零闪烁、不重置阅读位置。
 
-### 3. 本地优先存储与安全隐私设计
-- **分层存储**：
-  - `IndexedDB`（`gongkaotong_papers_db`）：保存自导入自定义试卷完整实体（突破 `localStorage` 5MB 限制），支持 `BroadcastChannel` 跨标签页同步。
-  - `localStorage`：保存轻量学习状态（Schema v2 自动迁移）、单题增量补丁、阶段规划与每日活跃记录。
+### 3. 「广场」与本地 GPU 抓取转写伴侣（`companion/`）
+- **在线追更与期刊聚合**：支持抖音视频/长图文专栏（Playwright Edge 复用本机登录态无风控拉取）、B 站高清流式代理播放（720P/1080P Range 流）以及 2026 年起《求是》杂志全期目录与 0.2 秒无损全文阅读。
+- **本地网盘体系课与思维导图**：扫描本地课程文件夹自动按章节生成交互式思维导图与目录清单，支持网页直连本地 MP4 断点续播、倍速播放；剧场右侧直接渲染章节配套讲义与可点击 A/B/C/D 选项，无需手机/iPad 另下 PDF，并可一键联动专题刷题。
+- **本机 GPU 极速语音转写**：内置 FastAPI 本地伴侣服务（`companion/server.py`），集成 `sherpa-onnx` **SenseVoiceSmall ONNX（CUDA GPU 加速）** 与并发预下载队列（3 线程后台预拉音视频 + 流式 SSE 进度推送 + 句级时间戳回跳），并支持 Windows 自定义协议（`gkt-companion://`）网页一键启动/重启及局域网多设备（平板/手机）直连。
+
+### 4. 本地优先存储、安全隐私与 Modern Web 现代前端优化
+- **无限容量分层存储**：
+  - `IndexedDB`（`gongkaotong_papers_db` + `gongkaotong_radar_idb`）与本机伴侣硬盘库（`companion/data/radar_db.json`）双层持久化，彻底突破浏览器 `localStorage` 5MB 上限，支持上千条文稿与全套体系课无压力本地留存。
+  - `localStorage`：仅保存轻量学习状态（Schema v2 自动迁移）、单题增量补丁、阶段规划、广场极简续学摘要与每日活跃记录。
   - **本机文件系统（File System Access API）**：学习中心的课程 PDF、字幕、PPTX 与中间解析产物全部直接读写在本地目录中。
-- **API Key 绝对隔离**：个人中心配置的 `gongkaotong_local_ai_config`（Base URL / API Key / Model）**仅存本机浏览器**，严禁写入 `userData`，绝不随云同步上传至 Cloudflare KV，也不包含在全量备份 JSON 中。
-- **安全加固**：外部题干与解析经原生 `DOMParser` 白名单（`GKTStore.sanitizeSafeHtml`）净化防 XSS；`worker.js` 云同步接口具备 2MB 体积校验、JSON 合法性校验与同源 CORS 收敛。
+- **API Key 与隐私绝对隔离**：个人中心配置的 `gongkaotong_local_ai_config`（支持独立启用开关）及 `gongkaotong_local_radar_cookies` **仅存本机浏览器**，严禁写入 `userData`，绝不上传至 Cloudflare KV 或全量备份；本地模型、浏览器登录态与个人硬盘库默认写入 `.gitignore`。
+- **Modern Web 体验与安全加固**：全站启用 Speculation Rules 导航预加载、跨文档 `@view-transition` 平滑转场、长列表 `content-visibility: auto` 视口外跳过渲染、`text-wrap: balance/pretty` 中文排版与标准细滚动条；外部 KaTeX CDN 全部补齐 SHA-384 SRI 完整性校验，题干/解析经原生 `DOMParser` 白名单（`GKTStore.sanitizeSafeHtml`）净化防 XSS；`worker.js` 云同步接口具备 2MB 体积校验与同源 CORS 收敛。
 
 ---
 
@@ -74,22 +80,29 @@
 
 ```text
 gongkao/
-├── index.html                  # 首页大厅（全景备考日历、真题/模考/专题、多维筛选）
+├── index.html                  # 首页大厅（三科切换、全景备考日历、广场续学、真题/模考/专题、多维筛选）
 ├── practice.html               # 独立沉浸刷题页（含透明草稿纸、问名师抽屉、25s 建模快练）
 ├── study.html                  # 学习中心（本地文件夹工作区 + 名师两级 Skill + 公共素材库）
+├── radar.html                  # 广场（在线追更抖音/B站/《求是》 + 本地网盘体系课导图与随堂讲义）
 ├── review.html                 # 诊断复盘中心（实时学情 + AI 报告分屏对照）
 ├── manage.html                 # 题库、试卷与机构管理后台（资源管理器视图）
-├── profile.html                # 个人中心（26 周热力图、考试日历、备份与本地 AI 配置）
+├── profile.html                # 个人中心（26 周热力图、考试日历、备份与本地 AI 开关配置）
+├── companion/                  # 本地抓取与 GPU 转写伴侣（FastAPI + SenseVoice ONNX + Playwright + 局域网直连）
+│   ├── server.py               # 伴侣后端（流式转写、并发预下载、B站高清代理、求是抓取、本地课扫描与硬盘库）
+│   ├── start.bat               # Windows 一键依赖检查与启动脚本
+│   ├── register_protocol.bat   # 注册 gkt-companion:// 协议，支持网页一键启动伴侣
+│   └── requirements.txt        # Python 依赖清单
 ├── css/
 │   ├── desktop.css             # 桌面端刷题工作台与全局基础样式
 │   ├── mobile.css              # 移动端适配与单页滑屏样式
-│   └── unified-v2.css          # 全站统一顶栏、首页大厅、全景日历、建模快练等 v2 样式
+│   └── unified-v2.css          # 全站统一顶栏、首页大厅、广场与影院剧场、全景日历、Modern Web 样式
 ├── js/
-│   ├── ui-common.js            # 公共 UI 底座（统一顶栏、转义、剪贴板、Toast、AI JSON 清洗）
-│   ├── store.js                # 公共数据层（Schema v2、IDB 试卷库、云同步、XSS 净化、本地 AI）
+│   ├── ui-common.js            # 公共 UI 底座（统一顶栏、Speculation Rules 预加载、Toast、KaTeX、AI JSON 清洗）
+│   ├── store.js                # 公共数据层（Schema v2、IDB 试卷库、云同步、XSS 净化、本地 AI 开关）
 │   ├── local-fs.js             # File System Access API 本地目录读写封装
 │   ├── app.js                  # 刷题核心状态机、单卡局部重绘与透明草稿纸
-│   ├── hub.js                  # 首页大厅、全景备考日历、省份徽章与轻量筛选组卷
+│   ├── hub.js                  # 首页大厅、全景备考日历、广场续学条、省份徽章与轻量筛选组卷
+│   ├── radar.js                # 广场核心（IDB+硬盘双存储、影院剧场、交互导图与随堂讲义、批量转写与蒸馏台）
 │   ├── quant-drill.js          # 数量关系 25 秒建模快练引擎
 │   ├── answer-sheet.js         # 纸质极速录卡模块
 │   ├── ai-tutor.js             # 刷题页右侧可调宽「问名师 / AI 助教抽屉」
@@ -118,7 +131,17 @@ gongkao/
 python -m http.server 8080
 ```
 
-随后访问 `http://localhost:8080`。
+随后访问 `http://localhost:8080`（如需局域网平板/手机同步看课与刷题，可使用 `python -m http.server 8080 --bind 0.0.0.0`）。
+
+### 启动本地抓取与 GPU 转写伴侣（可选，用于「广场」模块）
+如需使用抖音/B 站高清播放、《求是》全文抓取、本机 GPU 语音转写或本地网盘体系课直连播放，进入 `companion/` 目录双击运行 `start.bat`（或先运行一次 `register_protocol.bat` 后即可直接在网页内一键启动）：
+
+```bash
+cd companion
+python server.py
+```
+
+伴侣默认监听 `0.0.0.0:8787`，详见 [companion/README.md](companion/README.md)。
 
 ### Cloudflare Workers 部署
 推送至 `main` 分支即可触发 Cloudflare Workers 自动部署（需在 Cloudflare 控制台绑定 `wrangler.json` 中的 KV 命名空间）：

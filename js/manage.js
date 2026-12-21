@@ -1192,7 +1192,7 @@ function renderManageOrgsList() {
                     </div>
                     ${t.desc ? `<div style="font-size:12px; color:#64748b; margin-top:5px;">${escapeHtml(t.desc)}</div>` : ''}
                     ${linked.length > 0 ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-                        ${linked.map(lp => `<a href="index.html?paper=${encodeURIComponent(lp.id)}" class="pm-badge blue" style="text-decoration:none;">${escapeHtml(lp.name)}</a>`).join('')}
+                        ${linked.map(lp => `<a href="practice.html?paper=${encodeURIComponent(lp.id)}" class="pm-badge blue" style="text-decoration:none;">${escapeHtml(lp.name)}</a>`).join('')}
                     </div>` : ''}
                 </div>
                 <div class="pm-item-actions">

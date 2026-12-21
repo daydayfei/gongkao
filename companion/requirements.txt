@@ -1,0 +1,7 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+yt-dlp>=2025.1.1
+zhconv>=1.4.3
+# Optional local ASR (install one if you need speech-to-text for Douyin):
+# pip install faster-whisper
+# or: pip install funasr modelscope torch torchaudio

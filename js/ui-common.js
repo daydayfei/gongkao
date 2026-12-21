@@ -8,6 +8,7 @@
     const NAV_ITEMS = [
         { key: 'index', label: '首页大厅', href: 'index.html' },
         { key: 'study', label: '学习中心', href: 'study.html' },
+        { key: 'radar', label: '广场', href: 'radar.html' },
         { key: 'review', label: '诊断复盘', href: 'review.html' },
         { key: 'manage', label: '题库管理', href: 'manage.html' },
         { key: 'profile', label: '个人中心', href: 'profile.html' }
@@ -183,8 +184,26 @@
     // 全局兼容挂载：避免任何现有模板或事件中调用 escapeHtml 报 ReferenceError
     window.escapeHtml = escapeHtml;
 
+    function _injectNavSpeculationRules() {
+        try {
+            if (typeof HTMLScriptElement === 'undefined' || typeof HTMLScriptElement.supports !== 'function') return;
+            if (!HTMLScriptElement.supports('speculationrules')) return;
+            if (document.querySelector('script[type="speculationrules"]')) return;
+            const s = document.createElement('script');
+            s.type = 'speculationrules';
+            s.textContent = JSON.stringify({
+                prefetch: [{
+                    where: { selector_matches: '.gkt-nav-link' },
+                    eagerness: 'moderate'
+                }]
+            });
+            document.head.appendChild(s);
+        } catch (e) {}
+    }
+
     // 自动挂载带有 data-gkt-navbar 属性的顶栏占位符
     document.addEventListener('DOMContentLoaded', () => {
+        _injectNavSpeculationRules();
         document.querySelectorAll('[data-gkt-navbar]').forEach(el => {
             const key = el.getAttribute('data-gkt-navbar') || '';
             const title = el.getAttribute('data-gkt-title') || '';

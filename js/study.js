@@ -926,7 +926,7 @@ function renderTeacherWorkspace(container) {
                     <div class="st-file-name">${escapeHtml(p.name)}</div>
                     <div class="st-file-meta"><span>${escapeHtml(p.module || '综合')}</span><span>${p.total || (p.questions && p.questions.length) || 0} 题</span></div>
                 </div>
-                <a href="index.html?paper=${encodeURIComponent(p.id)}" class="btn btn-sm btn-primary" style="text-decoration:none;">开刷</a>
+                <a href="practice.html?paper=${encodeURIComponent(p.id)}" class="btn btn-sm btn-primary" style="text-decoration:none;">开刷</a>
             </div>`).join('') : `<div style="font-size:13px; color:#94a3b8; padding:14px; text-align:center; background:#f8fafc; border-radius:10px;">暂无归属该老师的已入库试卷</div>`;
 
         tabBodyHtml = `

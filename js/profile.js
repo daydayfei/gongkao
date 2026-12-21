@@ -635,7 +635,7 @@ function renderProfileHistoryList(data) {
                     ? GKTStore.getHistorySourceBadge(h, null)
                     : { label: '练习', bg: '#f1f5f9', color: '#475569' };
                 return `
-                <a href="index.html?resume=${origIdx}" class="pf-history-row">
+                <a href="practice.html?resume=${origIdx}" class="pf-history-row">
                     <span style="display:inline-flex; align-items:center; gap:7px; min-width:0; flex:1;">
                         <span style="font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; background:${badge.bg}; color:${badge.color}; flex-shrink:0;">${escapeHtml(badge.label)}</span>
                         <span style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(cleanTitle)}</span>
@@ -782,6 +782,34 @@ function handleImportFullBackup(event) {
                 const safeData = { ...parsed.userData };
                 delete safeData.localAiConfig;
                 delete safeData.apiKey;
+                // 若备份包含大体积雷达文稿，自动分流写入 IndexedDB，防止触发 localStorage 5MB 上限
+                if (safeData.radar && Array.isArray(safeData.radar.items) && safeData.radar.items.length > 0 && typeof indexedDB !== 'undefined') {
+                    const fullRadar = { ...safeData.radar, updatedAt: Date.now() };
+                    await new Promise((resolve) => {
+                        try {
+                            const req = indexedDB.open('gongkaotong_radar_idb', 1);
+                            req.onupgradeneeded = () => {
+                                if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+                            };
+                            req.onsuccess = () => {
+                                const tx = req.result.transaction('kv', 'readwrite');
+                                tx.objectStore('kv').put(fullRadar, 'radar_main');
+                                tx.oncomplete = () => resolve(true);
+                                tx.onerror = () => resolve(false);
+                            };
+                            req.onerror = () => resolve(false);
+                        } catch (err) { resolve(false); }
+                    });
+                    safeData.radar = {
+                        creators: Array.isArray(fullRadar.creators) ? fullRadar.creators : [],
+                        items: [],
+                        deletedCreatorIds: fullRadar.deletedCreatorIds || {},
+                        deletedItemIds: fullRadar.deletedItemIds || {},
+                        companionUrl: fullRadar.companionUrl || 'http://127.0.0.1:8787',
+                        updatedAt: fullRadar.updatedAt,
+                        storedInIdb: true
+                    };
+                }
                 localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(safeData));
             }
             if (parsed.globalWrongBank && typeof parsed.globalWrongBank === 'object') {
@@ -860,6 +888,9 @@ function renderPrefsAndAiConfig() {
     if (masterIn) masterIn.value = GKTStore.getMasterSkillPrompt();
 
     const aiCfg = GKTStore.readLocalAiConfig();
+    const enChk = document.getElementById('ai-cfg-enabled');
+    if (enChk) enChk.checked = aiCfg.enabled !== false;
+    _syncLocalAiEnabledUi(aiCfg.enabled !== false);
     document.getElementById('ai-cfg-url').value = aiCfg.baseUrl;
     document.getElementById('ai-cfg-key').value = aiCfg.apiKey;
     document.getElementById('ai-cfg-model').value = aiCfg.modelName;
@@ -890,7 +921,7 @@ function applyAiProviderPreset(presetId) {
     const sel = document.getElementById('ai-cfg-model-select');
     const statusEl = document.getElementById('ai-models-status');
     if (urlIn) urlIn.value = p.baseUrl;
-    if (sel) { sel.style.display = 'none'; sel.innerHTML = ''; }
+    if (sel) { sel.style.display = 'none'; sel.replaceChildren(); }
     if (statusEl) statusEl.textContent = `已切换至 ${p.name}，填写 API Key 后点击「获取可用模型」拉取可选模型。`;
     renderAiProviderPresets(p.baseUrl);
     if (keyIn && !keyIn.value.trim()) keyIn.focus();
@@ -1008,12 +1039,36 @@ function toggleApiKeyVisibility() {
     if (btn) btn.innerText = isPwd ? '隐藏' : '显示';
 }
 
-function saveLocalApiConfig() {
+function _syncLocalAiEnabledUi(enabled) {
+    const lbl = document.getElementById('ai-cfg-enabled-label');
+    if (lbl) {
+        lbl.textContent = enabled ? '已启用 AI' : '已暂停（保留配置不调用）';
+        lbl.style.color = enabled ? '#1d4ed8' : '#64748b';
+    }
+}
+
+function toggleLocalAiEnabled(checked) {
+    const enabled = Boolean(checked);
+    _syncLocalAiEnabledUi(enabled);
     GKTStore.saveLocalAiConfig({
+        enabled,
+        baseUrl: document.getElementById('ai-cfg-url')?.value || '',
+        apiKey: document.getElementById('ai-cfg-key')?.value || '',
+        modelName: document.getElementById('ai-cfg-model')?.value || ''
+    });
+    showPfToast(enabled ? '已开启本地 AI 调用' : '已暂停本地 AI（已保留填好的配置，不会再调用）');
+}
+
+function saveLocalApiConfig() {
+    const enChk = document.getElementById('ai-cfg-enabled');
+    const enabled = enChk ? Boolean(enChk.checked) : true;
+    GKTStore.saveLocalAiConfig({
+        enabled,
         baseUrl: document.getElementById('ai-cfg-url').value,
         apiKey: document.getElementById('ai-cfg-key').value,
         modelName: document.getElementById('ai-cfg-model').value
     });
+    _syncLocalAiEnabledUi(enabled);
     showPfToast('已保存到本机专属隔离存储（绝不上传云端）');
 }
 

@@ -119,9 +119,9 @@ async function returnToHomeHub() {
     setAppView('home');
     // 彻底清空刷题区 DOM，确保首页大厅零题目 DOM、零内存负担
     const qList = document.getElementById('questions-list');
-    if (qList) qList.innerHTML = '';
+    if (qList) qList.replaceChildren();
     const pgBar = document.getElementById('questions-pagination-bar');
-    if (pgBar) pgBar.innerHTML = '';
+    if (pgBar) pgBar.replaceChildren();
     updateDomainNavActiveUI();
     await renderHomeHubView();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2186,8 +2186,47 @@ async function renderHomeHubView() {
         }
     }
 
+    // 广场续学与动态轻量卡片（直接读 localStorage 极简摘要，零卡顿）
+    let radarStripHtml = '';
+    try {
+        const rs = JSON.parse(localStorage.getItem('gkt_radar_summary_v1') || 'null');
+        if (rs && (rs.lastWatched || rs.localLessons > 0 || rs.onlineUnread > 0)) {
+            const lw = rs.lastWatched;
+            const resumeUrl = lw
+                ? `radar.html?mode=${lw.platform === 'local' ? 'local' : 'online'}&item=${encodeURIComponent(lw.id)}`
+                : (rs.localLessons > 0 ? 'radar.html?mode=local' : 'radar.html');
+            const resumeTitle = lw
+                ? `${lw.creatorName ? `${lw.creatorName} · ` : ''}${lw.title || '继续上次学习'}`
+                : '本地体系课与在线追更';
+            const resumeTag = lw
+                ? (lw.platform === 'local' ? '继续看课' : '继续阅读')
+                : '进入广场';
+            const pills = [];
+            if (rs.localLessons > 0) {
+                pills.push(`<a href="radar.html?mode=local" class="home-radar-pill is-local">本地体系课 ${rs.localDone || 0}/${rs.localLessons} 节</a>`);
+            }
+            if (rs.onlineUnread > 0) {
+                pills.push(`<a href="radar.html" class="home-radar-pill is-unread">追更未读 ${rs.onlineUnread} 条</a>`);
+            } else if (rs.onlineTotal > 0) {
+                pills.push(`<a href="radar.html" class="home-radar-pill">在线追更 ${rs.onlineTotal} 条</a>`);
+            }
+            radarStripHtml = `
+                <div class="home-radar-strip">
+                    <div class="home-radar-left">
+                        <span class="home-radar-badge">广场</span>
+                        <a href="${resumeUrl}" class="home-radar-resume-link" title="${escapeHtml(resumeTitle)}">
+                            <span class="home-radar-action">${resumeTag}：</span>
+                            <span class="home-radar-title">${escapeHtml(resumeTitle)}</span>
+                        </a>
+                    </div>
+                    <div class="home-radar-pills">${pills.join('')}</div>
+                </div>`;
+        }
+    } catch (e) {}
+
     container.innerHTML = `
         ${goalStripHtml}
+        ${radarStripHtml}
         <!-- 上层核心区：左主（快速刷题 + 真题/模考/专题三栏）右辅（错题/收藏 + 刷题历史合并卡片） -->
         <div class="home-top-grid">
             <div class="home-primary-col">

@@ -326,8 +326,7 @@ function trimPracticeHistoryPerCategory(list, perCatLimit = 10, papersMap = null
     const seen = new Set();
     const sorted = list
         .filter(h => h && h.key)
-        .slice()
-        .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+        .toSorted((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
     const counts = {};
     const out = [];
     for (const h of sorted) {
@@ -723,7 +722,7 @@ window.GKTStore = {
     // 本地 BYO-API 直连调用（OpenAI 兼容格式；仅从本地隔离存储读取 Key，绝不上传）
     hasLocalAiConfig() {
         const cfg = this.readLocalAiConfig();
-        return Boolean(cfg.baseUrl && cfg.apiKey && cfg.modelName);
+        return Boolean(cfg.enabled && cfg.baseUrl && cfg.apiKey && cfg.modelName);
     },
 
     // 带超时与外部 AbortSignal 的统一 fetch 包装器
@@ -798,6 +797,9 @@ window.GKTStore = {
 
     async callLocalAiChat(messages = [], { temperature = 0.4, maxTokens = 4096, signal = null, timeoutMs = 60000 } = {}) {
         const cfg = this.readLocalAiConfig();
+        if (!cfg.enabled) {
+            throw new Error('本地 AI 开关当前已关闭（可在「个人中心 → 偏好与 AI」随时重新开启）');
+        }
         if (!cfg.baseUrl || !cfg.apiKey || !cfg.modelName) {
             throw new Error('尚未配置本地 API（请前往「个人中心 → 偏好与 AI」填写 Base URL / API Key / Model Name）');
         }
@@ -913,15 +915,17 @@ window.GKTStore = {
     readLocalAiConfig() {
         const cfg = this.readJsonStorage(STORAGE_KEY_LOCAL_AI_CONFIG, {});
         return {
+            enabled: cfg.enabled !== false,
             baseUrl: String(cfg.baseUrl || ''),
             apiKey: String(cfg.apiKey || ''),
             modelName: String(cfg.modelName || '')
         };
     },
 
-    saveLocalAiConfig({ baseUrl = '', apiKey = '', modelName = '' } = {}) {
+    saveLocalAiConfig({ enabled = true, baseUrl = '', apiKey = '', modelName = '' } = {}) {
         try {
             localStorage.setItem(STORAGE_KEY_LOCAL_AI_CONFIG, JSON.stringify({
+                enabled: Boolean(enabled),
                 baseUrl: String(baseUrl || '').trim(),
                 apiKey: String(apiKey || '').trim(),
                 modelName: String(modelName || '').trim()
@@ -944,6 +948,7 @@ window.GKTStore = {
     migrateUserDataIfNeeded(raw) {
         const src = (raw && typeof raw === 'object') ? { ...raw } : {};
         const rawStudy = (src.studyHub && typeof src.studyHub === 'object') ? src.studyHub : {};
+        const rawRadar = (src.radar && typeof src.radar === 'object') ? src.radar : {};
         const migrated = {
             ...src,
             schemaVersion: USER_DATA_SCHEMA_VERSION,
@@ -973,6 +978,14 @@ window.GKTStore = {
                 coursesByTeacher: (rawStudy.coursesByTeacher && typeof rawStudy.coursesByTeacher === 'object') ? rawStudy.coursesByTeacher : {},
                 methodCardsByTeacher: (rawStudy.methodCardsByTeacher && typeof rawStudy.methodCardsByTeacher === 'object') ? rawStudy.methodCardsByTeacher : {},
                 masterSkillByTeacher: (rawStudy.masterSkillByTeacher && typeof rawStudy.masterSkillByTeacher === 'object') ? rawStudy.masterSkillByTeacher : {}
+            },
+            radar: {
+                ...rawRadar,
+                creators: Array.isArray(rawRadar.creators) ? rawRadar.creators : [],
+                items: Array.isArray(rawRadar.items) ? rawRadar.items : [],
+                deletedCreatorIds: (rawRadar.deletedCreatorIds && typeof rawRadar.deletedCreatorIds === 'object') ? rawRadar.deletedCreatorIds : {},
+                deletedItemIds: (rawRadar.deletedItemIds && typeof rawRadar.deletedItemIds === 'object') ? rawRadar.deletedItemIds : {},
+                companionUrl: String(rawRadar.companionUrl || 'http://127.0.0.1:8787')
             }
         };
         delete migrated.localAiConfig;
@@ -1389,6 +1402,46 @@ window.GKTStore = {
         }).sort((a, b) => String(a.start || '').localeCompare(String(b.start || '')));
         if (mergedPlans.length !== (local.studyPlans || []).length) changed = true;
         out.studyPlans = mergedPlans;
+
+        // 4c. radar 博主雷达（creators / items 双向按 id 合并 + 墓碑防复活）
+        const lRadar = local.radar || {};
+        const rRadar = remote.radar || {};
+        const nextDelCreators = { ...(lRadar.deletedCreatorIds || {}) };
+        for (const cid in (rRadar.deletedCreatorIds || {})) {
+            const rts = Number(rRadar.deletedCreatorIds[cid]) || 0;
+            if (rts > (Number(nextDelCreators[cid]) || 0)) {
+                nextDelCreators[cid] = rts;
+                changed = true;
+            }
+        }
+        const nextDelItems = { ...(lRadar.deletedItemIds || {}) };
+        for (const iid in (rRadar.deletedItemIds || {})) {
+            const rts = Number(rRadar.deletedItemIds[iid]) || 0;
+            if (rts > (Number(nextDelItems[iid]) || 0)) {
+                nextDelItems[iid] = rts;
+                changed = true;
+            }
+        }
+        const mergedCreators = this._mergeByIdList(lRadar.creators, rRadar.creators).filter(c => {
+            if (!c || !c.id) return false;
+            const delAt = Number(nextDelCreators[c.id]) || 0;
+            return !(delAt > 0 && delAt >= (Number(c.updatedAt) || 0));
+        });
+        const mergedItems = this._mergeByIdList(lRadar.items, rRadar.items).filter(it => {
+            if (!it || !it.id) return false;
+            const delAt = Number(nextDelItems[it.id]) || 0;
+            return !(delAt > 0 && delAt >= (Number(it.updatedAt) || 0));
+        }).sort((a, b) => (Number(b.publishedAt || b.createdAt || 0) - Number(a.publishedAt || a.createdAt || 0)));
+        if (mergedCreators.length !== (lRadar.creators || []).length || mergedItems.length !== (lRadar.items || []).length) {
+            changed = true;
+        }
+        out.radar = {
+            creators: mergedCreators,
+            items: mergedItems,
+            deletedCreatorIds: nextDelCreators,
+            deletedItemIds: nextDelItems,
+            companionUrl: lRadar.companionUrl || rRadar.companionUrl || 'http://127.0.0.1:8787'
+        };
 
         // 5. practiceHistory 按 key 合并，每类（真题/模拟/专题/随机抽题/其他）各自保留最新 10 条
         const hMap = {};

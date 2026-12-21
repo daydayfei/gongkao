@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1e3a8a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,10 +13,10 @@
     <title>公考通 · 沉浸式刷题</title>
     <link rel="stylesheet" href="css/desktop.css?v=60">
     <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/unified-v2.css?v=19">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
 <body class="view-practice">
 
@@ -118,6 +118,7 @@
             <nav class="gkt-nav-links home-only-nav" aria-label="全站导航" style="margin-right:4px;">
                 <a href="index.html" class="gkt-nav-link active" aria-current="page">首页大厅</a>
                 <a href="study.html" class="gkt-nav-link" title="学习中心：本地工作区、名师 Skill 与公共素材库">学习中心</a>
+                <a href="radar.html" class="gkt-nav-link" title="广场：在线追更、求是期刊与本地体系课">广场</a>
                 <a href="review.html" class="gkt-nav-link" title="诊断复盘：实时学情与 AI 诊断报告">诊断复盘</a>
                 <a href="manage.html" class="gkt-nav-link" title="题库管理：试卷导入、单题编辑与机构维护">题库管理</a>
                 <a href="profile.html" class="gkt-nav-link" title="个人中心：热力图、备考目标、全量备份与偏好设置">个人中心</a>
@@ -169,6 +170,16 @@
                             <button type="button" class="btn btn-sm" style="padding:4px 8px; font-size:12px; flex-shrink:0;" onclick="updateSyncKey(document.getElementById('input-sync-key').value, true)">应用</button>
                         </div>
                         <div style="font-size:11px; color:#64748b;" id="sync-key-hint">当前空间：user_progress_v2_dev</div>
+                    </div>
+                    <div class="popover-divider"></div>
+                    <div class="popover-group-label">全站快速跳转</div>
+                    <div class="popover-quick-nav">
+                        <a href="index.html" class="popover-nav-chip">首页大厅</a>
+                        <a href="radar.html" class="popover-nav-chip">广场</a>
+                        <a href="study.html" class="popover-nav-chip">学习中心</a>
+                        <a href="review.html" class="popover-nav-chip">诊断复盘</a>
+                        <a href="manage.html" class="popover-nav-chip">题库管理</a>
+                        <a href="profile.html" class="popover-nav-chip">个人中心</a>
                     </div>
                 </div>
             </div>
@@ -666,8 +677,23 @@
                 <div class="drawer-item" onclick="openPdfExportModal(); closeMobileDrawer();">
                     <span class="drawer-item-title">导出试卷</span>
                 </div>
+                <a class="drawer-item" href="index.html" style="text-decoration:none; color:inherit;">
+                    <span class="drawer-item-title">🏠 返回首页大厅</span>
+                </a>
+                <a class="drawer-item" href="radar.html" style="text-decoration:none; color:inherit;">
+                    <span class="drawer-item-title">📺 广场 · 追更与本地课</span>
+                </a>
+                <a class="drawer-item" href="study.html" style="text-decoration:none; color:inherit;">
+                    <span class="drawer-item-title">📚 学习中心</span>
+                </a>
                 <a class="drawer-item" href="review.html" style="text-decoration:none; color:inherit;">
-                    <span class="drawer-item-title"><span style="margin-right:6px;">📊</span>错题诊断与 2027 预测</span>
+                    <span class="drawer-item-title">📊 错题诊断与 2027 预测</span>
+                </a>
+                <a class="drawer-item" href="manage.html" style="text-decoration:none; color:inherit;">
+                    <span class="drawer-item-title">🗂️ 题库管理</span>
+                </a>
+                <a class="drawer-item" href="profile.html" style="text-decoration:none; color:inherit;">
+                    <span class="drawer-item-title">👤 个人中心</span>
                 </a>
             </div>
         </div>
@@ -738,13 +764,13 @@
     </div>
 </aside>
 
-<script src="js/ui-common.js?v=10"></script>
-<script src="js/store.js?v=12"></script>
+<script src="js/ui-common.js?v=13"></script>
+<script src="js/store.js?v=15"></script>
 <script src="js/app.js?v=19"></script>
 <script src="js/print-export.js?v=5"></script>
 <script src="js/answer-sheet.js?v=7"></script>
 <script src="js/ai-tutor.js?v=9"></script>
 <script src="js/quant-drill.js?v=1"></script>
-<script src="js/hub.js?v=24"></script>
+<script src="js/hub.js?v=25"></script>
 </body>
 </html>

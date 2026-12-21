@@ -11,3 +11,8 @@ __pycache__/
 .wrangler/
 node_modules/
 repomix-*
+
+companion/models/
+companion/browser_profile/
+companion/data/
+gongkaotong_full_backup_*.json

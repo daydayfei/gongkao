@@ -1840,7 +1840,7 @@ function updateWrongBadge() {
 function initPaperSelector() {
     const sel = document.getElementById('paper-selector');
     if (!sel) return;
-    sel.innerHTML = '';
+    sel.replaceChildren();
 
     const groups = {
         '公安': { label: '🛡️ 公安专业题库', icon: '🛡️ ', options: [] },
@@ -2861,7 +2861,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
 
     // 1:1 复刻粉笔结果反馈条：正确答案 / 你的答案 / 答题时间
     if (((currentMode === 'practice' || currentMode === 'wrong') && isEvaluated) || (currentMode === 'exam' && isSubmitted)) {
-        const userAnsStr = mySelected.slice().sort().join('') || '未作答';
+        const userAnsStr = mySelected.toSorted().join('') || '未作答';
         const corrAns = getQuestionAnswer(q);
         cardHtml += `
         <div class="fenbi-result-bar">
@@ -3073,7 +3073,7 @@ function renderPaginationBar(filtered, pageRanges, curPage) {
     const bar = document.getElementById('questions-pagination-bar');
     if (!bar) return;
     if (!pageRanges || pageRanges.length <= 1 || isPrintingFullPaper || window.innerWidth <= 768) {
-        bar.innerHTML = '';
+        bar.replaceChildren();
         return;
     }
     const r = pageRanges[curPage - 1];
@@ -3168,7 +3168,7 @@ function renderQuestions() {
 
     if (questions.length === 0) {
         const pgBar = document.getElementById('questions-pagination-bar');
-        if (pgBar) pgBar.innerHTML = '';
+        if (pgBar) pgBar.replaceChildren();
         if (currentMode === 'wrong') {
             const domLabelMap = { xingce: '行测', police: '公安', shenlun: '申论', all: '全部' };
             const catName = wrongModuleFilter || domLabelMap[wrongDomainFilter] || '全部';
@@ -3219,7 +3219,7 @@ function renderQuestions() {
     const isMobileSingleRender = (!isPrintingFullPaper && window.innerWidth <= 768);
     cachedPageRanges = [];
     const pgBar = document.getElementById('questions-pagination-bar');
-    if (pgBar) pgBar.innerHTML = '';
+    if (pgBar) pgBar.replaceChildren();
 
     if (isMobileSingleRender && filtered.length > 0) {
         let focusPos = filtered.findIndex(it => it.displayIdx === currentQuestionIndex);
@@ -3669,7 +3669,7 @@ function hasOfficialAnswer(q) {
 
 function checkIsCorrect(q) {
     const mySelected = getEffectiveAnsForQuestion(q);
-    const user = mySelected.slice().sort().join('');
+    const user = mySelected.toSorted().join('');
     const correct = getCorrectList(q).sort().join('');
     return user.length > 0 && user === correct;
 }
@@ -5429,7 +5429,7 @@ function exportAiWrongPack(scope = 'current_paper') {
             modMap[mod].wrong++;
             const origPid = getOriginPaperId(q);
             const origSn = getOriginSerial(q);
-            const myAns = getEffectiveAnsForQuestion(q).slice().sort().join('');
+            const myAns = getEffectiveAnsForQuestion(q).toSorted().join('');
             const noteObj = getEffectiveNoteForQuestion(q);
             const noteStr = [
                 ...(noteObj.tags || []),

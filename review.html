@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>公考通 · 错题诊断与 2027 命题预测</title>
     <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
-    <link rel="stylesheet" href="css/unified-v2.css?v=19">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
     <style>
         :root {
-            --bg: #f1f5f9;
+            --bg: #f8fafc;
             --surface: #ffffff;
             --text: #0f172a;
             --muted: #64748b;
@@ -41,18 +41,9 @@
 
         /* 诊断报告二级标签栏（紧贴全站统一顶栏下方） */
         .topbar {
-            position: sticky;
-            top: 56px;
-            z-index: 40;
-            height: 50px;
-            background: rgba(248, 250, 252, 0.96);
-            backdrop-filter: blur(8px);
+            background: #ffffff;
             border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-            gap: 12px;
+            padding: 8px 0;
         }
         .back-link {
             display: inline-flex;
@@ -120,9 +111,9 @@
         /* 主分栏布局 */
         .workspace {
             display: flex;
-            max-width: 1520px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 20px 18px 40px;
+            padding: 20px 20px 44px;
             gap: 20px;
             align-items: flex-start;
             justify-content: center;
@@ -555,7 +546,7 @@
 
 <header class="gkt-navbar" data-gkt-navbar="review"></header>
 
-<div class="topbar" style="position:static; height:auto; min-height:48px; padding:8px 0; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+<div class="topbar">
     <div style="max-width:1200px; width:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
         <div class="tab-group">
             <button type="button" class="tab-btn active" id="tab-btn-live" onclick="switchReportTab('live')">实时学情总览</button>
@@ -923,8 +914,8 @@
     </div>
 </div>
 
-<script src="js/ui-common.js?v=10"></script>
-<script src="js/store.js?v=12"></script>
+<script src="js/ui-common.js?v=13"></script>
+<script src="js/store.js?v=15"></script>
 <script>
 let reviewCatalog = [];
 let reviewCustomPapers = {};
@@ -1055,7 +1046,7 @@ async function renderLiveStatsPanel() {
             const s = q.serialNumber;
             const myArr = ansObj[s] || ansObj[String(s)] || [];
             if (!Array.isArray(myArr) || myArr.length === 0) return;
-            const myStr = [...myArr].sort().join('').toUpperCase();
+            const myStr = myArr.toSorted().join('').toUpperCase();
             const rawCorr = q.answer || q.official_answer || q.correctOptions || '';
             const corrStr = (Array.isArray(rawCorr) ? rawCorr.join('') : String(rawCorr)).replace(/[^A-Z]/gi, '').split('').sort().join('').toUpperCase();
             if (!corrStr) return;
@@ -1080,7 +1071,7 @@ async function renderLiveStatsPanel() {
 
     const overallRate = totalAnswered > 0 ? ((totalCorrect / totalAnswered) * 100).toFixed(1) : '0.0';
     const sortedMods = Object.values(modStats).sort((a, b) => b.wrong - a.wrong || b.total - a.total);
-    const topWrongs = activeWrongs.slice().sort((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1)).slice(0, 30);
+    const topWrongs = activeWrongs.toSorted((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1)).slice(0, 30);
 
     box.innerHTML = `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:18px;">
@@ -1250,7 +1241,7 @@ function renderAiReportsArea() {
     if (!sw || !body) return;
 
     if (aiReviewReports.length === 0) {
-        sw.innerHTML = '';
+        sw.replaceChildren();
         body.innerHTML = `<div class="callout">暂无已导入的 AI 诊断报告。可在刷题页/极速录卡点击「📋 一键打包错题喂给 AI」，再将 AI 返回的 Markdown 粘贴导入此处，正文中所有 <code>[[paperId:题号]]</code> 将自动转为可点击原题徽章！</div>`;
         return;
     }

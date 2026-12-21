@@ -89,7 +89,7 @@ function resolvePreferredTeacherId(q, curPaper, teachers) {
     const qMod = (q && q.module) || (curPaper && curPaper.module) || '';
     const pickBest = (list) => {
         if (!list.length) return '';
-        const sorted = list.slice().sort((a, b) => {
+        const sorted = list.toSorted((a, b) => {
             const sa = getTeacherSkillScore(a.id) + (a._isBuiltin ? 0 : 1);
             const sb = getTeacherSkillScore(b.id) + (b._isBuiltin ? 0 : 1);
             return sb - sa;
@@ -285,7 +285,7 @@ function openAiTutorDrawer(serialNumber) {
 
     // 按当前题目模块排序并自动匹配首选老师
     const qMod = q.module || curPaper.module || '';
-    const teachers = getAiTutorTeacherListForCurrentDomain().slice().sort((a, b) => {
+    const teachers = getAiTutorTeacherListForCurrentDomain().toSorted((a, b) => {
         const aMatch = (qMod && a.module && (a.module === qMod || qMod.includes(a.module))) ? 1 : 0;
         const bMatch = (qMod && b.module && (b.module === qMod || qMod.includes(b.module))) ? 1 : 0;
         if (aMatch !== bMatch) return bMatch - aMatch;
