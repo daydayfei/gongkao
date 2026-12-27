@@ -24,7 +24,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -60,7 +60,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "93\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q97",
@@ -71,13 +77,13 @@
       "subModule": "增长量",
       "tags": [
         "增长量计算",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -113,7 +119,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "89\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "增长量计算",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q98",
@@ -130,7 +142,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -166,7 +178,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "88\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "两期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q99",
@@ -182,7 +200,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -218,7 +236,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "70\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q100",
@@ -235,7 +259,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -271,7 +295,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "75\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期倍数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q101",
@@ -279,16 +309,16 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "基期与现期",
       "tags": [
         "基期计算",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -321,7 +351,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "90\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "文字资料",
+        "基期计算"
+      ]
     },
     {
       "id": "da-2026-Q102",
@@ -338,7 +374,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -371,7 +407,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "60\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期倍数",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2026-Q103",
@@ -382,13 +424,13 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -421,7 +463,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "76\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "基期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2026-Q104",
@@ -432,13 +480,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -471,7 +519,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "60\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2026-Q105",
@@ -481,13 +535,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -520,7 +574,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     {
       "id": "da-2026-Q106",
@@ -537,7 +597,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -572,7 +632,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "94\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "现期倍数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q107",
@@ -583,13 +649,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -624,7 +690,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "54\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q108",
@@ -635,13 +707,13 @@
       "subModule": "简单计算",
       "tags": [
         "简单加减计算",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -676,7 +748,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "61\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "综合资料",
+        "简单加减计算"
+      ]
     },
     {
       "id": "da-2026-Q109",
@@ -687,13 +765,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -728,7 +806,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "59\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2026-Q110",
@@ -738,13 +822,14 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "现期与基期"
+        "综合分析",
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -779,7 +864,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "73\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q101",
@@ -796,7 +887,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -831,7 +922,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "增长量比较",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q102",
@@ -848,7 +945,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -883,7 +980,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期倍数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q103",
@@ -899,7 +1002,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -934,7 +1037,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "65\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q104",
@@ -951,7 +1060,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -986,7 +1095,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "69\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "两期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q105",
@@ -1003,7 +1118,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1042,7 +1157,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "89\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "增长量比较",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q106",
@@ -1053,13 +1174,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1094,7 +1215,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "51\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q107",
@@ -1105,13 +1232,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1146,7 +1273,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "51\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q108",
@@ -1162,7 +1295,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1197,7 +1330,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "79\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q109",
@@ -1208,13 +1347,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1249,7 +1388,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "66\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q110",
@@ -1259,13 +1404,14 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "现期与基期"
+        "综合分析",
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1300,7 +1446,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "71\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q111",
@@ -1311,13 +1463,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1353,7 +1505,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "82\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q112",
@@ -1364,13 +1522,13 @@
       "subModule": "简单计算",
       "tags": [
         "简单加减计算",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1406,7 +1564,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "90\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合资料",
+        "简单加减计算"
+      ]
     },
     {
       "id": "da-2025-Q113",
@@ -1417,13 +1581,13 @@
       "subModule": "简单计算",
       "tags": [
         "直接找数",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1459,7 +1623,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "83\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "直接找数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q114",
@@ -1476,7 +1646,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1512,7 +1682,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "68\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "年均增长量",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2025-Q115",
@@ -1523,13 +1699,13 @@
       "subModule": "比重问题",
       "tags": [
         "两期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1565,7 +1741,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "66\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "两期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2024-Q101",
@@ -1573,17 +1755,16 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "基期与现期",
       "tags": [
         "基期和差",
-        "统计表",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1618,7 +1799,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "83\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基期和差",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q102",
@@ -1629,14 +1816,13 @@
       "subModule": "平均数与倍数",
       "tags": [
         "现期平均数",
-        "统计表",
         "平均数"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1671,7 +1857,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "80\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "统计表",
+        "现期平均数"
+      ]
     },
     {
       "id": "da-2024-Q103",
@@ -1682,14 +1874,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1724,7 +1915,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "84\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q104",
@@ -1735,14 +1932,13 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "统计表",
         "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1781,7 +1977,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "81\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基期比重",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q105",
@@ -1791,15 +1993,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合分析",
-        "统计表",
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1834,7 +2034,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q106",
@@ -1842,9 +2048,8 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "基期与现期",
       "tags": [
-        "统计表",
         "基期计算",
         "基期量"
       ],
@@ -1852,7 +2057,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1887,7 +2092,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "91\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "统计表",
+        "基期计算"
+      ]
     },
     {
       "id": "da-2024-Q107",
@@ -1898,14 +2109,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1940,7 +2150,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "83\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q108",
@@ -1950,14 +2166,13 @@
       "module": "资料分析",
       "subModule": "增长率",
       "tags": [
-        "一般增长率",
-        "统计表"
+        "一般增长率"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1992,7 +2207,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "89\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "一般增长率",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q109",
@@ -2003,14 +2224,13 @@
       "subModule": "平均数与倍数",
       "tags": [
         "现期倍数",
-        "统计表",
         "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2045,7 +2265,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "71\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "现期倍数",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q110",
@@ -2055,14 +2281,13 @@
       "module": "资料分析",
       "subModule": "比重问题",
       "tags": [
-        "现期比重",
-        "统计表"
+        "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2101,7 +2326,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "82\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "统计表"
+      ]
     },
     {
       "id": "da-2024-Q111",
@@ -2112,13 +2343,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2151,7 +2382,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "90\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "现期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2024-Q112",
@@ -2168,7 +2405,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2201,7 +2438,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "64\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "基期倍数",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2024-Q113",
@@ -2209,16 +2452,16 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "简单计算",
       "tags": [
         "排序类",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2251,7 +2494,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "86\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文字资料",
+        "排序类"
+      ]
     },
     {
       "id": "da-2024-Q114",
@@ -2262,13 +2511,13 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2301,7 +2550,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "45\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2024-Q115",
@@ -2311,13 +2566,14 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "现期与基期"
+        "综合分析",
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2350,7 +2606,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "42\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2023-Q1",
@@ -2360,15 +2622,14 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "统计表",
         "直接找数",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2403,7 +2664,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "71\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "统计表",
+        "直接找数"
+      ]
     },
     {
       "id": "da-2023-Q2",
@@ -2414,14 +2681,13 @@
       "subModule": "比重问题",
       "tags": [
         "两期比重",
-        "统计表",
         "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2456,7 +2722,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "77\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "统计表",
+        "两期比重"
+      ]
     },
     {
       "id": "da-2023-Q3",
@@ -2466,15 +2738,14 @@
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "统计表",
         "简单加减计算",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2509,7 +2780,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "92\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "统计表",
+        "简单加减计算"
+      ]
     },
     {
       "id": "da-2023-Q4",
@@ -2520,14 +2797,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "统计表",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2562,7 +2838,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "统计表"
+      ]
     },
     {
       "id": "da-2023-Q5",
@@ -2572,15 +2854,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合分析",
-        "统计表",
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2615,7 +2895,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     {
       "id": "da-2023-Q6",
@@ -2626,13 +2912,13 @@
       "subModule": "增长率",
       "tags": [
         "间隔增长率",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2665,7 +2951,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "81\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文字资料",
+        "间隔增长率"
+      ]
     },
     {
       "id": "da-2023-Q7",
@@ -2681,7 +2973,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2714,7 +3006,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "70\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "一般增长率",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2023-Q8",
@@ -2731,7 +3029,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2764,7 +3062,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "63\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期倍数",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2023-Q9",
@@ -2775,13 +3079,13 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2814,7 +3118,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "62\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2023-Q10",
@@ -2824,13 +3134,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2863,7 +3173,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     {
       "id": "da-2023-Q11",
@@ -2874,13 +3190,13 @@
       "subModule": "简单计算",
       "tags": [
         "简单加减计算",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2916,7 +3232,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "80\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "综合资料",
+        "简单加减计算"
+      ]
     },
     {
       "id": "da-2023-Q12",
@@ -2927,13 +3249,13 @@
       "subModule": "增长量",
       "tags": [
         "年均增长量",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2969,7 +3291,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "年均增长量",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2023-Q13",
@@ -2986,7 +3314,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3022,7 +3350,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "68\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基期倍数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2023-Q14",
@@ -3038,7 +3372,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3074,7 +3408,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "39\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2023-Q15",
@@ -3084,13 +3424,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3126,7 +3466,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     {
       "id": "da-2022-Q66",
@@ -3143,7 +3489,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3178,7 +3524,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "84\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "增长量计算",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q67",
@@ -3189,13 +3541,13 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3230,7 +3582,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q68",
@@ -3241,13 +3599,13 @@
       "subModule": "增长率",
       "tags": [
         "一般增长率",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3282,7 +3640,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "88\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q69",
@@ -3293,13 +3657,13 @@
       "subModule": "简单计算",
       "tags": [
         "直接找数",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3336,7 +3700,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "84\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "直接找数",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q70",
@@ -3346,13 +3716,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3387,7 +3757,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "79\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q71",
@@ -3395,16 +3771,16 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "平均数与倍数",
+      "subModule": "基期与现期",
       "tags": [
         "比值计算",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3440,7 +3816,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "87\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "比值计算",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q72",
@@ -3457,7 +3839,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3493,7 +3875,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "78\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q73",
@@ -3504,7 +3892,7 @@
       "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -3554,7 +3942,7 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "基期与现期",
       "tags": [
         "现期计算",
         "一般增长率"
@@ -3563,7 +3951,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3599,7 +3987,13 @@
         ]
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "55\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期计算",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q75",
@@ -3609,13 +4003,13 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3655,7 +4049,13 @@
       "itemJudgments": {
         "③": true,
         "④": true
-      }
+      },
+      "correctRate": "39\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     {
       "id": "da-2022-Q76",
@@ -3671,7 +4071,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3704,7 +4104,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "80\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "现期比重",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2022-Q77",
@@ -3712,7 +4118,7 @@
       "paperId": "zj_data_analysis",
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "基期与现期",
       "tags": [
         "基期计算",
         "基期量"
@@ -3721,7 +4127,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3754,7 +4160,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "58\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文字资料",
+        "基期计算"
+      ]
     },
     {
       "id": "da-2022-Q78",
@@ -3770,7 +4182,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3803,7 +4215,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "83\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "文字资料",
+        "两期比重"
+      ]
     },
     {
       "id": "da-2022-Q79",
@@ -3819,7 +4237,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3852,7 +4270,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "89\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "一般增长率",
+        "文字资料"
+      ]
     },
     {
       "id": "da-2022-Q80",
@@ -3862,13 +4286,14 @@
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "现期与基期"
+        "综合分析",
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3901,7 +4326,13 @@
         "images": []
       },
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "71\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "综合分析",
+        "文字资料"
+      ]
     }
   ]
 }

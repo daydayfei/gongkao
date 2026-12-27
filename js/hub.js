@@ -9,6 +9,12 @@ let hubState = {
     paperTab: '真题',    // '真题' | '模拟' | '专题'
     paperRegion: '全部', // 真题 Tab 地区筛选：'全部' | '浙江' | '福建' | '国考' 等
     paperYear: '全部',   // 真题 Tab 年份筛选：'全部' 或具体年份字符串
+    mockYear: '全部',    // 模考 Tab 年份筛选
+    mockFilter: '全部',  // 模考 Tab 分类筛选：'全部' | '含视频精讲' | '副省级' | '地市级' | '行政执法'
+    mockModule: '整卷',  // 模考 Tab 模块直刷：'整卷' | '资料分析' | '数量关系' | '言语理解与表达' | '判断推理'
+    topicType: '全部',   // 专题 Tab 类型筛选：'全部' | '博主视频精讲' | '专项题库'
+    topicModule: '全部', // 专题 Tab 模块筛选
+    paperVisibleLimit: 24,
     historyTab: '全部',  // 刷题历史分类 Tab：'全部' | '真题' | '模拟' | '专题' | '随机抽题'
     randomDrawCount: 15, // 底部专项筛选「随机抽练」题量：10 | 15 | 20
     module: '',         // '' = 全部
@@ -23,6 +29,28 @@ let hubState = {
     kvTab: 'all',
     kvSearch: ''
 };
+
+let hubVideoCollections = null;
+let hubVideoCollectionsPromise = null;
+
+function ensureVideoCollectionsLoaded() {
+    if (Array.isArray(hubVideoCollections)) return Promise.resolve(hubVideoCollections);
+    if (hubVideoCollectionsPromise) return hubVideoCollectionsPromise;
+    hubVideoCollectionsPromise = fetch('data/video_links_bank.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+            hubVideoCollections = (d && Array.isArray(d.collections)) ? d.collections : [];
+            if (typeof renderHomePaperSectionOnly === 'function') {
+                renderHomePaperSectionOnly();
+            }
+            return hubVideoCollections;
+        })
+        .catch(() => {
+            hubVideoCollections = [];
+            return hubVideoCollections;
+        });
+    return hubVideoCollectionsPromise;
+}
 
 let currentFilteredPool = [];
 let kbMasteredMap = {};
@@ -205,7 +233,8 @@ function getDomainPaperIds(domainId, { includeModulePools = true, includeCompile
 function formatRealPaperTitle(p) {
     if (!p) return '';
     if (p.year && p.region) {
-        const lvl = p.paperLevel ? ` ${p.paperLevel}` : '';
+        const rawLvl = String(p.paperLevel || '').replace(/卷$/, '').trim();
+        const lvl = rawLvl ? ` ${rawLvl}` : '';
         return `${p.year}年 ${p.region}${lvl}`;
     }
     return p.name || '';
@@ -827,9 +856,66 @@ async function enterWrongPractice(restoreIndex = 1) {
     syncPracticeUrlParams();
 }
 
+async function enterPaperModulePractice(paperId, moduleName, customTitle = '') {
+    const paper = await ensurePaperLoaded(paperId);
+    if (!paper) {
+        alert('未找到对应试卷数据，请稍后重试。');
+        return;
+    }
+    const targetMod = String(moduleName || '').trim();
+    const qs = (paper.questions || []).filter(q => {
+        if (!targetMod || targetMod === '整卷') return true;
+        const m = String(q.module || '').trim();
+        return m === targetMod || (targetMod === '言语理解' && m.includes('言语'));
+    });
+    if (qs.length === 0) {
+        alert(`《${paper.name}》中暂未找到「${targetMod}」模块题目。`);
+        return;
+    }
+    const safeModSlug = targetMod.replace(/\s+/g, '_');
+    const vId = `mod_${paperId}_${safeModSlug}`;
+    const vTitle = customTitle || `${paper.name} · ${targetMod}（${qs.length}题）`;
+    const virtualPaper = {
+        id: vId,
+        name: vTitle,
+        domain: paper.domain || 'xingce',
+        module: targetMod,
+        paperType: paper.paperType || 'mock',
+        examKind: inferPaperExamKind(paper),
+        region: paper.region || '国考',
+        year: paper.year || 2027,
+        total: qs.length,
+        questions: qs.map((q, i) => ({ ...q, serialNumber: q.serialNumber || (i + 1) }))
+    };
+    const histEntry = {
+        key: `paper_${vId}`,
+        title: vTitle,
+        domain: virtualPaper.domain,
+        mode: 'practice',
+        sourceType: '专题',
+        paperId: vId,
+        total: qs.length
+    };
+    if (!IS_PRACTICE_PAGE && launchQueueInPracticePage(virtualPaper, 'practice', 1, histEntry)) {
+        return;
+    }
+    allPapers[vId] = virtualPaper;
+    userAnswers[vId] = userAnswers[vId] || {};
+    answerTimestamps[vId] = answerTimestamps[vId] || {};
+    multiSubmitted[vId] = multiSubmitted[vId] || {};
+    flaggedQuestions[vId] = flaggedQuestions[vId] || {};
+    questionTimeSpent[vId] = questionTimeSpent[vId] || {};
+    enterPracticeViewUI();
+    currentMode = 'practice';
+    await switchPaper(vId, true);
+    recordPracticeHistory({ ...histEntry, currentIndex: currentQuestionIndex });
+    syncPracticeUrlParams();
+}
+
 async function enterPaperPractice(paperId, targetMode = null, restoreIndex = 1) {
+    const safeCurMode = (currentMode === 'browse' || currentMode === 'practice' || currentMode === 'exam') ? currentMode : 'practice';
     if (!IS_PRACTICE_PAGE) {
-        const nextMode = targetMode || (currentMode === 'wrong' ? 'practice' : (currentMode || 'browse'));
+        const nextMode = targetMode || safeCurMode;
         window.location.href = buildPracticePageUrl({ paperId, mode: nextMode, q: restoreIndex });
         return;
     }
@@ -840,8 +926,11 @@ async function enterPaperPractice(paperId, targetMode = null, restoreIndex = 1) 
         updateDomainNavActiveUI();
     }
     enterPracticeViewUI();
-    if (targetMode) currentMode = targetMode;
-    else if (currentMode === 'wrong') currentMode = 'practice';
+    if (targetMode && (targetMode !== 'quant_drill' || paperId === 'paper_quant_drill' || paper.module === '数量关系')) {
+        currentMode = targetMode;
+    } else {
+        currentMode = safeCurMode;
+    }
     await switchPaper(paperId, true);
     const total = (paper.questions || []).length;
     if (restoreIndex > 1 && restoreIndex <= total) {
@@ -992,6 +1081,10 @@ async function switchDomain(domainId) {
     hubState.domain = domainId;
     hubState.paperTab = '真题';
     hubState.paperRegion = '全部';
+    hubState.paperYear = '全部';
+    hubState.paperRegionsExpanded = false;
+    hubState.filterRegionsExpanded = false;
+    hubState.paperVisibleLimit = 24;
     hubState.module = '';
     hubState.subModule = '';
     hubState.paperType = 'all';
@@ -1011,9 +1104,13 @@ async function switchDomain(domainId) {
 
 function setHubPaperTab(tab) {
     hubState.paperTab = tab;
+    hubState.paperVisibleLimit = 24;
     if (tab !== '真题') {
         hubState.paperRegion = '全部';
         hubState.paperYear = '全部';
+    }
+    if (tab === '专题') {
+        ensureVideoCollectionsLoaded();
     }
     renderHomePaperSectionOnly();
 }
@@ -1021,12 +1118,50 @@ function setHubPaperTab(tab) {
 function setHubPaperRegion(rg) {
     hubState.paperRegion = rg;
     hubState.paperYear = '全部';
+    hubState.paperVisibleLimit = 24;
     renderHomePaperSectionOnly();
 }
 
 function setHubPaperYear(yr) {
     hubState.paperYear = String(yr || '全部');
+    hubState.paperVisibleLimit = 24;
     renderHomePaperSectionOnly();
+}
+
+function setHubMockYear(yr) {
+    hubState.mockYear = String(yr || '全部');
+    hubState.paperVisibleLimit = 24;
+    renderHomePaperSectionOnly();
+}
+
+function setHubMockFilter(flt) {
+    hubState.mockFilter = String(flt || '全部');
+    hubState.paperVisibleLimit = 24;
+    renderHomePaperSectionOnly();
+}
+
+function setHubMockModule(mod) {
+    hubState.mockModule = String(mod || '整卷');
+    renderHomePaperSectionOnly();
+}
+
+function setHubTopicType(t) {
+    hubState.topicType = String(t || '全部');
+    renderHomePaperSectionOnly();
+}
+
+function setHubTopicModule(m) {
+    hubState.topicModule = String(m || '全部');
+    renderHomePaperSectionOnly();
+}
+
+function loadMoreHubRealPapers(step) {
+    if (step === 'all') {
+        hubState.paperVisibleLimit = 9999;
+    } else {
+        hubState.paperVisibleLimit = (hubState.paperVisibleLimit || 24) + (Number(step) || 48);
+    }
+    renderHomePaperSectionOnly(true);
 }
 
 function getRegionBadgeMeta(region) {
@@ -1066,6 +1201,11 @@ function getRegionBadgeMeta(region) {
         '西藏': { abbr: '藏', cls: 'rb-indigo' },
         '宁夏': { abbr: '宁', cls: 'rb-indigo' },
         '新疆': { abbr: '新', cls: 'rb-amber' },
+        '新疆兵团': { abbr: '兵', cls: 'rb-indigo' },
+        '深圳': { abbr: '深', cls: 'rb-zj' },
+        '广州': { abbr: '穗', cls: 'rb-amber' },
+        '公安联考': { abbr: '警', cls: 'rb-gk' },
+        '选调': { abbr: '选', cls: 'rb-indigo' },
         '香港': { abbr: '港', cls: 'rb-gk' },
         '澳门': { abbr: '澳', cls: 'rb-fj' },
         '台湾': { abbr: '台', cls: 'rb-zj' }
@@ -1080,8 +1220,8 @@ function getRegionBadgeMeta(region) {
 
 function getPaperRegionRank(region) {
     const r = String(region || '').trim();
-    if (r === '浙江') return 1;
-    if (r === '国考') return 2;
+    if (r === '国考') return 1;
+    if (r === '浙江') return 2;
     if (r === '福建') return 3;
     return 99;
 }
@@ -1122,16 +1262,29 @@ function buildHomePaperSectionInnerHtml() {
         .sort(compareRealPapers);
     const mockPapers = allCardPapers
         .filter(p => inferPaperExamKind(p) === '模拟')
-        .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+        .sort((a, b) => {
+            const ya = Number(a.year) || 0;
+            const yb = Number(b.year) || 0;
+            if (yb !== ya) return yb - ya;
+            const sa = typeof extractPaperSeasonNum === 'function' ? extractPaperSeasonNum(a.name) : 0;
+            const sb = typeof extractPaperSeasonNum === 'function' ? extractPaperSeasonNum(b.name) : 0;
+            if (sb !== sa) return sb - sa;
+            return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+        });
     const topicPapers = allCardPapers
         .filter(p => inferPaperExamKind(p) === '专题');
 
-    const baseRegions = (hubState.domain === 'xingce' || hubState.domain === 'shenlun')
-        ? ['全部', '浙江', '福建', '国考']
+    const pinnedRegions = (hubState.domain === 'xingce' || hubState.domain === 'shenlun')
+        ? ['全部', '国考', '浙江', '福建']
         : ['全部', '浙江'];
+    const extraRegions = [];
     realPapers.forEach(p => {
-        if (p.region && !baseRegions.includes(p.region)) baseRegions.push(p.region);
+        if (p.region && !pinnedRegions.includes(p.region) && !extraRegions.includes(p.region)) {
+            extraRegions.push(p.region);
+        }
     });
+    extraRegions.sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    const baseRegions = [...pinnedRegions, ...extraRegions];
     const activePaperTab = hubState.paperTab || '真题';
     const activePaperRegion = baseRegions.includes(hubState.paperRegion) ? hubState.paperRegion : '全部';
 
@@ -1158,17 +1311,22 @@ function buildHomePaperSectionInnerHtml() {
             : '全部';
 
         const yearBarHtml = availYears.length > 1
-            ? `<div class="home-paper-region-bar" style="margin-top:6px;">
-                <span class="home-paper-region-label">年份筛选：</span>
-                <button type="button" class="home-paper-region-pill ${activePaperYear === '全部' ? 'active' : ''}" onclick="setHubPaperYear('全部')">全部</button>
-                ${availYears.map(yr => `<button type="button" class="home-paper-region-pill ${activePaperYear === String(yr) ? 'active' : ''}" onclick="setHubPaperYear('${yr}')">${yr}</button>`).join('')}
+            ? `<div class="home-paper-region-bar" style="margin-top:4px;">
+                <span class="home-paper-region-label">年份筛选</span>
+                <div class="home-paper-region-pills">
+                    <button type="button" class="home-paper-region-pill ${activePaperYear === '全部' ? 'active' : ''}" onclick="setHubPaperYear('全部')">全部</button>
+                    ${availYears.map(yr => `<button type="button" class="home-paper-region-pill ${activePaperYear === String(yr) ? 'active' : ''}" onclick="setHubPaperYear('${yr}')">${yr}</button>`).join('')}
+                </div>
             </div>`
             : '';
 
+        // 省份标签全部直接展开，不做折叠隐藏
         paperRegionBarHtml = `
         <div class="home-paper-region-bar">
-            <span class="home-paper-region-label">地区筛选：</span>
-            ${baseRegions.map(rg => `<button type="button" class="home-paper-region-pill ${activePaperRegion === rg ? 'active' : ''}" onclick="setHubPaperRegion('${escapeHtml(rg)}')">${escapeHtml(rg)}</button>`).join('')}
+            <span class="home-paper-region-label">地区筛选</span>
+            <div class="home-paper-region-pills">
+                ${baseRegions.map(rg => `<button type="button" class="home-paper-region-pill ${activePaperRegion === rg ? 'active' : ''}" onclick="setHubPaperRegion('${escapeHtml(rg)}')">${escapeHtml(rg)}</button>`).join('')}
+            </div>
         </div>${yearBarHtml}`;
 
         const shownReals = activePaperYear === '全部'
@@ -1176,8 +1334,16 @@ function buildHomePaperSectionInnerHtml() {
             : regionFiltered.filter(p => String(p.year) === activePaperYear);
 
         if (shownReals.length > 0) {
-            paperGridHtml = shownReals.map(p => {
-                const displayTitle = formatRealPaperTitle(p);
+            const limit = Math.max(24, Number(hubState.paperVisibleLimit) || 24);
+            const slicedReals = shownReals.slice(0, limit);
+            paperGridHtml = slicedReals.map(p => {
+                const rawDisplay = formatRealPaperTitle(p);
+                const smart = typeof formatSmartPaperDisplay === 'function'
+                    ? formatSmartPaperDisplay({ ...p, name: rawDisplay })
+                    : { title: rawDisplay, levelBadge: null };
+                const lvlPillHtml = smart.levelBadge
+                    ? `<span class="paper-lvl-pill ${smart.levelBadge.cls}">${escapeHtml(smart.levelBadge.text)}</span>`
+                    : '';
                 const totalCnt = p.total || (p.questions && p.questions.length) || 0;
                 const doneCnt = (userAnswers && userAnswers[p.id])
                     ? Object.values(userAnswers[p.id]).filter(a => Array.isArray(a) && a.length > 0).length
@@ -1190,19 +1356,27 @@ function buildHomePaperSectionInnerHtml() {
                     ? `<span class="home-paper-done">已做 ${doneCnt}/${totalCnt}</span>`
                     : (p.missingNote
                         ? `<span class="home-paper-tag" style="background:#e0f2fe; color:#0369a1;">${escapeHtml(p.missingNote)}</span>`
-                        : `<span class="home-paper-sub-year">${p.year ? `${p.year}` : ''}</span>`);
+                        : '');
                 return `
-                <button type="button" class="home-paper-item real-item" onclick="enterPaperPractice('${p.id}')">
+                <button type="button" class="home-paper-item real-item" onclick="enterPaperPractice('${p.id}')" title="${escapeHtml(p.name)}">
                     <span class="region-circle-badge ${badge.cls}" aria-hidden="true">${escapeHtml(badge.abbr)}</span>
                     <div class="home-paper-body">
-                        <div class="home-paper-name">${escapeHtml(displayTitle)}</div>
+                        <div class="home-paper-name">${escapeHtml(smart.title)}</div>
                         <div class="home-paper-meta">
-                            ${progressHtml}
+                            <span style="display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;">${lvlPillHtml}${progressHtml}</span>
                             <span>${countStr}</span>
                         </div>
                     </div>
                 </button>`;
             }).join('');
+            if (shownReals.length > slicedReals.length) {
+                const remain = shownReals.length - slicedReals.length;
+                paperGridHtml += `
+                <div class="home-paper-loadmore-row">
+                    <button type="button" class="home-paper-loadmore-btn" onclick="loadMoreHubRealPapers(48)">展开更多（已显示 ${slicedReals.length} / 共 ${shownReals.length} 套，剩余 ${remain} 套）▾</button>
+                    <button type="button" class="home-paper-loadmore-btn secondary" onclick="loadMoreHubRealPapers('all')">全部展开</button>
+                </div>`;
+            }
         } else {
             paperGridHtml = `
             <div class="home-paper-empty">
@@ -1210,44 +1384,249 @@ function buildHomePaperSectionInnerHtml() {
             </div>`;
         }
     } else if (activePaperTab === '模拟') {
-        if (mockPapers.length > 0) {
-            paperGridHtml = mockPapers.map(p => {
-                const cleanTitle = p.name.replace(/2027年度?|2027年?|全量题库与答案/g, '').trim() || p.name;
+        const mockYears = [...new Set(mockPapers.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
+        const activeMockYear = (hubState.mockYear && hubState.mockYear !== '全部' && mockYears.includes(Number(hubState.mockYear)))
+            ? String(hubState.mockYear)
+            : '全部';
+        const activeMockFilter = hubState.mockFilter || '全部';
+        const activeMockModule = hubState.mockModule || '整卷';
+        const videoMockCnt = mockPapers.filter(p => p.hasVideo).length;
+
+        const mockFilterOpts = ['全部', ...(videoMockCnt > 0 ? ['含视频精讲'] : []), '副省级', '地市级', '行政执法'];
+        const mockModOpts = hubState.domain === 'xingce'
+            ? ['整卷', '资料分析', '数量关系', '言语理解与表达', '判断推理']
+            : ['整卷'];
+
+        paperRegionBarHtml = `
+        ${mockYears.length > 1 ? `<div class="home-paper-region-bar">
+            <span class="home-paper-region-label">年份筛选</span>
+            <div class="home-paper-region-pills">
+                <button type="button" class="home-paper-region-pill ${activeMockYear === '全部' ? 'active' : ''}" onclick="setHubMockYear('全部')">全部</button>
+                ${mockYears.map(yr => `<button type="button" class="home-paper-region-pill ${activeMockYear === String(yr) ? 'active' : ''}" onclick="setHubMockYear('${yr}')">${yr}</button>`).join('')}
+            </div>
+        </div>` : ''}
+        <div class="home-paper-region-bar" style="margin-top:4px;">
+            <span class="home-paper-region-label">分类筛选</span>
+            <div class="home-paper-region-pills">
+                ${mockFilterOpts.map(opt => {
+                    const lbl = opt === '含视频精讲' ? `🎬 含视频精讲 (${videoMockCnt})` : opt;
+                    return `<button type="button" class="home-paper-region-pill ${activeMockFilter === opt ? 'active' : ''}" onclick="setHubMockFilter('${escapeHtml(opt)}')">${escapeHtml(lbl)}</button>`;
+                }).join('')}
+            </div>
+        </div>
+        ${mockModOpts.length > 1 ? `<div class="home-paper-region-bar" style="margin-top:4px;">
+            <span class="home-paper-region-label">专项直刷</span>
+            <div class="home-paper-region-pills">
+                ${mockModOpts.map(m => {
+                    const shortLabel = m === '言语理解与表达' ? '只刷言语' : (m === '整卷' ? '整卷模考' : `只刷${m}`);
+                    return `<button type="button" class="home-paper-region-pill ${activeMockModule === m ? 'active' : ''}" onclick="setHubMockModule('${escapeHtml(m)}')">${escapeHtml(shortLabel)}</button>`;
+                }).join('')}
+            </div>
+        </div>` : ''}`;
+
+        const filteredMocks = mockPapers.filter(p => {
+            if (activeMockYear !== '全部' && String(p.year) !== activeMockYear) return false;
+            if (activeMockFilter === '含视频精讲' && !p.hasVideo) return false;
+            if (activeMockFilter === '副省级' && !(p.name || '').includes('副省')) return false;
+            if (activeMockFilter === '地市级' && !(p.name || '').includes('地市')) return false;
+            if (activeMockFilter === '行政执法' && !(p.name || '').includes('执法')) return false;
+            return true;
+        });
+
+        if (filteredMocks.length > 0) {
+            const limit = Math.max(24, Number(hubState.paperVisibleLimit) || 24);
+            const slicedMocks = filteredMocks.slice(0, limit);
+            paperGridHtml = slicedMocks.map(p => {
+                const smart = typeof formatSmartPaperDisplay === 'function'
+                    ? formatSmartPaperDisplay(p)
+                    : { title: p.name.replace(/全量题库与答案/g, '').trim() || p.name, levelBadge: null };
                 const orgObj = p.teacherId ? getMergedTeachers().find(t => t.id === p.teacherId) : null;
-                const badgeHtml = orgObj
+                const lvlPill = smart.levelBadge
+                    ? `<span class="paper-lvl-pill ${smart.levelBadge.cls}">${escapeHtml(smart.levelBadge.text)}</span>`
+                    : '';
+                let badgeHtml = orgObj
                     ? `<span class="home-paper-tag" style="background:#eff6ff; color:#1d4ed8;">${escapeHtml(orgObj.name)}</span>`
-                    : `<span class="home-paper-tag">模拟 / 押题</span>`;
+                    : (lvlPill || `<span class="paper-lvl-pill">模考</span>`);
+                if (p.hasVideo && activeMockFilter === '含视频精讲') {
+                    badgeHtml = `${lvlPill}<span class="paper-lvl-pill lvl-video">精讲</span>`;
+                }
+                const clickAction = activeMockModule !== '整卷'
+                    ? `enterPaperModulePractice('${p.id}', '${escapeHtml(activeMockModule)}')`
+                    : `enterPaperPractice('${p.id}')`;
+                const countHint = activeMockModule !== '整卷'
+                    ? `直刷${activeMockModule === '言语理解与表达' ? '言语' : activeMockModule} →`
+                    : `${p.total || (p.questions && p.questions.length) || 0} 题`;
                 return `
-                <button type="button" class="home-paper-item" onclick="enterPaperPractice('${p.id}')">
-                    <div class="home-paper-name">${escapeHtml(cleanTitle)}</div>
+                <button type="button" class="home-paper-item" onclick="${clickAction}" title="${escapeHtml(p.name)}">
+                    <div class="home-paper-name">${escapeHtml(smart.title)}</div>
                     <div class="home-paper-meta">
-                        ${badgeHtml}
-                        <span>${p.total || (p.questions && p.questions.length) || 0} 题</span>
+                        <span style="display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;">${badgeHtml}</span>
+                        <span>${escapeHtml(countHint)}</span>
                     </div>
                 </button>`;
             }).join('');
+            if (filteredMocks.length > slicedMocks.length) {
+                const remain = filteredMocks.length - slicedMocks.length;
+                paperGridHtml += `
+                <div class="home-paper-loadmore-row">
+                    <button type="button" class="home-paper-loadmore-btn" onclick="loadMoreHubRealPapers(48)">展开更多（已显示 ${slicedMocks.length} / 共 ${filteredMocks.length} 套，剩余 ${remain} 套）▾</button>
+                    <button type="button" class="home-paper-loadmore-btn secondary" onclick="loadMoreHubRealPapers('all')">全部展开</button>
+                </div>`;
+            }
         } else {
             paperGridHtml = `
             <div class="home-paper-empty">
-                暂无模拟卷，<a href="manage.html?tab=import" style="color:var(--primary); font-weight:700; text-decoration:none;">去导入</a>
+                当前筛选下暂无模拟卷，试试切换其他条件
             </div>`;
         }
     } else {
-        const topicHtml = topicPapers.map(p => {
-            const cleanTitle = p.name.replace(/2027年度?|2027年?|全量题库与答案/g, '').trim() || p.name;
-            const teacherObj = p.teacherId ? getMergedTeachers().find(t => t.id === p.teacherId) : null;
-            const badgeText = teacherObj ? teacherObj.name : '专项专题';
-            return `
-            <button type="button" class="home-paper-item teacher-item" onclick="enterPaperPractice('${p.id}')">
-                <div class="home-paper-name">${escapeHtml(cleanTitle)}</div>
-                <div class="home-paper-meta">
-                    <span class="home-paper-tag" style="background:#fef3c7; color:#b45309;">${escapeHtml(badgeText)}</span>
-                    <span>${p.total || (p.questions && p.questions.length) || 0} 题</span>
-                </div>
-            </button>`;
-        }).join('');
-        paperGridHtml = topicHtml + knowledgeCardHtml;
+        if (hubVideoCollections === null) ensureVideoCollectionsLoaded();
+        const vCols = (hubState.domain === 'xingce' && Array.isArray(hubVideoCollections)) ? hubVideoCollections : [];
+        const activeTopicType = hubState.topicType || '全部';
+        const activeTopicMod = hubState.topicModule || '全部';
+        const topicModOpts = hubState.domain === 'xingce'
+            ? ['全部', '资料分析', '数量关系', '言语理解', '判断推理', '常识/政治']
+            : ['全部'];
+
+        paperRegionBarHtml = `
+        <div class="home-paper-region-bar">
+            <span class="home-paper-region-label">专题类型</span>
+            <div class="home-paper-region-pills">
+                ${['全部', '博主视频精讲', '专项题库'].map(t => {
+                    const lbl = t === '博主视频精讲' ? `博主视频精讲 (${vCols.length})` : t;
+                    return `<button type="button" class="home-paper-region-pill ${activeTopicType === t ? 'active' : ''}" onclick="setHubTopicType('${escapeHtml(t)}')">${escapeHtml(lbl)}</button>`;
+                }).join('')}
+            </div>
+        </div>
+        ${topicModOpts.length > 1 ? `<div class="home-paper-region-bar" style="margin-top:4px;">
+            <span class="home-paper-region-label">模块筛选</span>
+            <div class="home-paper-region-pills">
+                ${topicModOpts.map(m => `<button type="button" class="home-paper-region-pill ${activeTopicMod === m ? 'active' : ''}" onclick="setHubTopicModule('${escapeHtml(m)}')">${escapeHtml(m)}</button>`).join('')}
+            </div>
+        </div>` : ''}`;
+
+        const matchTopicMod = (modText) => {
+            if (activeTopicMod === '全部') return true;
+            const t = String(modText || '');
+            if (activeTopicMod === '常识/政治') return t.includes('常识') || t.includes('政治');
+            return t.includes(activeTopicMod);
+        };
+
+        let videoBlocksHtml = '';
+        if (activeTopicType === '全部' || activeTopicType === '博主视频精讲') {
+            const shownCols = vCols.filter(c => matchTopicMod(c.module));
+            videoBlocksHtml = shownCols.map(col => {
+                const items = Array.isArray(col.items) ? col.items : [];
+                const totalQs = items.reduce((acc, it) => acc + (Number(it.count) || 0), 0);
+                const years = [...new Set(items.map(it => it.year).filter(Boolean))].sort((a, b) => b - a);
+                const renderItemPill = (it) => `
+                    <button type="button" class="creator-season-pill" onclick="enterPaperModulePractice('${escapeHtml(it.paperId)}', '${escapeHtml(it.module || col.module)}', '${escapeHtml(it.label)}（${escapeHtml(col.creatorName)}精讲）')">
+                        <span class="creator-season-name">${escapeHtml(it.season ? `第${it.season}季` : it.label)}</span>
+                        <span class="creator-season-cnt">${it.count || 20}题</span>
+                    </button>`;
+                let bodyGridHtml = '';
+                if (years.length > 1) {
+                    bodyGridHtml = `<div class="creator-year-groups">${years.map(yr => {
+                        const yrItems = items.filter(it => it.year === yr).sort((a, b) => (b.season || 0) - (a.season || 0));
+                        return `
+                        <div class="creator-year-row">
+                            <span class="creator-year-label">${yr}年</span>
+                            <div class="creator-season-grid">${yrItems.map(renderItemPill).join('')}</div>
+                        </div>`;
+                    }).join('')}</div>`;
+                } else {
+                    const yrPrefix = years.length === 1 ? `<span class="creator-year-label">${years[0]}年</span>` : '';
+                    bodyGridHtml = yrPrefix
+                        ? `<div class="creator-year-groups"><div class="creator-year-row">${yrPrefix}<div class="creator-season-grid">${items.map(renderItemPill).join('')}</div></div></div>`
+                        : `<div class="creator-season-grid">${items.map(renderItemPill).join('')}</div>`;
+                }
+                return `
+                <div class="creator-collection-card is-video">
+                    <div class="creator-collection-head">
+                        <div class="creator-collection-title">
+                            <strong>${escapeHtml(col.title)}</strong>
+                        </div>
+                        <div class="creator-collection-badges">
+                            <span class="home-paper-tag home-paper-video-tag">${escapeHtml(col.module || '综合')}</span>
+                            <span class="creator-collection-meta">${items.length}期 · ${totalQs}题</span>
+                        </div>
+                    </div>
+                    ${bodyGridHtml}
+                </div>`;
+            }).join('');
+        }
+
+        let topicHtml = '';
+        if (activeTopicType === '全部' || activeTopicType === '专项题库') {
+            const filteredTopics = topicPapers.filter(p => matchTopicMod(`${p.module || ''} ${p.name || ''}`));
+            // 按老师/来源自动归组，与上方「博主视频精讲」采用完全一致的合集卡片布局
+            const groupsMap = new Map();
+            const mergedTeachers = getMergedTeachers();
+            filteredTopics.forEach(p => {
+                const teacherObj = p.teacherId ? mergedTeachers.find(t => t.id === p.teacherId) : null;
+                const gKey = teacherObj ? `teacher_${teacherObj.id}` : `mod_${p.module || '专项'}`;
+                const gTitle = teacherObj ? `${teacherObj.name} · 专项题库` : `${p.module || '行测'} · 专项题库`;
+                const gMod = p.module || (teacherObj && teacherObj.module) || '综合';
+                if (!groupsMap.has(gKey)) {
+                    groupsMap.set(gKey, { title: gTitle, module: gMod, papers: [] });
+                }
+                groupsMap.get(gKey).papers.push(p);
+            });
+
+            topicHtml = Array.from(groupsMap.values()).map(g => {
+                const totalQs = g.papers.reduce((acc, p) => acc + (p.total || (p.questions && p.questions.length) || 0), 0);
+                const pillsHtml = g.papers.map(p => {
+                    const cleanTitle = p.name.replace(/2027年度?|2027年?|全量题库与答案/g, '').trim() || p.name;
+                    const cnt = p.total || (p.questions && p.questions.length) || 0;
+                    return `
+                    <button type="button" class="creator-season-pill" onclick="enterPaperPractice('${p.id}')">
+                        <span class="creator-season-name">${escapeHtml(cleanTitle)}</span>
+                        <span class="creator-season-cnt">${cnt}题</span>
+                    </button>`;
+                }).join('');
+                return `
+                <div class="creator-collection-card is-topic">
+                    <div class="creator-collection-head">
+                        <div class="creator-collection-title">
+                            <strong>${escapeHtml(g.title)}</strong>
+                        </div>
+                        <div class="creator-collection-badges">
+                            <span class="home-paper-tag" style="background:#fef3c7; color:#b45309;">${escapeHtml(g.module)}</span>
+                            <span class="creator-collection-meta">${g.papers.length}套 · ${totalQs}题</span>
+                        </div>
+                    </div>
+                    <div class="creator-season-grid">${pillsHtml}</div>
+                </div>`;
+            }).join('');
+
+            if (activeTopicMod === '全部') {
+                topicHtml += `
+                <div class="creator-collection-card is-knowledge">
+                    <div class="creator-collection-head">
+                        <div class="creator-collection-title">
+                            <strong>背诵与素材库</strong>
+                        </div>
+                        <div class="creator-collection-badges">
+                            <span class="home-paper-tag" style="background:#dcfce7; color:#166534;">背诵 / 素材</span>
+                        </div>
+                    </div>
+                    <div class="creator-season-grid">
+                        <button type="button" class="creator-season-pill" onclick="openKnowledgeView('${hubState.domain}')">
+                            <span class="creator-season-name">${escapeHtml(dMeta.knowledgeLabel)}</span>
+                            <span class="creator-season-cnt">进入 →</span>
+                        </button>
+                    </div>
+                </div>`;
+            }
+        }
+
+        paperGridHtml = videoBlocksHtml + topicHtml;
+        if (!paperGridHtml) {
+            paperGridHtml = `<div class="home-paper-empty">该模块下暂无专题合集，后续在广场添加新博主后将自动汇入此处</div>`;
+        }
     }
+
+    const topicTotalCnt = topicPapers.length + 1 + ((hubState.domain === 'xingce' && Array.isArray(hubVideoCollections)) ? hubVideoCollections.length : 0);
 
     return `
         <div class="home-card-head">
@@ -1259,7 +1638,7 @@ function buildHomePaperSectionInnerHtml() {
                     模考 <span class="home-paper-tab-cnt">${mockPapers.length}</span>
                 </button>
                 <button type="button" class="home-paper-tab ${activePaperTab === '专题' ? 'active' : ''}" onclick="setHubPaperTab('专题')">
-                    专题 <span class="home-paper-tab-cnt">${topicPapers.length + 1}</span>
+                    专题 <span class="home-paper-tab-cnt">${topicTotalCnt}</span>
                 </button>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1269,15 +1648,47 @@ function buildHomePaperSectionInnerHtml() {
         ${paperRegionBarHtml}
         <div class="home-paper-grid">
             ${paperGridHtml}
-        </div>`;
+        </div>
+        <div class="home-resize-handle-right" data-home-resize="left-w" title="左右拖动调节左栏宽度（双击恢复默认）"></div>
+        <div class="home-resize-handle-bottom" data-home-resize="left-h" title="上下拖动调节左栏高度（双击恢复默认）"><span></span></div>
+        <div class="home-resize-handle-corner" data-home-resize="left-both" title="拖拽右下角同步调节左栏宽高（双击恢复默认）"></div>`;
+}
+
+// 绑定试卷列表触底自动加载，兼顾手动点击「展开更多」且保持滚动条原地不动
+function bindHomePaperGridAutoLoad(card) {
+    if (!card) return;
+    const grid = card.querySelector('.home-paper-grid');
+    if (!grid || !grid.querySelector('.home-paper-loadmore-row')) return;
+    let loading = false;
+    let lastTop = grid.scrollTop;
+    grid.addEventListener('scroll', () => {
+        const curTop = grid.scrollTop;
+        const scrollingDown = curTop > lastTop;
+        lastTop = curTop;
+        if (loading || !scrollingDown || curTop <= 20) return;
+        if (curTop + grid.clientHeight >= grid.scrollHeight - 48) {
+            loading = true;
+            loadMoreHubRealPapers(48);
+        }
+    }, { passive: true });
 }
 
 // 切换试卷 Tab 或地区时仅局部重绘试卷卡片区，绝不触发 loadDomainQuestionPool() 全量扫题池
-function renderHomePaperSectionOnly() {
+function renderHomePaperSectionOnly(preserveScroll = false) {
     const card = document.getElementById('home-paper-section-card');
-    if (card) {
-        card.innerHTML = buildHomePaperSectionInnerHtml();
+    if (!card) return;
+    const oldGrid = card.querySelector('.home-paper-grid');
+    const prevScrollTop = (preserveScroll && oldGrid) ? oldGrid.scrollTop : 0;
+    const prevWinY = preserveScroll ? window.scrollY : 0;
+
+    card.innerHTML = buildHomePaperSectionInnerHtml();
+
+    if (preserveScroll) {
+        const newGrid = card.querySelector('.home-paper-grid');
+        if (newGrid) newGrid.scrollTop = prevScrollTop;
+        if (Math.abs(window.scrollY - prevWinY) > 2) window.scrollTo(0, prevWinY);
     }
+    requestAnimationFrame(() => bindHomePaperGridAutoLoad(card));
 }
 
 async function switchDomainFromDrawer(domainId) {
@@ -1387,7 +1798,14 @@ async function startFilteredPractice(targetMode = null, restoreIndex = 1) {
         return;
     }
 
-    const hydrated = await hydrateQuestionsFromIndex(filteredIndex);
+    let toHydrate = filteredIndex;
+    if (filteredIndex.length > 300) {
+        const ok = confirm(`当前筛选共命中 ${filteredIndex.length} 题，全量拉取会加载过多试卷分片。建议先按模块/年份/地区缩小范围或点击右侧「随机抽练」。\n\n是否先加载前 200 题开始顺序刷题？`);
+        if (!ok) return;
+        toHydrate = filteredIndex.slice(0, 200);
+    }
+
+    const hydrated = await hydrateQuestionsFromIndex(toHydrate);
     if (hydrated.length === 0) {
         alert('题目加载失败，请刷新页面重试！');
         return;
@@ -1468,7 +1886,10 @@ async function startCardDrawFromCurrentFilter() {
         alert('当前筛选条件下暂无可用题目！');
         return;
     }
-    const wantCount = Math.min(hubState.randomDrawCount || 15, pool.length);
+    const allowedCounts = hubState.domain === 'shenlun' ? [3, 5, 10] : [10, 15, 20];
+    const defaultDrawCnt = hubState.domain === 'shenlun' ? 5 : 15;
+    const chosenCnt = allowedCounts.includes(Number(hubState.randomDrawCount)) ? Number(hubState.randomDrawCount) : defaultDrawCnt;
+    const wantCount = Math.min(chosenCnt, pool.length);
     const hasMaterials = hubState.module === '资料分析' || pool.some(q => !!(q.hasMat || (q.material && (q.material.text || (q.material.images && q.material.images.length)))));
     const sampledIndex = (typeof smartSampleQuestions === 'function')
         ? smartSampleQuestions(pool, wantCount, { preferUnanswered: true, keepMaterialIntact: hasMaterials })
@@ -1884,6 +2305,271 @@ function setHubHistoryTab(tab) {
     }
 }
 
+const HOME_RIGHT_LAYOUT_KEY = 'gkt_home_right_layout_v1';
+let homeRightLayout = {
+    rightWidth: null,       // px (240..720)
+    shortcutsHeight: null,  // px (56..240)
+    historyHeight: null,    // px (220..960)
+    leftPaperHeight: null   // px (260..1100)
+};
+
+try {
+    const savedLayout = JSON.parse(localStorage.getItem(HOME_RIGHT_LAYOUT_KEY) || 'null');
+    if (savedLayout && typeof savedLayout === 'object') {
+        if (Number.isFinite(Number(savedLayout.rightWidth)) && Number(savedLayout.rightWidth) >= 240) {
+            homeRightLayout.rightWidth = Math.round(Number(savedLayout.rightWidth));
+        }
+        if (Number.isFinite(Number(savedLayout.shortcutsHeight)) && Number(savedLayout.shortcutsHeight) >= 52) {
+            homeRightLayout.shortcutsHeight = Math.round(Number(savedLayout.shortcutsHeight));
+        }
+        if (Number.isFinite(Number(savedLayout.historyHeight)) && Number(savedLayout.historyHeight) >= 200) {
+            homeRightLayout.historyHeight = Math.round(Number(savedLayout.historyHeight));
+        }
+        if (Number.isFinite(Number(savedLayout.leftPaperHeight)) && Number(savedLayout.leftPaperHeight) >= 240) {
+            homeRightLayout.leftPaperHeight = Math.round(Number(savedLayout.leftPaperHeight));
+        }
+    }
+} catch (e) {}
+
+function saveHomeRightLayout() {
+    try {
+        localStorage.setItem(HOME_RIGHT_LAYOUT_KEY, JSON.stringify(homeRightLayout));
+    } catch (e) {}
+}
+
+function hasCustomHomeRightLayout() {
+    return !!(homeRightLayout.rightWidth || homeRightLayout.shortcutsHeight || homeRightLayout.historyHeight || homeRightLayout.leftPaperHeight);
+}
+
+function getShortcutsDensityMode(h) {
+    if (!h) return 'normal';
+    if (h < 84) return 'compact';
+    if (h >= 140) return 'tall';
+    return 'normal';
+}
+
+function applyHomeRightLayoutToDom() {
+    const grid = document.getElementById('home-top-grid');
+    if (grid) {
+        if (homeRightLayout.rightWidth) {
+            grid.style.setProperty('--home-right-w', `${homeRightLayout.rightWidth}px`);
+            grid.classList.add('has-custom-right-w');
+        } else {
+            grid.style.removeProperty('--home-right-w');
+            grid.classList.remove('has-custom-right-w');
+        }
+    }
+    const scCard = document.getElementById('home-right-shortcuts-card');
+    if (scCard) {
+        if (homeRightLayout.shortcutsHeight) {
+            scCard.style.height = `${homeRightLayout.shortcutsHeight}px`;
+            scCard.dataset.density = getShortcutsDensityMode(homeRightLayout.shortcutsHeight);
+        } else {
+            scCard.style.height = '';
+            scCard.dataset.density = 'normal';
+        }
+    }
+    const histCard = document.getElementById('home-right-history-card');
+    if (histCard) {
+        if (homeRightLayout.historyHeight) {
+            histCard.style.height = `${homeRightLayout.historyHeight}px`;
+            histCard.classList.add('has-custom-height');
+        } else {
+            histCard.style.height = '';
+            histCard.classList.remove('has-custom-height');
+        }
+    }
+    const leftPaperCard = document.getElementById('home-paper-section-card');
+    if (leftPaperCard) {
+        if (homeRightLayout.leftPaperHeight) {
+            leftPaperCard.style.height = `${homeRightLayout.leftPaperHeight}px`;
+            leftPaperCard.classList.add('has-custom-height');
+        } else {
+            leftPaperCard.style.height = '';
+            leftPaperCard.classList.remove('has-custom-height');
+        }
+    }
+    const resetBtn = document.getElementById('btn-home-layout-reset');
+    if (resetBtn) {
+        resetBtn.style.display = hasCustomHomeRightLayout() ? 'inline-flex' : 'none';
+    }
+}
+
+function resetHomeRightLayout(scope = 'all') {
+    if (scope === 'width') homeRightLayout.rightWidth = null;
+    else if (scope === 'shortcuts') homeRightLayout.shortcutsHeight = null;
+    else if (scope === 'history') homeRightLayout.historyHeight = null;
+    else if (scope === 'leftPaper') homeRightLayout.leftPaperHeight = null;
+    else {
+        homeRightLayout.rightWidth = null;
+        homeRightLayout.shortcutsHeight = null;
+        homeRightLayout.historyHeight = null;
+        homeRightLayout.leftPaperHeight = null;
+    }
+    saveHomeRightLayout();
+    applyHomeRightLayoutToDom();
+}
+
+function alignRightHistoryToLeftCol() {
+    const leftCol = document.querySelector('#home-top-grid .home-primary-col');
+    const scCard = document.getElementById('home-right-shortcuts-card');
+    const histCard = document.getElementById('home-right-history-card');
+    if (!leftCol || !scCard || !histCard) return;
+    const leftH = leftCol.getBoundingClientRect().height;
+    const scH = scCard.getBoundingClientRect().height;
+    const gap = 14;
+    const targetH = Math.max(220, Math.min(960, Math.round(leftH - scH - gap)));
+    homeRightLayout.historyHeight = targetH;
+    saveHomeRightLayout();
+    applyHomeRightLayoutToDom();
+}
+
+(function initHomeRightResizeController() {
+    if (typeof document === 'undefined' || window.__gktHomeResizeBound) return;
+    window.__gktHomeResizeBound = true;
+
+    let dragState = null;
+    let tipEl = null;
+
+    function showSizeTip(x, y, text) {
+        if (!tipEl) {
+            tipEl = document.createElement('div');
+            tipEl.className = 'home-resize-size-tip';
+            document.body.appendChild(tipEl);
+        }
+        tipEl.textContent = text;
+        tipEl.style.left = `${Math.min(window.innerWidth - 150, Math.max(12, x + 12))}px`;
+        tipEl.style.top = `${Math.min(window.innerHeight - 40, Math.max(12, y - 34))}px`;
+        tipEl.style.display = 'block';
+    }
+
+    function hideSizeTip() {
+        if (tipEl) tipEl.style.display = 'none';
+    }
+
+    document.addEventListener('dblclick', (e) => {
+        const handle = e.target && e.target.closest ? e.target.closest('[data-home-resize]') : null;
+        if (!handle) return;
+        const kind = handle.getAttribute('data-home-resize');
+        if (kind === 'col-w' || kind === 'left-w') resetHomeRightLayout('width');
+        else if (kind === 'sc-h') resetHomeRightLayout('shortcuts');
+        else if (kind === 'hist-h') resetHomeRightLayout('history');
+        else if (kind === 'left-h') resetHomeRightLayout('leftPaper');
+        else if (kind === 'left-both') { homeRightLayout.rightWidth = null; homeRightLayout.leftPaperHeight = null; saveHomeRightLayout(); applyHomeRightLayoutToDom(); }
+        else if (kind === 'sc-both') { homeRightLayout.rightWidth = null; homeRightLayout.shortcutsHeight = null; saveHomeRightLayout(); applyHomeRightLayoutToDom(); }
+        else if (kind === 'hist-both') { homeRightLayout.rightWidth = null; homeRightLayout.historyHeight = null; saveHomeRightLayout(); applyHomeRightLayoutToDom(); }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || window.innerWidth <= 1024) return;
+        const handle = e.target && e.target.closest ? e.target.closest('[data-home-resize]') : null;
+        if (!handle) return;
+        const grid = document.getElementById('home-top-grid');
+        const rightCol = document.getElementById('home-right-col');
+        const scCard = document.getElementById('home-right-shortcuts-card');
+        const histCard = document.getElementById('home-right-history-card');
+        const leftPaperCard = document.getElementById('home-paper-section-card');
+        if (!grid || !rightCol) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const kind = handle.getAttribute('data-home-resize');
+        const gridRect = grid.getBoundingClientRect();
+        const rightRect = rightCol.getBoundingClientRect();
+        const scRect = scCard ? scCard.getBoundingClientRect() : null;
+        const histRect = histCard ? histCard.getBoundingClientRect() : null;
+        const leftPaperRect = leftPaperCard ? leftPaperCard.getBoundingClientRect() : null;
+
+        dragState = {
+            kind,
+            handle,
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            gridWidth: gridRect.width,
+            startRightW: rightRect.width,
+            startScH: scRect ? scRect.height : 96,
+            startHistH: histRect ? histRect.height : 480,
+            startLeftPaperH: leftPaperRect ? leftPaperRect.height : 520
+        };
+
+        handle.classList.add('is-dragging');
+        document.body.classList.add('gkt-home-resizing');
+        try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    document.addEventListener('pointermove', (e) => {
+        if (!dragState) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const maxRightW = Math.min(720, Math.max(360, Math.floor(dragState.gridWidth - 360)));
+        const minRightW = 240;
+
+        let tipParts = [];
+        if (dragState.kind === 'col-w') {
+            const nextW = Math.round(Math.max(minRightW, Math.min(maxRightW, dragState.startRightW - dx)));
+            homeRightLayout.rightWidth = nextW;
+            tipParts.push(`右栏宽 ${nextW}px`);
+        } else if (dragState.kind === 'left-w') {
+            const nextRightW = Math.round(Math.max(minRightW, Math.min(maxRightW, dragState.startRightW - dx)));
+            homeRightLayout.rightWidth = nextRightW;
+            const leftW = Math.max(320, Math.round(dragState.gridWidth - nextRightW - 14));
+            tipParts.push(`左栏宽 ${leftW}px`);
+        } else if (dragState.kind === 'left-h') {
+            const nextH = Math.round(Math.max(260, Math.min(1100, dragState.startLeftPaperH + dy)));
+            homeRightLayout.leftPaperHeight = nextH;
+            tipParts.push(`左栏高 ${nextH}px`);
+        } else if (dragState.kind === 'left-both') {
+            const nextRightW = Math.round(Math.max(minRightW, Math.min(maxRightW, dragState.startRightW - dx)));
+            const nextH = Math.round(Math.max(260, Math.min(1100, dragState.startLeftPaperH + dy)));
+            homeRightLayout.rightWidth = nextRightW;
+            homeRightLayout.leftPaperHeight = nextH;
+            const leftW = Math.max(320, Math.round(dragState.gridWidth - nextRightW - 14));
+            tipParts.push(`左栏 ${leftW} × ${nextH}px`);
+        } else if (dragState.kind === 'sc-h') {
+            const nextH = Math.round(Math.max(56, Math.min(240, dragState.startScH + dy)));
+            homeRightLayout.shortcutsHeight = nextH;
+            tipParts.push(`快捷栏高 ${nextH}px`);
+        } else if (dragState.kind === 'hist-h') {
+            const nextH = Math.round(Math.max(220, Math.min(960, dragState.startHistH + dy)));
+            homeRightLayout.historyHeight = nextH;
+            tipParts.push(`历史栏高 ${nextH}px`);
+        } else if (dragState.kind === 'sc-both') {
+            // 右下角拉动：向右拉增宽右栏（同步微调左栏），向下拉增高快捷栏
+            const nextW = Math.round(Math.max(minRightW, Math.min(maxRightW, dragState.startRightW + dx)));
+            const nextH = Math.round(Math.max(56, Math.min(240, dragState.startScH + dy)));
+            homeRightLayout.rightWidth = nextW;
+            homeRightLayout.shortcutsHeight = nextH;
+            tipParts.push(`${nextW} × ${nextH}px`);
+        } else if (dragState.kind === 'hist-both') {
+            const nextW = Math.round(Math.max(minRightW, Math.min(maxRightW, dragState.startRightW + dx)));
+            const nextH = Math.round(Math.max(220, Math.min(960, dragState.startHistH + dy)));
+            homeRightLayout.rightWidth = nextW;
+            homeRightLayout.historyHeight = nextH;
+            tipParts.push(`${nextW} × ${nextH}px`);
+        }
+
+        applyHomeRightLayoutToDom();
+        if (tipParts.length > 0) {
+            showSizeTip(e.clientX, e.clientY, tipParts.join(' · '));
+        }
+    });
+
+    function finishDrag() {
+        if (!dragState) return;
+        dragState.handle.classList.remove('is-dragging');
+        try { dragState.handle.releasePointerCapture(dragState.pointerId); } catch (err) {}
+        document.body.classList.remove('gkt-home-resizing');
+        hideSizeTip();
+        saveHomeRightLayout();
+        dragState = null;
+    }
+
+    document.addEventListener('pointerup', finishDrag);
+    document.addEventListener('pointercancel', finishDrag);
+})();
+
 function buildHomeHistorySectionInnerHtml() {
     const modeLabelMap = { browse: '背题', exam: '模考', practice: '刷题', wrong: '错题', answer_sheet: '极速录卡' };
     const allHist = Array.isArray(practiceHistory) ? practiceHistory : [];
@@ -1932,11 +2618,15 @@ function buildHomeHistorySectionInnerHtml() {
             </div>
             <span class="home-history-progress">第 ${h.currentIndex || 1}/${h.total || '?'} 题</span>
         </button>`;
-    }).join('') : `<div class="home-history-empty" style="padding:20px 10px;">暂无记录</div>`;
+    }).join('') : `<div class="home-history-empty" style="padding:18px 10px; color:var(--text-sub);">完成任意一套卷后自动沉淀做题轨迹</div>`;
 
     return `
         <div class="home-card-head" style="margin-bottom:6px;">
             <div class="home-card-title" style="font-size:14.5px;">刷题历史</div>
+            <div class="home-right-head-tools">
+                <button type="button" class="home-layout-mini-btn" onclick="alignRightHistoryToLeftCol()" title="自动拉齐右侧历史栏与左侧底边">对齐左栏</button>
+                <button type="button" class="home-layout-mini-btn is-reset" id="btn-home-layout-reset" style="display:${hasCustomHomeRightLayout() ? 'inline-flex' : 'none'};" onclick="resetHomeRightLayout('all')" title="恢复默认宽高度">重置尺寸</button>
+            </div>
         </div>
         ${tabsHtml}
         <div class="home-history-list">${listHtml}</div>`;
@@ -2047,9 +2737,10 @@ async function renderHomeHubView() {
             </div>
         </div>` : '';
 
-    const regionOrder = { '浙江': 1, '国考': 2, '福建': 3 };
+    const regionOrder = { '国考': 1, '浙江': 2, '福建': 3 };
     const regions = [...new Set(scopedPool.map(q => q.region).filter(Boolean))]
-        .sort((a, b) => (regionOrder[a] || 99) - (regionOrder[b] || 99));
+        .sort((a, b) => ((regionOrder[a] || 99) - (regionOrder[b] || 99)) || a.localeCompare(b, 'zh-CN'));
+    // 省份标签直接全部展开
     const regionRowHtml = ((hubState.domain === 'xingce' || hubState.domain === 'shenlun') && regions.length > 1) ? `
         <div class="hub-filter-row">
             <span class="hub-filter-label">地区筛选</span>
@@ -2186,49 +2877,51 @@ async function renderHomeHubView() {
         }
     }
 
-    // 广场续学与动态轻量卡片（直接读 localStorage 极简摘要，零卡顿）
-    let radarStripHtml = '';
-    try {
-        const rs = JSON.parse(localStorage.getItem('gkt_radar_summary_v1') || 'null');
-        if (rs && (rs.lastWatched || rs.localLessons > 0 || rs.onlineUnread > 0)) {
-            const lw = rs.lastWatched;
-            const resumeUrl = lw
-                ? `radar.html?mode=${lw.platform === 'local' ? 'local' : 'online'}&item=${encodeURIComponent(lw.id)}`
-                : (rs.localLessons > 0 ? 'radar.html?mode=local' : 'radar.html');
-            const resumeTitle = lw
-                ? `${lw.creatorName ? `${lw.creatorName} · ` : ''}${lw.title || '继续上次学习'}`
-                : '本地体系课与在线追更';
-            const resumeTag = lw
-                ? (lw.platform === 'local' ? '继续看课' : '继续阅读')
-                : '进入广场';
-            const pills = [];
-            if (rs.localLessons > 0) {
-                pills.push(`<a href="radar.html?mode=local" class="home-radar-pill is-local">本地体系课 ${rs.localDone || 0}/${rs.localLessons} 节</a>`);
+    // 更新首行控制条右侧的「广场续学与动态」紧凑槽位（与三科切换同行，消除冗余多行堆叠）
+    const radarSlot = document.getElementById('home-radar-inline-slot');
+    if (radarSlot) {
+        try {
+            const rs = JSON.parse(localStorage.getItem('gkt_radar_summary_v1') || 'null');
+            if (rs && (rs.lastWatched || rs.localLessons > 0 || rs.onlineUnread > 0 || rs.onlineTotal > 0)) {
+                const lw = rs.lastWatched;
+                const parts = [];
+                if (lw && lw.id) {
+                    const resumeUrl = `radar.html?mode=${lw.platform === 'local' ? 'local' : 'online'}&item=${encodeURIComponent(lw.id)}`;
+                    const shortLabel = `${lw.creatorName ? `${lw.creatorName} · ` : ''}${lw.title || ''}`;
+                    parts.push(`
+                        <a href="${resumeUrl}" class="home-radar-resume-chip" title="继续学习：${escapeHtml(shortLabel)}">
+                            <span class="home-radar-play">▶</span>
+                            <span class="home-radar-chip-text">${escapeHtml(shortLabel)}</span>
+                        </a>`);
+                }
+                if (rs.localLessons > 0) {
+                    parts.push(`<a href="radar.html?mode=local" class="home-radar-pill is-local">本地课 ${rs.localDone || 0}/${rs.localLessons}</a>`);
+                } else {
+                    parts.push(`<a href="radar.html?mode=local" class="home-radar-pill is-local">本地体系课</a>`);
+                }
+                if (rs.onlineUnread > 0) {
+                    parts.push(`<a href="radar.html" class="home-radar-pill is-unread">追更未读 ${rs.onlineUnread}</a>`);
+                } else {
+                    parts.push(`<a href="radar.html" class="home-radar-pill">在线追更 / 求是</a>`);
+                }
+                radarSlot.innerHTML = parts.join('');
             }
-            if (rs.onlineUnread > 0) {
-                pills.push(`<a href="radar.html" class="home-radar-pill is-unread">追更未读 ${rs.onlineUnread} 条</a>`);
-            } else if (rs.onlineTotal > 0) {
-                pills.push(`<a href="radar.html" class="home-radar-pill">在线追更 ${rs.onlineTotal} 条</a>`);
-            }
-            radarStripHtml = `
-                <div class="home-radar-strip">
-                    <div class="home-radar-left">
-                        <span class="home-radar-badge">广场</span>
-                        <a href="${resumeUrl}" class="home-radar-resume-link" title="${escapeHtml(resumeTitle)}">
-                            <span class="home-radar-action">${resumeTag}：</span>
-                            <span class="home-radar-title">${escapeHtml(resumeTitle)}</span>
-                        </a>
-                    </div>
-                    <div class="home-radar-pills">${pills.join('')}</div>
-                </div>`;
-        }
-    } catch (e) {}
+        } catch (e) {}
+    }
+
+    const gridStyleAttr = homeRightLayout.rightWidth ? ` style="--home-right-w:${homeRightLayout.rightWidth}px;"` : '';
+    const gridCustomCls = homeRightLayout.rightWidth ? ' has-custom-right-w' : '';
+    const scStyleAttr = homeRightLayout.shortcutsHeight ? ` style="height:${homeRightLayout.shortcutsHeight}px;"` : '';
+    const scDensity = getShortcutsDensityMode(homeRightLayout.shortcutsHeight);
+    const histStyleAttr = homeRightLayout.historyHeight ? ` style="height:${homeRightLayout.historyHeight}px;"` : '';
+    const histCustomCls = homeRightLayout.historyHeight ? ' has-custom-height' : '';
+    const leftPaperStyleAttr = homeRightLayout.leftPaperHeight ? ` style="height:${homeRightLayout.leftPaperHeight}px;"` : '';
+    const leftPaperCustomCls = homeRightLayout.leftPaperHeight ? ' has-custom-height' : '';
 
     container.innerHTML = `
         ${goalStripHtml}
-        ${radarStripHtml}
-        <!-- 上层核心区：左主（快速刷题 + 真题/模考/专题三栏）右辅（错题/收藏 + 刷题历史合并卡片） -->
-        <div class="home-top-grid">
+        <!-- 上层核心区：左主（快速刷题 + 真题/模考/专题三栏）+ 可拖拽分隔条 + 右辅（错题收藏笔记框 + 刷题历史框，均支持调节宽高并自动排版） -->
+        <div class="home-top-grid${gridCustomCls}" id="home-top-grid"${gridStyleAttr}>
             <div class="home-primary-col">
                 <!-- 1. 快速刷题 -->
                 <div class="home-card home-quick-card">
@@ -2247,48 +2940,55 @@ async function renderHomeHubView() {
                     </div>
                 </div>
 
-                <!-- 2. 试卷与专题（真题 | 模考 | 专题，独立局部刷新） -->
-                <div class="home-card" id="home-paper-section-card">
+                <!-- 2. 试卷与专题（真题 | 模考 | 专题，独立局部刷新，支持自由调节宽高） -->
+                <div class="home-card home-left-paper-card${leftPaperCustomCls}" id="home-paper-section-card"${leftPaperStyleAttr}>
                     ${paperSectionHtml}
                 </div>
             </div>
 
-            <!-- 3. 右侧合并卡片：我的错题 + 我的收藏 + 我的笔记 + 刷题历史（最多最近 5 条） -->
-            <div class="home-card home-right-card">
-                <div class="home-right-shortcuts">
-                    <div class="home-right-shortcut wrong-shortcut" onclick="enterWrongPractice()">
-                        <div class="home-right-shortcut-top">
-                            <span class="home-right-shortcut-title">错题</span>
-                            <span class="home-right-shortcut-num">${activeWrongs.length}</span>
-                        </div>
-                        <div class="home-right-shortcut-sub">
-                            <a href="review.html" onclick="event.stopPropagation()" style="color:var(--primary); text-decoration:none; font-weight:700;">诊断→</a>
-                        </div>
+            <!-- 左右分栏宽度拖拽条（双击恢复默认宽度） -->
+            <div class="home-col-splitter" data-home-resize="col-w" role="separator" aria-orientation="vertical" aria-label="左右拖动调节右栏宽度" title="左右拖动调节右栏宽度（双击恢复默认）">
+                <span class="home-col-splitter-grip"></span>
+            </div>
+
+            <!-- 3. 右侧可调尺寸双框：快捷入口框 + 刷题历史框 -->
+            <div class="home-right-col" id="home-right-col">
+                <div class="home-card home-right-box home-right-shortcuts-card" id="home-right-shortcuts-card" data-density="${scDensity}"${scStyleAttr}>
+                    <div class="home-right-shortcuts">
+                        <button type="button" class="home-right-shortcut wrong-shortcut" onclick="enterWrongPractice()">
+                            <div class="home-right-shortcut-top">
+                                <span class="home-right-shortcut-title">错题</span>
+                                <span class="home-right-shortcut-num">${activeWrongs.length}</span>
+                            </div>
+                            <div class="home-right-shortcut-sub">诊断复盘 →</div>
+                        </button>
+                        <button type="button" class="home-right-shortcut flag-shortcut" onclick="enterFlaggedPractice(false)">
+                            <div class="home-right-shortcut-top">
+                                <span class="home-right-shortcut-title">收藏</span>
+                                <span class="home-right-shortcut-num">${allFlags.length}</span>
+                            </div>
+                            <div class="home-right-shortcut-sub">${dMeta.shortName} ${curDomainFlags.length} 题 →</div>
+                        </button>
+                        <button type="button" class="home-right-shortcut note-shortcut" onclick="openReviewNotesCenter()">
+                            <div class="home-right-shortcut-top">
+                                <span class="home-right-shortcut-title">笔记</span>
+                                <span class="home-right-shortcut-num">${allNotesCount}</span>
+                            </div>
+                            <div class="home-right-shortcut-sub">复盘汇总 →</div>
+                        </button>
                     </div>
-                    <div class="home-right-shortcut flag-shortcut" onclick="enterFlaggedPractice(false)">
-                        <div class="home-right-shortcut-top">
-                            <span class="home-right-shortcut-title">收藏</span>
-                            <span class="home-right-shortcut-num">${allFlags.length}</span>
-                        </div>
-                        <div class="home-right-shortcut-sub">
-                            ${dMeta.shortName} ${curDomainFlags.length} 题
-                        </div>
-                    </div>
-                    <div class="home-right-shortcut note-shortcut" onclick="openReviewNotesCenter()">
-                        <div class="home-right-shortcut-top">
-                            <span class="home-right-shortcut-title">笔记</span>
-                            <span class="home-right-shortcut-num">${allNotesCount}</span>
-                        </div>
-                        <div class="home-right-shortcut-sub">
-                            复盘汇总
-                        </div>
-                    </div>
+                    <div class="home-resize-handle-left" data-home-resize="col-w" title="左右拖动调节宽度（双击恢复）"></div>
+                    <div class="home-resize-handle-bottom" data-home-resize="sc-h" title="上下拖动调节高度（双击恢复）"><span></span></div>
+                    <div class="home-resize-handle-corner" data-home-resize="sc-both" title="拖动同时调节宽度与高度（双击恢复）"></div>
                 </div>
 
-                <hr class="home-right-divider">
-
-                <div id="home-history-section">
-                    ${historySectionHtml}
+                <div class="home-card home-right-box home-right-history-card${histCustomCls}" id="home-right-history-card"${histStyleAttr}>
+                    <div id="home-history-section">
+                        ${historySectionHtml}
+                    </div>
+                    <div class="home-resize-handle-left" data-home-resize="col-w" title="左右拖动调节宽度（双击恢复）"></div>
+                    <div class="home-resize-handle-bottom" data-home-resize="hist-h" title="上下拖动调节高度（双击恢复）"><span></span></div>
+                    <div class="home-resize-handle-corner" data-home-resize="hist-both" title="拖动同时调节宽度与高度（双击恢复）"></div>
                 </div>
             </div>
         </div>
@@ -2317,22 +3017,27 @@ async function renderHomeHubView() {
             <div class="hub-filter-footer">
                 <div style="font-size:13px; color:#475569;">
                     已选条件：<strong style="color:#0f172a;">${escapeHtml(buildFilterQueueTitle())}</strong>
+                    <span style="margin-left:8px; color:var(--text-muted);">共命中 <strong style="color:var(--primary);">${filtered.length}</strong> 题</span>
                 </div>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                    <button type="button" class="hub-btn-outline" id="btn-start-filtered-practice" style="padding:8px 14px; font-size:13px;" ${filtered.length === 0 ? 'disabled' : ''} onclick="startFilteredPractice()">
-                        顺序全刷（${filtered.length} 题）
-                    </button>
-                    ${hubState.domain !== 'shenlun' && filtered.length > 0 ? `
-                    <div style="display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; padding:3px; border-radius:9px;">
-                        ${[10, 15, 20].map(n => `<button type="button" class="home-history-tab ${(hubState.randomDrawCount || 15) === n ? 'active' : ''}" style="padding:3px 8px; border:none;" onclick="setHubRandomDrawCount(${n})">${n}题</button>`).join('')}
-                    </div>
-                    <button type="button" class="hub-btn-accent" onclick="startCardDrawFromCurrentFilter()">
-                        随机抽练（${Math.min(hubState.randomDrawCount || 15, filtered.length)} 题）
-                    </button>` : ''}
+                    ${(() => {
+                        const drawCounts = hubState.domain === 'shenlun' ? [3, 5, 10] : [10, 15, 20];
+                        const defaultCnt = hubState.domain === 'shenlun' ? 5 : 15;
+                        const curCnt = drawCounts.includes(Number(hubState.randomDrawCount)) ? Number(hubState.randomDrawCount) : defaultCnt;
+                        const actualCnt = Math.min(curCnt, filtered.length);
+                        return `
+                        <div style="display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; padding:3px; border-radius:9px;">
+                            ${drawCounts.map(n => `<button type="button" class="home-history-tab ${curCnt === n ? 'active' : ''}" style="padding:3px 8px; border:none;" onclick="setHubRandomDrawCount(${n})">${n}题</button>`).join('')}
+                        </div>
+                        <button type="button" class="hub-btn-accent" ${filtered.length === 0 ? 'disabled' : ''} onclick="startCardDrawFromCurrentFilter()">
+                            随机抽练（${actualCnt} 题）
+                        </button>`;
+                    })()}
                 </div>
             </div>
         </div>
     `;
+    bindHomePaperGridAutoLoad(document.getElementById('home-paper-section-card'));
 }
 
 // ========================================================

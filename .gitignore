@@ -15,4 +15,13 @@ repomix-*
 companion/models/
 companion/browser_profile/
 companion/data/
+tools/pdf_ocr_studio/workspace/
+tools/pdf_ocr_studio/static/vditor/
+scripts/fenbi_mock_pipeline/.edge_profile/
+scripts/fenbi_mock_pipeline/raw_json/
+scripts/fenbi_zhenti_pipeline/raw_json/
 gongkaotong_full_backup_*.json
+*.apk
+.mineru-service.lock
+.oil-ui/
+blobs/

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>公考通 · 错题诊断与 2027 命题预测</title>
     <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
-    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="css/unified-v2.css?v=55">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
@@ -128,9 +128,277 @@
             padding: 28px 32px;
             box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
         }
+        .workspace.is-dashboard:not(.has-cards) .doc-pane {
+            max-width: 1380px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+        .workspace.is-dashboard.has-cards .doc-pane {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
         .workspace.has-cards .doc-pane {
             max-width: none;
             flex: 1 1 54%;
+        }
+
+        /* 学情诊断图表大屏样式 */
+        .dash-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+        }
+        .dash-filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .dash-filter-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            margin-right: 4px;
+        }
+        .dash-pill {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .dash-pill:hover { border-color: #93c5fd; color: #1d4ed8; background: #eff6ff; }
+        .dash-pill.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+
+        .dash-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .dash-kpi-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .dash-kpi-label { font-size: 12px; font-weight: 600; color: #64748b; }
+        .dash-kpi-val {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+        .dash-kpi-val small { font-size: 13px; font-weight: 600; margin-left: 2px; color: #64748b; }
+        .dash-kpi-sub { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+
+        .dash-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .workspace.has-cards .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .workspace.has-cards .dash-grid-2 { grid-template-columns: 1fr; }
+
+        .dash-panel {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            min-width: 0;
+        }
+        .dash-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .dash-panel-head h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .dash-panel-sub { font-size: 12px; color: #64748b; }
+        .dash-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .dash-legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 11.5px;
+            color: #64748b;
+        }
+        .dash-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .dash-legend-item i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+        .dash-empty-chart {
+            padding: 28px 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        /* 一级模块掌握度列表 */
+        .dash-mod-list { display: flex; flex-direction: column; gap: 8px; }
+        .dash-mod-row {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 12px;
+            cursor: pointer;
+            transition: border-color 0.14s, background 0.14s;
+        }
+        .dash-mod-row:hover { border-color: #93c5fd; background: #eff6ff; }
+        .dash-mod-row.is-selected { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); }
+        .dash-mod-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .dash-mod-name { font-size: 13px; font-weight: 700; color: #0f172a; }
+        .dash-mod-stats {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
+        }
+        .dash-muted { color: #64748b; font-size: 11.5px; }
+        .dash-lv-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+        .dash-lv-badge.lv-master { background: #dcfce7; color: #15803d; }
+        .dash-lv-badge.lv-good { background: #dbeafe; color: #1d4ed8; }
+        .dash-lv-badge.lv-mid { background: #fef3c7; color: #b45309; }
+        .dash-lv-badge.lv-weak { background: #fee2e2; color: #dc2626; }
+        .dash-lv-badge.lv-none { background: #f1f5f9; color: #64748b; }
+        .dash-delta { font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+        .dash-delta.pos { background: #dcfce7; color: #15803d; }
+        .dash-delta.neg { background: #fee2e2; color: #dc2626; }
+        .dash-speed-tag { font-size: 11px; color: #475569; background: #ffffff; border: 1px solid #e2e8f0; padding: 1px 6px; border-radius: 4px; }
+        .dash-speed-tag.is-slow { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+        .dash-speed-tag.is-fast { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+        .dash-bar-track { width: 100%; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+        .dash-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+        /* 难度 2x2 网格 */
+        .dash-diff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .dash-diff-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .dash-diff-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .dash-diff-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
+        .dash-diff-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b; }
+
+        /* 二级子模块热力矩阵 */
+        .dash-sub-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+        .dash-heat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 9px;
+        }
+        .dash-heat-cell {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .dash-heat-cell.lv-master { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+        .dash-heat-cell.lv-good { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+        .dash-heat-cell.lv-mid { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .dash-heat-cell.lv-weak { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .dash-heat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .dash-heat-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .dash-heat-acc { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .dash-heat-foot { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.82; }
+
+        /* 速度分段与建议 */
+        .dash-speed-bars { display: flex; flex-direction: column; gap: 8px; }
+        .dash-speed-row { display: grid; grid-template-columns: 64px 1fr 140px; align-items: center; gap: 10px; font-size: 12px; }
+        .dash-speed-lbl { font-weight: 600; color: #334155; }
+        .dash-speed-track { height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+        .dash-speed-fill { height: 100%; border-radius: 999px; }
+        .dash-speed-meta { font-size: 11.5px; color: #475569; text-align: right; font-variant-numeric: tabular-nums; }
+        .dash-subblock-title { font-size: 12px; font-weight: 700; color: #475569; margin: 14px 0 8px; }
+        .dash-chip-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+        .dash-advice-list { display: flex; flex-direction: column; gap: 8px; }
+        .dash-advice-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #2563eb;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+        .dash-tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+        .dash-weak-tag {
+            font-size: 12px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+        .dash-reason-tag {
+            font-size: 12px;
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1120px) {
+            .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .dash-grid-2 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .dash-diff-grid { grid-template-columns: 1fr; }
+            .dash-speed-row { grid-template-columns: 56px 1fr 112px; gap: 6px; }
         }
 
         /* 右侧叠加题目面板 */
@@ -549,7 +817,7 @@
 <div class="topbar">
     <div style="max-width:1200px; width:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
         <div class="tab-group">
-            <button type="button" class="tab-btn active" id="tab-btn-live" onclick="switchReportTab('live')">实时学情总览</button>
+            <button type="button" class="tab-btn active" id="tab-btn-live" onclick="switchReportTab('live')">学情诊断大屏</button>
             <button type="button" class="tab-btn" id="tab-btn-ai" onclick="switchReportTab('ai')">AI 诊断报告 <span id="ai-rep-cnt" style="font-size:11px; opacity:0.75;">(0)</span></button>
             <button type="button" class="tab-btn" id="tab-btn-diag" onclick="switchReportTab('diag')">公安错题诊断</button>
             <button type="button" class="tab-btn" id="tab-btn-hot" onclick="switchReportTab('hot')">浙江本土热点</button>
@@ -563,14 +831,12 @@
     </div>
 </div>
 
-<main class="workspace" id="workspace">
+<main class="workspace is-dashboard" id="workspace">
     <article class="doc-pane">
-        <!-- 动态 Tab 1: 📊 实时学情总览 -->
+        <!-- 动态 Tab 1: 学情诊断图表大屏 -->
         <section class="tab-panel active" id="panel-live">
-            <h1>📊 全站实时学情与错题总览</h1>
-            <div class="callout note">基于本地与云端最新作答进度动态统计（不含任何耗时） · 点击任意题号徽章可在右侧分屏面板展开原题对照</div>
             <div id="live-stats-container">
-                <div class="callout">正在加载全站题库元数据与最新作答进度...</div>
+                <div class="callout">正在加载全站题库元数据与个人学情大屏...</div>
             </div>
         </section>
 
@@ -915,7 +1181,8 @@
 </div>
 
 <script src="js/ui-common.js?v=13"></script>
-<script src="js/store.js?v=15"></script>
+<script src="js/store.js?v=16"></script>
+<script src="js/review-dashboard.js?v=1"></script>
 <script>
 let reviewCatalog = [];
 let reviewCustomPapers = {};
@@ -983,6 +1250,7 @@ function switchReportTab(key) {
         document.getElementById('tab-btn-' + k)?.classList.toggle('active', k === key);
         document.getElementById('panel-' + k)?.classList.toggle('active', k === key);
     });
+    document.getElementById('workspace')?.classList.toggle('is-dashboard', key === 'live');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1023,95 +1291,9 @@ async function ensureReviewPaperQuestions(paperId) {
 // 1. 📊 实时学情总览面板（动态统计各学科/模块正确率与高频错题，不含耗时）
 // ========================================================
 async function renderLiveStatsPanel() {
-    const box = document.getElementById('live-stats-container');
-    if (!box) return;
-    const activeWrongs = Object.values(globalWrongBank || {}).filter(w => w && !w.mastered && !w.deletedAt && w.paperId);
-    const answeredPids = Object.keys(userAnswerMap || {}).filter(pid => {
-        if (pid === 'paper_card_draw' || pid === 'paper_filtered_view' || pid === 'paper_flagged_view') return false;
-        return userAnswerMap[pid] && Object.keys(userAnswerMap[pid]).length > 0;
-    });
-    const allPids = [...new Set([...answeredPids, ...activeWrongs.map(w => w.paperId)])];
-    await Promise.all(allPids.map(pid => ensureReviewPaperQuestions(pid)));
-
-    const domStats = {};
-    const modStats = {};
-    let totalAnswered = 0;
-    let totalCorrect = 0;
-
-    answeredPids.forEach(pid => {
-        const qs = resolvedPaperCache[pid] || [];
-        const pMeta = getPaperMeta(pid);
-        const ansObj = userAnswerMap[pid] || {};
-        qs.forEach(q => {
-            const s = q.serialNumber;
-            const myArr = ansObj[s] || ansObj[String(s)] || [];
-            if (!Array.isArray(myArr) || myArr.length === 0) return;
-            const myStr = myArr.toSorted().join('').toUpperCase();
-            const rawCorr = q.answer || q.official_answer || q.correctOptions || '';
-            const corrStr = (Array.isArray(rawCorr) ? rawCorr.join('') : String(rawCorr)).replace(/[^A-Z]/gi, '').split('').sort().join('').toUpperCase();
-            if (!corrStr) return;
-
-            const isRight = myStr === corrStr;
-            totalAnswered++;
-            if (isRight) totalCorrect++;
-
-            const dom = q.domain || pMeta.domain || 'xingce';
-            const mod = q.module || pMeta.module || '综合';
-            if (!domStats[dom]) domStats[dom] = { domain: dom, total: 0, correct: 0 };
-            domStats[dom].total++;
-            if (isRight) domStats[dom].correct++;
-
-            const mKey = `${dom}__${mod}`;
-            if (!modStats[mKey]) modStats[mKey] = { domain: dom, module: mod, total: 0, correct: 0, wrong: 0 };
-            modStats[mKey].total++;
-            if (isRight) modStats[mKey].correct++;
-            else modStats[mKey].wrong++;
-        });
-    });
-
-    const overallRate = totalAnswered > 0 ? ((totalCorrect / totalAnswered) * 100).toFixed(1) : '0.0';
-    const sortedMods = Object.values(modStats).sort((a, b) => b.wrong - a.wrong || b.total - a.total);
-    const topWrongs = activeWrongs.toSorted((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1)).slice(0, 30);
-
-    box.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:18px;">
-            <div class="callout" style="margin:0; text-align:center;">
-                <div style="font-size:12px; color:#64748b;">累计已作答</div>
-                <div style="font-size:24px; font-weight:800; color:#1e3a8a;">${totalAnswered} 题</div>
-            </div>
-            <div class="callout tip" style="margin:0; text-align:center;">
-                <div style="font-size:12px; color:#15803d;">综合正确率</div>
-                <div style="font-size:24px; font-weight:800; color:#16a34a;">${overallRate}%</div>
-            </div>
-            <div class="callout caution" style="margin:0; text-align:center;">
-                <div style="font-size:12px; color:#b91c1c;">当前未掌握错题</div>
-                <div style="font-size:24px; font-weight:800; color:#dc2626;">${activeWrongs.length} 题</div>
-            </div>
-        </div>
-
-        <h2>一、各学科 / 一级模块实时正确率</h2>
-        ${sortedMods.length > 0 ? `
-        <table>
-            <thead><tr><th>学科</th><th>一级模块</th><th>已做题数</th><th>答对</th><th>答错</th><th>正确率</th></tr></thead>
-            <tbody>
-                ${sortedMods.map(m => {
-                    const dm = DOMAIN_META[m.domain] || DOMAIN_META.xingce;
-                    const r = m.total > 0 ? ((m.correct / m.total) * 100).toFixed(1) + '%' : '-';
-                    return `<tr><td>${dm.icon} ${dm.shortName}</td><td><strong>${escapeHtml(m.module)}</strong></td><td>${m.total}</td><td style="color:#16a34a; font-weight:700;">${m.correct}</td><td style="color:#dc2626; font-weight:700;">${m.wrong}</td><td><strong>${r}</strong></td></tr>`;
-                }).join('')}
-            </tbody>
-        </table>` : '<div class="callout">暂无足够作答记录，去刷几道题后此处将自动生成模块学情表。</div>'}
-
-        <h2>二、高频未掌握错题（点击题号在右侧对照原题）</h2>
-        ${topWrongs.length > 0 ? `
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-            ${topWrongs.map(w => `
-                <button type="button" class="q-ref" data-paper="${escapeHtml(w.paperId)}" data-q="${Number(w.serialNumber) || 1}">
-                    ${escapeHtml(getPaperShortLabel(w.paperId))} · 第${w.serialNumber}题（错${w.wrongCount || 1}次）
-                </button>`).join('')}
-        </div>` : '<div class="callout tip">🎉 当前暂无未掌握错题！</div>'}
-    `;
-    updateChipStates();
+    if (typeof renderLiveStatsDashboard === 'function') {
+        return renderLiveStatsDashboard();
+    }
 }
 
 // ========================================================

@@ -2097,8 +2097,131 @@ def _fetch_bilibili_creator_feed_via_playwright(home_url: str, limit: int) -> Li
     return items[:max_n]
 
 
+class ProfileReq(BaseModel):
+    homeUrl: str
+    platform: Optional[str] = ""
+
+
+def _fetch_creator_profile(platform: str, home_url: str) -> Dict[str, str]:
+    """轻量零 Cookie 获取博主真实头像、官方简介与昵称（支持 B站 / 抖音 / 求是网）"""
+    url = (home_url or "").strip()
+    if not url:
+        return {"name": "", "avatar": "", "bio": ""}
+    plat = (platform or "").strip().lower()
+    if not plat:
+        if "qstheory.cn" in url:
+            plat = "qstheory"
+        elif "bilibili.com" in url or "b23.tv" in url:
+            plat = "bilibili"
+        else:
+            plat = "douyin"
+
+    try:
+        if plat == "qstheory":
+            bio = "中共中央委员会机关刊《求是》杂志主办的理论宣传研究平台，突出权威性、理论性与指导性。"
+            try:
+                req = urllib.request.Request(
+                    "https://www.qstheory.cn/",
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    raw = resp.read().decode("utf-8", errors="ignore")
+                m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']', raw, re.I)
+                if m and m.group(1).strip():
+                    bio = html_lib.unescape(m.group(1).strip())
+            except Exception:
+                pass
+            return {"name": "《求是》杂志", "avatar": "images/avatars/qstheory.png", "bio": bio}
+
+        if plat == "bilibili":
+            target = url
+            if "b23.tv" in target:
+                try:
+                    req_r = urllib.request.Request(target, headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(req_r, timeout=10) as r:
+                        target = r.geturl()
+                except Exception:
+                    pass
+            m_mid = re.search(r"space\.bilibili\.com/(\d+)", target)
+            if not m_mid:
+                return {"name": "", "avatar": "", "bio": ""}
+            mid = m_mid.group(1)
+            api_url = f"https://api.bilibili.com/x/web-interface/card?mid={mid}"
+            req = urllib.request.Request(api_url, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Referer": f"https://space.bilibili.com/{mid}"
+            })
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                j = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            card = (j.get("data") or {}).get("card") or {}
+            face = str(card.get("face") or "").strip()
+            if face.startswith("http://"):
+                face = "https://" + face[7:]
+            return {
+                "name": str(card.get("name") or "").strip(),
+                "avatar": face,
+                "bio": str(card.get("sign") or "").strip(),
+            }
+
+        if plat == "douyin":
+            mobile_ua = (
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+            )
+            final_url = url
+            if "v.douyin.com" in url or "/user/" not in url:
+                try:
+                    req_r = urllib.request.Request(url, headers={"User-Agent": mobile_ua})
+                    with urllib.request.urlopen(req_r, timeout=12) as r:
+                        final_url = r.geturl()
+                except Exception:
+                    pass
+            sec_uid = ""
+            m_q = re.search(r"sec_uid=([^&#]+)", final_url)
+            if m_q:
+                sec_uid = urllib.parse.unquote(m_q.group(1))
+            else:
+                m_p = re.search(r"/user/([^/?#]+)", final_url)
+                if m_p:
+                    sec_uid = m_p.group(1)
+            if not sec_uid:
+                return {"name": "", "avatar": "", "bio": ""}
+            api_url = f"https://www.iesdouyin.com/web/api/v2/user/info/?sec_uid={urllib.parse.quote(sec_uid)}"
+            req = urllib.request.Request(api_url, headers={"User-Agent": mobile_ua})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                j = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            uinfo = j.get("user_info") or {}
+            avatar = ""
+            for k in ("avatar_larger", "avatar_medium", "avatar_thumb"):
+                urls = (uinfo.get(k) or {}).get("url_list") or []
+                if urls:
+                    avatar = str(urls[0]).strip()
+                    break
+            if avatar and "/100x100/" in avatar:
+                avatar = avatar.replace("/100x100/", "/720x720/")
+            return {
+                "name": str(uinfo.get("nickname") or "").strip(),
+                "avatar": avatar,
+                "bio": str(uinfo.get("signature") or "").strip(),
+            }
+    except Exception as e:
+        print(f"[Profile] 获取博主档案失败 ({plat}): {e}")
+    return {"name": "", "avatar": "", "bio": ""}
+
+
+@app.post("/api/creator/profile")
+async def creator_profile(req: ProfileReq):
+    import asyncio
+    home_url = (req.homeUrl or "").strip()
+    if not home_url:
+        raise HTTPException(status_code=400, detail="缺少博主主页链接")
+    prof = await asyncio.to_thread(_fetch_creator_profile, req.platform or "", home_url)
+    return prof
+
+
 @app.post("/api/creator/feed")
 async def creator_feed(req: FeedReq):
+    import asyncio
     home_url = (req.homeUrl or "").strip()
     if not home_url:
         raise HTTPException(status_code=400, detail="缺少博主主页链接")
@@ -2107,22 +2230,27 @@ async def creator_feed(req: FeedReq):
         "qstheory" if "qstheory.cn" in home_url else
         ("bilibili" if ("bilibili.com" in home_url or "b23.tv" in home_url) else "douyin")
     )
+    profile_task = asyncio.create_task(asyncio.to_thread(_fetch_creator_profile, platform, home_url))
+
+    async def _get_prof():
+        try:
+            return await asyncio.wait_for(profile_task, timeout=12)
+        except Exception:
+            return {"name": "", "avatar": "", "bio": ""}
 
     if platform == "qstheory":
         try:
-            import asyncio
             qs_items = await asyncio.to_thread(_fetch_qstheory_creator_feed, home_url, req.limit, 2026)
-            return {"items": qs_items, "engine": "qstheory-http"}
+            return {"items": qs_items, "engine": "qstheory-http", "profile": await _get_prof()}
         except Exception as e:
             raise HTTPException(status_code=502, detail=f"拉取《求是》目录失败：{str(e)[:200]}")
 
     # 抖音博主主页优先使用 Playwright 复用本机 Edge 后台静默拦截真实作品列表（零 403 风控）
     if platform == "douyin":
         try:
-            import asyncio
             dy_items = await asyncio.to_thread(_fetch_douyin_creator_feed_via_playwright, home_url, req.limit)
             if dy_items:
-                return {"items": dy_items, "engine": "playwright-edge"}
+                return {"items": dy_items, "engine": "playwright-edge", "profile": await _get_prof()}
             raise HTTPException(
                 status_code=502,
                 detail="抖音触发登录校验，未能获取作品列表。请先点左侧栏「登录抖音」扫码授权一次（之后永久记住，再点拉取目录即可）"
@@ -2136,7 +2264,7 @@ async def creator_feed(req: FeedReq):
 
         try:
             dy_items = await _fetch_douyin_creator_feed_via_f2(home_url, req.limit, req.cookie or "")
-            return {"items": dy_items, "engine": "f2"}
+            return {"items": dy_items, "engine": "f2", "profile": await _get_prof()}
         except ImportError:
             raise HTTPException(status_code=500, detail="未安装 playwright 或 f2，请运行 pip install playwright")
         except Exception as e:
@@ -2147,10 +2275,9 @@ async def creator_feed(req: FeedReq):
     # B站 UP 主空间优先走 Playwright 拦截官方 Wbi 接口（秒出真实标题与封面，不卡 yt-dlp）
     if platform == "bilibili":
         try:
-            import asyncio
             bili_items = await asyncio.to_thread(_fetch_bilibili_creator_feed_via_playwright, home_url, req.limit)
             if bili_items:
-                return {"items": bili_items, "engine": "playwright-edge"}
+                return {"items": bili_items, "engine": "playwright-edge", "profile": await _get_prof()}
         except Exception as e:
             print(f"[Playwright] B站空间拦截失败，降级 yt-dlp: {e}")
 
@@ -2189,7 +2316,7 @@ async def creator_feed(req: FeedReq):
                 "durationSec": int(ent.get("duration") or 0),
                 "publishedAt": ts,
             })
-        return {"items": items, "engine": "yt-dlp"}
+        return {"items": items, "engine": "yt-dlp", "profile": await _get_prof()}
 
 
 if __name__ == "__main__":

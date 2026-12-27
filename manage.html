@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>题库、试卷与机构管理后台 · 公考通</title>
     <link rel="icon" href="icons/favicon.png?v=3" type="image/png">
-    <link rel="stylesheet" href="css/desktop.css?v=60">
-    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="css/desktop.css?v=64">
+    <link rel="stylesheet" href="css/unified-v2.css?v=58">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
@@ -18,69 +18,124 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
         }
         .mgr-container {
-            max-width: 1200px;
-            margin: 18px auto 48px;
+            max-width: 1400px;
+            margin: 16px auto 48px;
             padding: 0 20px;
         }
-        .mgr-top-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
+        /* 左菜单栏 + 右工作区主布局 */
+        .mgr-layout {
+            display: grid;
+            grid-template-columns: 224px minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
         }
-        .mgr-tabs {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+        .mgr-sidebar {
+            position: sticky;
+            top: 72px;
             background: #ffffff;
-            padding: 5px;
-            border-radius: 12px;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-            flex-wrap: wrap;
+            border-radius: 14px;
+            padding: 14px 12px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
         }
-        .mgr-tab {
+        .mgr-side-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .mgr-side-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.04em;
+            padding: 2px 10px 4px;
+        }
+        .mgr-side-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 0 4px;
+        }
+        .mgr-tab,
+        .mgr-side-item {
+            width: 100%;
             border: none;
             background: transparent;
             color: #475569;
             font-size: 13.5px;
-            font-weight: 700;
-            padding: 8px 15px;
+            font-weight: 600;
+            padding: 8px 10px;
             border-radius: 9px;
             cursor: pointer;
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.15s ease;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
-        .mgr-tab:hover {
+        .mgr-side-item {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 10px;
+        }
+        .mgr-tab:hover,
+        .mgr-side-item:hover {
             background: #f1f5f9;
             color: #0f172a;
         }
         .mgr-tab.active {
-            background: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .mgr-side-item.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
         }
         .mgr-tab-cnt {
             font-size: 11px;
-            padding: 1px 6px;
+            padding: 1px 7px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.08);
-            color: inherit;
+            background: #f1f5f9;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
         }
-        .mgr-tab.active .mgr-tab-cnt {
-            background: rgba(255, 255, 255, 0.22);
+        .mgr-tab.active .mgr-tab-cnt,
+        .mgr-side-item.active .mgr-tab-cnt {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .mgr-side-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 2px;
         }
         .mgr-storage-pill {
-            background: #ffffff;
+            background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 8px 14px;
-            min-width: 240px;
-            font-size: 12px;
+            padding: 8px 10px;
+            font-size: 11.5px;
+        }
+        .mgr-side-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .mgr-side-actions .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .mgr-main {
+            min-width: 0;
         }
         .mgr-card {
             background: #ffffff;
@@ -88,7 +143,71 @@
             border-radius: 14px;
             padding: 18px 20px;
             box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+        }
+        .mgr-filter-card {
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mgr-papers-card {
+            padding: 16px 18px;
+        }
+        .mgr-search-wrap {
+            position: relative;
+            flex: 1 1 240px;
+            min-width: 200px;
+        }
+        .mgr-search-wrap .mgr-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding-right: 28px;
+        }
+        .mgr-search-clear {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: #e2e8f0;
+            color: #475569;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .mgr-search-clear.visible {
+            display: inline-flex;
+        }
+        .mgr-active-chips {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .mgr-active-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .mgr-active-chip:hover {
+            background: #dbeafe;
         }
         .mgr-pane { display: none; }
         .mgr-pane.active { display: block; }
@@ -100,11 +219,22 @@
             flex-wrap: wrap;
             margin-bottom: 14px;
         }
+        .mgr-filter-card .mgr-toolbar {
+            margin-bottom: 0;
+        }
         .mgr-filter-group {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+            flex: 1;
+        }
+        .mgr-filter-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
         }
         .mgr-input, .mgr-select {
             padding: 7px 11px;
@@ -119,7 +249,7 @@
             border-color: #2563eb;
             box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
         }
-        /* Windows 资源管理器风格：视图/分组/排序控制条 + 4档缩放 + 可折叠分组 */
+        /* 视图/分组/排序控制条 */
         .mgr-explorer-bar {
             display: flex;
             align-items: center;
@@ -127,7 +257,6 @@
             gap: 10px;
             flex-wrap: wrap;
             padding: 8px 12px;
-            margin-bottom: 14px;
             border-radius: 10px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -232,38 +361,38 @@
             background: #e2e8f0;
         }
 
-        /* 4 档缩放视图：大(3列) / 中(4列) / 小(5列) / 列表(详细信息) */
+        /* 4 档缩放视图：紧凑高密度自适应（大5列 / 中6列 / 小7列 / 列表） */
         .mgr-papers-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+            gap: 8px;
         }
         .mgr-papers-grid.view-lg {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-        .mgr-papers-grid.view-md {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 10px;
         }
-        .mgr-papers-grid.view-sm {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+        .mgr-papers-grid.view-md {
+            grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
             gap: 8px;
+        }
+        .mgr-papers-grid.view-sm {
+            grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+            gap: 6px;
         }
         .mgr-paper-row {
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
             border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 10px 11px;
+            border-radius: 9px;
+            padding: 8px 10px;
             background: #ffffff;
-            transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+            transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
         }
-        .view-lg .mgr-paper-row { padding: 13px 14px; gap: 10px; }
-        .view-sm .mgr-paper-row { padding: 7px 9px; border-radius: 8px; gap: 4px; }
+        .view-lg .mgr-paper-row { padding: 10px 12px; gap: 7px; }
+        .view-sm .mgr-paper-row { padding: 6px 8px; border-radius: 7px; gap: 3px; }
         .mgr-paper-row:hover {
             border-color: #93c5fd;
             background: #f8fbff;
@@ -286,20 +415,20 @@
             min-width: 0;
         }
         .mgr-row-circle {
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
             flex-shrink: 0;
             border: 1px solid transparent;
             margin-top: 1px;
         }
-        .view-lg .mgr-row-circle { width: 38px; height: 38px; font-size: 15px; }
-        .view-sm .mgr-row-circle { width: 22px; height: 22px; font-size: 11px; }
+        .view-lg .mgr-row-circle { width: 30px; height: 30px; font-size: 12.5px; }
+        .view-sm .mgr-row-circle { width: 20px; height: 20px; font-size: 10px; }
         .mgr-row-circle.rb-zj { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
         .mgr-row-circle.rb-gk { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
         .mgr-row-circle.rb-fj { background: #d1fae5; color: #059669; border-color: #a7f3d0; }
@@ -347,16 +476,27 @@
             color: #2563eb;
             font-weight: 700;
         }
-        /* 第 2 行原地切换：悬停时淡出题量文字、原地淡入操作按钮（零抖动、绝不遮挡第 1 行标题） */
+        .mgr-paper-row:hover .mgr-card-meta,
+        .mgr-paper-row:focus-within .mgr-card-meta {
+            display: none;
+        }
+        /* 第 2 行原地切换：悬停时直接隐藏元数据并显示 3 个紧凑操作按钮（零重影、绝不溢出） */
         .mgr-col-actions {
-            position: absolute;
-            inset: 0;
-            display: flex;
+            display: none;
             align-items: center;
-            gap: 4px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.14s ease;
+            gap: 5px;
+            width: 100%;
+        }
+        .mgr-paper-row:hover .mgr-col-actions,
+        .mgr-paper-row:focus-within .mgr-col-actions,
+        .mgr-paper-row.is-editing .mgr-col-actions {
+            display: flex;
+        }
+        .mgr-row-title-link {
+            cursor: pointer;
+        }
+        .mgr-row-title-link:hover {
+            color: #2563eb;
         }
         .mgr-col-actions .btn-sm {
             padding: 1px 7px;
@@ -509,15 +649,47 @@
             color: #e2e8f0;
         }
         @media screen and (max-width: 1100px) {
-            .mgr-papers-grid.view-sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .mgr-papers-grid.view-md { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .mgr-papers-grid.view-lg,
             .mgr-orgs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media screen and (max-width: 768px) {
+        @media screen and (max-width: 900px) {
             .mgr-container { padding: 0 12px; }
-            .mgr-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-            .mgr-tab { white-space: nowrap; padding: 7px 11px; font-size: 12.5px; }
+            .mgr-layout { grid-template-columns: 1fr; gap: 12px; }
+            .mgr-sidebar {
+                position: static;
+                max-height: none;
+                padding: 12px;
+                gap: 10px;
+            }
+            .mgr-side-group.is-primary-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .mgr-side-group.is-primary-nav .mgr-side-title { display: none; }
+            .mgr-side-group.is-primary-nav .mgr-tab {
+                width: auto;
+                white-space: nowrap;
+                padding: 7px 11px;
+                font-size: 12.5px;
+            }
+            .mgr-side-group.is-quick-filter {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .mgr-side-group.is-quick-filter .mgr-side-title {
+                width: 100%;
+                padding-bottom: 2px;
+            }
+            .mgr-side-group.is-quick-filter .mgr-side-item {
+                width: auto;
+                padding: 4px 9px;
+                font-size: 12px;
+                border: 1px solid #e2e8f0;
+            }
+            .mgr-side-actions {
+                flex-direction: row;
+            }
             .mgr-card { padding: 14px; }
             .mgr-filter-group { width: 100%; }
             .mgr-input, .mgr-select { max-width: 100%; }
@@ -539,7 +711,6 @@
             .mgr-detail-main { display: flex; flex-wrap: wrap; gap: 6px 10px; }
             .mgr-detail-actions { opacity: 1; pointer-events: auto; margin-left: auto; }
             .mgr-form-grid-4 { grid-template-columns: 1fr 1fr; }
-            .mgr-storage-pill { width: 100%; }
         }
     </style>
 </head>
@@ -547,100 +718,165 @@
     <header class="gkt-navbar" data-gkt-navbar="manage"></header>
 
     <main class="mgr-container">
-        <div class="mgr-top-strip">
-            <div class="mgr-tabs" role="tablist">
-                <button type="button" class="mgr-tab active" id="mgr-tab-papers" onclick="switchManageTab('papers')">
-                    全库试卷 <span class="mgr-tab-cnt" id="mgr-cnt-papers">0</span>
-                </button>
-                <button type="button" class="mgr-tab" id="mgr-tab-questions" onclick="switchManageTab('questions')">
-                    题目管理
-                </button>
-                <button type="button" class="mgr-tab" id="mgr-tab-orgs" onclick="switchManageTab('orgs')">
-                    机构与名师 <span class="mgr-tab-cnt" id="mgr-cnt-orgs">0</span>
-                </button>
-                <button type="button" class="mgr-tab" id="mgr-tab-import" onclick="switchManageTab('import')">
-                    导入与备份
-                </button>
-            </div>
-
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <div class="mgr-storage-pill" id="mgr-storage-pill">
-                    <!-- 动态渲染 localStorage 容量估算 -->
+        <div class="mgr-layout">
+            <!-- 左侧固定菜单栏：主视图切换 + 学科/类型快捷筛选 + 存储与同步 -->
+            <aside class="mgr-sidebar" aria-label="题库管理导航">
+                <div class="mgr-side-group is-primary-nav" role="tablist">
+                    <div class="mgr-side-title">管理视图</div>
+                    <button type="button" class="mgr-tab active" id="mgr-tab-papers" onclick="switchManageTab('papers')">
+                        <span>全库试卷</span>
+                        <span class="mgr-tab-cnt" id="mgr-cnt-papers">0</span>
+                    </button>
+                    <button type="button" class="mgr-tab" id="mgr-tab-questions" onclick="switchManageTab('questions')">
+                        <span>题目管理</span>
+                    </button>
+                    <button type="button" class="mgr-tab" id="mgr-tab-orgs" onclick="switchManageTab('orgs')">
+                        <span>机构与名师</span>
+                        <span class="mgr-tab-cnt" id="mgr-cnt-orgs">0</span>
+                    </button>
+                    <button type="button" class="mgr-tab" id="mgr-tab-import" onclick="switchManageTab('import')">
+                        <span>导入与备份</span>
+                    </button>
                 </div>
-                <button type="button" class="btn btn-sm" id="btn-mgr-sync" onclick="triggerManageCloudSync()">同步云端</button>
-            </div>
-        </div>
 
-        <!-- Tab 1: 全库试卷管理 -->
-        <section class="mgr-pane active" id="mgr-pane-papers">
-            <div class="mgr-card">
-                <div class="mgr-toolbar">
-                    <div class="mgr-filter-group">
-                        <select class="mgr-select" id="filter-domain" onchange="renderAllPapersList()">
-                            <option value="all">全部学科</option>
-                            <option value="xingce">行测</option>
-                            <option value="police">公安</option>
-                            <option value="shenlun">申论</option>
-                        </select>
-                        <select class="mgr-select" id="filter-kind" onchange="renderAllPapersList()">
-                            <option value="all">全部类型</option>
-                            <option value="真题">真题</option>
-                            <option value="模拟">模拟</option>
-                            <option value="专题">专题</option>
-                        </select>
-                        <select class="mgr-select" id="filter-source" onchange="renderAllPapersList()">
-                            <option value="all">全部套卷（不含底层题池）</option>
-                            <option value="builtin">内置试卷</option>
-                            <option value="custom">自导入试卷</option>
-                            <option value="pools">底层模块题池</option>
-                            <option value="overridden">已覆写</option>
-                            <option value="hidden">已隐藏 / 已删除</option>
-                        </select>
-                        <input type="text" class="mgr-input" id="filter-keyword" placeholder="搜索试卷名称、地区或年份..." oninput="renderAllPapersList()" style="min-width:210px;">
-                    </div>
-                    <div class="mgr-filter-group">
-                        <button type="button" class="btn btn-sm" onclick="exportLatestCatalogJSON()" title="导出合并覆写后的最新 catalog.json">导出 catalog.json</button>
+                <div class="mgr-side-divider"></div>
+
+                <div class="mgr-side-group is-quick-filter" aria-label="按学科快速筛选">
+                    <div class="mgr-side-title">按学科</div>
+                    <button type="button" class="mgr-side-item active" data-side-domain="all" onclick="setManageSidebarDomain('all')">
+                        <span>全部学科</span><span class="mgr-tab-cnt" id="mgr-cnt-dom-all">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-domain="xingce" onclick="setManageSidebarDomain('xingce')">
+                        <span>行测</span><span class="mgr-tab-cnt" id="mgr-cnt-dom-xingce">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-domain="police" onclick="setManageSidebarDomain('police')">
+                        <span>公安</span><span class="mgr-tab-cnt" id="mgr-cnt-dom-police">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-domain="shenlun" onclick="setManageSidebarDomain('shenlun')">
+                        <span>申论</span><span class="mgr-tab-cnt" id="mgr-cnt-dom-shenlun">0</span>
+                    </button>
+                </div>
+
+                <div class="mgr-side-divider"></div>
+
+                <div class="mgr-side-group is-quick-filter" aria-label="按类型快速筛选">
+                    <div class="mgr-side-title">按类型</div>
+                    <button type="button" class="mgr-side-item active" data-side-kind="all" onclick="setManageSidebarKind('all')">
+                        <span>全部类型</span><span class="mgr-tab-cnt" id="mgr-cnt-kind-all">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-kind="真题" onclick="setManageSidebarKind('真题')">
+                        <span>真题</span><span class="mgr-tab-cnt" id="mgr-cnt-kind-真题">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-kind="模拟" onclick="setManageSidebarKind('模拟')">
+                        <span>模考</span><span class="mgr-tab-cnt" id="mgr-cnt-kind-模拟">0</span>
+                    </button>
+                    <button type="button" class="mgr-side-item" data-side-kind="专题" onclick="setManageSidebarKind('专题')">
+                        <span>专题</span><span class="mgr-tab-cnt" id="mgr-cnt-kind-专题">0</span>
+                    </button>
+                </div>
+
+                <div class="mgr-side-divider"></div>
+
+                <div class="mgr-side-footer">
+                    <div class="mgr-storage-pill" id="mgr-storage-pill"></div>
+                    <div class="mgr-side-actions">
                         <button type="button" class="btn btn-sm btn-primary" onclick="switchManageTab('import')">导入新试卷</button>
+                        <button type="button" class="btn btn-sm" id="btn-mgr-sync" onclick="triggerManageCloudSync()">同步云端</button>
                     </div>
                 </div>
+            </aside>
 
-                <!-- 仿 Windows 我的电脑：分组 / 排序 / 4 档视图缩放 -->
-                <div class="mgr-explorer-bar">
-                    <div class="mgr-explorer-left">
-                        <label class="mgr-explorer-field">
-                            <span>分组</span>
-                            <select class="mgr-explorer-select" id="mgr-group-by" onchange="setManageExplorerPref('groupBy', this.value)">
-                                <option value="kind" selected>按类型</option>
-                                <option value="domain">按学科</option>
-                                <option value="region">按地区</option>
-                                <option value="year">按年份</option>
-                                <option value="none">不分组</option>
-                            </select>
-                        </label>
-                        <label class="mgr-explorer-field">
-                            <span>排序</span>
-                            <select class="mgr-explorer-select" id="mgr-sort-by" onchange="setManageExplorerPref('sortBy', this.value)">
-                                <option value="year_desc" selected>年份 新→旧</option>
-                                <option value="year_asc">年份 旧→新</option>
-                                <option value="total_desc">题量 多→少</option>
-                                <option value="name_asc">名称 A→Z</option>
-                            </select>
-                        </label>
-                        <span id="mgr-papers-count-summary" style="font-size:12px; color:#64748b;"></span>
-                    </div>
-                    <div class="mgr-view-seg" role="group" aria-label="视图缩放">
-                        <button type="button" class="mgr-view-btn" data-view="lg" onclick="setManageExplorerPref('viewMode', 'lg')" title="大图标">大</button>
-                        <button type="button" class="mgr-view-btn active" data-view="md" onclick="setManageExplorerPref('viewMode', 'md')" title="中图标">中</button>
-                        <button type="button" class="mgr-view-btn" data-view="sm" onclick="setManageExplorerPref('viewMode', 'sm')" title="小图标">小</button>
-                        <button type="button" class="mgr-view-btn" data-view="detail" onclick="setManageExplorerPref('viewMode', 'detail')" title="详细信息">列表</button>
-                    </div>
-                </div>
+            <!-- 右侧主工作区：顶部筛选 + 下方试卷/业务面板 -->
+            <div class="mgr-main">
+                <!-- 隐藏同步的 select，兼容原有脚本与胶囊筛选联动 -->
+                <select id="filter-domain" style="display:none;" onchange="renderAllPapersList()">
+                    <option value="all">全部学科</option>
+                    <option value="xingce">行测</option>
+                    <option value="police">公安</option>
+                    <option value="shenlun">申论</option>
+                </select>
+                <select id="filter-kind" style="display:none;" onchange="renderAllPapersList()">
+                    <option value="all">全部类型</option>
+                    <option value="真题">真题</option>
+                    <option value="模拟">模拟</option>
+                    <option value="专题">专题</option>
+                </select>
+                <select id="filter-region" style="display:none;" onchange="renderAllPapersList()">
+                    <option value="all">全部地区</option>
+                </select>
+                <select id="filter-year" style="display:none;" onchange="renderAllPapersList()">
+                    <option value="all">全部年份</option>
+                </select>
+                <select id="filter-source" style="display:none;" onchange="renderAllPapersList()">
+                    <option value="all">全部套卷</option>
+                    <option value="video">含视频精讲</option>
+                    <option value="builtin">内置试卷</option>
+                    <option value="custom">自导入试卷</option>
+                    <option value="pools">底层模块题池</option>
+                    <option value="overridden">已覆写</option>
+                    <option value="hidden">已隐藏 / 已删除</option>
+                </select>
 
-                <div id="mgr-papers-list">
-                    <div class="pm-empty-tip">正在加载全库试卷元数据...</div>
-                </div>
-            </div>
-        </section>
+                <!-- Tab 1: 全库试卷管理（上：首页同款胶囊筛选面板；下：高密度试卷网格） -->
+                <section class="mgr-pane active" id="mgr-pane-papers">
+                    <div class="mgr-card mgr-filter-card">
+                        <div class="mgr-toolbar">
+                            <div class="mgr-filter-group">
+                                <div class="mgr-search-wrap">
+                                    <input type="text" class="mgr-input" id="filter-keyword" placeholder="搜索试卷名称、地区、年份或机构..." oninput="onManageKeywordInput()">
+                                    <button type="button" class="mgr-search-clear" id="btn-filter-kw-clear" onclick="clearManageKeyword()" title="清空搜索">×</button>
+                                </div>
+                            </div>
+                            <div class="mgr-filter-actions">
+                                <button type="button" class="btn btn-sm" id="btn-mgr-reset-filters" style="display:none;" onclick="resetManagePaperFilters()">重置筛选</button>
+                                <button type="button" class="btn btn-sm" onclick="exportLatestCatalogJSON()" title="导出合并覆写后的最新 catalog.json">导出目录</button>
+                            </div>
+                        </div>
+
+                        <!-- 首页同款胶囊筛选行：地区（全展开）、年份、来源 -->
+                        <div id="mgr-pill-filters-box" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                        <div class="mgr-explorer-bar">
+                            <div class="mgr-explorer-left">
+                                <span id="mgr-papers-count-summary" style="font-size:12.5px; font-weight:700; color:#1e293b;"></span>
+                                <div class="mgr-active-chips" id="mgr-active-chips"></div>
+                            </div>
+                            <div class="mgr-explorer-left">
+                                <label class="mgr-explorer-field">
+                                    <span>分组</span>
+                                    <select class="mgr-explorer-select" id="mgr-group-by" onchange="setManageExplorerPref('groupBy', this.value)">
+                                        <option value="kind" selected>按类型</option>
+                                        <option value="domain">按学科</option>
+                                        <option value="region">按地区</option>
+                                        <option value="year">按年份</option>
+                                        <option value="none">不分组</option>
+                                    </select>
+                                </label>
+                                <label class="mgr-explorer-field">
+                                    <span>排序</span>
+                                    <select class="mgr-explorer-select" id="mgr-sort-by" onchange="setManageExplorerPref('sortBy', this.value)">
+                                        <option value="year_desc" selected>年份 新→旧</option>
+                                        <option value="year_asc">年份 旧→新</option>
+                                        <option value="total_desc">题量 多→少</option>
+                                        <option value="name_asc">名称 A→Z</option>
+                                    </select>
+                                </label>
+                                <div class="mgr-view-seg" role="group" aria-label="视图缩放">
+                                    <button type="button" class="mgr-view-btn" data-view="lg" onclick="setManageExplorerPref('viewMode', 'lg')" title="大图标">大</button>
+                                    <button type="button" class="mgr-view-btn active" data-view="md" onclick="setManageExplorerPref('viewMode', 'md')" title="中图标">中</button>
+                                    <button type="button" class="mgr-view-btn" data-view="sm" onclick="setManageExplorerPref('viewMode', 'sm')" title="小图标">小</button>
+                                    <button type="button" class="mgr-view-btn" data-view="detail" onclick="setManageExplorerPref('viewMode', 'detail')" title="详细信息">列表</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mgr-card mgr-papers-card">
+                        <div id="mgr-papers-list">
+                            <div class="pm-empty-tip">正在加载全库试卷元数据...</div>
+                        </div>
+                    </div>
+                </section>
 
         <!-- Tab 2: 题目管理 -->
         <section class="mgr-pane" id="mgr-pane-questions">
@@ -878,10 +1114,12 @@
                 </div>
             </div>
         </section>
+            </div>
+        </div>
     </main>
 
     <script src="js/ui-common.js?v=13"></script>
-    <script src="js/store.js?v=15"></script>
-    <script src="js/manage.js?v=13"></script>
+    <script src="js/store.js?v=18"></script>
+    <script src="js/manage.js?v=22"></script>
 </body>
 </html>

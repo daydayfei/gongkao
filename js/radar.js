@@ -198,7 +198,13 @@ async function _rdSyncWithCompanionDisk() {
             const diskSumCnt = _rdCountDistilledSummaries(diskRadar);
             const memSumCnt = _rdCountDistilledSummaries(_rdMemRadar);
 
-            // 若硬盘库更新、或内存为空、或硬盘包含更多已完成提炼的数据，则以本机硬盘为主库加载
+            // 若硬盘库更新、或内存为空、或硬盘包含更多已完成提炼的数据，或硬盘补齐了博主真实头像/简介，则同步本机硬盘
+            const memCreators = (_rdMemRadar && Array.isArray(_rdMemRadar.creators)) ? _rdMemRadar.creators : [];
+            const diskHasNewProfile = (diskRadar.creators || []).some(dc => {
+                const mc = memCreators.find(x => x.id === dc.id);
+                if (!mc) return false;
+                return (dc.avatar && dc.avatar !== mc.avatar) || (dc.bio && !mc.bio);
+            });
             if (memItems === 0 || diskTs > memTs || diskSumCnt > memSumCnt) {
                 diskRadar.updatedAt = Math.max(diskTs, Date.now());
                 _rdMemRadar = diskRadar;
@@ -232,6 +238,23 @@ async function _rdSyncWithCompanionDisk() {
                     _rdDiskSyncedOnce = true;
                     _rdToast(`已从本机硬盘加载 ${diskRadar.items.length} 条广场数据（IndexedDB + 硬盘双备份）`, 'success');
                 }
+                return;
+            } else if (diskHasNewProfile && _rdMemRadar) {
+                const diskCreatorMap = {};
+                (diskRadar.creators || []).forEach(dc => { diskCreatorMap[dc.id] = dc; });
+                _rdMemRadar.creators = _rdMemRadar.creators.map(mc => {
+                    const dc = diskCreatorMap[mc.id];
+                    if (!dc) return mc;
+                    return {
+                        ...mc,
+                        avatar: dc.avatar || mc.avatar || '',
+                        bio: (dc.avatar && dc.bio) ? dc.bio : (mc.bio || dc.bio || '')
+                    };
+                });
+                await _rdIdbWrite(_rdMemRadar);
+                try { GKTStore.saveUserDataPatch({ radar: _rdSlimRadarForLocalStorage(_rdMemRadar) }); } catch (e) {}
+                renderRadarAll();
+                _rdDiskSyncedOnce = true;
                 return;
             }
         }
@@ -622,6 +645,9 @@ function _rdGetCreatorSkill(creatorId, studyHub) {
 // 1. 初始化与全页渲染
 // =========================================================================
 let _rdPendingDeepLinkItemId = '';
+let _rdPendingDeepLinkBvid = '';
+let _rdPendingDeepLinkCreatorName = '';
+let _rdPendingDeepLinkSeekSec = 0;
 
 function _rdSyncSummarySnapshot(r, watchedItem = null) {
     try {
@@ -658,21 +684,42 @@ function _rdSyncSummarySnapshot(r, watchedItem = null) {
 }
 
 function _tryConsumePendingRadarDeepLink() {
-    if (!_rdPendingDeepLinkItemId) return;
     const data = _rdReadData();
-    const hit = data.items.find(x => x.id === _rdPendingDeepLinkItemId);
-    if (!hit) return;
-    const targetId = _rdPendingDeepLinkItemId;
-    _rdPendingDeepLinkItemId = '';
-    if (hit.platform === 'local') {
-        radarState.mode = 'local';
-        if (hit.creatorId) radarState.creatorId = hit.creatorId;
-    } else {
-        radarState.mode = 'online';
-        if (hit.creatorId) radarState.creatorId = hit.creatorId;
+    if (_rdPendingDeepLinkItemId || _rdPendingDeepLinkBvid) {
+        let hit = null;
+        if (_rdPendingDeepLinkItemId) {
+            hit = data.items.find(x => x.id === _rdPendingDeepLinkItemId);
+        }
+        if (!hit && _rdPendingDeepLinkBvid) {
+            const bvLower = _rdPendingDeepLinkBvid.toLowerCase();
+            hit = data.items.find(x => String(x.url || '').toLowerCase().includes(bvLower));
+        }
+        if (!hit) return;
+        const targetId = hit.id;
+        _rdPendingDeepLinkItemId = '';
+        _rdPendingDeepLinkBvid = '';
+        _rdPendingDeepLinkCreatorName = '';
+        if (hit.platform === 'local') {
+            radarState.mode = 'local';
+            if (hit.creatorId) radarState.creatorId = hit.creatorId;
+        } else {
+            radarState.mode = 'online';
+            if (hit.creatorId) radarState.creatorId = hit.creatorId;
+        }
+        renderRadarAll();
+        openRadarTheater(targetId, _rdPendingDeepLinkSeekSec > 0 ? 'transcript' : '');
+        return;
     }
-    renderRadarAll();
-    openRadarTheater(targetId);
+
+    if (_rdPendingDeepLinkCreatorName) {
+        const kw = _rdPendingDeepLinkCreatorName.trim().toLowerCase();
+        const creator = data.creators.find(c => String(c.name || '').toLowerCase().includes(kw));
+        if (!creator) return;
+        _rdPendingDeepLinkCreatorName = '';
+        radarState.mode = (creator.platform === 'local') ? 'local' : 'online';
+        radarState.creatorId = creator.id;
+        renderRadarAll();
+    }
 }
 
 function toggleRadarCaptureDrawer(forceState) {
@@ -703,7 +750,10 @@ async function initRadarPage() {
         const sp = new URLSearchParams(window.location.search);
         const qMode = sp.get('mode');
         const qCreator = sp.get('creator');
+        const qCreatorName = sp.get('creatorName');
         const qItem = sp.get('item');
+        const qBvid = sp.get('bvid');
+        const qSeek = parseInt(sp.get('t') || '0', 10);
         if (qMode === 'local') {
             radarState.mode = 'local';
             const data0 = _rdReadData();
@@ -713,6 +763,9 @@ async function initRadarPage() {
             radarState.creatorId = qCreator;
         }
         if (qItem) _rdPendingDeepLinkItemId = qItem;
+        if (qBvid) _rdPendingDeepLinkBvid = qBvid.trim();
+        if (qCreatorName) _rdPendingDeepLinkCreatorName = qCreatorName.trim();
+        if (Number.isFinite(qSeek) && qSeek > 0) _rdPendingDeepLinkSeekSec = qSeek;
     } catch (e) {}
 
     // 跨标签页同步监听
@@ -751,6 +804,19 @@ function setRadarMode(mode) {
     }
     radarState.selectedIds.clear();
     renderRadarAll();
+}
+
+function _rdRenderAvatarHtml(creator, baseClass, plat, initial) {
+    const avatarUrl = String((creator && creator.avatar) || '').trim();
+    const safeInitial = _rdEsc(initial);
+    if (avatarUrl && (/^https?:\/\//i.test(avatarUrl) || /^images\//i.test(avatarUrl) || /^icons\//i.test(avatarUrl) || /^data:image\//i.test(avatarUrl))) {
+        return `<span class="${baseClass} ${plat.cls} has-img" data-fallback="${safeInitial}"><img src="${_rdEsc(avatarUrl)}" alt="${_rdEsc((creator && creator.name) || '')}" referrerpolicy="no-referrer" loading="lazy" onerror="var p=this.parentElement;if(p){p.classList.remove('has-img');p.textContent=p.dataset.fallback||'';}"></span>`;
+    }
+    return `<span class="${baseClass} ${plat.cls}">${safeInitial}</span>`;
+}
+
+function _rdFormatBioInline(bio) {
+    return String(bio || '').replace(/\r?\n+/g, ' · ').replace(/\s{2,}/g, ' ').trim();
 }
 
 function renderRadarSidebar(data) {
@@ -816,8 +882,8 @@ function renderRadarSidebar(data) {
     const creators = data.creators.filter(c => isLocalMode ? (c.platform === 'local') : (c.platform !== 'local'));
     if (creators.length === 0) {
         listEl.innerHTML = isLocalMode
-            ? `<div class="rd-empty-side">暂未挂载本地课程<br>点右上角「+ 挂载课程」粘贴网盘文件夹路径即可生成思维导图</div>`
-            : `<div class="rd-empty-side">暂无订阅博主<br>点右上角「+ 订阅」添加抖音、B站或求是</div>`;
+            ? `<div class="rd-empty-side">暂未挂载本地课程<br>点右上角「+ 挂载课程」添加目录</div>`
+            : `<div class="rd-empty-side">暂无订阅博主<br>点右上角「+ 订阅」添加来源</div>`;
         return;
     }
 
@@ -831,11 +897,13 @@ function renderRadarSidebar(data) {
         const initial = String(c.name || '博').replace(/^[《「【(\d\s]+/, '').trim().slice(0, 1) || '课';
         const active = radarState.creatorId === c.id;
 
+        const bioInline = !isLocalMode ? _rdFormatBioInline(c.bio) : '';
         return `
             <button type="button" class="rd-creator-row ${active ? 'active' : ''}" onclick="selectRadarCreator('${_rdEsc(c.id)}')">
-                <span class="rd-creator-avatar ${plat.cls}">${_rdEsc(initial)}</span>
+                ${_rdRenderAvatarHtml(c, 'rd-creator-avatar', plat, initial)}
                 <span class="rd-creator-info">
                     <span class="rd-creator-name">${_rdEsc(c.name)}</span>
+                    ${bioInline ? `<span class="rd-creator-bio" title="${_rdEsc(c.bio)}">${_rdEsc(bioInline)}</span>` : ''}
                     <span class="rd-creator-meta">${isLocalMode ? `已学 ${cDone}/${cItems.length} 节` : `${plat.label} · ${_rdEsc(c.subject || '综合')}${hasSkill ? ' · 已蒸馏' : ''}`}</span>
                 </span>
                 ${isLocalMode ? `<span class="rd-count">${cItems.length}</span>` : (cUnread > 0 ? `<span class="rd-unread-badge">${cUnread}</span>` : `<span class="rd-count">${cItems.length}</span>`)}
@@ -923,22 +991,24 @@ function renderRadarCreatorBanner(data) {
     const skill = _rdGetCreatorSkill(creator.id, data.studyHub);
     const hasSkill = !!(skill && String(skill.content || '').trim());
 
+    const bioHtml = creator.bio
+        ? _rdEsc(creator.bio).replace(/\r?\n/g, '<br>')
+        : `已收录 ${cItems.length} 期内容 · 蒸馏池 ${poolCount} 期`;
+
     banner.style.display = 'block';
     banner.innerHTML = `
         <div class="rd-banner-top">
             <div class="rd-banner-left">
-                <span class="rd-banner-avatar ${plat.cls}">${_rdEsc(initial)}</span>
+                ${_rdRenderAvatarHtml(creator, 'rd-banner-avatar', plat, initial)}
                 <div>
                     <div class="rd-banner-title-row">
                         <h3>${_rdEsc(creator.name)}</h3>
                         <span class="rd-plat-tag ${plat.cls}">${plat.label}</span>
                         <span class="rd-sub-tag">${_rdEsc(creator.subject || '综合')}</span>
                         ${hasSkill ? `<span class="rd-skill-tag">已蒸馏 Skill</span>` : ''}
+                        ${creator.homeUrl ? `<a class="rd-banner-home-link" href="${_rdEsc(creator.homeUrl)}" target="_blank" rel="noopener noreferrer">前往${plat.label}主页 ↗</a>` : ''}
                     </div>
-                    <div class="rd-banner-bio">
-                        ${creator.bio ? _rdEsc(creator.bio) : `已收录 ${cItems.length} 期内容 · 蒸馏池 ${poolCount} 期`}
-                        ${creator.homeUrl ? ` · <a href="${_rdEsc(creator.homeUrl)}" target="_blank" rel="noopener noreferrer">前往${plat.label}主页 ↗</a>` : ''}
-                    </div>
+                    <div class="rd-banner-bio">${bioHtml}</div>
                 </div>
             </div>
             <div class="rd-banner-actions">
@@ -1111,7 +1181,8 @@ async function quickSubscribeQstheory() {
             platform: 'qstheory',
             subject: '申论',
             homeUrl: 'https://www.qstheory.cn/qs/mulu.htm',
-            bio: '中共中央机关刊物 · 自动追更 2026 年起最新期刊（0.2 秒无损全文）',
+            avatar: 'images/avatars/qstheory.png',
+            bio: '中共中央委员会机关刊《求是》杂志主办的理论宣传研究平台，突出权威性、理论性与指导性。',
             createdAt: now,
             updatedAt: now
         };
@@ -1328,7 +1399,7 @@ function renderRadarFeed(data) {
         listEl.innerHTML = `
             <div class="rd-empty-feed">
                 <div class="rd-empty-feed-title">这里还没有内容</div>
-                <div class="rd-empty-feed-sub">在顶部粘贴一条抖音 / B站 / 求是网链接即可提取；或点上方「拉取目录」一键追更。</div>
+                <div class="rd-empty-feed-sub">点击上方「+ 导入链接」粘贴抖音 / B站 / 求是文章链接，或点「+ 订阅博主」开启追更。</div>
                 <div style="display:flex; gap:8px; justify-content:center; margin-top:14px;">
                     <button type="button" class="btn btn-sm btn-primary" onclick="openCreatorModal()">+ 订阅博主</button>
                     <button type="button" class="btn btn-sm" onclick="quickSubscribeQstheory()">+ 一键订阅《求是》2026</button>
@@ -1921,12 +1992,18 @@ function _renderRadarTheater(rerenderVideo = true) {
             const cookies = _rdReadLocalCookies();
             const cookieParam = (it.platform === 'bilibili' && cookies.bilibili) ? `&cookie=${encodeURIComponent(cookies.bilibili)}` : '';
             const streamUrl = `${data.companionUrl}/api/stream?platform=${encodeURIComponent(it.platform || 'douyin')}&url=${encodeURIComponent(safeUrl)}${cookieParam}`;
-            mediaHtml = `<video id="rd-theater-video" class="rd-theater-video" controls autoplay playsinline poster="${_rdEsc(safeCover)}" src="${_rdEsc(streamUrl)}" onloadedmetadata="this.playbackRate=${curRate}" ontimeupdate="syncRadarActiveSentence(this.currentTime)"></video>`;
+            const deepSeek = _rdPendingDeepLinkSeekSec > 0 ? _rdPendingDeepLinkSeekSec : 0;
+            if (deepSeek > 0) _rdPendingDeepLinkSeekSec = 0;
+            const onLoaded = `this.playbackRate=${curRate};${deepSeek > 0 ? `if(${deepSeek}<(this.duration||99999)-2){this.currentTime=${deepSeek};}` : ''}`;
+            mediaHtml = `<video id="rd-theater-video" class="rd-theater-video" controls autoplay playsinline poster="${_rdEsc(safeCover)}" src="${_rdEsc(streamUrl)}" onloadedmetadata="${onLoaded}" ontimeupdate="syncRadarActiveSentence(this.currentTime)"></video>`;
             showSpeed = true;
         } else if (safeUrl && it.platform === 'bilibili') {
             const bvm = safeUrl.match(/(BV[0-9A-Za-z]{8,14})/i);
             if (bvm) {
-                mediaHtml = `<iframe class="rd-theater-iframe" src="https://player.bilibili.com/player.html?bvid=${_rdEsc(bvm[1])}&high_quality=1&danmaku=0&autoplay=1" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>`;
+                const deepSeek = _rdPendingDeepLinkSeekSec > 0 ? _rdPendingDeepLinkSeekSec : 0;
+                if (deepSeek > 0) _rdPendingDeepLinkSeekSec = 0;
+                const tParam = deepSeek > 0 ? `&t=${deepSeek}` : '';
+                mediaHtml = `<iframe class="rd-theater-iframe" src="https://player.bilibili.com/player.html?bvid=${_rdEsc(bvm[1])}${tParam}&high_quality=1&danmaku=0&autoplay=1" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>`;
             }
         }
 
@@ -2068,7 +2145,7 @@ function _renderRadarTheater(rerenderVideo = true) {
                         ${isArticle ? '' : `<button type="button" class="rd-mini-btn" onclick="openRadarTheaterPasteMode()">贴豆包稿替换</button>`}
                     </div>
                 </div>
-                <div class="rd-th-transcript">${_rdIsArticleItem(it) ? _rdRenderSimpleMd(it.transcript) : _rdRenderTranscriptHtml(it.transcript, it.timedParas)}</div>`;
+                <div class="rd-th-transcript ${it.platform === 'qstheory' ? 'is-qstheory' : ''}">${it.platform === 'qstheory' ? _rdRenderQstheoryArticleHtml(it.transcript, it.title) : (_rdIsArticleItem(it) ? _rdRenderSimpleMd(it.transcript) : _rdRenderTranscriptHtml(it.transcript, it.timedParas))}</div>`;
         }
     }
 
@@ -2761,6 +2838,8 @@ function openCreatorModal(editId = '') {
     document.getElementById('rd-c-subject').value = existing ? (existing.subject || '面试') : (radarState.subject || '面试');
     document.getElementById('rd-c-name').value = existing ? (existing.name || '') : '';
     document.getElementById('rd-c-url').value = existing ? (existing.homeUrl || '') : '';
+    const avEl = document.getElementById('rd-c-avatar');
+    if (avEl) avEl.value = existing ? (existing.avatar || '') : '';
     document.getElementById('rd-c-bio').value = existing ? (existing.bio || '') : '';
     document.getElementById('rd-creator-modal').style.display = 'flex';
 }
@@ -2769,12 +2848,87 @@ function closeCreatorModal() {
     document.getElementById('rd-creator-modal').style.display = 'none';
 }
 
+async function fetchCreatorProfileIntoModal() {
+    const rawUrl = (document.getElementById('rd-c-url')?.value || '').trim();
+    const platSel = document.getElementById('rd-c-platform')?.value || 'douyin';
+    if (!rawUrl) {
+        _rdToast('请先填写主页链接', 'warn');
+        return;
+    }
+    if (!radarState.companionOnline) {
+        const ok = await checkCompanionHealth(false);
+        if (!ok) {
+            _rdToast('需要本地抓取伴侣在线才能自动获取头像与简介', 'warn');
+            return;
+        }
+    }
+    const btn = document.getElementById('rd-btn-fetch-profile');
+    if (btn) { btn.disabled = true; btn.textContent = '读取中...'; }
+    try {
+        const data = _rdReadData();
+        const norm = normalizeSocialUrl(rawUrl);
+        const res = await GKTStore.fetchWithTimeout(`${data.companionUrl}/api/creator/profile`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ homeUrl: norm.url || rawUrl, platform: norm.platform || platSel })
+        }, 20000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const prof = await res.json();
+        const nameEl = document.getElementById('rd-c-name');
+        const avEl = document.getElementById('rd-c-avatar');
+        const bioEl = document.getElementById('rd-c-bio');
+        if (prof.name && nameEl && !nameEl.value.trim()) nameEl.value = prof.name;
+        if (prof.avatar && avEl) avEl.value = prof.avatar;
+        if (prof.bio && bioEl) bioEl.value = prof.bio;
+        if (prof.avatar || prof.bio) {
+            _rdToast('已自动读取官方头像与简介', 'success');
+        } else {
+            _rdToast('未能从该链接解析出头像或简介，请检查链接或手动填写', 'warn');
+        }
+    } catch (e) {
+        _rdToast(`读取头像与简介失败：${e.message || e}`, 'error');
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '自动读取头像与简介'; }
+    }
+}
+
+async function _rdBackfillCreatorProfile(creatorId) {
+    if (!radarState.companionOnline) return;
+    const data = _rdReadData();
+    const c = data.creators.find(x => x.id === creatorId);
+    if (!c || !c.homeUrl || (c.avatar && c.bio)) return;
+    try {
+        const res = await GKTStore.fetchWithTimeout(`${data.companionUrl}/api/creator/profile`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ homeUrl: c.homeUrl, platform: c.platform })
+        }, 18000);
+        if (!res.ok) return;
+        const prof = await res.json();
+        if (!prof || (!prof.avatar && !prof.bio)) return;
+        _rdSaveRadarPatch(r => {
+            const idx = r.creators.findIndex(x => x.id === creatorId);
+            if (idx >= 0) {
+                r.creators[idx] = {
+                    ...r.creators[idx],
+                    avatar: r.creators[idx].avatar || prof.avatar || '',
+                    bio: r.creators[idx].bio || prof.bio || '',
+                    updatedAt: Date.now()
+                };
+            }
+            return r;
+        });
+        renderRadarAll();
+    } catch (e) {}
+}
+
 function saveCreatorFromModal() {
     const id = document.getElementById('rd-c-id').value.trim() || ('radar_creator_' + Date.now());
     const platform = document.getElementById('rd-c-platform').value || 'douyin';
     const subject = document.getElementById('rd-c-subject').value || '面试';
     const name = document.getElementById('rd-c-name').value.trim();
     const rawUrl = document.getElementById('rd-c-url').value.trim();
+    const avatarInput = (document.getElementById('rd-c-avatar')?.value || '').trim();
     const bio = document.getElementById('rd-c-bio').value.trim();
 
     if (!name) {
@@ -2787,14 +2941,17 @@ function saveCreatorFromModal() {
 
     _rdSaveRadarPatch(r => {
         const idx = r.creators.findIndex(c => c.id === id);
+        const prev = idx >= 0 ? r.creators[idx] : null;
         const rec = {
+            ...(prev || {}),
             id,
             name,
             platform: finalPlat,
             subject,
             homeUrl: norm.url || rawUrl,
+            avatar: avatarInput,
             bio,
-            createdAt: idx >= 0 ? (r.creators[idx].createdAt || now) : now,
+            createdAt: prev ? (prev.createdAt || now) : now,
             updatedAt: now
         };
         if (idx >= 0) r.creators[idx] = rec;
@@ -2806,7 +2963,10 @@ function saveCreatorFromModal() {
     closeCreatorModal();
     radarState.creatorId = id;
     renderRadarAll();
-    _rdToast(`已订阅「${name}」`, 'success');
+    _rdToast(`已保存「${name}」`, 'success');
+    if ((norm.url || rawUrl) && (!avatarInput || !bio)) {
+        _rdBackfillCreatorProfile(id);
+    }
 }
 
 function deleteRadarCreator(cid) {
@@ -3111,11 +3271,30 @@ async function checkCreatorUpdates(creatorId) {
             throw new Error(errDetail || `拉取主页失败 (HTTP ${res.status})`);
         }
         const payload = await res.json();
+        const prof = (payload && payload.profile && typeof payload.profile === 'object') ? payload.profile : null;
+        if (prof && (prof.avatar || prof.bio)) {
+            const needProfileSync = (!creator.avatar && prof.avatar) || (!creator.bio && prof.bio);
+            if (needProfileSync) {
+                _rdSaveRadarPatch(r => {
+                    const idx = r.creators.findIndex(c => c.id === creator.id);
+                    if (idx >= 0) {
+                        r.creators[idx] = {
+                            ...r.creators[idx],
+                            avatar: r.creators[idx].avatar || prof.avatar || '',
+                            bio: r.creators[idx].bio || prof.bio || '',
+                            updatedAt: Date.now()
+                        };
+                    }
+                    return r;
+                });
+            }
+        }
         const feed = Array.isArray(payload.items) ? payload.items : [];
         const existingUrls = new Set(data.items.map(it => String(it.url || '').split('?')[0]));
         const fresh = feed.filter(f => f && f.url && !existingUrls.has(String(f.url).split('?')[0]));
 
         if (fresh.length === 0) {
+            renderRadarAll();
             _rdToast(`「${creator.name}」暂无新发布视频（已检查 ${feed.length} 条）`, 'info');
             return;
         }
@@ -3829,6 +4008,43 @@ function stopRadarAsk() {
         try { radarState.askAbort.abort(); } catch (e) {}
         radarState.askAbort = null;
     }
+}
+
+function _rdRenderQstheoryArticleHtml(raw, title = '') {
+    const cleanTitle = String(title || '').replace(/※/g, '').trim();
+    const blocks = String(raw || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/\r\n/g, '\n')
+        .split(/\n+/)
+        .map(s => s.replace(/^[\s\u3000\u2003\u2002\u00a0]+/, '').trim())
+        .filter(Boolean);
+    if (blocks.length === 0) return '';
+
+    const fmtInline = (txt) => _rdEsc(txt)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, '<em>$1</em>');
+
+    return blocks.map((line, idx) => {
+        if (/^###\s+/.test(line)) return `<h4 class="rd-qs-subhead">${fmtInline(line.replace(/^###\s+/, ''))}</h4>`;
+        if (/^##?\s+/.test(line)) return `<h3 class="rd-qs-subhead">${fmtInline(line.replace(/^##?\s+/, ''))}</h3>`;
+        // 首段若与文章标题重合（含尾标 ※），渲染为居中刊物标题
+        if (idx === 0 && cleanTitle && line.replace(/※/g, '').trim() === cleanTitle) {
+            return `<div class="rd-qs-lead-title">${fmtInline(line)}</div>`;
+        }
+        // 括号出处/时间注记，如（2017年10月18日在……上的报告）
+        if (/^（\d{4}年[^）]{2,80}）$/.test(line) || /^\(\d{4}年[^)]{2,80}\)$/.test(line)) {
+            return `<div class="rd-qs-cite">${fmtInline(line)}</div>`;
+        }
+        // 新闻图片图注（末尾带 /摄 或 供图）
+        if (/(?:新华社记者|本刊记者|记者)[^\n]{1,20}\/摄$/.test(line) || /\/摄$/.test(line)) {
+            return `<div class="rd-qs-caption">${fmtInline(line)}</div>`;
+        }
+        // 一级/二级小标题（如 “一、xxx” / “（一）xxx”，较短且不以句号结尾）
+        if (line.length <= 40 && /^(?:[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）)/.test(line) && !/[。；？！]$/.test(line)) {
+            return `<h3 class="rd-qs-subhead">${fmtInline(line)}</h3>`;
+        }
+        return `<p class="rd-qs-p">${fmtInline(line)}</p>`;
+    }).join('');
 }
 
 function _rdRenderSimpleMd(raw) {

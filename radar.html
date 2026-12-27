@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>广场 · 在线追更与本地体系课 - 公考通</title>
-    <link rel="stylesheet" href="css/desktop.css?v=60">
-    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="css/desktop.css?v=64">
+    <link rel="stylesheet" href="css/unified-v2.css?v=55">
 </head>
 <body class="rd-body">
 
@@ -172,12 +172,19 @@
                 <input type="text" id="rd-c-name" class="rd-input" placeholder="如：某某讲面试 / 花生十三">
             </div>
             <div class="rd-form-group">
-                <label>主页链接（用于一键检查更新与跳转）</label>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <label style="margin:0;">主页链接（用于一键检查更新与同步头像简介）</label>
+                    <button type="button" class="rd-mini-btn" id="rd-btn-fetch-profile" onclick="fetchCreatorProfileIntoModal()">自动读取头像与简介</button>
+                </div>
                 <input type="text" id="rd-c-url" class="rd-input" placeholder="https://www.douyin.com/user/... 或 https://space.bilibili.com/...">
             </div>
             <div class="rd-form-group">
-                <label>特点备注（选填）</label>
-                <input type="text" id="rd-c-bio" class="rd-input" placeholder="如：反模板结构化面试、擅长社会现象破题">
+                <label>头像链接（选填，留空则保存时自动获取）</label>
+                <input type="text" id="rd-c-avatar" class="rd-input" placeholder="https://... 或 images/avatars/...">
+            </div>
+            <div class="rd-form-group">
+                <label>博主简介（选填，支持多行）</label>
+                <textarea id="rd-c-bio" class="rd-textarea" rows="3" placeholder="留空将自动从主页读取官方简介，也可手动修改"></textarea>
             </div>
         </div>
         <div class="rd-modal-foot">
@@ -435,7 +442,7 @@
 </aside>
 
 <script src="js/ui-common.js?v=13"></script>
-<script src="js/store.js?v=15"></script>
-<script src="js/radar.js?v=42"></script>
+<script src="js/store.js?v=16"></script>
+<script src="js/radar.js?v=46"></script>
 </body>
 </html>

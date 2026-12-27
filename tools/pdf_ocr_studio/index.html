@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF 智能识别工作台 · PaddleOCR-VL-1.8 &amp; MinerU</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --panel-sub: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --topbar-h: 54px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+  }
+
+  /* 顶部栏 */
+  .topbar {
+    height: var(--topbar-h);
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: relative; z-index: 30;
+  }
+  .top-left, .top-center, .top-right {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+  .brand-badge {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; font-weight: 800; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0.3px;
+  }
+  .brand-title { font-weight: 800; font-size: 14.5px; color: var(--text); white-space: nowrap; }
+
+  .doc-picker {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--panel-sub); border: 1px solid var(--border);
+    border-radius: 8px; padding: 3px 6px; max-width: 340px;
+  }
+  .doc-picker select {
+    border: none; background: transparent; color: var(--text);
+    font-size: 13px; font-weight: 600; outline: none;
+    max-width: 240px; text-overflow: ellipsis; cursor: pointer;
+  }
+
+  /* 通用按钮与标签 */
+  .btn {
+    border: 1px solid var(--border-strong); background: #fff; color: #334155;
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap; transition: all 0.14s ease;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-violet { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .btn-violet:hover { background: #6d28d9; border-color: #6d28d9; }
+  .btn-soft { background: var(--primary-soft); border-color: #bfdbfe; color: var(--primary); }
+  .btn-soft:hover { background: #dbeafe; }
+  .btn-danger { color: var(--red); border-color: #fecaca; background: #fff5f5; }
+  .btn-danger:hover { background: var(--red-soft); }
+  .btn-xs { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+  .btn-icon { padding: 5px 8px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); background: var(--panel-sub); color: #475569;
+    white-space: nowrap;
+  }
+  .pill:hover { border-color: #94a3b8; }
+  .pill.ok { background: var(--green-soft); border-color: #bbf7d0; color: #15803d; }
+  .pill.warn { background: var(--amber-soft); border-color: #fde68a; color: #b45309; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+  .pill.ok .dot { background: var(--green); }
+  .pill.warn .dot { background: var(--amber); }
+
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .badge.paddle { background: var(--violet-soft); color: var(--violet); }
+  .badge.mineru { background: #e2e8f0; color: #334155; }
+  .badge.queued { background: #f1f5f9; color: #475569; }
+  .badge.running { background: var(--primary-soft); color: var(--primary); }
+  .badge.done { background: var(--green-soft); color: #15803d; }
+  .badge.error { background: var(--red-soft); color: var(--red); }
+  .badge.cancelled, .badge.paused { background: var(--amber-soft); color: var(--amber); }
+
+  /* 主工作区 */
+  .studio {
+    height: calc(100vh - var(--topbar-h));
+    display: flex; overflow: hidden; position: relative;
+  }
+
+  /* 空状态欢迎页 */
+  .welcome {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 28px; overflow-y: auto;
+  }
+  .welcome-card {
+    width: 100%; max-width: 740px; background: #fff;
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 30px; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  }
+  .dropzone {
+    border: 2px dashed #93c5fd; border-radius: 14px;
+    background: #f8fbff; padding: 34px 20px; text-align: center;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--primary); background: var(--primary-soft);
+  }
+  .local-row { display: flex; gap: 8px; margin-top: 14px; }
+  .local-row input {
+    flex: 1; padding: 9px 12px; border: 1px solid var(--border-strong);
+    border-radius: 8px; font-size: 13px; outline: none;
+  }
+  .local-row input:focus { border-color: var(--primary); }
+  .recent-list {
+    margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .recent-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+    cursor: pointer; background: var(--panel-sub); transition: all 0.12s;
+  }
+  .recent-item:hover { border-color: #93c5fd; background: var(--primary-soft); }
+
+  /* 缩略图栏 */
+  .thumb-rail {
+    width: 152px; flex-shrink: 0;
+    background: #fff; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .thumb-rail.collapsed { display: none; }
+  .rail-head {
+    padding: 9px 10px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 700; color: #475569; background: var(--panel-sub);
+  }
+  .thumb-list {
+    flex: 1; overflow-y: auto; padding: 10px 8px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .thumb-card {
+    position: relative; border: 2px solid transparent; border-radius: 8px;
+    padding: 4px; cursor: pointer; background: var(--panel-sub);
+    transition: all 0.12s; text-align: center;
+  }
+  .thumb-card:hover { border-color: #cbd5e1; }
+  .thumb-card.in-range { background: #eff6ff; border-color: #bfdbfe; }
+  .thumb-card.active { border-color: var(--primary); background: #dbeafe; }
+  .thumb-card img {
+    width: 100%; height: auto; min-height: 120px; object-fit: contain;
+    display: block; border-radius: 4px; background: #e2e8f0;
+  }
+  .thumb-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 4px; padding: 0 2px; font-size: 11px; color: #475569; font-weight: 600;
+  }
+  .thumb-done-dot {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--green); color: #fff; font-size: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* 左右双栏 */
+  .split-wrap {
+    flex: 1; display: flex; min-width: 0; overflow: hidden;
+  }
+  .pane {
+    display: flex; flex-direction: column; min-width: 280px; overflow: hidden;
+    background: var(--panel);
+  }
+  .pane-left { flex: 0 0 48%; border-right: 1px solid var(--border); }
+  .pane-right { flex: 1; }
+  .splitter {
+    width: 5px; cursor: col-resize; background: transparent;
+    flex-shrink: 0; position: relative; z-index: 5;
+    transition: background 0.15s;
+  }
+  .splitter:hover, .splitter.dragging { background: #93c5fd; }
+
+  /* 面板顶部工具条 */
+  .pane-bar {
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    background: var(--panel-sub);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap;
+  }
+  .bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .range-box {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 3px 8px; font-size: 12px;
+  }
+  .range-box input[type="number"] {
+    width: 52px; border: none; border-bottom: 1px solid #cbd5e1;
+    text-align: center; font-size: 12.5px; font-weight: 700; outline: none; padding: 2px 0;
+  }
+  .range-box input[type="text"] {
+    width: 108px; border: none; outline: none; font-size: 12.5px; font-weight: 600;
+  }
+  .sel-compact {
+    padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: #fff; font-size: 12.5px; font-weight: 600; color: var(--text); outline: none;
+  }
+
+  /* 高级参数展开条 */
+  .adv-bar {
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    background: #f8fbff; display: none; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 12px; color: #334155;
+  }
+  .adv-bar.open { display: flex; }
+  .adv-bar label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600; }
+
+  /* PDF 预览画布 */
+  .pdf-stage {
+    flex: 1; overflow: auto; background: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 18px; position: relative;
+  }
+  .pdf-img-wrap {
+    background: #fff; box-shadow: 0 6px 26px rgba(15, 23, 42, 0.16);
+    border-radius: 4px; overflow: hidden; line-height: 0;
+    transition: width 0.12s ease;
+  }
+  .pdf-img-wrap img { width: 100%; height: auto; display: block; }
+  .pdf-continuous-list {
+    width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .pdf-page-slot {
+    width: 92%; background: #fff; border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+    overflow: hidden; position: relative;
+    transition: width 0.12s ease;
+  }
+  .pdf-page-slot-head {
+    padding: 3px 10px; font-size: 11px; font-weight: 700; color: #64748b;
+    background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pdf-page-slot img {
+    width: 100%; min-height: 620px; height: auto; display: block;
+    background: #f8fafc;
+  }
+  .pdf-page-slot img.loaded { min-height: 0; background: #fff; }
+  .pdf-stage.crop-mode {
+    cursor: crosshair;
+    outline: 2px dashed var(--primary);
+    outline-offset: -4px;
+  }
+  .pdf-stage.crop-mode img {
+    user-select: none;
+    -webkit-user-drag: none;
+    cursor: crosshair;
+  }
+  .crop-rect {
+    position: fixed;
+    border: 2px solid #2563eb;
+    background: rgba(37, 99, 235, 0.16);
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+  }
+
+  .pdf-footbar {
+    padding: 7px 12px; border-top: 1px solid var(--border);
+    background: #fff; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap;
+  }
+  .page-jump {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600;
+  }
+  .page-jump input {
+    width: 52px; padding: 3px 6px; border: 1px solid var(--border-strong);
+    border-radius: 6px; text-align: center; font-weight: 700; font-size: 12.5px;
+  }
+
+  /* 右侧识别结果区 */
+  .seg-ctrl {
+    display: inline-flex; background: #e2e8f0; border-radius: 8px; padding: 2px;
+  }
+  .seg-ctrl button {
+    border: none; background: transparent; color: #475569;
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .seg-ctrl button.active {
+    background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* 工具栏下拉菜单：收纳低频操作，保持工具条清爽 */
+  .menu-wrap { position: relative; display: inline-flex; }
+  .menu-pop {
+    position: absolute; top: calc(100% + 4px); right: 0; z-index: 60;
+    background: #fff; border: 1px solid var(--border-strong); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+    padding: 5px; min-width: 200px; display: none; flex-direction: column; gap: 2px;
+  }
+  .menu-wrap.open .menu-pop { display: flex; }
+  .menu-pop .btn {
+    justify-content: flex-start; width: 100%; border: none; background: transparent;
+    padding: 7px 10px; border-radius: 7px; font-size: 12.5px; white-space: nowrap;
+  }
+  .menu-pop .btn:hover { background: #f1f5f9; }
+  .menu-sep { height: 1px; background: var(--border); margin: 4px 6px; }
+  .bar-sep { width: 1px; height: 18px; background: var(--border-strong); margin: 0 2px; flex-shrink: 0; }
+
+  .live-banner {
+    padding: 9px 14px; background: #eff6ff; border-bottom: 1px solid #bfdbfe;
+    display: none; flex-direction: column; gap: 6px;
+  }
+  .live-banner.show { display: flex; }
+  .live-banner-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px;
+  }
+  .prog-track { height: 6px; border-radius: 999px; background: #dbeafe; overflow: hidden; }
+  .prog-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    transition: width 0.3s ease;
+  }
+
+  .result-stage {
+    flex: 1; overflow-y: auto; padding: 22px 28px; background: #fff; min-width: 220px;
+  }
+  .right-body {
+    flex: 1; display: flex; min-height: 0; overflow: hidden;
+  }
+  .editor-col {
+    display: none; flex-direction: column; min-width: 220px; height: 100%;
+    border-right: 1px solid var(--border); background: #fafafa;
+  }
+  .editor-col.full { flex: 1; border-right: none; }
+  .editor-col.split { flex: 0 0 46%; }
+  .editor-col-head {
+    padding: 5px 12px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    background: #f1f5f9; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .col-resizer {
+    position: absolute; top: 0; right: -4px; width: 8px; height: 100%;
+    cursor: col-resize; z-index: 4; user-select: none;
+  }
+  .col-resizer:hover, .col-resizer.active {
+    background: rgba(37, 99, 235, 0.35);
+  }
+  .page-anchor {
+    display: flex; align-items: center; gap: 10px;
+    margin: 22px 0 12px; color: #94a3b8; font-size: 11.5px; font-weight: 700;
+    user-select: none;
+  }
+  .page-anchor::before, .page-anchor::after {
+    content: ""; flex: 1; height: 1px; background: #e2e8f0;
+  }
+  .page-anchor span {
+    padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #64748b;
+    cursor: pointer;
+  }
+  .page-anchor span:hover { background: var(--primary-soft); color: var(--primary); }
+  .result-empty {
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    color: var(--muted); text-align: center; padding: 24px;
+  }
+  .md-render {
+    max-width: 860px; margin: 0 auto;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    line-height: 1.75; font-size: 14.5px; color: #111827;
+  }
+  .md-render.wysiwyg-on {
+    outline: 2px solid #bfdbfe;
+    outline-offset: 8px;
+    border-radius: 6px;
+  }
+  .wysiwyg-bar {
+    padding: 6px 14px;
+    background: #eff6ff;
+    border-bottom: 1px solid #bfdbfe;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #1e40af;
+  }
+  .wysiwyg-bar.show { display: flex; }
+  .md-render h1, .md-render h2, .md-render h3 { color: #0f172a; margin-top: 1.3em; margin-bottom: 0.5em; }
+  .md-render p { margin: 0.65em 0; }
+  .md-render.indent-2em > p { text-indent: 2em; }
+  .md-render.indent-2em > p.no-indent { text-indent: 0; }
+  .md-render.blue-emphasis strong { color: #1f6feb; }
+  .md-render .hl { color: #1f6feb; font-weight: 700; }
+  .md-render sup { font-size: 0.75em; line-height: 0; vertical-align: super; color: #1f6feb; }
+  .md-render table, .md-render .tbl {
+    width: 100%; border-collapse: collapse; margin: 12px 0 18px;
+    font-size: 13.5px; line-height: 1.55; background: #fff;
+  }
+  .md-render img {
+    max-width: 100%; height: auto; border-radius: 6px;
+    border: 1px solid var(--border); margin: 10px 0; display: block;
+  }
+  .md-render th, .md-render td, .md-render .tbl td, .md-render .tbl th {
+    border: 1px solid #d0d7de; padding: 8px 12px; vertical-align: top; text-align: left;
+    position: relative; word-break: break-word;
+  }
+  .md-render .tbl:not(.tbl-wide) td:first-child { width: 130px; font-weight: 700; }
+  .md-render th { background: #f8fafc; font-weight: 700; text-align: center; }
+  .md-render pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px;
+    border-radius: 8px; overflow-x: auto; font-size: 12.5px;
+  }
+  .md-render code {
+    background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.92em;
+  }
+  .md-render pre code { background: transparent; padding: 0; }
+  .md-render blockquote {
+    border-left: 3px solid var(--primary); margin: 10px 0; padding: 4px 12px;
+    background: #f8fafc; color: #475569;
+  }
+
+  .md-editor {
+    width: 100%; height: 100%; border: none; outline: none; resize: none;
+    font-family: "Cascadia Code", "Consolas", "Microsoft YaHei Mono", monospace;
+    font-size: 13.5px; line-height: 1.65; color: #0f172a; background: #fafafa;
+    padding: 18px 22px;
+  }
+
+  /* 抽屉（任务队列） */
+  .drawer-mask {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
+    z-index: 60; display: none; justify-content: flex-end;
+  }
+  .drawer-mask.open { display: flex; }
+  .drawer {
+    width: 520px; max-width: 94vw; height: 100%; background: #fff;
+    display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(15, 23, 42, 0.16);
+  }
+  .drawer-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-body {
+    flex: 1; overflow-y: auto; padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .job-card {
+    border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 8px; background: #fff;
+    transition: border-color 0.14s;
+  }
+  .job-card:hover { border-color: #93c5fd; }
+  .job-card.running { border-color: var(--primary); background: #fbfdff; }
+
+  /* 弹窗（API设置 / 打开PDF） */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+    z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-mask.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 680px; max-height: 90vh; background: #fff; border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .modal-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 800; font-size: 15px; flex-shrink: 0;
+  }
+  .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  .cfg-group {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    background: var(--panel-sub); display: flex; flex-direction: column; gap: 9px;
+  }
+  .cfg-group-title { font-size: 12.5px; font-weight: 800; color: #1e293b; }
+  .cfg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+  .cfg-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+  .cfg-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #334155; cursor: pointer; }
+  .modal-foot {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    background: var(--panel-sub); display: flex; justify-content: flex-end; gap: 8px;
+  }
+  .form-field label {
+    display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px;
+  }
+  .form-field input[type="text"], .form-field input[type="password"], .form-field input[type="number"], .form-field select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong);
+    border-radius: 8px; font-size: 13px; outline: none;
+  }
+  .form-field input:focus { border-color: var(--primary); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* 轻提示 Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 100;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="top-left">
+      <div class="brand">
+        <div class="brand-badge">OCR</div>
+        <div class="brand-title">PDF 识别工作台</div>
+      </div>
+      <div class="doc-picker" id="doc-picker" style="display:none;">
+        <span style="font-size:13px;">📄</span>
+        <select id="doc-select" onchange="onDocSelectChange()"></select>
+        <span id="doc-pages-tag" style="font-size:11.5px;color:var(--muted);white-space:nowrap;"></span>
+      </div>
+      <button class="btn btn-soft btn-xs" onclick="openUploadModal()">+ 打开 / 上传 PDF</button>
+    </div>
+
+    <div class="top-right">
+      <button class="btn btn-xs" id="btn-toggle-thumbs" onclick="toggleThumbRail()" title="显示/隐藏左侧缩略图" style="display:none;">☰ 缩略图</button>
+      <div class="pill warn" id="paddle-pill" onclick="openSettingsModal()" title="配置百度 AI Studio PaddleOCR-VL-1.8 访问令牌">
+        <span class="dot"></span>
+        <span id="paddle-pill-text">AI Studio Token 未设置</span>
+      </div>
+      <div class="pill" id="mineru-pill" onclick="restartMineruEngine()" title="点击可重启本地 MinerU GPU 服务">
+        <span class="dot"></span>
+        <span id="mineru-pill-text">MinerU 本地</span>
+      </div>
+      <button class="btn btn-xs" onclick="toggleQueueDrawer()">
+        📋 任务队列 <span class="badge running" id="queue-badge" style="display:none;">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主工作区 -->
+  <div class="studio">
+
+    <!-- 无文档时的欢迎引导区 -->
+    <div class="welcome" id="welcome-view">
+      <div class="welcome-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:18px;font-weight:800;">双栏对照 · PDF 智能识别工作台</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">支持 <b>PaddleOCR-VL-1.8</b>（百度云端高精度视觉文档模型）与 <b>本地 MinerU GPU</b> 双引擎</p>
+          </div>
+          <button class="btn btn-soft" onclick="openSettingsModal()">⚙ 配置 AI Studio Token</button>
+        </div>
+
+        <div class="dropzone" id="welcome-dropzone" onclick="document.getElementById('hidden-file-input').click()">
+          <div style="font-size:36px;margin-bottom:6px;">📄</div>
+          <div style="font-size:15.5px;font-weight:700;">将 PDF 拖到这里，或点击选择文件进入预览工作台</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:5px;">先预览并自由勾选要识别的页码范围（如 1-5 页），左边看原稿，右边实时看识别效果</div>
+        </div>
+
+        <div class="local-row">
+          <input type="text" id="welcome-local-path" placeholder="大文件可直接粘贴本机路径秒加载（无需上传），例如 D:\资料\真题.pdf">
+          <button class="btn btn-primary" onclick="loadLocalDoc('welcome-local-path')">秒加载预览</button>
+        </div>
+
+        <div class="recent-list" id="welcome-recent" style="display:none;">
+          <div style="font-size:12.5px;font-weight:700;color:#475569;">最近打开的文档</div>
+          <div id="welcome-recent-items" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左侧缩略图栏 -->
+    <aside class="thumb-rail" id="thumb-rail" style="display:none;">
+      <div class="rail-head">
+        <span>页面缩略图</span>
+        <span id="thumb-selected-count" style="color:var(--primary);"></span>
+      </div>
+      <div class="thumb-list" id="thumb-list"></div>
+    </aside>
+
+    <!-- 左右对照双栏 -->
+    <div class="split-wrap" id="workbench-view" style="display:none;">
+
+      <!-- 左栏：PDF 原文预览 + 选页与引擎启动条 -->
+      <section class="pane pane-left" id="pane-left">
+        <div class="pane-bar">
+          <div class="bar-group">
+            <select class="sel-compact" id="engine-select" onchange="onEngineChange()">
+              <option value="paddle:PaddleOCR-VL-1.8">✨ PaddleOCR-VL-1.8（云端）</option>
+              <option value="paddle:PP-OCRv6">⚡ PP-OCRv6（云端）</option>
+              <option value="paddle:PP-StructureV3">📐 PP-StructureV3（云端）</option>
+              <option value="mineru:standard">🖥 MinerU 本地 GPU（标准）</option>
+              <option value="mineru:basic">🖥 MinerU 本地 GPU（快速）</option>
+            </select>
+
+            <div class="range-box" title="起止页码与右侧自定义范围自动联动">
+              <span>第</span>
+              <input type="number" id="range-start" min="1" value="1" oninput="syncFromStartEnd()">
+              <span>至</span>
+              <input type="number" id="range-end" min="1" value="1" oninput="syncFromStartEnd()">
+              <span>页</span>
+            </div>
+
+            <div class="range-box" title="支持自由表达式，如 1-5, 8, 12-15 或 all">
+              <span style="color:var(--muted);">范围:</span>
+              <input type="text" id="range-spec" value="1-5" oninput="syncFromSpecText()">
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <button class="btn btn-xs" onclick="quickRange('current')" title="只识别左侧当前预览的这一页">当前页</button>
+            <button class="btn btn-xs" onclick="quickRange('first10')">前10页</button>
+            <button class="btn btn-xs" onclick="quickRange('all')">整本</button>
+            <button class="btn btn-xs" onclick="toggleAdvBar()">⚙ 参数</button>
+            <button class="btn btn-violet btn-xs" id="btn-start-ocr" onclick="startOcrForSelected()">▶ 开始识别</button>
+          </div>
+        </div>
+
+        <!-- 折叠高级参数条 -->
+        <div class="adv-bar" id="adv-bar">
+          <label><input type="checkbox" id="opt-footnotes" checked> 保留脚注（答案/解析）</label>
+          <label><input type="checkbox" id="opt-filter-hf-img" checked> 过滤页眉/页脚装饰图</label>
+          <label><input type="checkbox" id="opt-enhance-img" checked> 插图去黄增清（0 Token）</label>
+          <label><input type="checkbox" id="opt-chart"> 图表解析</label>
+          <label><input type="checkbox" id="opt-unwarp"> 文本矫正</label>
+          <label><input type="checkbox" id="opt-orient"> 方向分类</label>
+          <label><input type="checkbox" id="opt-merge" checked> 跨页表合并</label>
+          <label>每批页数 <input type="number" id="opt-chunk" value="20" min="1" max="100" style="width:52px;padding:2px 5px;border:1px solid var(--border-strong);border-radius:5px;"></label>
+          <button class="btn btn-xs btn-soft" onclick="openSettingsModal()">⚙ 全部百度参数...</button>
+        </div>
+
+        <!-- PDF 高清画布（支持连续滚动 / 单页模式） -->
+        <div class="pdf-stage" id="pdf-stage">
+          <div class="pdf-continuous-list" id="pdf-continuous-list"></div>
+          <div class="pdf-img-wrap" id="pdf-img-wrap" style="width:92%;display:none;">
+            <img id="pdf-page-img" alt="PDF 预览">
+          </div>
+        </div>
+
+        <!-- PDF 底部翻页与缩放栏 -->
+        <div class="pdf-footbar">
+          <div class="bar-group">
+            <div class="seg-ctrl" title="切换左侧原稿为连续滚动或单页翻阅">
+              <button id="pdf-mode-cont" class="active" onclick="setPdfViewMode('continuous')">📜 连续</button>
+              <button id="pdf-mode-single" onclick="setPdfViewMode('single')">📄 单页</button>
+            </div>
+            <button class="btn btn-xs" onclick="gotoPage(state.currentPage - 1)">◀ 上一页</button>
+            <div class="page-jump">
+              <input type="number" id="page-jump-input" min="1" value="1" onchange="gotoPage(parseInt(this.value, 10) || 1)">
+              <span>/ <span id="total-pages-label">1</span></span>
+            </div>
+            <button class="btn btn-xs" onclick="gotoPage(state.currentPage + 1)">下一页 ▶</button>
+          </div>
+
+          <div class="bar-group">
+            <button class="btn btn-xs btn-soft" id="btn-pdf-crop" onclick="toggleCropMode()" title="在左侧 PDF 原稿上拖框截取高清图（自动去黄增清并插入编辑器）">✂️ 框选截图</button>
+            <button class="btn btn-xs" onclick="setBoundary('start')" title="将当前页设为识别起始页">设为起始页</button>
+            <button class="btn btn-xs" onclick="setBoundary('end')" title="将当前页设为识别结束页">设为结束页</button>
+            <button class="btn btn-xs" onclick="changeZoom(-15)">－</button>
+            <span id="zoom-label" style="font-size:12px;font-weight:700;min-width:42px;text-align:center;">92%</span>
+            <button class="btn btn-xs" onclick="changeZoom(15)">＋</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 可拖拽分隔条 -->
+      <div class="splitter" id="splitter"></div>
+
+      <!-- 右栏：识别结果对照与编辑区 -->
+      <section class="pane pane-right" id="pane-right">
+        <div class="pane-bar">
+          <div class="bar-group">
+            <select class="sel-compact" id="job-select" onchange="onJobSelectChange()" style="max-width:250px;">
+              <option value="">暂无识别记录</option>
+            </select>
+            <button class="btn btn-xs btn-danger" id="btn-delete-active-job" onclick="deleteActiveJob()" style="display:none;" title="删除当前选中的这条 OCR 识别记录及本地输出缓存">🗑 删除记录</button>
+
+            <div class="seg-ctrl">
+              <button id="tab-render" class="active" onclick="setResultMode('render')" title="直接在右侧渲染页面里点着改文字、表格、标蓝加粗">✍ 直接编辑</button>
+              <button id="tab-split" onclick="setResultMode('split')" title="左 PDF 原稿 + 中源码 + 右实时预览">三栏源码</button>
+              <button id="tab-markdown" onclick="setResultMode('markdown')">纯源码</button>
+            </div>
+
+            <span class="badge mineru" id="window-range-tag" style="display:none;" title="超大文档自动按 30 页连续窗口加载以保证三栏流畅零卡顿"></span>
+
+            <button class="btn btn-xs btn-soft" id="btn-sync-scroll" onclick="toggleSyncScroll()" title="开启后三栏滚动与页码自动双向同步">🔗 同步: 开</button>
+          </div>
+
+          <div class="bar-group">
+            <button class="btn btn-xs btn-soft" id="btn-polish-md" onclick="polishCurrentJob()" style="display:none;" title="纯本地 0 Token 一键精修：按云端版面坐标比例去除页眉页脚、修复伪表头、表格内序号换行、选择题 A/B/C/D 分行、去除超长误加粗">🧹 排版精修</button>
+            <button class="btn btn-xs btn-soft" id="btn-enhance-imgs" onclick="enhanceCurrentJobImages()" style="display:none;" title="纯本地 0 Token 批量将偏黄扫描插图漂白成纯白底并锐化文字线条">✨ 插图去黄</button>
+            <button class="btn btn-xs" id="btn-revert-imgs" onclick="revertCurrentJobImages()" style="display:none;" title="还原为未经处理的原始扫描插图">↩ 还原原图</button>
+            <div class="menu-wrap" id="style-menu">
+              <button class="btn btn-xs" onclick="toggleMenu('style-menu', event)" title="蓝字强调 / 首行缩进 / 复制全文">🎨 样式 ▾</button>
+              <div class="menu-pop">
+                <button class="btn btn-xs" id="btn-blue-emph" onclick="toggleBlueEmphasis()" title="将正文加粗重点渲染为教材深蓝色强调样式">🎨 蓝字强调</button>
+                <button class="btn btn-xs" id="btn-indent-2em" onclick="toggleIndent2em()" title="统一中文正文段落首行缩进两格（自动跳过选项、图注与脚注）">¶ 首行缩进</button>
+                <div class="menu-sep"></div>
+                <button class="btn btn-xs" onclick="copyCurrentMarkdown()">📋 复制全文 Markdown</button>
+              </div>
+            </div>
+            <span class="bar-sep"></span>
+            <button class="btn btn-xs" onclick="triggerImportMd()" title="导入外部脚本处理过的 .md 或 pages.json，与左侧原 PDF 对照查看效果（带页码标记可逐页对齐）">📥 导入MD</button>
+            <div class="menu-wrap" id="export-menu" style="display:none;">
+              <button class="btn btn-xs" onclick="toggleMenu('export-menu', event)">⬇ 导出 ▾</button>
+              <div class="menu-pop">
+                <a class="btn btn-xs" id="btn-dl-md" href="#">⬇ 合并稿 .md</a>
+                <a class="btn btn-xs" id="btn-dl-rawmd" href="#" title="带 <!-- page N --> 页码标记，外部脚本处理后可按页导回工作台">⬇ 带页码 .md（可导回）</a>
+                <a class="btn btn-xs" id="btn-dl-json" href="#" title="逐页 Markdown + 版面 bbox 坐标（pages.json），可用于按比例去页眉等二次处理">⬇ 逐页 .json（含版面坐标）</a>
+                <a class="btn btn-xs" id="btn-dl-jsonl" href="#" title="云端 API 返回的原始 JSONL（版面分析 + OCR 明细）">⬇ 云端原始 .jsonl</a>
+                <div class="menu-sep"></div>
+                <a class="btn btn-xs" id="btn-open-html" href="#" target="_blank">🖨 独立预览 / 打印PDF</a>
+                <button class="btn btn-xs" onclick="openFolder(state.activeJobId)">📂 打开输出文件夹</button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-xs" id="btn-save-md" onclick="saveEditedMarkdown()" style="display:none;">💾 保存修改</button>
+          </div>
+        </div>
+
+        <!-- 实时任务进度条 -->
+        <div class="live-banner" id="live-banner">
+          <div class="live-banner-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="badge running" id="live-badge">识别中</span>
+              <span id="live-msg" style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span id="live-pct" style="font-weight:800;color:var(--primary);">0%</span>
+              <button class="btn btn-danger btn-xs" onclick="cancelActiveJob()">取消</button>
+            </div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="live-prog-fill" style="width:0%"></div></div>
+        </div>
+
+        <!-- 右栏所见即所得快捷工具条（直接编辑模式下常驻） -->
+        <div class="wysiwyg-bar show" id="wysiwyg-bar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <b>✍ 所见即所得</b>
+            <button class="btn btn-xs btn-soft" onmousedown="event.preventDefault()" onclick="wysiwygWrapSelection('hl')" title="选中文字直接蓝色加粗 (Ctrl+H)">🎨 标蓝 (Ctrl+H)</button>
+            <button class="btn btn-xs" onmousedown="event.preventDefault()" onclick="wysiwygWrapSelection('strong')" title="选中文字直接黑色加粗 (Ctrl+B)"><b>B</b> 加粗 (Ctrl+B)</button>
+            <button class="btn btn-xs" onmousedown="event.preventDefault()" onclick="wysiwygUnwrapSelection()" title="清除光标所在处的蓝字或加粗">× 清格式</button>
+            <button class="btn btn-xs btn-soft" onclick="toggleCropMode()" title="在左侧 PDF 拖框截取高清图并插入">✂️ 框选截图</button>
+          </div>
+          <span style="color:#475569;">直接点击正文/表格修改 · 拖动表格竖线调列宽 · <b>Ctrl+S</b> 保存</span>
+        </div>
+
+        <!-- 右栏主体：支持直接编辑 / 三栏源码 / 纯源码 -->
+        <div class="right-body" id="right-body">
+          <!-- Markdown 编辑栏 -->
+          <div class="editor-col" id="editor-col">
+            <div class="editor-col-head">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span>源码编辑</span>
+                <button class="btn btn-xs btn-soft" onclick="wrapEditorSelection('<span class=&quot;hl&quot;>', '</span>')" title="选中文字一键蓝色加粗 (Ctrl+H)">🎨 标蓝</button>
+                <button class="btn btn-xs" onclick="wrapEditorSelection('<strong>', '</strong>')" title="选中文字一键黑色加粗 (Ctrl+B)"><b>B</b> 加粗</button>
+                <button class="btn btn-xs" onclick="insertEditorText('<br>\n')" title="在光标处插入换行标签">↵ 换行</button>
+                <button class="btn btn-xs btn-soft" id="btn-ed-crop" onclick="toggleCropMode()" title="在左侧 PDF 原稿上鼠标拖框截取高清图，自动替换编辑器中选中的旧图或插入光标处">✂️ 框选截图</button>
+              </div>
+              <span id="editor-dirty-tag" style="color:var(--amber);display:none;">● 未保存</span>
+            </div>
+            <textarea class="md-editor" id="md-editor" placeholder="这里显示识别后的 Markdown 源码，可直接编辑并保存..."></textarea>
+          </div>
+
+          <!-- 编辑与预览之间的分隔条（仅三栏模式显示） -->
+          <div class="splitter" id="splitter-inner" style="display:none;"></div>
+
+          <!-- 渲染预览容器 -->
+          <div class="result-stage" id="result-render-stage">
+            <div class="result-empty" id="result-empty">
+              <div style="font-size:34px;">✨</div>
+              <div style="font-size:15px;font-weight:700;color:#334155;">当前页尚未识别</div>
+              <div style="font-size:13px;max-width:360px;">在左侧选好页码范围（例如第 1 至 5 页），点击「开始识别」，识别后的排版、表格、公式与插图将实时显示在这里。</div>
+              <button class="btn btn-violet" onclick="ocrCurrentPageNow()">⚡ 立即识别当前第 <span id="empty-cur-page">1</span> 页</button>
+            </div>
+            <div class="md-render" id="md-render" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 隐藏文件选择器 -->
+  <input type="file" id="hidden-file-input" accept=".pdf,application/pdf" style="display:none">
+  <input type="file" id="import-file-input" accept=".md,.markdown,.txt,.json" style="display:none">
+
+  <!-- 抽屉：任务队列与历史 -->
+  <div class="drawer-mask" id="queue-drawer-mask" onclick="if(event.target===this) toggleQueueDrawer(false)">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <div style="font-weight:800;font-size:15px;">任务队列与识别历史</div>
+          <div id="drawer-summary" style="font-size:12px;color:var(--muted);margin-top:2px;">共 0 个任务</div>
+        </div>
+        <button class="btn btn-xs" onclick="toggleQueueDrawer(false)">✕ 关闭</button>
+      </div>
+      <div class="drawer-body" id="drawer-job-list"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：打开 / 上传 PDF -->
+  <div class="modal-mask" id="upload-modal" onclick="if(event.target===this) closeUploadModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <span>打开或上传 PDF 文档</span>
+        <button class="btn btn-xs" onclick="closeUploadModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="modal-dropzone" style="padding:24px 16px;" onclick="document.getElementById('hidden-file-input').click()">
+          <div style="font-size:28px;margin-bottom:4px;">📄</div>
+          <div style="font-weight:700;">点击选择 PDF 或拖入此处</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">上传后直接进入双栏预览，可先翻页再选定识别范围</div>
+        </div>
+        <div class="form-field">
+          <label>或粘贴本机 PDF 路径（大文件免上传秒开）</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="modal-local-path" placeholder="例如 D:\资料\2027行测讲义.pdf">
+            <button class="btn btn-primary" onclick="loadLocalDoc('modal-local-path')">加载</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：百度 AI Studio API 完整参数设置 -->
+  <div class="modal-mask" id="settings-modal" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <span>百度 AI Studio PaddleOCR 全部参数设置</span>
+        <button class="btn btn-xs" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cfg-grid-2">
+          <div class="form-field">
+            <label for="cfg-token">AI Studio 访问令牌 (Token)</label>
+            <input type="password" id="cfg-token" placeholder="留空则保持当前已保存的 Token">
+            <div class="hint" id="cfg-token-hint">仅保存在本地 workspace/config.json</div>
+          </div>
+          <div class="form-field">
+            <label for="cfg-model">默认云端模型</label>
+            <select id="cfg-model">
+              <option value="PaddleOCR-VL-1.8">PaddleOCR-VL-1.8（复杂版面/公式/表格）</option>
+              <option value="PP-OCRv6">PP-OCRv6（高速通用文字识别）</option>
+              <option value="PP-StructureV3">PP-StructureV3（结构化版面分析）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <div class="cfg-group-title">① 图像预处理</div>
+          <div class="cfg-grid-3">
+            <label class="cfg-check"><input type="checkbox" id="cfg-orient"> 整页方向分类 (Orientation)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-unwarp"> 文本图像矫正 (Unwarping)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-textline-orient"> 文本行方向 (TextlineOrient)</label>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <div class="cfg-group-title">② 版面分析与结构化</div>
+          <div class="cfg-grid-2">
+            <label class="cfg-check"><input type="checkbox" id="cfg-layout-det" checked> 版面区域检测 (useLayoutDetection)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-chart"> 图表数据解析 (useChartRecognition)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-seal"> 印章检测识别 (useSealRecognition)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-ocr-img-blk"> 识别插图内文字 (useOcrForImageBlock)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-merge-tables" checked> 云端合并跨页表 (mergeTables)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-relevel-titles"> 自动标题分级 (relevelTitles)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-restructure-pages"> 多页顺序重构 (restructurePages)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-layout-nms" checked> 版面框去重 (layoutNms)</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-prettify-md" checked> 美化 Markdown (prettifyMarkdown)</label>
+            <div class="form-field" style="margin:0;">
+              <label for="cfg-layout-shape" style="margin-bottom:2px;">版面框模式 (layoutShapeMode)</label>
+              <select id="cfg-layout-shape">
+                <option value="auto">auto（自动）</option>
+                <option value="rect">rect（矩形）</option>
+                <option value="quad">quad（四边形）</option>
+                <option value="poly">poly（多边形）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <div class="cfg-group-title">③ Markdown 忽略标签 (markdownIgnoreLabels · 勾选表示过滤掉)</div>
+          <div class="cfg-grid-3">
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="header" checked> 页眉 (header)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="header_image" checked> 页眉图 (header_image)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="footer" checked> 页脚 (footer)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="footer_image" checked> 页脚图 (footer_image)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="number" checked> 页码 (number)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="aside_text" checked> 旁注 (aside_text)</label>
+            <label class="cfg-check"><input type="checkbox" class="cfg-ignore-lbl" value="footnote"> 脚注 (footnote · 不勾保留解析)</label>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <div class="cfg-group-title">④ PaddleOCR-VL-1.8 视觉大模型推理参数</div>
+          <div class="cfg-grid-3">
+            <div class="form-field">
+              <label for="cfg-prompt-label">promptLabel</label>
+              <input type="text" id="cfg-prompt-label" value="ocr" placeholder="ocr">
+            </div>
+            <div class="form-field">
+              <label for="cfg-temperature">temperature</label>
+              <input type="number" id="cfg-temperature" step="0.05" min="0" max="2" value="0">
+            </div>
+            <div class="form-field">
+              <label for="cfg-top-p">topP</label>
+              <input type="number" id="cfg-top-p" step="0.05" min="0" max="1" value="1">
+            </div>
+            <div class="form-field">
+              <label for="cfg-rep-penalty">repetitionPenalty</label>
+              <input type="number" id="cfg-rep-penalty" step="0.05" min="0.5" max="2" value="1">
+            </div>
+            <div class="form-field">
+              <label for="cfg-min-pixels">minPixels</label>
+              <input type="number" id="cfg-min-pixels" step="1000" value="147384">
+            </div>
+            <div class="form-field">
+              <label for="cfg-max-pixels">maxPixels</label>
+              <input type="number" id="cfg-max-pixels" step="10000" value="2822400">
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-group">
+          <div class="cfg-group-title">⑤ 本地后处理与分批切片</div>
+          <div class="cfg-grid-2">
+            <label class="cfg-check"><input type="checkbox" id="cfg-filter-hf-img" checked> 本地二次过滤页眉/页脚装饰图</label>
+            <label class="cfg-check"><input type="checkbox" id="cfg-enhance-img" checked> 本地插图去黄漂白 + 锐化（0 Token）</label>
+          </div>
+          <div class="form-field" style="max-width:220px;">
+            <label for="cfg-chunk">默认每批切片页数</label>
+            <input type="number" id="cfg-chunk" min="1" max="100" value="20">
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeSettingsModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveConfig()">保存全部设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="crop-rect" id="crop-rect"></div>
+
+<script>
+const STATUS_LABEL = {
+  queued: '排队中',
+  running: '识别中',
+  done: '已完成',
+  error: '出错',
+  cancelled: '已取消',
+  paused: '已中断'
+};
+
+const state = {
+  docs: [],
+  jobs: [],
+  paddle: { tokenSet: false, tokenMasked: '', defaultModel: 'PaddleOCR-VL-1.8' },
+  paddleOptions: {},
+  mineru: { ready: false, message: '按需启动' },
+  activeDocId: null,
+  activeJobId: null,
+  activeJobSummary: null,
+  activeContent: { hasContent: false, markdown: '', html: '', windowPages: [], windowStart: 0, windowEnd: 0, totalJobPages: 0 },
+  currentPage: 1,
+  zoom: 92,
+  pdfViewMode: 'continuous', // 'continuous' | 'single'
+  cropMode: false,
+  resultMode: 'render',   // 默认右栏直接编辑: 'render' | 'split' | 'markdown'
+  thumbsCollapsed: false,
+  syncScroll: true,
+  blueEmphasis: false,
+  indent2em: true,
+  selectedPageSet: new Set([1]),
+  lastFetchedJobStamp: '',
+  lastRenderedKey: ''
+};
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function getActiveDoc() {
+  return state.docs.find(d => d.id === state.activeDocId) || null;
+}
+
+function getDocJobs(docId) {
+  return state.jobs.filter(j => j.docId === docId);
+}
+
+function parsePageSpec(spec, total) {
+  const s = (spec || 'all').trim().toLowerCase();
+  const out = [];
+  const seen = new Set();
+  if (!s || s === 'all') {
+    for (let i = 1; i <= total; i++) out.push(i);
+    return out;
+  }
+  for (const part of s.split(/[,，\s]+/)) {
+    if (!part) continue;
+    if (part.includes('-')) {
+      const [aS, bS] = part.split('-', 2);
+      const a = Math.max(1, parseInt(aS, 10) || 1);
+      const b = Math.min(total, parseInt(bS, 10) || total);
+      for (let p = a; p <= b; p++) {
+        if (!seen.has(p)) { seen.add(p); out.push(p); }
+      }
+    } else {
+      const p = parseInt(part, 10);
+      if (p >= 1 && p <= total && !seen.has(p)) { seen.add(p); out.push(p); }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 选页联动
+// ---------------------------------------------------------------------------
+
+function updateStartButtonText() {
+  const doc = getActiveDoc();
+  const btn = document.getElementById('btn-start-ocr');
+  if (!doc) return;
+  const spec = document.getElementById('range-spec').value.trim();
+  const pages = parsePageSpec(spec, doc.totalPages);
+  state.selectedPageSet = new Set(pages);
+  btn.textContent = pages.length ? `▶ 开始识别 (${pages.length} 页)` : '▶ 页码无效';
+  btn.disabled = pages.length === 0;
+  document.getElementById('thumb-selected-count').textContent = `已选 ${pages.length}/${doc.totalPages}`;
+  highlightThumbs();
+}
+
+function syncFromStartEnd() {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  let a = Math.max(1, Math.min(doc.totalPages, parseInt(document.getElementById('range-start').value, 10) || 1));
+  let b = Math.max(1, Math.min(doc.totalPages, parseInt(document.getElementById('range-end').value, 10) || a));
+  if (a > b) b = a;
+  document.getElementById('range-spec').value = (a === 1 && b === doc.totalPages) ? 'all' : (a === b ? String(a) : `${a}-${b}`);
+  updateStartButtonText();
+}
+
+function syncFromSpecText() {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  const pages = parsePageSpec(document.getElementById('range-spec').value, doc.totalPages);
+  if (pages.length) {
+    document.getElementById('range-start').value = pages[0];
+    document.getElementById('range-end').value = pages[pages.length - 1];
+  }
+  updateStartButtonText();
+}
+
+function quickRange(mode) {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  if (mode === 'current') {
+    document.getElementById('range-start').value = state.currentPage;
+    document.getElementById('range-end').value = state.currentPage;
+    document.getElementById('range-spec').value = String(state.currentPage);
+  } else if (mode === 'first10') {
+    const end = Math.min(10, doc.totalPages);
+    document.getElementById('range-start').value = 1;
+    document.getElementById('range-end').value = end;
+    document.getElementById('range-spec').value = `1-${end}`;
+  } else {
+    document.getElementById('range-start').value = 1;
+    document.getElementById('range-end').value = doc.totalPages;
+    document.getElementById('range-spec').value = 'all';
+  }
+  updateStartButtonText();
+}
+
+function setBoundary(which) {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  const sEl = document.getElementById('range-start');
+  const eEl = document.getElementById('range-end');
+  if (which === 'start') {
+    sEl.value = state.currentPage;
+    if ((parseInt(eEl.value, 10) || 1) < state.currentPage) eEl.value = state.currentPage;
+    toast(`已将第 ${state.currentPage} 页设为起始页`);
+  } else {
+    eEl.value = state.currentPage;
+    if ((parseInt(sEl.value, 10) || 1) > state.currentPage) sEl.value = state.currentPage;
+    toast(`已将第 ${state.currentPage} 页设为结束页`);
+  }
+  syncFromStartEnd();
+}
+
+// ---------------------------------------------------------------------------
+// 文档加载、缩略图与 PDF 预览
+// ---------------------------------------------------------------------------
+
+function openDoc(docId, preferJobId = null) {
+  const doc = state.docs.find(d => d.id === docId);
+  if (!doc) return;
+  const changed = state.activeDocId !== docId;
+  state.activeDocId = docId;
+
+  document.getElementById('welcome-view').style.display = 'none';
+  document.getElementById('workbench-view').style.display = 'flex';
+  document.getElementById('doc-picker').style.display = 'flex';
+  document.getElementById('btn-toggle-thumbs').style.display = 'inline-flex';
+  document.getElementById('thumb-rail').style.display = state.thumbsCollapsed ? 'none' : 'flex';
+
+  renderDocPicker();
+  document.getElementById('total-pages-label').textContent = doc.totalPages;
+  document.getElementById('range-start').max = doc.totalPages;
+  document.getElementById('range-end').max = doc.totalPages;
+  document.getElementById('page-jump-input').max = doc.totalPages;
+
+  if (changed) {
+    state.currentPage = 1;
+    const defEnd = Math.min(5, doc.totalPages);
+    document.getElementById('range-start').value = 1;
+    document.getElementById('range-end').value = defEnd;
+    document.getElementById('range-spec').value = defEnd === doc.totalPages ? 'all' : `1-${defEnd}`;
+    buildThumbnails(doc);
+    buildContinuousPdfPages(doc);
+  }
+
+  const docJobs = getDocJobs(docId);
+  if (preferJobId && docJobs.some(j => j.id === preferJobId)) {
+    state.activeJobId = preferJobId;
+  } else if (!state.activeJobId || !docJobs.some(j => j.id === state.activeJobId)) {
+    state.activeJobId = docJobs.length ? docJobs[0].id : null;
+  }
+
+  renderJobSelect();
+  updateStartButtonText();
+  gotoPage(state.currentPage);
+  if (state.activeJobId) {
+    loadJobSummary(state.activeJobId, true);
+  } else {
+    state.activeJobSummary = null;
+    state.activeContent = { hasContent: false, markdown: '', html: '', windowPages: [], windowStart: 0, windowEnd: 0, totalJobPages: 0 };
+    renderResultView(true);
+  }
+  if (state.resultMode === 'split') {
+    document.getElementById('pane-left').style.flex = '0 0 34%';
+  }
+}
+
+let thumbObserver = null;
+const thumbQueue = [];
+let thumbLoadingCount = 0;
+const THUMB_MAX_CONCURRENT = 2;
+
+function pumpThumbQueue() {
+  while (thumbLoadingCount < THUMB_MAX_CONCURRENT && thumbQueue.length > 0) {
+    const img = thumbQueue.shift();
+    if (!img || !img.isConnected || img.dataset.loaded === '1') continue;
+    const src = img.dataset.src;
+    if (!src) continue;
+    thumbLoadingCount++;
+    img.dataset.loaded = '1';
+    const done = () => {
+      thumbLoadingCount = Math.max(0, thumbLoadingCount - 1);
+      pumpThumbQueue();
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = src;
+  }
+}
+
+function buildThumbnails(doc) {
+  if (thumbObserver) {
+    thumbObserver.disconnect();
+    thumbObserver = null;
+  }
+  thumbQueue.length = 0;
+
+  const list = document.getElementById('thumb-list');
+  const html = [];
+  for (let p = 1; p <= doc.totalPages; p++) {
+    html.push(`
+      <div class="thumb-card" id="thumb-${p}" onclick="gotoPage(${p})">
+        <img data-src="/api/docs/${doc.id}/thumb/${p}" alt="第 ${p} 页">
+        <div class="thumb-meta">
+          <span>P.${p}</span>
+          <span class="thumb-done-slot" id="thumb-done-${p}"></span>
+        </div>
+      </div>`);
+  }
+  list.innerHTML = html.join('');
+
+  // 仅加载当前可见区域内的缩略图，且最多并发 2 个，绝不抢占主图与接口连接
+  thumbObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target;
+      if (img.dataset.loaded === '1' || img.dataset.queued === '1') continue;
+      img.dataset.queued = '1';
+      thumbQueue.push(img);
+    }
+    pumpThumbQueue();
+  }, { root: list, rootMargin: '120px 0px' });
+
+  list.querySelectorAll('img[data-src]').forEach(img => thumbObserver.observe(img));
+  highlightThumbs();
+}
+
+function highlightThumbs() {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  const doneSet = new Set((state.activeJobSummary && state.activeJobSummary.pageNumbers) || []);
+  for (let p = 1; p <= doc.totalPages; p++) {
+    const el = document.getElementById(`thumb-${p}`);
+    if (!el) continue;
+    const isActive = p === state.currentPage;
+    const isInRange = state.selectedPageSet.has(p);
+    if (el.classList.contains('active') !== isActive) el.classList.toggle('active', isActive);
+    if (el.classList.contains('in-range') !== isInRange) el.classList.toggle('in-range', isInRange);
+    const slot = document.getElementById(`thumb-done-${p}`);
+    if (slot) {
+      const hasDone = doneSet.has(p);
+      if (slot.dataset.done !== (hasDone ? '1' : '0')) {
+        slot.dataset.done = hasDone ? '1' : '0';
+        slot.innerHTML = hasDone ? '<span class="thumb-done-dot" title="该页已识别">✓</span>' : '';
+      }
+    }
+  }
+}
+
+let pdfPageObserver = null;
+const pdfPageQueue = [];
+let pdfPageLoadingCnt = 0;
+const PDF_PAGE_MAX_CONCURRENT = 2;
+
+function pumpPdfPageQueue() {
+  while (pdfPageLoadingCnt < PDF_PAGE_MAX_CONCURRENT && pdfPageQueue.length > 0) {
+    const img = pdfPageQueue.shift();
+    if (!img || !img.isConnected || img.dataset.loaded === '1') continue;
+    const src = img.dataset.src;
+    if (!src) continue;
+    pdfPageLoadingCnt++;
+    img.dataset.loaded = '1';
+    const done = () => {
+      img.classList.add('loaded');
+      pdfPageLoadingCnt = Math.max(0, pdfPageLoadingCnt - 1);
+      pumpPdfPageQueue();
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = src;
+  }
+}
+
+function loadContinuousPageNow(p) {
+  const img = document.getElementById(`pdf-cont-img-${p}`);
+  if (!img || img.dataset.loaded === '1') return;
+  const src = img.dataset.src;
+  if (!src) return;
+  img.dataset.loaded = '1';
+  img.onload = () => img.classList.add('loaded');
+  img.src = src;
+}
+
+function buildContinuousPdfPages(doc) {
+  if (pdfPageObserver) {
+    pdfPageObserver.disconnect();
+    pdfPageObserver = null;
+  }
+  pdfPageQueue.length = 0;
+
+  const box = document.getElementById('pdf-continuous-list');
+  const stage = document.getElementById('pdf-stage');
+  const parts = [];
+  for (let p = 1; p <= doc.totalPages; p++) {
+    parts.push(`
+      <div class="pdf-page-slot" id="pdf-slot-${p}" data-page="${p}" style="width:${state.zoom}%;">
+        <div class="pdf-page-slot-head">
+          <span>第 ${p} 页 / 共 ${doc.totalPages} 页</span>
+          <span style="cursor:pointer;color:var(--primary);" onclick="state.currentPage=${p};setBoundary('start')">设为起始</span>
+        </div>
+        <img id="pdf-cont-img-${p}" data-src="/api/docs/${doc.id}/page/${p}?dpi=120" alt="第 ${p} 页">
+      </div>`);
+  }
+  box.innerHTML = parts.join('');
+
+  pdfPageObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target;
+      if (img.dataset.loaded === '1' || img.dataset.queued === '1') continue;
+      img.dataset.queued = '1';
+      pdfPageQueue.push(img);
+    }
+    pumpPdfPageQueue();
+  }, { root: stage, rootMargin: '900px 0px' });
+
+  box.querySelectorAll('img[data-src]').forEach(img => pdfPageObserver.observe(img));
+  applyPdfViewModeDom();
+}
+
+function applyPdfViewModeDom() {
+  const isCont = state.pdfViewMode === 'continuous';
+  document.getElementById('pdf-continuous-list').style.display = isCont ? 'flex' : 'none';
+  document.getElementById('pdf-img-wrap').style.display = isCont ? 'none' : 'block';
+  const bCont = document.getElementById('pdf-mode-cont');
+  const bSin = document.getElementById('pdf-mode-single');
+  if (bCont) bCont.classList.toggle('active', isCont);
+  if (bSin) bSin.classList.toggle('active', !isCont);
+}
+
+function setPdfViewMode(mode) {
+  state.pdfViewMode = mode === 'single' ? 'single' : 'continuous';
+  applyPdfViewModeDom();
+  if (state.pdfViewMode === 'continuous') {
+    const slot = document.getElementById(`pdf-slot-${state.currentPage}`);
+    if (slot) {
+      loadContinuousPageNow(state.currentPage);
+      document.getElementById('pdf-stage').scrollTop = Math.max(0, slot.offsetTop - 12);
+    }
+  } else {
+    const doc = getActiveDoc();
+    if (doc) {
+      document.getElementById('pdf-page-img').src = `/api/docs/${doc.id}/page/${state.currentPage}?dpi=120`;
+    }
+  }
+  toast(state.pdfViewMode === 'continuous' ? '左栏已切换：连续滚动模式' : '左栏已切换：单页翻阅模式');
+}
+
+function getPdfPageMap(stage) {
+  const slots = Array.from(stage.querySelectorAll('.pdf-page-slot[data-page]'));
+  if (!slots.length) return [];
+  const totalH = Math.max(1, stage.scrollHeight);
+  const out = [];
+  for (let i = 0; i < slots.length; i++) {
+    const p = parseInt(slots[i].dataset.page || '0', 10);
+    const top = slots[i].offsetTop;
+    const nextTop = i + 1 < slots.length ? slots[i + 1].offsetTop : totalH;
+    out.push({ page: p, top, height: Math.max(1, nextTop - top) });
+  }
+  return out;
+}
+
+function gotoPage(p, fromSyncScroll = false) {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  const clamped = Math.max(1, Math.min(doc.totalPages, p));
+  const changed = state.currentPage !== clamped;
+  state.currentPage = clamped;
+  document.getElementById('page-jump-input').value = clamped;
+  document.getElementById('empty-cur-page').textContent = clamped;
+
+  if (state.pdfViewMode === 'continuous') {
+    loadContinuousPageNow(clamped);
+    if (!fromSyncScroll) {
+      const slot = document.getElementById(`pdf-slot-${clamped}`);
+      if (slot) {
+        lockScrollSync('pdf');
+        document.getElementById('pdf-stage').scrollTo({ top: Math.max(0, slot.offsetTop - 12), behavior: 'smooth' });
+      }
+    }
+  } else {
+    const img = document.getElementById('pdf-page-img');
+    const nextSrc = `/api/docs/${doc.id}/page/${clamped}?dpi=120`;
+    if (!img.src.endsWith(nextSrc)) img.src = nextSrc;
+  }
+  highlightThumbs();
+
+  const activeThumb = document.getElementById(`thumb-${clamped}`);
+  if (activeThumb) {
+    activeThumb.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }
+  if (!fromSyncScroll && state.activeJobId) {
+    const winPages = (state.activeContent && state.activeContent.windowPages) || [];
+    const hasInWindow = winPages.includes(clamped);
+    if (winPages.length && !hasInWindow && state.activeContent.isWindowed) {
+      fetchActiveContent(clamped, true);
+    } else if (state.syncScroll && changed) {
+      scrollBothToPage(clamped);
+    }
+  }
+}
+
+function toggleSyncScroll() {
+  state.syncScroll = !state.syncScroll;
+  const btn = document.getElementById('btn-sync-scroll');
+  if (btn) {
+    btn.textContent = state.syncScroll ? '🔗 同步: 开' : '🔗 同步: 关';
+    btn.classList.toggle('btn-soft', state.syncScroll);
+  }
+  toast(state.syncScroll ? '已开启三栏同步滚动与页码联动' : '已暂停同步滚动');
+}
+
+let _cachedEditorMapKey = '';
+let _cachedEditorMap = [];
+
+function getEditorPageMap(editor) {
+  const text = editor.value || '';
+  if (!text) return [];
+  const key = `${text.length}|${editor.clientWidth}|${editor.scrollHeight}`;
+  if (key === _cachedEditorMapKey && _cachedEditorMap.length) {
+    return _cachedEditorMap;
+  }
+
+  const re = /<!--\s*page\s+(\d+)(?:\s+of\s+\d+)?\s*-->/gi;
+  const matches = [...text.matchAll(re)];
+  if (!matches.length) return [];
+
+  // 用与 textarea 完全同宽同字体的离屏镜像层精确测量每个 <!-- page N --> 的真实像素 Y 坐标（含自动换行）
+  let mirror = document.getElementById('__md-editor-mirror');
+  if (!mirror) {
+    mirror = document.createElement('div');
+    mirror.id = '__md-editor-mirror';
+    mirror.style.cssText = 'position:fixed;top:-99999px;left:-99999px;visibility:hidden;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;box-sizing:border-box;';
+    document.body.appendChild(mirror);
+  }
+  const cs = window.getComputedStyle(editor);
+  mirror.style.width = `${editor.clientWidth}px`;
+  mirror.style.fontFamily = cs.fontFamily;
+  mirror.style.fontSize = cs.fontSize;
+  mirror.style.lineHeight = cs.lineHeight;
+  mirror.style.padding = cs.padding;
+  mirror.style.letterSpacing = cs.letterSpacing;
+
+  const frag = document.createDocumentFragment();
+  let lastIdx = 0;
+  for (const m of matches) {
+    if (m.index > lastIdx) {
+      frag.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+    }
+    const marker = document.createElement('span');
+    marker.dataset.page = m[1];
+    marker.textContent = m[0];
+    frag.appendChild(marker);
+    lastIdx = m.index + m[0].length;
+  }
+  if (lastIdx < text.length) {
+    frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+  }
+  mirror.innerHTML = '';
+  mirror.appendChild(frag);
+
+  const totalH = Math.max(1, mirror.scrollHeight);
+  const scale = editor.scrollHeight > 0 ? (editor.scrollHeight / totalH) : 1;
+  const spans = Array.from(mirror.querySelectorAll('span[data-page]'));
+  const out = [];
+  for (let i = 0; i < spans.length; i++) {
+    const p = parseInt(spans[i].dataset.page || '0', 10);
+    const top = spans[i].offsetTop * scale;
+    const nextTop = (i + 1 < spans.length ? spans[i + 1].offsetTop : totalH) * scale;
+    out.push({ page: p, top, height: Math.max(1, nextTop - top) });
+  }
+  _cachedEditorMapKey = key;
+  _cachedEditorMap = out;
+  return out;
+}
+
+function getPreviewPageMap(stage) {
+  const anchors = Array.from(stage.querySelectorAll('.page-anchor[data-page]'));
+  if (!anchors.length) return [];
+  const totalH = Math.max(1, stage.scrollHeight);
+  const out = [];
+  for (let i = 0; i < anchors.length; i++) {
+    const p = parseInt(anchors[i].dataset.page || '0', 10);
+    const top = anchors[i].offsetTop;
+    const nextTop = i + 1 < anchors.length ? anchors[i + 1].offsetTop : totalH;
+    out.push({ page: p, top, height: Math.max(1, nextTop - top) });
+  }
+  return out;
+}
+
+function locatePageFrac(pageMap, scrollTop) {
+  if (!pageMap.length) return null;
+  let cur = pageMap[0];
+  for (const item of pageMap) {
+    if (item.top <= scrollTop + 24) cur = item;
+    else break;
+  }
+  const frac = Math.max(0, Math.min(1, (scrollTop - cur.top) / cur.height));
+  return { page: cur.page, frac };
+}
+
+function scrollMapToPageFrac(el, pageMap, page, frac, smooth = false) {
+  if (!el || el.offsetParent === null || !pageMap.length) return;
+  const item = pageMap.find(x => x.page === page);
+  if (!item) return;
+  const target = Math.max(0, item.top + frac * item.height);
+  if (smooth) el.scrollTo({ top: target, behavior: 'smooth' });
+  else el.scrollTop = Math.round(target);
+}
+
+function scrollBothToPage(pageNum) {
+  const stage = document.getElementById('result-render-stage');
+  const editor = document.getElementById('md-editor');
+  lockScrollSync('pdf');
+  const pMap = getPreviewPageMap(stage);
+  const eMap = getEditorPageMap(editor);
+  scrollMapToPageFrac(stage, pMap, pageNum, 0, true);
+  scrollMapToPageFrac(editor, eMap, pageNum, 0, false);
+}
+
+function changeZoom(delta) {
+  state.zoom = Math.max(50, Math.min(200, state.zoom + delta));
+  document.getElementById('pdf-img-wrap').style.width = `${state.zoom}%`;
+  document.querySelectorAll('.pdf-page-slot').forEach(el => { el.style.width = `${state.zoom}%`; });
+  document.getElementById('zoom-label').textContent = `${state.zoom}%`;
+}
+
+function toggleThumbRail() {
+  state.thumbsCollapsed = !state.thumbsCollapsed;
+  document.getElementById('thumb-rail').style.display = state.thumbsCollapsed ? 'none' : 'flex';
+}
+
+function toggleAdvBar() {
+  document.getElementById('adv-bar').classList.toggle('open');
+}
+
+// ---------------------------------------------------------------------------
+// 识别任务启动与结果渲染
+// ---------------------------------------------------------------------------
+
+function getSelectedEngine() {
+  const val = document.getElementById('engine-select').value || 'paddle:PaddleOCR-VL-1.8';
+  const [eng, sub] = val.split(':');
+  return {
+    engine: eng === 'mineru' ? 'mineru' : 'paddle',
+    paddleModel: eng === 'paddle' ? sub : 'PaddleOCR-VL-1.8',
+    tier: eng === 'mineru' ? sub : 'standard'
+  };
+}
+
+function onEngineChange() {
+  const sel = getSelectedEngine();
+  if (sel.engine === 'paddle' && !state.paddle.tokenSet) {
+    toast('提示：使用百度云端模型需先配置 AI Studio Token');
+  }
+}
+
+async function startOcrForSelected(overrideSpec = null) {
+  const doc = getActiveDoc();
+  if (!doc) return;
+  const sel = getSelectedEngine();
+  if (sel.engine === 'paddle' && !state.paddle.tokenSet) {
+    toast('请先填写百度 AI Studio 访问令牌');
+    openSettingsModal();
+    return;
+  }
+
+  const mergedPaddleOpts = Object.assign({}, state.paddleOptions || {}, {
+    useChartRecognition: document.getElementById('opt-chart').checked,
+    useDocUnwarping: document.getElementById('opt-unwarp').checked,
+    useDocOrientationClassify: document.getElementById('opt-orient').checked,
+    keepFootnotes: document.getElementById('opt-footnotes').checked,
+    filterHeaderFooterImages: document.getElementById('opt-filter-hf-img').checked,
+    enhanceImages: document.getElementById('opt-enhance-img').checked,
+  });
+  // 将快捷栏的「保留脚注」状态同步进 markdownIgnoreLabels
+  if (Array.isArray(mergedPaddleOpts.markdownIgnoreLabels)) {
+    const lbls = new Set(mergedPaddleOpts.markdownIgnoreLabels);
+    if (mergedPaddleOpts.keepFootnotes) lbls.delete('footnote');
+    else lbls.add('footnote');
+    mergedPaddleOpts.markdownIgnoreLabels = Array.from(lbls);
+  }
+  const pagesSpec = (overrideSpec || document.getElementById('range-spec').value || 'all').trim();
+  const payload = {
+    docId: doc.id,
+    pagesSpec,
+    engine: sel.engine,
+    paddleModel: sel.paddleModel,
+    paddleOptions: mergedPaddleOpts,
+    tier: sel.tier,
+    chunkSize: Math.max(1, Math.min(100, parseInt(document.getElementById('opt-chunk').value || '20', 10) || 20)),
+    mergeTables: document.getElementById('opt-merge').checked,
+  };
+
+  try {
+    const resp = await fetch('/api/jobs/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '提交识别任务失败');
+      return;
+    }
+    state.activeJobId = data.job.id;
+    state.activeJobSummary = null;
+    state.activeContent = { hasContent: false, markdown: '', html: '' };
+    toast(`已加入识别队列：${sel.engine === 'paddle' ? sel.paddleModel : 'MinerU'}（${pagesSpec}）`);
+    await refreshStatus();
+  } catch (e) {
+    alert('提交失败：' + e.message);
+  }
+}
+
+function ocrCurrentPageNow() {
+  startOcrForSelected(String(state.currentPage));
+}
+
+async function loadJobSummary(jobId, force = false) {
+  if (!jobId) return;
+  const job = state.jobs.find(j => j.id === jobId);
+  const stamp = job ? `${job.id}:${job.status}:${job.donePages}:${job.chars}:${job.imagesRestored || 0}:${job.restoringImages ? 1 : 0}` : jobId;
+  if (!force && stamp === state.lastFetchedJobStamp) return;
+
+  try {
+    const resp = await fetch(`/api/jobs/${jobId}/result`);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    state.activeJobSummary = data;
+    state.lastFetchedJobStamp = stamp;
+    highlightThumbs();
+    await fetchActiveContent();
+  } catch (e) {}
+}
+
+let contentFetchSeq = 0;
+async function fetchActiveContent(aroundPage = null, scrollToPageAfter = false) {
+  const jobId = state.activeJobId;
+  const tag = document.getElementById('window-range-tag');
+  if (!jobId) {
+    state.activeContent = { hasContent: false, markdown: '', html: '', windowPages: [], windowStart: 0, windowEnd: 0, totalJobPages: 0 };
+    if (tag) tag.style.display = 'none';
+    renderResultView(true);
+    return;
+  }
+  const targetP = aroundPage || state.currentPage || 1;
+  const seq = ++contentFetchSeq;
+  try {
+    const url = `/api/jobs/${jobId}/full?around_page=${targetP}&window=30`;
+    const resp = await fetch(url);
+    if (!resp.ok || seq !== contentFetchSeq) return;
+    const data = await resp.json();
+    if (seq !== contentFetchSeq) return;
+    state.activeContent = {
+      hasContent: Boolean(data.found),
+      markdown: data.markdown || '',
+      html: data.html || '',
+      windowPages: data.windowPages || [],
+      windowStart: data.windowStart || 1,
+      windowEnd: data.windowEnd || 1,
+      totalJobPages: data.totalJobPages || 0,
+      isWindowed: Boolean(data.isWindowed),
+    };
+    if (tag) {
+      if (data.found && data.totalJobPages > 0) {
+        tag.style.display = 'inline-flex';
+        tag.textContent = data.isWindowed
+          ? `第 ${data.windowStart}-${data.windowEnd} 页 / 共 ${data.totalJobPages} 页`
+          : `共 ${data.totalJobPages} 页`;
+      } else {
+        tag.style.display = 'none';
+      }
+    }
+    setEditorDirty(false);
+    renderResultView(true);
+    if (scrollToPageAfter) {
+      requestAnimationFrame(() => scrollBothToPage(targetP));
+    }
+  } catch (e) {}
+}
+
+function setResultMode(mode) {
+  const prev = state.resultMode;
+  if (prev === 'render' && mode !== 'render' && state.editorDirty) {
+    syncWysiwygToEditorNow();
+  }
+  state.resultMode = mode;
+  document.getElementById('tab-render').classList.toggle('active', mode === 'render');
+  document.getElementById('tab-markdown').classList.toggle('active', mode === 'markdown');
+  document.getElementById('tab-split').classList.toggle('active', mode === 'split');
+
+  const leftPane = document.getElementById('pane-left');
+  if (mode === 'split' && prev !== 'split') {
+    leftPane.style.flex = '0 0 34%';
+  } else if (mode !== 'split' && prev === 'split') {
+    leftPane.style.flex = '0 0 46%';
+  }
+  renderResultView(true);
+}
+
+function updateLiveBanner() {
+  const job = state.jobs.find(j => j.id === state.activeJobId);
+  const banner = document.getElementById('live-banner');
+  if (job && (job.status === 'running' || job.status === 'queued' || job.restoringImages)) {
+    banner.classList.add('show');
+    document.getElementById('live-badge').textContent = job.restoringImages ? '导出插图中' : (STATUS_LABEL[job.status] || job.status);
+    document.getElementById('live-msg').textContent = job.message || '';
+    const pct = job.restoringImages ? 60 : Math.max(0, Math.min(100, Number(job.progress || 0)));
+    document.getElementById('live-pct').textContent = job.restoringImages ? '本地 0 Token' : `${pct.toFixed(0)}%`;
+    document.getElementById('live-prog-fill').style.width = `${pct}%`;
+  } else {
+    banner.classList.remove('show');
+  }
+
+  const exportMenu = document.getElementById('export-menu');
+  const enhBtn = document.getElementById('btn-enhance-imgs');
+  const revBtn = document.getElementById('btn-revert-imgs');
+  const polBtn = document.getElementById('btn-polish-md');
+  if (job && job.status === 'done') {
+    document.getElementById('btn-dl-md').href = `/api/jobs/${job.id}/download/md`;
+    document.getElementById('btn-dl-rawmd').href = `/api/jobs/${job.id}/download/rawmd`;
+    const dlJson = document.getElementById('btn-dl-json');
+    dlJson.href = `/api/jobs/${job.id}/download/json`;
+    dlJson.style.display = job.pagesJson ? 'flex' : 'none';
+    const dlJsonl = document.getElementById('btn-dl-jsonl');
+    dlJsonl.href = `/api/jobs/${job.id}/download/jsonl`;
+    dlJsonl.style.display = job.engine === 'paddle' ? 'flex' : 'none';
+    document.getElementById('btn-open-html').href = `/api/jobs/${job.id}/preview`;
+    exportMenu.style.display = 'inline-flex';
+    enhBtn.style.display = job.engine === 'import' ? 'none' : 'inline-flex';
+    polBtn.style.display = 'inline-flex';
+    revBtn.style.display = job.imagesEnhanced ? 'inline-flex' : 'none';
+  } else {
+    exportMenu.style.display = 'none';
+    enhBtn.style.display = 'none';
+    polBtn.style.display = 'none';
+    revBtn.style.display = 'none';
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 工具栏下拉菜单与外部 MD/JSON 导入
+// ---------------------------------------------------------------------------
+
+function toggleMenu(id, ev) {
+  if (ev) ev.stopPropagation();
+  const el = document.getElementById(id);
+  const wasOpen = el.classList.contains('open');
+  closeAllMenus();
+  if (!wasOpen) el.classList.add('open');
+}
+
+function closeAllMenus() {
+  document.querySelectorAll('.menu-wrap.open').forEach(m => m.classList.remove('open'));
+}
+document.addEventListener('click', () => closeAllMenus());
+
+function triggerImportMd() {
+  if (!state.activeDocId) {
+    alert('请先打开对应的 PDF 文档，再导入处理后的 MD 文件进行对照');
+    return;
+  }
+  document.getElementById('import-file-input').click();
+}
+
+async function handleImportMdFile(file) {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('file', file);
+  if (state.activeDocId) fd.append('docId', state.activeDocId);
+  toast(`正在导入 ${file.name}...`);
+  try {
+    const resp = await fetch('/api/jobs/import_markdown', { method: 'POST', body: fd });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '导入失败');
+      return;
+    }
+    const j = data.job;
+    await refreshStatus();
+    state.activeJobId = j.id;
+    renderJobSelect();
+    await loadJobSummary(j.id, true);
+    toast(j.targetPagesCount > 0
+      ? `导入完成：${j.targetPagesCount} 页已按页对齐，可左右对照查看`
+      : '导入完成：整篇连续预览（文件无页码标记，无法逐页对齐）');
+  } catch (e) {
+    alert('导入失败：' + e.message);
+  }
+}
+document.getElementById('import-file-input').addEventListener('change', e => {
+  handleImportMdFile(e.target.files[0]);
+  e.target.value = '';
+});
+
+function renderHtmlIntoPreview(rawHtml, assetVer) {
+  const mdRender = document.getElementById('md-render');
+  let cleanedHtml = (rawHtml || '').replace(
+    /<img[^>]+src="doc:[^"]+"[^>]*>/gi,
+    '<div style="padding:8px 12px;margin:8px 0;border-radius:8px;background:#f8fafc;border:1px dashed #94a3b8;color:#475569;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span>🖼 本地 MinerU 插图定位符（未导出图片文件）</span><button class="btn btn-xs btn-soft" onclick="restoreMineruImages()">⚡ 一键还原全部插图（纯本地 0 Token）</button></div>'
+  );
+  if (assetVer) {
+    cleanedHtml = cleanedHtml.replace(/(src="\/api\/jobs\/[^"]+\/assets\/[^"?]+)"/gi, `$1?v=${assetVer}"`);
+  }
+  mdRender.innerHTML = cleanedHtml || '<p style="color:var(--muted);">（该页识别结果为空）</p>';
+  if (window.renderMathInElement && cleanedHtml.length < 180000) {
+    try {
+      window.renderMathInElement(mdRender, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {}
+  }
+  attachTableColumnResizers(mdRender);
+  // 智能标记不需要首行缩进的段落（含图片、选择题选项、脚注、图注、条目序号开头）
+  mdRender.querySelectorAll(':scope > p').forEach(p => {
+    const t = (p.textContent || '').trim();
+    if (
+      p.querySelector('img') ||
+      /^(?:[A-D][.、．]|\[\d+\]|图\s*\d+|表\s*\d+|注[：:]|解析[：:]|答案[：:])/.test(t)
+    ) {
+      p.classList.add('no-indent');
+    }
+  });
+  applyTypographyClasses();
+  // 点击「整篇合并」中的页码分割线，可直接跳转左侧 PDF 到该页
+  mdRender.querySelectorAll('.page-anchor[data-page]').forEach(el => {
+    el.setAttribute('contenteditable', 'false');
+    el.addEventListener('click', () => {
+      const p = parseInt(el.dataset.page || '0', 10);
+      if (p > 0) gotoPage(p, true);
+    });
+  });
+  const canDirectEdit = state.resultMode === 'render';
+  mdRender.setAttribute('contenteditable', canDirectEdit ? 'true' : 'false');
+  mdRender.classList.toggle('wysiwyg-on', canDirectEdit);
+}
+
+function setEditorDirty(dirty) {
+  state.editorDirty = Boolean(dirty);
+  const tag = document.getElementById('editor-dirty-tag');
+  if (tag) tag.style.display = state.editorDirty ? 'inline' : 'none';
+  const saveBtn = document.getElementById('btn-save-md');
+  if (saveBtn && state.activeJobId) {
+    saveBtn.style.display = 'inline-flex';
+  }
+}
+
+function renderResultView(forceDom = false) {
+  updateLiveBanner();
+  const job = state.jobs.find(j => j.id === state.activeJobId);
+  const { hasContent, markdown, html, windowStart, windowEnd } = state.activeContent || { hasContent: false, markdown: '', html: '', windowStart: 0, windowEnd: 0 };
+  const assetVer = (job && job.assetVersion) || 0;
+  const renderKey = `${state.activeJobId}|${windowStart}-${windowEnd}|${state.resultMode}|${hasContent}|${markdown.length}|${assetVer}`;
+  if (!forceDom && renderKey === state.lastRenderedKey) return;
+  state.lastRenderedKey = renderKey;
+
+  const wysiwygBar = document.getElementById('wysiwyg-bar');
+  const renderStage = document.getElementById('result-render-stage');
+  const emptyEl = document.getElementById('result-empty');
+  const mdRender = document.getElementById('md-render');
+  const editorCol = document.getElementById('editor-col');
+  const innerSplitter = document.getElementById('splitter-inner');
+  const mdEditor = document.getElementById('md-editor');
+  const saveBtn = document.getElementById('btn-save-md');
+
+  const showEditor = state.resultMode === 'markdown' || state.resultMode === 'split';
+  const showPreview = state.resultMode === 'render' || state.resultMode === 'split';
+
+  if (wysiwygBar) wysiwygBar.classList.toggle('show', state.resultMode === 'render' && hasContent);
+  editorCol.style.display = showEditor ? 'flex' : 'none';
+  editorCol.classList.toggle('full', state.resultMode === 'markdown');
+  editorCol.classList.toggle('split', state.resultMode === 'split');
+  innerSplitter.style.display = state.resultMode === 'split' ? 'block' : 'none';
+  renderStage.style.display = showPreview ? 'block' : 'none';
+  saveBtn.style.display = job ? 'inline-flex' : 'none';
+
+  if (document.activeElement !== mdEditor && !state.editorDirty) {
+    mdEditor.value = hasContent ? markdown : '';
+  }
+
+  if (showPreview) {
+    if (hasContent || (showEditor && mdEditor.value.trim())) {
+      emptyEl.style.display = 'none';
+      mdRender.style.display = 'block';
+      renderHtmlIntoPreview(html, assetVer);
+    } else {
+      mdRender.style.display = 'none';
+      emptyEl.style.display = 'flex';
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 表格列宽可拖拽调节 + 同步写回 Markdown/HTML 源码
+// ---------------------------------------------------------------------------
+
+function buildTableGridInfo(table) {
+  const rows = Array.from(table.querySelectorAll('tr'));
+  const grid = [];
+  let maxCols = 0;
+  rows.forEach((tr, rIdx) => {
+    if (!grid[rIdx]) grid[rIdx] = [];
+    let c = 0;
+    Array.from(tr.children).forEach(cell => {
+      if (cell.tagName !== 'TD' && cell.tagName !== 'TH') return;
+      while (grid[rIdx][c]) c++;
+      const rs = parseInt(cell.getAttribute('rowspan') || '1', 10) || 1;
+      const cs = parseInt(cell.getAttribute('colspan') || '1', 10) || 1;
+      cell.dataset.colStart = String(c);
+      cell.dataset.colEnd = String(c + cs - 1);
+      for (let dr = 0; dr < rs; dr++) {
+        if (!grid[rIdx + dr]) grid[rIdx + dr] = [];
+        for (let dc = 0; dc < cs; dc++) {
+          grid[rIdx + dr][c + dc] = cell;
+        }
+      }
+      c += cs;
+      if (c > maxCols) maxCols = c;
+    });
+  });
+  return maxCols;
+}
+
+function ensureColgroupWidths(table, numCols) {
+  let cg = table.querySelector(':scope > colgroup');
+  const existingCols = cg ? Array.from(cg.querySelectorAll('col')) : [];
+  if (existingCols.length === numCols && existingCols.every(c => c.style.width && c.style.width.endsWith('%'))) {
+    return existingCols.map(c => parseFloat(c.style.width));
+  }
+  const tblWidth = Math.max(100, table.getBoundingClientRect().width);
+  const colPx = new Array(numCols).fill(0);
+  table.querySelectorAll('td, th').forEach(cell => {
+    const cs = parseInt(cell.getAttribute('colspan') || '1', 10) || 1;
+    if (cs === 1) {
+      const idx = parseInt(cell.dataset.colStart || '0', 10);
+      if (idx >= 0 && idx < numCols && colPx[idx] === 0) {
+        colPx[idx] = cell.getBoundingClientRect().width;
+      }
+    }
+  });
+  const knownSum = colPx.reduce((a, b) => a + b, 0);
+  const zeroCnt = colPx.filter(v => v <= 0).length;
+  if (zeroCnt > 0) {
+    const fillVal = Math.max(40, (tblWidth - knownSum) / zeroCnt);
+    for (let i = 0; i < numCols; i++) {
+      if (colPx[i] <= 0) colPx[i] = fillVal;
+    }
+  }
+  const sumPx = colPx.reduce((a, b) => a + b, 0) || tblWidth;
+  const pcts = colPx.map(px => Math.max(5, (px / sumPx) * 100));
+  const normSum = pcts.reduce((a, b) => a + b, 0);
+  const finalPcts = pcts.map(v => Number((v / normSum * 100).toFixed(1)));
+
+  if (!cg) {
+    cg = document.createElement('colgroup');
+    table.insertBefore(cg, table.firstChild);
+  }
+  cg.innerHTML = finalPcts.map(w => `<col style="width:${w}%">`).join('');
+  return finalPcts;
+}
+
+function syncTableWidthsToEditor(tableIndex, tableEl, colPcts) {
+  const mdEditor = document.getElementById('md-editor');
+  if (!mdEditor) return;
+  let md = mdEditor.value || (state.activeContent && state.activeContent.markdown) || '';
+  if (!md) return;
+
+  const colgroupHtml = '<colgroup>' + colPcts.map(w => `<col style="width:${w.toFixed(1)}%">`).join('') + '</colgroup>';
+
+  // 1) 优先匹配源码中第 tableIndex 个 HTML <table>...</table>
+  const htmlTableRe = /<table\b[^>]*>[\s\S]*?<\/table>/gi;
+  const htmlMatches = [...md.matchAll(htmlTableRe)];
+  if (htmlMatches[tableIndex]) {
+    const m = htmlMatches[tableIndex];
+    let tblStr = m[0];
+    tblStr = tblStr.replace(/^<table\b([^>]*)>/i, (_, attrs) => {
+      let cleanAttrs = attrs.replace(/\sstyle="[^"]*"/i, '').replace(/\sstyle='[^']*'/i, '');
+      return `<table${cleanAttrs} style="table-layout:fixed;width:100%">`;
+    });
+    if (/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/i.test(tblStr)) {
+      tblStr = tblStr.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/i, colgroupHtml);
+    } else {
+      tblStr = tblStr.replace(/^(<table\b[^>]*>)/i, `$1${colgroupHtml}`);
+    }
+    md = md.slice(0, m.index) + tblStr + md.slice(m.index + m[0].length);
+  } else {
+    // 2) 若源码是 Markdown 管道表格，将对应的管道表转为带 colgroup 的 HTML 表格以持久化列宽
+    const clone = tableEl.cloneNode(true);
+    clone.querySelectorAll('.col-resizer').forEach(el => el.remove());
+    clone.querySelectorAll('[data-col-start]').forEach(el => {
+      el.removeAttribute('data-col-start');
+      el.removeAttribute('data-col-end');
+    });
+    clone.setAttribute('style', 'table-layout:fixed;width:100%');
+    const pipeRe = /(?:^\|[^\n]+\|\r?\n){2,}/gm;
+    const pipeMatches = [...md.matchAll(pipeRe)];
+    if (pipeMatches[tableIndex]) {
+      const m = pipeMatches[tableIndex];
+      md = md.slice(0, m.index) + clone.outerHTML + '\n\n' + md.slice(m.index + m[0].length);
+    } else {
+      return;
+    }
+  }
+
+  mdEditor.value = md;
+  if (state.activeContent) state.activeContent.markdown = md;
+  setEditorDirty(true);
+  toast('表格列宽已调整，点击「💾 保存修改」或 Ctrl+S 永久保存');
+}
+
+function attachTableColumnResizers(container) {
+  const tables = Array.from(container.querySelectorAll('table'));
+  tables.forEach((table, tableIdx) => {
+    const numCols = buildTableGridInfo(table);
+    if (numCols < 2) return;
+    table.querySelectorAll('.col-resizer').forEach(el => el.remove());
+
+    table.querySelectorAll('td, th').forEach(cell => {
+      const colEnd = parseInt(cell.dataset.colEnd || '0', 10);
+      if (colEnd >= numCols - 1) return;
+      const handle = document.createElement('span');
+      handle.className = 'col-resizer';
+      handle.title = '左右拖动可调节列宽';
+      cell.appendChild(handle);
+
+      handle.addEventListener('mousedown', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const pcts = ensureColgroupWidths(table, numCols);
+        table.style.tableLayout = 'fixed';
+        table.style.width = '100%';
+        const cols = Array.from(table.querySelectorAll(':scope > colgroup > col'));
+        const startX = e.clientX;
+        const tblW = Math.max(120, table.getBoundingClientRect().width);
+        const origLeft = pcts[colEnd];
+        const origRight = pcts[colEnd + 1];
+        const pairSum = origLeft + origRight;
+        handle.classList.add('active');
+        document.body.style.cursor = 'col-resize';
+        document.body.style.userSelect = 'none';
+
+        const onMove = ev => {
+          const deltaPct = ((ev.clientX - startX) / tblW) * 100;
+          const nextLeft = Math.max(6, Math.min(pairSum - 6, origLeft + deltaPct));
+          const nextRight = pairSum - nextLeft;
+          pcts[colEnd] = nextLeft;
+          pcts[colEnd + 1] = nextRight;
+          if (cols[colEnd]) cols[colEnd].style.width = `${nextLeft.toFixed(1)}%`;
+          if (cols[colEnd + 1]) cols[colEnd + 1].style.width = `${nextRight.toFixed(1)}%`;
+        };
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          handle.classList.remove('active');
+          document.body.style.cursor = '';
+          document.body.style.userSelect = '';
+          syncTableWidthsToEditor(tableIdx, table, pcts);
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    });
+  });
+}
+
+async function saveEditedMarkdown() {
+  if (!state.activeJobId) return;
+  if (state.resultMode === 'render') syncWysiwygToEditorNow();
+  const ed = document.getElementById('md-editor');
+  const md = ed.value;
+  const body = {
+    markdown: md,
+    page: null
+  };
+  try {
+    const resp = await fetch(`/api/jobs/${state.activeJobId}/markdown`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!resp.ok) {
+      const d = await resp.json();
+      alert(d.detail || '保存失败');
+      return;
+    }
+    const data = await resp.json();
+    if (state.activeContent) state.activeContent.markdown = md;
+    const job = state.jobs.find(j => j.id === state.activeJobId);
+    if (job && typeof data.chars === 'number') {
+      job.chars = data.chars;
+      state.lastFetchedJobStamp = `${job.id}:${job.status}:${job.donePages}:${job.chars}:${job.imagesRestored || 0}:${job.restoringImages ? 1 : 0}`;
+    }
+    setEditorDirty(false);
+    toast('已保存修改（当前阅读位置已保持）');
+  } catch (e) {
+    alert('保存失败：' + e.message);
+  }
+}
+
+async function copyCurrentMarkdown() {
+  const txt = state.resultMode === 'markdown'
+    ? document.getElementById('md-editor').value
+    : ((state.activeContent && state.activeContent.markdown) || '');
+  if (!txt) {
+    toast('当前没有可复制的识别内容');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast('已复制 Markdown 到剪贴板');
+  } catch (e) {
+    toast('复制失败，请切换到源码模式手动全选复制');
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 下拉框、抽屉与状态同步
+// ---------------------------------------------------------------------------
+
+function renderDocPicker() {
+  const sel = document.getElementById('doc-select');
+  sel.innerHTML = state.docs.map(d =>
+    `<option value="${d.id}" ${d.id === state.activeDocId ? 'selected' : ''}>${esc(d.name)}</option>`
+  ).join('');
+  const cur = getActiveDoc();
+  document.getElementById('doc-pages-tag').textContent = cur ? `${cur.totalPages}页` : '';
+}
+
+function onDocSelectChange() {
+  const id = document.getElementById('doc-select').value;
+  if (id) openDoc(id);
+}
+
+function renderJobSelect() {
+  const sel = document.getElementById('job-select');
+  const delBtn = document.getElementById('btn-delete-active-job');
+  const docJobs = getDocJobs(state.activeDocId);
+  if (!docJobs.length) {
+    sel.innerHTML = '<option value="">当前文档暂无识别记录</option>';
+    if (delBtn) delBtn.style.display = 'none';
+    return;
+  }
+  sel.innerHTML = docJobs.map(j => {
+    const eng = j.engine === 'import' ? '📥 外部导入' : (j.engine === 'paddle' ? (j.paddleModel || 'PaddleOCR-VL-1.8') : `MinerU(${j.tier})`);
+    const st = STATUS_LABEL[j.status] || j.status;
+    return `<option value="${j.id}" ${j.id === state.activeJobId ? 'selected' : ''}>[${eng}] 页码 ${esc(j.pagesSpec)} · ${st}</option>`;
+  }).join('');
+  if (delBtn) delBtn.style.display = state.activeJobId ? 'inline-flex' : 'none';
+}
+
+function onJobSelectChange() {
+  const jid = document.getElementById('job-select').value;
+  state.activeJobId = jid || null;
+  if (jid) loadJobSummary(jid, true);
+  else {
+    state.activeJobSummary = null;
+    state.activeContent = { hasContent: false, markdown: '', html: '' };
+    renderResultView(true);
+  }
+}
+
+function renderWelcomeRecent() {
+  const box = document.getElementById('welcome-recent');
+  const items = document.getElementById('welcome-recent-items');
+  if (!state.docs.length) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'flex';
+  items.innerHTML = state.docs.slice(0, 6).map(d => {
+    const cnt = getDocJobs(d.id).length;
+    return `
+      <div class="recent-item" onclick="openDoc('${d.id}')">
+        <div style="min-width:0;">
+          <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📄 ${esc(d.name)}</div>
+          <div style="font-size:12px;color:var(--muted);">${d.sizeMb} MB · 共 ${d.totalPages} 页 · ${cnt} 条识别记录</div>
+        </div>
+        <span class="btn btn-xs btn-soft">进入工作台 →</span>
+      </div>`;
+  }).join('');
+}
+
+function renderQueueDrawer() {
+  const jobs = state.jobs;
+  const runningCnt = jobs.filter(j => j.status === 'running' || j.status === 'queued').length;
+  const badge = document.getElementById('queue-badge');
+  badge.style.display = runningCnt > 0 ? 'inline-flex' : 'none';
+  badge.textContent = runningCnt;
+
+  document.getElementById('drawer-summary').textContent =
+    `共 ${jobs.length} 个任务 · 进行中/排队 ${runningCnt} · 已完成 ${jobs.filter(j => j.status === 'done').length}`;
+
+  const list = document.getElementById('drawer-job-list');
+  if (!jobs.length) {
+    list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:36px 0;">暂无任务记录</div>';
+    return;
+  }
+  list.innerHTML = jobs.map(j => {
+    const pct = Math.max(0, Math.min(100, Number(j.progress || 0)));
+    const isPaddle = j.engine === 'paddle';
+    const engName = j.engine === 'import' ? '📥 外部导入' : (isPaddle ? (j.paddleModel || 'PaddleOCR-VL-1.8') : `MinerU(${j.tier})`);
+    const acts = [];
+    if (j.docId) {
+      acts.push(`<button class="btn btn-xs btn-soft" onclick="jumpToJob('${j.docId}','${j.id}')">对照查看</button>`);
+    }
+    if (j.status === 'done') {
+      acts.push(`<a class="btn btn-xs" href="/api/jobs/${j.id}/download/md">下载.md</a>`);
+      acts.push(`<button class="btn btn-xs" onclick="openFolder('${j.id}')">文件夹</button>`);
+    }
+    if (j.status === 'running' || j.status === 'queued') {
+      acts.push(`<button class="btn btn-xs btn-danger" onclick="cancelJob('${j.id}')">取消</button>`);
+    } else {
+      if (j.status !== 'done') acts.push(`<button class="btn btn-xs btn-primary" onclick="retryJob('${j.id}')">重试/续跑</button>`);
+      acts.push(`<button class="btn btn-xs" onclick="deleteJob('${j.id}')">移除</button>`);
+    }
+    return `
+      <div class="job-card ${j.status === 'running' ? 'running' : ''}">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+          <div style="min-width:0;">
+            <div style="font-weight:700;word-break:break-all;">${esc(j.name)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge ${isPaddle ? 'paddle' : 'mineru'}">${esc(engName)}</span>
+              <span>页码：${esc(j.pagesSpec)}（${j.targetPagesCount}页）</span>
+            </div>
+          </div>
+          <span class="badge ${j.status}">${STATUS_LABEL[j.status] || j.status} ${j.status === 'running' ? pct.toFixed(0) + '%' : ''}</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:12px;color:#475569;flex:1;min-width:140px;">${esc(j.message || '')}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">${acts.join('')}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function jumpToJob(docId, jobId) {
+  toggleQueueDrawer(false);
+  openDoc(docId, jobId);
+}
+
+async function refreshStatus() {
+  try {
+    const resp = await fetch('/api/status');
+    if (!resp.ok) return;
+    const data = await resp.json();
+    state.docs = data.docs || [];
+    state.jobs = data.jobs || [];
+    state.paddle = data.paddle || state.paddle;
+    state.mineru = data.mineru || state.mineru;
+
+    // 顶部状态胶囊
+    const pp = document.getElementById('paddle-pill');
+    pp.classList.toggle('ok', Boolean(state.paddle.tokenSet));
+    pp.classList.toggle('warn', !state.paddle.tokenSet);
+    document.getElementById('paddle-pill-text').textContent = state.paddle.tokenSet
+      ? `AI Studio 已就绪 (${state.paddle.tokenMasked})`
+      : 'AI Studio Token 未设置';
+
+    const mp = document.getElementById('mineru-pill');
+    mp.classList.toggle('ok', Boolean(state.mineru.ready));
+    document.getElementById('mineru-pill-text').textContent = state.mineru.ready ? 'MinerU GPU 就绪' : 'MinerU 按需启动';
+
+    renderWelcomeRecent();
+    renderQueueDrawer();
+
+    if (state.activeDocId) {
+      renderDocPicker();
+      renderJobSelect();
+      if (state.activeJobId) {
+        await loadJobSummary(state.activeJobId, false);
+        updateLiveBanner();
+      }
+    }
+  } catch (e) {}
+}
+
+// ---------------------------------------------------------------------------
+// 上传 / 加载本地 PDF / 队列操作 / 设置弹窗
+// ---------------------------------------------------------------------------
+
+async function uploadPdfFile(file) {
+  if (!file || !file.name.toLowerCase().endsWith('.pdf')) {
+    alert('请选择 PDF 文件');
+    return;
+  }
+  toast(`正在加载 ${file.name}...`);
+  const fd = new FormData();
+  fd.append('file', file);
+  try {
+    const resp = await fetch('/api/docs/upload', { method: 'POST', body: fd });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '上传失败');
+      return;
+    }
+    closeUploadModal();
+    await refreshStatus();
+    openDoc(data.doc.id);
+    toast(`已加载：${data.doc.name}（共 ${data.doc.totalPages} 页）`);
+  } catch (e) {
+    alert('上传异常：' + e.message);
+  }
+}
+
+async function loadLocalDoc(inputId) {
+  const inp = document.getElementById(inputId);
+  const p = (inp.value || '').trim();
+  if (!p) return;
+  try {
+    const resp = await fetch('/api/docs/local', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: p })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '加载失败');
+      return;
+    }
+    inp.value = '';
+    closeUploadModal();
+    await refreshStatus();
+    openDoc(data.doc.id);
+    toast(`已秒加载：${data.doc.name}（共 ${data.doc.totalPages} 页）`);
+  } catch (e) {
+    alert('请求失败：' + e.message);
+  }
+}
+
+async function cancelJob(id) {
+  await fetch(`/api/jobs/${id}/cancel`, { method: 'POST' });
+  refreshStatus();
+}
+function cancelActiveJob() {
+  if (state.activeJobId) cancelJob(state.activeJobId);
+}
+async function retryJob(id) {
+  await fetch(`/api/jobs/${id}/retry`, { method: 'POST' });
+  refreshStatus();
+}
+async function deleteJob(id) {
+  const job = state.jobs.find(j => j.id === id);
+  const label = job ? `${job.name}（${job.engine === 'paddle' ? (job.paddleModel || 'PaddleOCR') : 'MinerU'} · 页码 ${job.pagesSpec}）` : id;
+  if (!confirm(`确认删除这条 OCR 识别记录吗？\n\n${label}\n\n（会同时清理该记录对应的本地输出文件，原 PDF 不会被删除）`)) return;
+  const resp = await fetch(`/api/jobs/${id}?purge=true`, { method: 'DELETE' });
+  if (!resp.ok) {
+    let detail = '';
+    try { detail = (await resp.json()).detail || ''; } catch (e) {}
+    alert(detail || '删除失败');
+    return;
+  }
+  if (state.activeJobId === id) {
+    state.activeJobId = null;
+    state.activeJobSummary = null;
+    state.activeContent = { hasContent: false, markdown: '', html: '', windowPages: [], windowStart: 0, windowEnd: 0, totalJobPages: 0 };
+    state.lastFetchedJobStamp = '';
+    state.lastRenderedKey = '';
+  }
+  toast('已删除该条 OCR 记录');
+  await refreshStatus();
+  if (state.activeDocId && !state.activeJobId) {
+    const remaining = getDocJobs(state.activeDocId);
+    if (remaining.length) {
+      state.activeJobId = remaining[0].id;
+      renderJobSelect();
+      await loadJobSummary(state.activeJobId, true);
+    } else {
+      renderResultView(true);
+    }
+  }
+}
+
+function deleteActiveJob() {
+  if (state.activeJobId) deleteJob(state.activeJobId);
+}
+async function openFolder(id) {
+  await fetch(`/api/jobs/${id}/open_folder`, { method: 'POST' });
+}
+function applyTypographyClasses() {
+  const mdRender = document.getElementById('md-render');
+  if (mdRender) {
+    mdRender.classList.toggle('blue-emphasis', Boolean(state.blueEmphasis));
+    mdRender.classList.toggle('indent-2em', Boolean(state.indent2em));
+  }
+  const b1 = document.getElementById('btn-blue-emph');
+  if (b1) b1.classList.toggle('btn-soft', Boolean(state.blueEmphasis));
+  const b2 = document.getElementById('btn-indent-2em');
+  if (b2) b2.classList.toggle('btn-soft', Boolean(state.indent2em));
+}
+
+function toggleBlueEmphasis() {
+  state.blueEmphasis = !state.blueEmphasis;
+  applyTypographyClasses();
+  toast(state.blueEmphasis ? '已开启：加粗重点渲染为教材蓝色' : '已切换：恢复经典黑色加粗');
+}
+
+function toggleIndent2em() {
+  state.indent2em = !state.indent2em;
+  applyTypographyClasses();
+  toast(state.indent2em ? '已开启：正文首行统一缩进两格' : '已关闭：正文左对齐');
+}
+
+async function polishCurrentJob() {
+  if (!state.activeJobId) return;
+  const btn = document.getElementById('btn-polish-md');
+  btn.disabled = true;
+  btn.textContent = '🧹 精修中...';
+  try {
+    const resp = await fetch(`/api/jobs/${state.activeJobId}/polish`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: null })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '精修失败');
+      return;
+    }
+    const hdrInfo = data.removedHeaders && data.removedHeaders.length
+      ? `，清除 ${data.removedHeaders.length} 种重复页眉`
+      : '';
+    const layoutInfo = data.layoutRemoved
+      ? `，按版面坐标比例移除 ${data.layoutRemoved} 处页眉/页脚`
+      : '';
+    toast(`已完成 ${data.polishedPages} 页排版精修（0 Token${hdrInfo}${layoutInfo}）`);
+    await loadJobSummary(state.activeJobId, true);
+  } catch (e) {
+    alert('精修失败：' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🧹 排版精修';
+  }
+}
+
+async function enhanceCurrentJobImages() {
+  if (!state.activeJobId) return;
+  const btn = document.getElementById('btn-enhance-imgs');
+  btn.disabled = true;
+  btn.textContent = '✨ 处理中...';
+  try {
+    const resp = await fetch(`/api/jobs/${state.activeJobId}/enhance_images`, { method: 'POST' });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '优化失败');
+      return;
+    }
+    toast(`已本地去黄增清 ${data.enhanced}/${data.total} 张插图（0 Token，原图已备份）`);
+    await refreshStatus();
+    renderResultView(true);
+  } catch (e) {
+    alert('请求失败：' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ 插图去黄增清';
+  }
+}
+
+async function revertCurrentJobImages() {
+  if (!state.activeJobId) return;
+  if (!confirm('确认还原该任务的所有插图为未经处理的原始扫描图？')) return;
+  try {
+    const resp = await fetch(`/api/jobs/${state.activeJobId}/revert_images`, { method: 'POST' });
+    const data = await resp.json();
+    if (!resp.ok) {
+      alert(data.detail || '还原失败');
+      return;
+    }
+    toast(`已还原 ${data.restored} 张原始插图`);
+    await refreshStatus();
+    renderResultView(true);
+  } catch (e) {
+    alert('请求失败：' + e.message);
+  }
+}
+
+async function restoreMineruImages() {
+  if (!state.activeJobId) return;
+  try {
+    const resp = await fetch(`/api/jobs/${state.activeJobId}/export_mineru_images`, { method: 'POST' });
+    if (!resp.ok) { alert('启动插图还原失败'); return; }
+    toast('已开始从本地 MinerU 缓存导出插图（纯离线 0 Token）...');
+    refreshStatus();
+  } catch (e) {
+    alert('请求失败：' + e.message);
+  }
+}
+
+async function restartMineruEngine() {
+  if (!confirm('确认重启本地 MinerU GPU 引擎？')) return;
+  await fetch('/api/restart_mineru', { method: 'POST' });
+  toast('正在重启本地 MinerU GPU 引擎...');
+  refreshStatus();
+}
+
+function toggleQueueDrawer(force) {
+  const el = document.getElementById('queue-drawer-mask');
+  if (typeof force === 'boolean') el.classList.toggle('open', force);
+  else el.classList.toggle('open');
+}
+function openUploadModal() { document.getElementById('upload-modal').classList.add('open'); }
+function closeUploadModal() { document.getElementById('upload-modal').classList.remove('open'); }
+
+function applyConfigToForm(cfg) {
+  const opt = cfg.paddleOptions || {};
+  state.paddleOptions = Object.assign({}, opt);
+  document.getElementById('cfg-model').value = cfg.paddleModel || 'PaddleOCR-VL-1.8';
+  // ① 预处理
+  document.getElementById('cfg-orient').checked = Boolean(opt.useDocOrientationClassify);
+  document.getElementById('cfg-unwarp').checked = Boolean(opt.useDocUnwarping);
+  document.getElementById('cfg-textline-orient').checked = Boolean(opt.useTextlineOrientation);
+  // ② 版面与结构化
+  document.getElementById('cfg-layout-det').checked = opt.useLayoutDetection !== false;
+  document.getElementById('cfg-chart').checked = Boolean(opt.useChartRecognition);
+  document.getElementById('cfg-seal').checked = Boolean(opt.useSealRecognition);
+  document.getElementById('cfg-ocr-img-blk').checked = Boolean(opt.useOcrForImageBlock);
+  document.getElementById('cfg-merge-tables').checked = opt.mergeTables !== false;
+  document.getElementById('cfg-relevel-titles').checked = Boolean(opt.relevelTitles);
+  document.getElementById('cfg-restructure-pages').checked = Boolean(opt.restructurePages);
+  document.getElementById('cfg-layout-nms').checked = opt.layoutNms !== false;
+  document.getElementById('cfg-prettify-md').checked = opt.prettifyMarkdown !== false;
+  document.getElementById('cfg-layout-shape').value = opt.layoutShapeMode || 'auto';
+  // ③ 忽略标签
+  const ignSet = new Set(Array.isArray(opt.markdownIgnoreLabels)
+    ? opt.markdownIgnoreLabels
+    : ['number', 'header', 'header_image', 'footer', 'footer_image', 'aside_text']);
+  document.querySelectorAll('.cfg-ignore-lbl').forEach(cb => {
+    cb.checked = ignSet.has(cb.value);
+  });
+  // ④ VLM 参数
+  document.getElementById('cfg-prompt-label').value = opt.promptLabel || 'ocr';
+  document.getElementById('cfg-temperature').value = opt.temperature ?? 0;
+  document.getElementById('cfg-top-p').value = opt.topP ?? 1;
+  document.getElementById('cfg-rep-penalty').value = opt.repetitionPenalty ?? 1;
+  document.getElementById('cfg-min-pixels').value = opt.minPixels ?? 147384;
+  document.getElementById('cfg-max-pixels').value = opt.maxPixels ?? 2822400;
+  // ⑤ 本地后处理
+  document.getElementById('cfg-filter-hf-img').checked = opt.filterHeaderFooterImages !== false;
+  document.getElementById('cfg-enhance-img').checked = opt.enhanceImages !== false;
+  document.getElementById('cfg-chunk').value = cfg.defaultChunkSize || 20;
+
+  // 同步到主工作台快捷栏
+  document.getElementById('opt-footnotes').checked = !ignSet.has('footnote');
+  document.getElementById('opt-filter-hf-img').checked = opt.filterHeaderFooterImages !== false;
+  document.getElementById('opt-enhance-img').checked = opt.enhanceImages !== false;
+  document.getElementById('opt-chart').checked = Boolean(opt.useChartRecognition);
+  document.getElementById('opt-unwarp').checked = Boolean(opt.useDocUnwarping);
+  document.getElementById('opt-orient').checked = Boolean(opt.useDocOrientationClassify);
+  document.getElementById('opt-chunk').value = cfg.defaultChunkSize || 20;
+  if (cfg.paddleModel) document.getElementById('engine-select').value = `paddle:${cfg.paddleModel}`;
+}
+
+async function openSettingsModal() {
+  try {
+    const resp = await fetch('/api/config');
+    if (resp.ok) {
+      const cfg = await resp.json();
+      document.getElementById('cfg-token').value = '';
+      document.getElementById('cfg-token-hint').textContent = cfg.paddleTokenSet
+        ? `当前已保存 Token：${cfg.paddleTokenMasked}（留空保持不变）`
+        : 'Token 仅保存在本地 workspace/config.json（不进 Git）。';
+      applyConfigToForm(cfg);
+    }
+  } catch (e) {}
+  document.getElementById('settings-modal').classList.add('open');
+}
+
+function closeSettingsModal() { document.getElementById('settings-modal').classList.remove('open'); }
+
+async function saveConfig() {
+  const rawTok = document.getElementById('cfg-token').value.trim();
+  const ignoreLabels = Array.from(document.querySelectorAll('.cfg-ignore-lbl:checked')).map(cb => cb.value);
+  const paddleOpts = {
+    useDocOrientationClassify: document.getElementById('cfg-orient').checked,
+    useDocUnwarping: document.getElementById('cfg-unwarp').checked,
+    useTextlineOrientation: document.getElementById('cfg-textline-orient').checked,
+    useLayoutDetection: document.getElementById('cfg-layout-det').checked,
+    useChartRecognition: document.getElementById('cfg-chart').checked,
+    useSealRecognition: document.getElementById('cfg-seal').checked,
+    useOcrForImageBlock: document.getElementById('cfg-ocr-img-blk').checked,
+    mergeTables: document.getElementById('cfg-merge-tables').checked,
+    relevelTitles: document.getElementById('cfg-relevel-titles').checked,
+    restructurePages: document.getElementById('cfg-restructure-pages').checked,
+    layoutNms: document.getElementById('cfg-layout-nms').checked,
+    layoutShapeMode: document.getElementById('cfg-layout-shape').value || 'auto',
+    prettifyMarkdown: document.getElementById('cfg-prettify-md').checked,
+    markdownIgnoreLabels: ignoreLabels,
+    promptLabel: (document.getElementById('cfg-prompt-label').value || 'ocr').trim(),
+    temperature: parseFloat(document.getElementById('cfg-temperature').value || '0'),
+    topP: parseFloat(document.getElementById('cfg-top-p').value || '1'),
+    repetitionPenalty: parseFloat(document.getElementById('cfg-rep-penalty').value || '1'),
+    minPixels: parseInt(document.getElementById('cfg-min-pixels').value || '147384', 10),
+    maxPixels: parseInt(document.getElementById('cfg-max-pixels').value || '2822400', 10),
+    keepFootnotes: !ignoreLabels.includes('footnote'),
+    filterHeaderFooterImages: document.getElementById('cfg-filter-hf-img').checked,
+    enhanceImages: document.getElementById('cfg-enhance-img').checked,
+  };
+  const payload = {
+    paddleModel: document.getElementById('cfg-model').value,
+    paddleOptions: paddleOpts,
+    defaultChunkSize: Math.max(1, Math.min(100, parseInt(document.getElementById('cfg-chunk').value || '20', 10) || 20)),
+  };
+  if (rawTok) payload.paddleToken = rawTok;
+
+  try {
+    const resp = await fetch('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!resp.ok) {
+      let detail = '';
+      try { const d = await resp.json(); detail = d.detail || ''; } catch (e) {}
+      if (resp.status === 404) {
+        alert('保存失败 (404)：后端服务仍是旧版本，请双击「启动PDF识别工作台.bat」重启服务后重试。');
+      } else {
+        alert(`保存失败 (HTTP ${resp.status})：${detail || resp.statusText}`);
+      }
+      return;
+    }
+    applyConfigToForm(payload);
+    closeSettingsModal();
+    toast('全部百度 PaddleOCR 参数已保存到本地');
+    refreshStatus();
+  } catch (e) {
+    alert('保存失败：' + e.message);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 拖拽上传、分隔条拖动、键盘翻页
+// ---------------------------------------------------------------------------
+
+function bindDropzone(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  ['dragenter', 'dragover'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove('dragover'); }));
+  el.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) uploadPdfFile(f);
+  });
+}
+bindDropzone('welcome-dropzone');
+bindDropzone('modal-dropzone');
+
+document.getElementById('hidden-file-input').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) uploadPdfFile(f);
+  e.target.value = '';
+});
+
+['welcome-local-path', 'modal-local-path'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') loadLocalDoc(id);
+  });
+});
+
+// 分隔条拖动调节左右比例（外层 PDF|右侧 + 内层 编辑|预览）
+(function initSplitters() {
+  function wire(splitterEl, targetEl, containerEl, minPct, maxPct) {
+    let dragging = false;
+    splitterEl.addEventListener('mousedown', () => {
+      dragging = true;
+      splitterEl.classList.add('dragging');
+      document.body.style.userSelect = 'none';
+    });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const rect = containerEl.getBoundingClientRect();
+      const pct = Math.max(minPct, Math.min(maxPct, ((e.clientX - rect.left) / rect.width) * 100));
+      targetEl.style.flex = `0 0 ${pct}%`;
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      splitterEl.classList.remove('dragging');
+      document.body.style.userSelect = '';
+    });
+  }
+  wire(document.getElementById('splitter'), document.getElementById('pane-left'), document.getElementById('workbench-view'), 20, 72);
+  wire(document.getElementById('splitter-inner'), document.getElementById('editor-col'), document.getElementById('right-body'), 22, 78);
+})();
+
+// 三栏模式实时编辑同步渲染（防抖 260ms，严格锁定并保持滚动位置，绝不跳页）
+let livePreviewTimer = null;
+document.getElementById('md-editor').addEventListener('input', () => {
+  setEditorDirty(true);
+  _cachedEditorMapKey = '';
+  if (state.resultMode !== 'split') return;
+  clearTimeout(livePreviewTimer);
+  livePreviewTimer = setTimeout(async () => {
+    const md = document.getElementById('md-editor').value;
+    const renderStage = document.getElementById('result-render-stage');
+    try {
+      const resp = await fetch('/api/render_preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ markdown: md, jobId: state.activeJobId })
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const job = state.jobs.find(j => j.id === state.activeJobId);
+      const assetVer = (job && job.assetVersion) || 0;
+      const prevScroll = renderStage.scrollTop;
+      lockScrollSync('programmatic');
+      document.getElementById('result-empty').style.display = 'none';
+      document.getElementById('md-render').style.display = 'block';
+      renderHtmlIntoPreview(data.html || '', assetVer);
+      renderStage.scrollTop = prevScroll;
+      if (state.activeContent) {
+        state.activeContent.markdown = md;
+        state.activeContent.html = data.html || '';
+      }
+    } catch (e) {}
+  }, 260);
+});
+
+// 三栏（PDF | Markdown 源码 | 实时渲染预览）基于精确页码锚点的三向严格同步
+let scrollSyncLeader = null;
+let scrollSyncTimer = null;
+let leftPdfFlipTimer = null;
+
+function lockScrollSync(leader) {
+  scrollSyncLeader = leader;
+  clearTimeout(scrollSyncTimer);
+  scrollSyncTimer = setTimeout(() => { scrollSyncLeader = null; }, 120);
+}
+
+function scheduleLeftPdfFlip(pageNum) {
+  if (!pageNum || pageNum === state.currentPage) return;
+  clearTimeout(leftPdfFlipTimer);
+  leftPdfFlipTimer = setTimeout(() => {
+    if (pageNum !== state.currentPage) gotoPage(pageNum, true);
+  }, 150);
+}
+
+function syncLeftPdfToPageFrac(page, frac) {
+  if (state.pdfViewMode === 'continuous') {
+    const pdfStage = document.getElementById('pdf-stage');
+    const slot = document.getElementById(`pdf-slot-${page}`);
+    if (slot) {
+      loadContinuousPageNow(page);
+      const target = Math.max(0, slot.offsetTop + frac * slot.offsetHeight - 12);
+      pdfStage.scrollTop = Math.round(target);
+    }
+    if (page !== state.currentPage) {
+      state.currentPage = page;
+      document.getElementById('page-jump-input').value = page;
+      document.getElementById('empty-cur-page').textContent = page;
+      highlightThumbs();
+    }
+  } else {
+    scheduleLeftPdfFlip(page);
+  }
+}
+
+let pdfWindowSwitchTimer = null;
+
+(function initScrollSync() {
+  const pdfStage = document.getElementById('pdf-stage');
+  const mdEditor = document.getElementById('md-editor');
+  const renderStage = document.getElementById('result-render-stage');
+
+  // 左栏连续 PDF 滚动 -> 同步中栏编辑 & 右栏预览
+  pdfStage.addEventListener('scroll', () => {
+    if (state.pdfViewMode !== 'continuous') return;
+    if (scrollSyncLeader && scrollSyncLeader !== 'pdf') return;
+    const pdfMap = getPdfPageMap(pdfStage);
+    const loc = locatePageFrac(pdfMap, pdfStage.scrollTop);
+    if (!loc) return;
+
+    if (loc.page !== state.currentPage) {
+      state.currentPage = loc.page;
+      document.getElementById('page-jump-input').value = loc.page;
+      document.getElementById('empty-cur-page').textContent = loc.page;
+      highlightThumbs();
+    }
+    if (!state.syncScroll || !state.activeJobId) return;
+
+    const winPages = (state.activeContent && state.activeContent.windowPages) || [];
+    if (winPages.length && !winPages.includes(loc.page) && state.activeContent.isWindowed) {
+      clearTimeout(pdfWindowSwitchTimer);
+      pdfWindowSwitchTimer = setTimeout(() => {
+        fetchActiveContent(loc.page, true);
+      }, 260);
+      return;
+    }
+
+    lockScrollSync('pdf');
+    const eMap = getEditorPageMap(mdEditor);
+    const pMap = getPreviewPageMap(renderStage);
+    scrollMapToPageFrac(mdEditor, eMap, loc.page, loc.frac, false);
+    scrollMapToPageFrac(renderStage, pMap, loc.page, loc.frac, false);
+  }, { passive: true });
+
+  mdEditor.addEventListener('scroll', () => {
+    if (!state.syncScroll || (scrollSyncLeader && scrollSyncLeader !== 'editor')) return;
+    lockScrollSync('editor');
+    const eMap = getEditorPageMap(mdEditor);
+    const pMap = getPreviewPageMap(renderStage);
+    const loc = locatePageFrac(eMap, mdEditor.scrollTop);
+    if (loc && pMap.length) {
+      scrollMapToPageFrac(renderStage, pMap, loc.page, loc.frac, false);
+      syncLeftPdfToPageFrac(loc.page, loc.frac);
+    } else {
+      const maxE = Math.max(1, mdEditor.scrollHeight - mdEditor.clientHeight);
+      const r = mdEditor.scrollTop / maxE;
+      renderStage.scrollTop = Math.round(r * Math.max(0, renderStage.scrollHeight - renderStage.clientHeight));
+    }
+  }, { passive: true });
+
+  renderStage.addEventListener('scroll', () => {
+    if (!state.syncScroll || (scrollSyncLeader && scrollSyncLeader !== 'preview')) return;
+    lockScrollSync('preview');
+    const pMap = getPreviewPageMap(renderStage);
+    const eMap = getEditorPageMap(mdEditor);
+    const loc = locatePageFrac(pMap, renderStage.scrollTop);
+    if (loc && eMap.length) {
+      scrollMapToPageFrac(mdEditor, eMap, loc.page, loc.frac, false);
+      syncLeftPdfToPageFrac(loc.page, loc.frac);
+    } else {
+      const maxP = Math.max(1, renderStage.scrollHeight - renderStage.clientHeight);
+      const r = renderStage.scrollTop / maxP;
+      mdEditor.scrollTop = Math.round(r * Math.max(0, mdEditor.scrollHeight - mdEditor.clientHeight));
+    }
+  }, { passive: true });
+})();
+
+// 编辑器一键标蓝 / 加粗 / 换行工具函数（保持滚动位置与原生 Ctrl+Z 撤销栈，绝不跳页）
+function wrapEditorSelection(before, after) {
+  const ed = document.getElementById('md-editor');
+  if (!ed) return;
+  const savedScroll = ed.scrollTop;
+  const s = ed.selectionStart || 0;
+  const e = ed.selectionEnd || 0;
+  const val = ed.value || '';
+  const sel = val.slice(s, e) || '重点内容';
+  const replacement = before + sel + after;
+
+  lockScrollSync('programmatic');
+  ed.focus({ preventScroll: true });
+  ed.setSelectionRange(s, e);
+  let inserted = false;
+  try {
+    inserted = document.execCommand('insertText', false, replacement);
+  } catch (err) {}
+  if (!inserted) {
+    ed.value = val.slice(0, s) + replacement + val.slice(e);
+    ed.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  ed.setSelectionRange(s + before.length, s + before.length + sel.length);
+  ed.scrollTop = savedScroll;
+  requestAnimationFrame(() => { ed.scrollTop = savedScroll; });
+}
+
+function insertEditorText(snippet) {
+  const ed = document.getElementById('md-editor');
+  if (!ed) return;
+  const savedScroll = ed.scrollTop;
+  const s = ed.selectionStart || 0;
+  const e = ed.selectionEnd || 0;
+  const val = ed.value || '';
+
+  lockScrollSync('programmatic');
+  ed.focus({ preventScroll: true });
+  ed.setSelectionRange(s, e);
+  let inserted = false;
+  try {
+    inserted = document.execCommand('insertText', false, snippet);
+  } catch (err) {}
+  if (!inserted) {
+    ed.value = val.slice(0, s) + snippet + val.slice(e);
+    ed.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  ed.setSelectionRange(s + snippet.length, s + snippet.length);
+  ed.scrollTop = savedScroll;
+  requestAnimationFrame(() => { ed.scrollTop = savedScroll; });
+}
+
+// ---------------------------------------------------------------------------
+// 左侧 PDF 原稿拖框高清截图（216 DPI + 自动去黄增清，0 Token）
+// ---------------------------------------------------------------------------
+
+function toggleCropMode(force) {
+  if (!state.activeDocId || !state.activeJobId) {
+    toast('请先打开文档并选中一个识别任务');
+    return;
+  }
+  state.cropMode = typeof force === 'boolean' ? force : !state.cropMode;
+  const stage = document.getElementById('pdf-stage');
+  stage.classList.toggle('crop-mode', state.cropMode);
+  ['btn-pdf-crop', 'btn-ed-crop'].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.classList.toggle('btn-primary', state.cropMode);
+    b.classList.toggle('btn-soft', !state.cropMode);
+    b.textContent = state.cropMode ? '✕ 退出框选 (Esc)' : '✂️ 框选截图';
+  });
+  if (state.cropMode) {
+    toast('已进入框选模式：在左侧 PDF 上按住鼠标左键拖框截图（Esc 取消）');
+  }
+}
+
+(function initPdfCropDrag() {
+  const stage = document.getElementById('pdf-stage');
+  const rectEl = document.getElementById('crop-rect');
+  let drag = null;
+
+  stage.addEventListener('mousedown', e => {
+    if (!state.cropMode || e.button !== 0) return;
+    const img = e.target && e.target.tagName === 'IMG' ? e.target : null;
+    if (!img) return;
+    e.preventDefault();
+    const imgRect = img.getBoundingClientRect();
+    let pageNum = state.currentPage;
+    const slot = img.closest('.pdf-page-slot[data-page]');
+    if (slot) pageNum = parseInt(slot.dataset.page || String(state.currentPage), 10);
+
+    drag = {
+      imgRect,
+      pageNum,
+      startX: e.clientX,
+      startY: e.clientY,
+      curX: e.clientX,
+      curY: e.clientY,
+    };
+    rectEl.style.left = `${e.clientX}px`;
+    rectEl.style.top = `${e.clientY}px`;
+    rectEl.style.width = '0px';
+    rectEl.style.height = '0px';
+    rectEl.style.display = 'block';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const r = drag.imgRect;
+    drag.curX = Math.max(r.left, Math.min(r.right, e.clientX));
+    drag.curY = Math.max(r.top, Math.min(r.bottom, e.clientY));
+    const x = Math.min(drag.startX, drag.curX);
+    const y = Math.min(drag.startY, drag.curY);
+    const w = Math.abs(drag.curX - drag.startX);
+    const h = Math.abs(drag.curY - drag.startY);
+    rectEl.style.left = `${x}px`;
+    rectEl.style.top = `${y}px`;
+    rectEl.style.width = `${w}px`;
+    rectEl.style.height = `${h}px`;
+  });
+
+  window.addEventListener('mouseup', async () => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    rectEl.style.display = 'none';
+
+    const r = d.imgRect;
+    const x0 = (Math.min(d.startX, d.curX) - r.left) / Math.max(1, r.width);
+    const y0 = (Math.min(d.startY, d.curY) - r.top) / Math.max(1, r.height);
+    const x1 = (Math.max(d.startX, d.curX) - r.left) / Math.max(1, r.width);
+    const y1 = (Math.max(d.startY, d.curY) - r.top) / Math.max(1, r.height);
+
+    if ((x1 - x0) < 0.015 || (y1 - y0) < 0.015) {
+      toast('框选区域太小，请重新按住鼠标拖出一个方框');
+      return;
+    }
+
+    toast(`正在高清裁剪第 ${d.pageNum} 页并自动去黄增清...`);
+    try {
+      const resp = await fetch(`/api/jobs/${state.activeJobId}/crop_pdf`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          docId: state.activeDocId,
+          page: d.pageNum,
+          x0, y0, x1, y1,
+          enhance: document.getElementById('opt-enhance-img') ? document.getElementById('opt-enhance-img').checked : true
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        alert(data.detail || '裁剪失败');
+        return;
+      }
+      toggleCropMode(false);
+      // 自动插入/替换到当前激活的编辑区
+      if (state.resultMode === 'render') {
+        const job = state.jobs.find(j => j.id === state.activeJobId);
+        const assetVer = (job && job.assetVersion) || 0;
+        const q = assetVer ? `?v=${assetVer}` : '';
+        const imgHtml = `<div style="text-align: center;"><img src="/api/jobs/${state.activeJobId}/${data.relPath}${q}" alt="第${d.pageNum}页插图" /></div>`;
+        const mdRender = document.getElementById('md-render');
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && mdRender.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+          const range = sel.getRangeAt(0);
+          range.deleteContents();
+          const tmp = document.createElement('div');
+          tmp.innerHTML = imgHtml;
+          range.insertNode(tmp.firstChild);
+          syncWysiwygToEditorNow();
+        } else {
+          setResultMode('split');
+          insertEditorText(data.markdown + '\n');
+        }
+      } else {
+        insertEditorText(data.markdown + '\n');
+      }
+      toast(`已插入高清去黄截图（${data.width}×${data.height}），按 Ctrl+S 保存`);
+    } catch (err) {
+      alert('裁剪请求失败：' + err.message);
+    }
+  });
+})();
+
+// 键盘快捷键：Esc 退出框选；Ctrl+S 保存；编辑框内 Ctrl+H 标蓝 / Ctrl+B 加粗；非输入状态左右键翻页
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && state.cropMode) {
+    e.preventDefault();
+    toggleCropMode(false);
+    return;
+  }
+  const isMod = e.ctrlKey || e.metaKey;
+  if (isMod && e.key.toLowerCase() === 's') {
+    if (state.activeJobId) {
+      e.preventDefault();
+      saveEditedMarkdown();
+    }
+    return;
+  }
+  const ed = document.getElementById('md-editor');
+  const mdRender = document.getElementById('md-render');
+  if (isMod && state.resultMode === 'render' && mdRender && mdRender.contains(document.activeElement)) {
+    const k = e.key.toLowerCase();
+    if (k === 'h') { e.preventDefault(); wysiwygWrapSelection('hl'); return; }
+    if (k === 'b') { e.preventDefault(); wysiwygWrapSelection('strong'); return; }
+  }
+  if (isMod && document.activeElement === ed) {
+    const k = e.key.toLowerCase();
+    if (k === 'h') {
+      e.preventDefault();
+      wrapEditorSelection('<span class="hl">', '</span>');
+      return;
+    }
+    if (k === 'b') {
+      e.preventDefault();
+      wrapEditorSelection('<strong>', '</strong>');
+      return;
+    }
+  }
+  if (!state.activeDocId) return;
+  const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); gotoPage(state.currentPage - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); gotoPage(state.currentPage + 1); }
+});
+
+// ---------------------------------------------------------------------------
+// 右栏量身定制所见即所得（WYSIWYG）直接编辑 + 无损回写原文档源码（0 Token）
+// ---------------------------------------------------------------------------
+
+function _normalizeAssetUrlToRel(url) {
+  if (!url) return '';
+  return url
+    .replace(/^https?:\/\/[^/]+/i, '')
+    .replace(/^\/api\/jobs\/[^/]+\/(assets\/[^?]+)(?:\?.*)?$/i, '$1');
+}
+
+function _serializeInlineNode(node) {
+  if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+  if (node.nodeType !== Node.ELEMENT_NODE) return '';
+  const tag = node.tagName.toLowerCase();
+  if (node.classList && node.classList.contains('col-resizer')) return '';
+  if (node.classList && (node.classList.contains('katex-display') || node.classList.contains('katex'))) {
+    const ann = node.querySelector('annotation[encoding="application/x-tex"]');
+    if (ann) {
+      const tex = (ann.textContent || '').trim();
+      return node.classList.contains('katex-display') ? `$$${tex}$$` : `$${tex}$`;
+    }
+    return node.textContent || '';
+  }
+  if (tag === 'br') return '<br>';
+  if (tag === 'img') {
+    const src = _normalizeAssetUrlToRel(node.getAttribute('src') || '');
+    const alt = node.getAttribute('alt') || 'Image';
+    const w = node.getAttribute('width');
+    return `<img src="${src}" alt="${alt}"${w ? ` width="${w}"` : ''} />`;
+  }
+  const inner = Array.from(node.childNodes).map(_serializeInlineNode).join('');
+  if (tag === 'strong' || tag === 'b') return inner ? `<strong>${inner}</strong>` : '';
+  if (tag === 'em' || tag === 'i') return inner ? `<em>${inner}</em>` : '';
+  if (tag === 'sup') return `<sup>${inner}</sup>`;
+  if (tag === 'sub') return `<sub>${inner}</sub>`;
+  if (tag === 'code') return `\`${node.textContent || ''}\``;
+  if (tag === 'span') return node.classList.contains('hl') ? (inner ? `<span class="hl">${inner}</span>` : '') : inner;
+  if (tag === 'a') {
+    const href = node.getAttribute('href') || '';
+    return href ? `[${inner}](${href})` : inner;
+  }
+  if (tag === 'div' || tag === 'p') return inner ? `<br>${inner}` : '';
+  return inner;
+}
+
+function _serializeTableElement(tableEl) {
+  const clone = tableEl.cloneNode(true);
+  clone.querySelectorAll('.col-resizer').forEach(el => el.remove());
+  clone.querySelectorAll('[data-col-start]').forEach(el => {
+    el.removeAttribute('data-col-start');
+    el.removeAttribute('data-col-end');
+  });
+  clone.querySelectorAll('img').forEach(img => {
+    img.setAttribute('src', _normalizeAssetUrlToRel(img.getAttribute('src') || ''));
+  });
+  const attrs = Array.from(clone.attributes).map(a => ` ${a.name}="${a.value.replace(/"/g, '&quot;')}"`).join('');
+  const lines = [`<table${attrs}>`];
+  const cg = clone.querySelector(':scope > colgroup');
+  if (cg) lines.push('  ' + cg.outerHTML);
+  clone.querySelectorAll('tr').forEach(tr => {
+    lines.push('  <tr>');
+    Array.from(tr.children).forEach(cell => {
+      const cTag = cell.tagName.toLowerCase();
+      if (cTag !== 'td' && cTag !== 'th') return;
+      const cAttrs = Array.from(cell.attributes)
+        .filter(a => a.name !== 'data-col-start' && a.name !== 'data-col-end')
+        .map(a => ` ${a.name}="${a.value.replace(/"/g, '&quot;')}"`)
+        .join('');
+      const inner = Array.from(cell.childNodes).map(_serializeInlineNode).join('').replace(/^(?:<br>)+/i, '').trim();
+      if (inner.includes('<br>') && inner.length > 40) {
+        lines.push(`    <${cTag}${cAttrs}>\n      ${inner.replace(/<br>\s*/gi, '<br>\n      ')}\n    </${cTag}>`);
+      } else {
+        lines.push(`    <${cTag}${cAttrs}>${inner}</${cTag}>`);
+      }
+    });
+    lines.push('  </tr>');
+  });
+  lines.push('</table>');
+  return lines.join('\n');
+}
+
+function serializePreviewToSource(container) {
+  const blocks = [];
+  for (const node of Array.from(container.childNodes)) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const t = (node.nodeValue || '').trim();
+      if (t) blocks.push(t);
+      continue;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const tag = node.tagName.toLowerCase();
+    if (node.classList && node.classList.contains('page-anchor') && node.dataset.page) {
+      blocks.push(`<!-- page ${node.dataset.page} -->`);
+      continue;
+    }
+    if (tag === 'style') { blocks.push(node.outerHTML); continue; }
+    if (tag === 'table') { blocks.push(_serializeTableElement(node)); continue; }
+    if (/^h[1-6]$/.test(tag)) {
+      const txt = Array.from(node.childNodes).map(_serializeInlineNode).join('').trim();
+      if (txt) blocks.push(`${'#'.repeat(parseInt(tag[1], 10))} ${txt}`);
+      continue;
+    }
+    if (tag === 'ul' || tag === 'ol') {
+      const items = Array.from(node.children)
+        .filter(li => li.tagName.toLowerCase() === 'li')
+        .map((li, i) => `${tag === 'ol' ? (i + 1) + '.' : '-'} ${Array.from(li.childNodes).map(_serializeInlineNode).join('').trim()}`);
+      if (items.length) blocks.push(items.join('\n'));
+      continue;
+    }
+    if (tag === 'blockquote') {
+      const txt = Array.from(node.childNodes).map(_serializeInlineNode).join('').trim();
+      if (txt) blocks.push(txt.split('\n').map(l => `> ${l}`).join('\n'));
+      continue;
+    }
+    if (tag === 'hr') { blocks.push('---'); continue; }
+    if (tag === 'div') {
+      const img = node.querySelector(':scope > img');
+      if (img && node.children.length === 1 && !(node.textContent || '').trim()) {
+        const src = _normalizeAssetUrlToRel(img.getAttribute('src') || '');
+        const alt = img.getAttribute('alt') || 'Image';
+        const w = img.getAttribute('width');
+        blocks.push(`<div style="text-align: center;"><img src="${src}" alt="${alt}"${w ? ` width="${w}"` : ''} /></div>`);
+        continue;
+      }
+    }
+    const inner = Array.from(node.childNodes).map(_serializeInlineNode).join('').replace(/^(?:<br>)+/i, '').trim();
+    if (inner) blocks.push(inner);
+  }
+  return blocks.join('\n\n');
+}
+
+let wysiwygSyncTimer = null;
+function syncWysiwygToEditorNow() {
+  const mdRender = document.getElementById('md-render');
+  const ed = document.getElementById('md-editor');
+  if (!mdRender || !ed) return;
+  const serialized = serializePreviewToSource(mdRender);
+  const savedEdScroll = ed.scrollTop;
+  lockScrollSync('programmatic');
+  ed.value = serialized;
+  ed.scrollTop = savedEdScroll;
+  _cachedEditorMapKey = '';
+  if (state.activeContent) state.activeContent.markdown = serialized;
+  setEditorDirty(true);
+}
+
+document.getElementById('md-render').addEventListener('input', () => {
+  if (state.resultMode !== 'render') return;
+  setEditorDirty(true);
+  clearTimeout(wysiwygSyncTimer);
+  wysiwygSyncTimer = setTimeout(syncWysiwygToEditorNow, 260);
+});
+
+function wysiwygWrapSelection(kind) {
+  const mdRender = document.getElementById('md-render');
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+    toast('请先在右侧页面中用鼠标划选要标记的文字');
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  if (!mdRender.contains(range.commonAncestorContainer)) {
+    toast('请在右侧编辑区内划选文字');
+    return;
+  }
+  const wrapper = kind === 'hl' ? document.createElement('span') : document.createElement('strong');
+  if (kind === 'hl') wrapper.className = 'hl';
+  try {
+    wrapper.appendChild(range.extractContents());
+    range.insertNode(wrapper);
+    sel.removeAllRanges();
+    const nr = document.createRange();
+    nr.selectNodeContents(wrapper);
+    sel.addRange(nr);
+    syncWysiwygToEditorNow();
+  } catch (e) {
+    toast('请在单个段落或单元格内划选文字');
+  }
+}
+
+function wysiwygUnwrapSelection() {
+  const mdRender = document.getElementById('md-render');
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  if (!mdRender.contains(range.commonAncestorContainer)) return;
+  let el = range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentElement;
+  while (el && el !== mdRender) {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'strong' || tag === 'b' || (tag === 'span' && el.classList.contains('hl'))) {
+      const parent = el.parentNode;
+      while (el.firstChild) parent.insertBefore(el.firstChild, el);
+      parent.removeChild(el);
+      syncWysiwygToEditorNow();
+      toast('已清除该处高亮/加粗');
+      return;
+    }
+    el = el.parentElement;
+  }
+  toast('请将光标放在蓝字或加粗文字内再点清除');
+}
+
+// 初始化同步默认配置并轮询状态
+(async function init() {
+  try {
+    const r = await fetch('/api/config');
+    if (r.ok) {
+      const cfg = await r.json();
+      applyConfigToForm(cfg);
+    }
+  } catch (e) {}
+  await refreshStatus();
+  setInterval(refreshStatus, 2500);
+})();
+</script>
+</body>
+</html>

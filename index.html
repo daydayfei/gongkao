@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>公考通 · 公安 / 行测 / 申论三科一体化智能备考系统</title>
-    <link rel="stylesheet" href="css/desktop.css?v=60">
+    <link rel="stylesheet" href="css/desktop.css?v=64">
     <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="css/unified-v2.css?v=58">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
@@ -24,7 +24,7 @@
 <nav class="top-navbar">
     <div class="navbar-content">
         <div class="navbar-left">
-            <div class="brand-title" style="cursor:pointer;" onclick="returnToHomeHub()">
+            <div class="brand-title" role="button" tabindex="0" style="cursor:pointer;" onclick="returnToHomeHub()" onkeydown="if(event.key==='Enter'||event.key===' ') returnToHomeHub()">
                 <img class="brand-logo-svg" src="icons/logo.png?v=3" width="28" height="28" alt="公考通" style="object-fit:contain;">
                 <span class="brand-text">公考通</span>
             </div>
@@ -99,7 +99,7 @@
                     </div>
                 </div>
             </div>
-            <nav class="gkt-nav-links home-only-nav" aria-label="全站导航" style="margin-right:4px;">
+            <nav class="gkt-nav-links home-only-nav" aria-label="全站导航">
                 <a href="index.html" class="gkt-nav-link active" aria-current="page">首页大厅</a>
                 <a href="study.html" class="gkt-nav-link" title="学习中心：本地工作区、名师 Skill 与公共素材库">学习中心</a>
                 <a href="radar.html" class="gkt-nav-link" title="广场：在线追更、求是期刊与本地体系课">广场</a>
@@ -107,14 +107,11 @@
                 <a href="manage.html" class="gkt-nav-link" title="题库管理：试卷导入、单题编辑与机构维护">题库管理</a>
                 <a href="profile.html" class="gkt-nav-link" title="个人中心：热力图、备考目标、全量备份与偏好设置">个人中心</a>
             </nav>
-            <button class="btn btn-sm btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="点击立即同步云端做题进度">
-                <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
-            </button>
             <button class="btn btn-sm btn-primary btn-export-pdf practice-only-nav" onclick="openPdfExportModal()">
                 <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>导出</span>
             </button>
-            <div class="nav-settings-wrap" id="nav-settings-wrap">
+            <div class="nav-settings-wrap practice-only-nav" id="nav-settings-wrap">
                 <button type="button" class="btn-nav-settings" id="btn-nav-settings" onclick="toggleNavSettingsPopover(event)" title="偏好设置与工具">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </button>
@@ -253,22 +250,30 @@
         </div>
     </div>
 
-    <!-- 桌面端首页三科切换条（从顶栏下沉至内容区首行，统一全站顶栏视觉零跳动） -->
-    <div class="home-domain-bar">
-        <div class="domain-nav-tabs" id="domain-nav-tabs" role="tablist" aria-label="三科导航">
-            <button type="button" class="domain-tab active" id="domain-tab-xingce" data-domain="xingce" onclick="switchDomain('xingce')">
-                <span>行测</span>
-            </button>
-            <button type="button" class="domain-tab" id="domain-tab-police" data-domain="police" onclick="switchDomain('police')">
-                <span>公安</span>
-            </button>
-            <button type="button" class="domain-tab" id="domain-tab-shenlun" data-domain="shenlun" onclick="switchDomain('shenlun')">
-                <span>申论</span>
-            </button>
-        </div>
-        <div class="home-domain-links">
-            <a href="radar.html?mode=local" class="home-domain-quick">本地体系课 →</a>
-            <a href="radar.html" class="home-domain-quick">在线追更 / 求是 →</a>
+    <!-- 桌面端首页紧凑首行控制条：左三科切换 + 中广场续学与动态 + 右云同步（彻底释放顶栏与纵深空间） -->
+    <div class="home-domain-bar-wrap">
+        <div class="home-domain-bar">
+            <div class="domain-nav-tabs" id="domain-nav-tabs" role="tablist" aria-label="三科导航">
+                <button type="button" class="domain-tab active" id="domain-tab-xingce" data-domain="xingce" onclick="switchDomain('xingce')">
+                    <span>行测</span>
+                </button>
+                <button type="button" class="domain-tab" id="domain-tab-police" data-domain="police" onclick="switchDomain('police')">
+                    <span>公安</span>
+                </button>
+                <button type="button" class="domain-tab" id="domain-tab-shenlun" data-domain="shenlun" onclick="switchDomain('shenlun')">
+                    <span>申论</span>
+                </button>
+            </div>
+            <div class="home-domain-right">
+                <div class="home-radar-inline" id="home-radar-inline-slot">
+                    <a href="radar.html?mode=local" class="home-radar-pill is-local">本地体系课 →</a>
+                    <a href="radar.html" class="home-radar-pill is-unread">在线追更 / 求是 →</a>
+                </div>
+                <span class="home-domain-sep" aria-hidden="true"></span>
+                <button class="btn btn-sm btn-cloud-sync synced" id="btn-cloud-sync" onclick="manualTriggerCloudSync()" title="点击立即同步云端做题进度">
+                    <span class="cloud-dot">●</span> <span id="cloud-sync-text">已同步</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -556,7 +561,7 @@
 <!-- 高清板书图片灯箱全屏预览弹窗 -->
 <div id="image-lightbox-modal" class="image-lightbox-modal" onclick="closeImageLightbox()">
     <button class="lightbox-close-btn" onclick="closeImageLightbox()">&times;</button>
-    <img id="lightbox-modal-img" src="" alt="大图预览" onclick="event.stopPropagation()">
+    <img id="lightbox-modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="大图预览" onclick="event.stopPropagation()">
 </div>
 
 
@@ -771,12 +776,12 @@
 </aside>
 
 <script src="js/ui-common.js?v=13"></script>
-<script src="js/store.js?v=15"></script>
-<script src="js/app.js?v=19"></script>
+<script src="js/store.js?v=18"></script>
+<script src="js/app.js?v=26"></script>
 <script src="js/print-export.js?v=5"></script>
 <script src="js/answer-sheet.js?v=7"></script>
 <script src="js/ai-tutor.js?v=9"></script>
 <script src="js/quant-drill.js?v=1"></script>
-<script src="js/hub.js?v=25"></script>
+<script src="js/hub.js?v=43"></script>
 </body>
 </html>

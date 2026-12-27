@@ -29,36 +29,77 @@ for m in XC_DOM["modules"]:
             amap[al] = s["name"]
     ALIAS_MAP[m["name"]] = amap
 
-NOISY_TAG_RE = re.compile(r"^(?:20\d{2}\s*(?:国考|浙江|福建|省考|联考|行政执法|副省|地市).*|(?:浙江|国考|福建)行测.*)$")
+NOISY_TAG_RE = re.compile(r"^(?:20\d{2}\s*(?:国考|省考|联考|行政执法|副省|地市|北京|天津|河北|山西|内蒙古|辽宁|吉林|黑龙江|上海|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|广东|广西|海南|重庆|四川|贵州|云南|西藏|陕西|甘肃|青海|宁夏|新疆|深圳|广州).*|(?:浙江|国考|福建|北京|上海|江苏|广东|山东|四川)行测.*)$")
+
+
+TAG_CANON_MAP = {
+    "和差倍比问题": "和差倍比",
+    "经济利润问题": "经济利润",
+    "工程": "工程问题",
+    "行程": "行程问题",
+    "平面几何": "几何公式类-平面图形",
+    "立体几何": "几何公式类-立体图形",
+    "容斥问题": "容斥原理",
+    "最值与构造": "最值问题",
+    "周期日期": "周期问题",
+    "基础排列组合": "排列组合",
+    "给情况求概率": "概率问题",
+    "给概率求概率": "概率问题",
+    "现期与基期": "基期与现期",
+    "简单计算与比较": "简单计算",
+    "综合判断": "综合分析",
+    "细节理解": "细节判断",
+    "细节判断题": "细节判断",
+    "语句排序题": "语句排序",
+    "接语选择题": "接语选择",
+    "标题填入题": "标题填入",
+    "实词成语辨析": "逻辑填空",
+    "词语填空": "逻辑填空",
+    "牛吃草": "牛吃草问题",
+}
+
+# 资料分析材料形态标签不属于考点（避免挤占高频考点标签位）
+SKIP_MATERIAL_TAGS = {"综合资料", "文字资料", "统计表", "统计图"}
 
 
 def clean_existing_tags(tags):
     out = []
     for t in (tags or []):
         s = str(t or "").strip()
-        if not s or NOISY_TAG_RE.match(s):
+        if not s or NOISY_TAG_RE.match(s) or s in SKIP_MATERIAL_TAGS:
             continue
+        s = TAG_CANON_MAP.get(s, s)
         if s not in out:
             out.append(s)
     return out
 
 
+def infer_sub_from_keypoints(module, keypoints):
+    """优先依据粉笔官方 keypoints 反向精准映射标准二级模块"""
+    amap = ALIAS_MAP.get(module) or {}
+    for kp in (keypoints or []):
+        k = str(kp or "").strip()
+        if not k or k in SKIP_MATERIAL_TAGS:
+            continue
+        if k in amap:
+            return amap[k]
+        for alias, canon in amap.items():
+            if len(alias) >= 2 and alias in k:
+                return canon
+    return ""
+
+
 def classify_politics(stem, analysis):
     txt = stem + "\n" + analysis
-    tags = []
-    if re.search(r"马克思|唯物|辩证|矛盾|量变|质变|实践|真理|生产力|生产关系|经济基础|上层建筑|哲学", txt):
-        tags.append("马原哲学")
-    if re.search(r"二十大|二十届|全会|习近平|新思想|中国式现代化|高质量发展|新质生产力|两个确立", txt):
-        tags.append("新思想")
-    if re.search(r"从严治党|党建|党性|党内法规|民主集中制|政绩观|基层党组织|群众路线", txt):
-        tags.append("党史党建")
-    if re.search(r"法治|依法治国|以德治国|平安中国|基层治理|国家安全|应急管理|多党合作|政协", txt):
-        tags.append("法治与治理")
-    if re.search(r"财政|货币|经济|产业|十五五|就业|科技强国|基础研究|绿色|双碳|美丽中国|对外开放", txt):
-        tags.append("经济与科技政策")
-    if re.search(r"202[567]年|宣言|会晤|全球安全倡议|外交|联合国|国际", txt):
-        tags.append("时政要闻")
-    return "", tags[:3] or ["政治理论"]
+    if re.search(r"马克思|唯物|辩证|矛盾|量变|质变|实践|真理|生产力|生产关系|经济基础|上层建筑|哲学|剩余价值|资本论", txt):
+        return "马克思主义", ["马克思主义哲学"]
+    if re.search(r"党史|党的历史|党章|党纪|从严治党|党建|党性|党内法规|民主集中制|遵义会议|延安|井冈山|古田|红军|长征", txt):
+        return "党史党建", ["党史党建"]
+    if re.search(r"二十大|二十届|全会|习近平|新思想|中国式现代化|高质量发展|新质生产力|两个确立|五位一体|四个全面|共同富裕|美丽中国|双碳", txt):
+        return "新思想", ["新思想"]
+    if re.search(r"202[4567]年|会议|文件|规划|纲要|条例|宣言|会晤|全球安全倡议|外交|联合国|政府工作报告", txt):
+        return "时事政治", ["时事政治"]
+    return "新思想", ["新思想"]
 
 
 def classify_changshi(stem, analysis):
@@ -73,16 +114,16 @@ def classify_changshi(stem, analysis):
         elif re.search(r"行政|处罚|许可|复议|诉讼|监管", txt): tags.append("行政法")
         else: tags.append("法律常识")
         return sub, tags[:2]
-    # 2. 经济与管理
+    # 2. 经济管理
     if re.search(r"GDP|CPI|PPI|通货膨胀|通货紧缩|货币政策|财政政策|利率|汇率|关税|顺差|逆差|贸易|股票|债券|基金|社保|医保|公积金|养老保险|市场失灵|机会成本|边际|基尼系数|恩格尔|民营经济|长期护理保险", txt):
-        sub = "经济与管理"
+        sub = "经济管理"
         if re.search(r"货币|财政|利率|汇率|通胀|GDP|顺差|贸易", txt): tags.append("宏观经济")
         elif re.search(r"医保|社保|公积金|养老|护理保险|保障", txt): tags.append("社会保障")
         else: tags.append("经济常识")
         return sub, tags[:2]
-    # 3. 地理国情与天文
+    # 3. 地理国情
     if re.search(r"赤道|经度|纬度|节气|气候|季风|洋流|高原|盆地|平原|山脉|河流|湖泊|地震|火山|板块|土壤|植被|太阳|月球|行星|恒星|日食|月食|潮汐|省情|国家公园|湿地|盐度", txt):
-        sub = "地理国情与天文"
+        sub = "地理国情"
         if re.search(r"太阳|月球|行星|恒星|日食|月食|天文|火箭|空间站|航天", txt): tags.append("天文地理")
         elif re.search(r"气候|季风|洋流|板块|土壤|地形|高原|盆地", txt): tags.append("自然地理")
         else: tags.append("地理国情")
@@ -116,21 +157,20 @@ def classify_verbal(stem, options, has_material):
         return "语句排序", tags[:2]
 
     if re.search(r"(?:依次)?填入[画划]横线部分|填入文中[画划]横线", stem):
-        # Distinguish 词语填空 (short word/idiom options) vs 语句填空 (full sentence options)
         if avg_opt_len <= 11 and not any("，" in t or "。" in t for t in opt_texts):
-            tags.append("实词成语辨析")
-            return "词语填空", tags[:2]
+            tags.append("逻辑填空")
+            return "逻辑填空", tags[:2]
         else:
             tags.append("语句填空")
-            return "", tags[:2]
+            return "语句填空与接语", tags[:2]
 
     if re.search(r"接下来最(?:可能|不可能)|下文最可能", stem):
         tags.append("接语选择")
-        return "", tags[:2]
+        return "语句填空与接语", tags[:2]
 
     if re.search(r"最适合放在文中哪个位置|填入文中[①②③④]", stem):
-        tags.append("语句填充")
-        return "", tags[:2]
+        tags.append("语句填空")
+        return "语句填空与接语", tags[:2]
 
     if re.search(r"意在说明|主要说明|主要介绍|主要强调|主要讲述|核心思想|主旨|概括|重在说明|想要表达|最恰当的标题|文章标题|论文标题|中心意思|主要解释|从哪个角度", stem):
         if re.search(r"标题", stem):
@@ -140,10 +180,10 @@ def classify_verbal(stem, options, has_material):
         return "中心理解", tags[:2]
 
     if re.search(r"相符|不相符|说法正确|说法错误|不符合这段文字|可以推出|没有提及|未提及|文中提到|印证|理解正确|理解错误|不能直接解释|归纳为", stem):
-        tags.append("细节理解")
-        return "", tags[:2]
+        tags.append("细节判断")
+        return "细节判断", tags[:2]
 
-    tags.append("片段阅读")
+    tags.append("中心理解")
     return "中心理解", tags[:2]
 
 
@@ -204,18 +244,12 @@ def classify_quant(stem, options, analysis):
     txt = stem + "\n" + analysis
     tags = []
     # 1. 数字推理
-    if re.search(r"填入括号|缺失的数字|数列|^\s*[\d\-/]+[\s,，、]+[\d\-/]+[\s,，、]+[\d\-/]+", stem):
-        tags.append("数字推理")
-        return "数字推理", tags
-    # 2. 牛吃草
-    if re.search(r"牛吃草|抽水机|检票口|同时放水|草场.*匀速生长", txt):
-        tags.append("牛吃草")
-        return "牛吃草问题", tags
-    # 3. 工程问题
+    if re.search(r"填入括号|缺失的数字|^\s*[\d\-/]+[\s,，、]+[\d\-/]+[\s,，、]+[\d\-/]+", stem):
+        return "数字推理", ["数字推理"]
+    # 2. 工程问题
     if re.search(r"工程队|施工|完工|合作.*天|单独完成|效率|工作量|加工.*零件|生产.*任务|修一条|挖一条", stem):
-        tags.append("工程问题")
-        return "工程问题", tags
-    # 4. 行程问题
+        return "工程问题", ["工程问题"]
+    # 3. 行程问题
     if re.search(r"速度|匀速|加速|追上|相遇|相向|同向|出发|往返|航行|顺水|逆水|公里/小时|千米/小时|米/秒|跑道|环形|火车过桥|钟表|时针|分针", stem):
         if re.search(r"钟表|时针|分针", stem):
             tags.append("钟表问题")
@@ -224,47 +258,50 @@ def classify_quant(stem, options, analysis):
         else:
             tags.append("行程问题")
         return "行程问题", tags[:2]
-    # 5. 经济利润
+    # 4. 经济利润
     if re.search(r"定价|售价|成本|利润|打[一二三四五六七八九十\d]+折|降价|涨价|促销|折扣|盈利|亏损|销售额|补贴|报酬|合同额|单价", stem):
-        tags.append("经济利润")
-        return "经济利润", tags
-    # 6. 排列组合与概率
-    if re.search(r"概率|多少种.*(?:可能|方法|方案|选法|排法|组合)|随机抽取|随机选择|选派|排列|至少.*相邻|不相邻|投掷|骰子|比赛.*获胜", stem):
-        if "概率" in stem:
-            tags.append("概率问题")
-        else:
-            tags.append("排列组合")
-        return "排列组合与概率", tags
-    # 7. 几何问题
+        return "经济利润", ["经济利润"]
+    # 5. 概率问题 vs 排列组合（按粉笔拆分为独立二级模块）
+    if re.search(r"概率|随机抽取.*(?:同|不同|都|至少|恰)|投掷|骰子|比赛.*获胜", stem):
+        return "概率问题", ["概率问题"]
+    if re.search(r"多少种.*(?:可能|方法|方案|选法|排法|组合)|随机选择|选派|排列|至少.*相邻|不相邻", stem):
+        return "排列组合", ["排列组合"]
+    # 6. 几何问题
     if re.search(r"三角形|正方形|长方形|矩形|圆形|圆柱|圆锥|球体|正方体|长方体|梯形|菱形|面积|体积|周长|边长|半径|直径|对角线|直角|中点|棱长|表面积|正上方", stem):
         if re.search(r"圆柱|圆锥|正方体|长方体|球体|体积|表面积|棱长", stem):
-            tags.append("立体几何")
+            tags.append("几何公式类-立体图形")
         else:
-            tags.append("平面几何")
+            tags.append("几何公式类-平面图形")
         return "几何问题", tags
-    # 8. 最值与构造
+    # 7. 最值问题
     if re.search(r"至少.*(?:才能保证|需要|多少)|至多|最大(?:值|利润|面积|可能)|最小(?:值|可能)|最多.*多少|最少.*多少|排名第", stem):
         if re.search(r"才能保证", stem): tags.append("最不利构造")
         elif re.search(r"最大利润|统筹|最优", txt): tags.append("统筹优化")
         else: tags.append("最值问题")
-        return "最值与构造", tags
-    # 9. 周期日期与其他（溶液/年龄/容斥/周期日期）
-    if re.search(r"浓度|溶液|饱和|蒸发|加水|盐水|酒精|氯化钾", stem):
-        return "周期日期与其他", ["溶液问题"]
-    if re.search(r"年龄|岁|哪一年.*岁", stem):
-        return "周期日期与其他", ["年龄问题"]
-    if re.search(r"星期|周[一二三四五六日]|闰年|平年|每隔.*天|每\d+天|几月几日|8月.*哪天|周期", stem):
-        return "周期日期与其他", ["周期日期"]
+        return "最值问题", tags
+    # 8. 容斥原理
     if re.search(r"既.*又|都参加|都不|容斥|三集合|两集合", txt):
-        return "周期日期与其他", ["容斥问题"]
-    # 10. 默认归入和差倍比与方程
-    return "和差倍比与方程", ["和差倍比"]
+        return "容斥原理", ["容斥原理"]
+    # 9. 年龄与周期
+    if re.search(r"年龄|岁|哪一年.*岁", stem):
+        return "年龄与周期", ["年龄问题"]
+    if re.search(r"星期|周[一二三四五六日]|闰年|平年|每隔.*天|每\d+天|几月几日|8月.*哪天|周期", stem):
+        return "年龄与周期", ["周期问题"]
+    # 10. 数列与杂题（等差/等比/溶液/植树/方阵/牛吃草）
+    if re.search(r"牛吃草|抽水机|检票口|同时放水|草场.*匀速生长", txt):
+        return "数列与杂题", ["牛吃草问题"]
+    if re.search(r"浓度|溶液|饱和|蒸发|加水|盐水|酒精|氯化钾", stem):
+        return "数列与杂题", ["溶液问题"]
+    if re.search(r"等差|等比|数列|植树|方阵", txt):
+        return "数列与杂题", ["数列问题"]
+    # 11. 默认归入和差倍比
+    return "和差倍比", ["和差倍比"]
 
 
 def classify_data_analysis(stem, analysis):
     txt = stem + "\n" + analysis
     if re.search(r"能够从上述资料中推出|不能从上述资料中推出|下列说法正确|下列说法错误|以下说法正确|以下说法错误|无法从上述资料中推出|能够推出的是", stem):
-        return "综合分析", ["综合判断"]
+        return "综合分析", ["综合分析"]
     if re.search(r"占.*比重|比重.*(?:上升|下降|高|低|变化)|饼图|占比关系", stem):
         if re.search(r"比上年|上升|下降|百分点", stem):
             return "比重问题", ["两期比重"]
@@ -280,10 +317,10 @@ def classify_data_analysis(stem, analysis):
             return "增长率", ["间隔增长率"]
         return "增长率", ["一般增长率"]
     if re.search(r"基期|上年同期|20(?:1\d|2[0-5])年.*(?:出口额|收入|产量|总量|花费|装机量|人数)", stem) and re.search(r"基期|÷\s*\(1[+-]", analysis):
-        return "现期与基期", ["基期量"]
+        return "基期与现期", ["基期量"]
     if re.search(r"从小到大|从大到小|最高的是|最低的是|最大的是|最小的是|差值最小|差值最大|有几个|变化趋势|柱状图|折线图|之和|总和|比.*高|比.*低", stem):
-        return "简单计算", ["简单计算与比较"]
-    return "现期与基期", ["现期与基期"]
+        return "简单计算", ["简单计算"]
+    return "基期与现期", ["基期与现期"]
 
 
 def process_question(q):
@@ -294,43 +331,49 @@ def process_question(q):
     stem_images = q.get("stemImages") or []
     has_mat = bool(q.get("material") or q.get("materialId"))
 
-    # Normalize existing subModule via taxonomy aliases first
+    # 1. 优先用粉笔官方 keypoints（以及已有 tags）映射到标准粉笔二级模块
+    raw_kps = q.get("keypoints") or []
+    old_tags = clean_existing_tags(q.get("tags"))
+    kp_sub = infer_sub_from_keypoints(mod, list(raw_kps) + list(q.get("tags") or []))
+
+    # 2. 兼容已有 subModule 别名归一化
     cur_sub = str(q.get("subModule", "") or "").strip()
     if cur_sub and mod in ALIAS_MAP and cur_sub in ALIAS_MAP[mod]:
         cur_sub = ALIAS_MAP[mod][cur_sub]
     elif cur_sub and cur_sub not in VALID_SUBS.get(mod, set()):
-        cur_sub = ""  # force re-classification if non-standard
+        cur_sub = ""
 
-    old_tags = clean_existing_tags(q.get("tags"))
-    new_sub = cur_sub
+    new_sub = kp_sub or cur_sub
     new_tags = []
 
     if mod == "政治理论":
-        new_sub, new_tags = classify_politics(stem, analysis)
+        s, t = classify_politics(stem, analysis)
+        new_sub = kp_sub or cur_sub or s
+        new_tags = t
     elif mod == "常识判断":
         s, t = classify_changshi(stem, analysis)
-        new_sub = cur_sub or s
+        new_sub = kp_sub or cur_sub or s
         new_tags = t
     elif mod == "言语理解与表达":
         s, t = classify_verbal(stem, options, has_mat)
-        new_sub = cur_sub if (cur_sub in VALID_SUBS["言语理解与表达"]) else s
+        new_sub = kp_sub or (cur_sub if cur_sub in VALID_SUBS["言语理解与表达"] else "") or s
         new_tags = t
     elif mod == "判断推理":
         s, t = classify_logic(stem, options, stem_images, analysis)
-        new_sub = cur_sub or s
+        new_sub = kp_sub or cur_sub or s
         new_tags = t
     elif mod == "数量关系":
         s, t = classify_quant(stem, options, analysis)
-        new_sub = cur_sub or s
+        new_sub = kp_sub or cur_sub or s
         new_tags = t
     elif mod == "资料分析":
         s, t = classify_data_analysis(stem, analysis)
-        new_sub = cur_sub or s
+        new_sub = kp_sub or cur_sub or s
         new_tags = t
 
-    # Merge clean tags (keep existing valid knowledge tags first, append inferred tags up to 3)
-    merged_tags = list(old_tags)
-    for tg in new_tags:
+    # 优先保留粉笔官方规范化考点标签，去重合并
+    merged_tags = clean_existing_tags(raw_kps)
+    for tg in old_tags + new_tags:
         if tg and tg not in merged_tags:
             merged_tags.append(tg)
     q["subModule"] = new_sub
@@ -342,7 +385,7 @@ def main():
     stats = Counter()
     total = 0
 
-    # 1. Process 7 single-list files under data/xingce/
+    # 1. 7 份核心单卷
     single_files = [
         "politics_zj.json", "changshi_zj.json", "verbal.json",
         "logic.json", "quant.json", "data_analysis.json", "guokao_2027.json"
@@ -360,8 +403,11 @@ def main():
         with open(fp, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=2)
 
-    # 2. Process all 32 year pools under data/xingce/zhenti/
-    for fp in sorted(glob.glob(os.path.join(ROOT, "data", "xingce", "zhenti", "*.json"))):
+    # 2. 真题年度池 data/xingce/zhenti/*.json
+    pool_files = sorted(glob.glob(os.path.join(ROOT, "data", "xingce", "zhenti", "*.json")))
+    curated_re = re.compile(r"^(?:gk|zj|fj)_(?:201[7-9]|202[0-7])\.json$")
+    for fp in pool_files:
+        bn = os.path.basename(fp)
         with open(fp, "r", encoding="utf-8") as f:
             d = json.load(f)
         for q in d.get("questionsById", {}).values():
@@ -369,9 +415,24 @@ def main():
             stats[(mod, sub)] += 1
             total += 1
         with open(fp, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, indent=2)
+            if curated_re.match(bn):
+                json.dump(d, f, ensure_ascii=False, indent=2)
+            else:
+                json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"Classified & tagged {total} Xingce questions across 39 files.\n")
+    # 3. 粉笔模考卷 data/xingce/mocks/*.json（同步对齐新二级模块并去重标签）
+    mock_files = sorted(glob.glob(os.path.join(ROOT, "data", "xingce", "mocks", "*.json")))
+    for fp in mock_files:
+        with open(fp, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        for q in d.get("questions", []):
+            mod, sub = process_question(q)
+            stats[(mod, sub)] += 1
+            total += 1
+        with open(fp, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+
+    print(f"Aligned {total} Xingce questions across {len(single_files) + len(pool_files) + len(mock_files)} files.\n")
     by_mod = {}
     for (mod, sub), cnt in sorted(stats.items()):
         by_mod.setdefault(mod, []).append((sub or "(无二级/其他)", cnt))

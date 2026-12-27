@@ -141,6 +141,97 @@ function updateTopCounts() {
     const activeFullPapers = getAllMergedPapers().filter(p => !p.isModulePool && !p.hidden);
     if (pEl) pEl.innerText = String(activeFullPapers.length);
     if (oEl) oEl.innerText = String(getMergedTeachers().length);
+
+    // 同步左侧菜单栏的「按学科 / 按类型」实时计数
+    const domCounts = { all: activeFullPapers.length, xingce: 0, police: 0, shenlun: 0 };
+    const kindCounts = { all: activeFullPapers.length, '真题': 0, '模拟': 0, '专题': 0 };
+    activeFullPapers.forEach(p => {
+        if (domCounts[p.domain] !== undefined) domCounts[p.domain]++;
+        const k = inferPaperExamKind(p);
+        if (kindCounts[k] !== undefined) kindCounts[k]++;
+    });
+    Object.entries(domCounts).forEach(([k, v]) => {
+        const el = document.getElementById(`mgr-cnt-dom-${k}`);
+        if (el) el.innerText = String(v);
+    });
+    Object.entries(kindCounts).forEach(([k, v]) => {
+        const el = document.getElementById(`mgr-cnt-kind-${k}`);
+        if (el) el.innerText = String(v);
+    });
+}
+
+function syncManageSidebarFilterUI() {
+    const fDom = document.getElementById('filter-domain')?.value || 'all';
+    const fKind = document.getElementById('filter-kind')?.value || 'all';
+    document.querySelectorAll('.mgr-side-item[data-side-domain]').forEach(btn => {
+        btn.classList.toggle('active', activeTab === 'papers' && btn.dataset.sideDomain === fDom);
+    });
+    document.querySelectorAll('.mgr-side-item[data-side-kind]').forEach(btn => {
+        btn.classList.toggle('active', activeTab === 'papers' && btn.dataset.sideKind === fKind);
+    });
+}
+
+function setManageSidebarDomain(dom) {
+    const sel = document.getElementById('filter-domain');
+    if (sel) sel.value = dom || 'all';
+    if (activeTab !== 'papers') {
+        switchManageTab('papers');
+    } else {
+        syncManageSidebarFilterUI();
+        renderAllPapersList();
+    }
+}
+
+function setManageSidebarKind(kind) {
+    const sel = document.getElementById('filter-kind');
+    if (sel) sel.value = kind || 'all';
+    if (activeTab !== 'papers') {
+        switchManageTab('papers');
+    } else {
+        syncManageSidebarFilterUI();
+        renderAllPapersList();
+    }
+}
+
+function onManageKeywordInput() {
+    const inp = document.getElementById('filter-keyword');
+    const clr = document.getElementById('btn-filter-kw-clear');
+    if (clr) clr.classList.toggle('visible', !!(inp && inp.value.trim()));
+    renderAllPapersList();
+}
+
+function clearManageKeyword() {
+    const inp = document.getElementById('filter-keyword');
+    if (inp) inp.value = '';
+    onManageKeywordInput();
+}
+
+function resetManagePaperFilters() {
+    const dSel = document.getElementById('filter-domain');
+    const kSel = document.getElementById('filter-kind');
+    const rSel = document.getElementById('filter-region');
+    const ySel = document.getElementById('filter-year');
+    const sSel = document.getElementById('filter-source');
+    const kwEl = document.getElementById('filter-keyword');
+    if (dSel) dSel.value = 'all';
+    if (kSel) kSel.value = 'all';
+    if (rSel) rSel.value = 'all';
+    if (ySel) ySel.value = 'all';
+    if (sSel) sSel.value = 'all';
+    if (kwEl) kwEl.value = '';
+    const clr = document.getElementById('btn-filter-kw-clear');
+    if (clr) clr.classList.remove('visible');
+    syncManageSidebarFilterUI();
+    renderAllPapersList();
+}
+
+function clearSingleManageFilter(key) {
+    if (key === 'domain') setManageSidebarDomain('all');
+    else if (key === 'kind') setManageSidebarKind('all');
+    else if (key === 'region') { const el = document.getElementById('filter-region'); if (el) el.value = 'all'; renderAllPapersList(); }
+    else if (key === 'year') { const el = document.getElementById('filter-year'); if (el) el.value = 'all'; renderAllPapersList(); }
+    else if (key === 'source') { const el = document.getElementById('filter-source'); if (el) el.value = 'all'; renderAllPapersList(); }
+    else if (key === 'keyword') clearManageKeyword();
 }
 
 // ========================================================
@@ -152,14 +243,19 @@ function switchManageTab(tab) {
         document.getElementById('mgr-tab-' + t)?.classList.toggle('active', activeTab === t);
         document.getElementById('mgr-pane-' + t)?.classList.toggle('active', activeTab === t);
     });
-    if (activeTab === 'papers') renderAllPapersList();
-    else if (activeTab === 'questions') {
+    if (activeTab === 'papers') {
+        syncManageSidebarFilterUI();
+        renderAllPapersList();
+    } else if (activeTab === 'questions') {
+        syncManageSidebarFilterUI();
         syncQuestionPaperSelector();
         if (selectedQuestionPaperId) loadAndRenderQuestionsForPaper(selectedQuestionPaperId);
     } else if (activeTab === 'orgs') {
+        syncManageSidebarFilterUI();
         syncManageOrgModules();
         renderManageOrgsList();
     } else if (activeTab === 'import') {
+        syncManageSidebarFilterUI();
         syncManageImportOptions();
         syncManageAppendSelect();
     }
@@ -205,21 +301,141 @@ function toggleManageGroupCollapse(groupKey) {
 function getManagePaperCircle(p, kind) {
     if (kind === '模拟') return { abbr: '模', cls: 'rb-amber' };
     if (kind === '专题') return { abbr: '专', cls: 'rb-indigo' };
-    const r = String(p.region || '').trim().replace(/(?:省|市|自治区|省考)$/g, '');
+    const r = String(p.region || '').trim().replace(/(?:省|市|自治区|特别行政区|省考)$/g, '');
     const map = {
         '浙江': { abbr: '浙', cls: 'rb-zj' }, '国考': { abbr: '国', cls: 'rb-gk' }, '全国': { abbr: '国', cls: 'rb-gk' },
-        '福建': { abbr: '闽', cls: 'rb-fj' }, '江苏': { abbr: '苏', cls: 'rb-indigo' }, '广东': { abbr: '粤', cls: 'rb-amber' },
-        '山东': { abbr: '鲁', cls: 'rb-indigo' }, '北京': { abbr: '京', cls: 'rb-gk' }, '上海': { abbr: '沪', cls: 'rb-zj' },
-        '四川': { abbr: '川', cls: 'rb-amber' }, '联考': { abbr: '联', cls: 'rb-indigo' }
+        '福建': { abbr: '闽', cls: 'rb-fj' }, '联考': { abbr: '联', cls: 'rb-indigo' }, '北京': { abbr: '京', cls: 'rb-gk' },
+        '天津': { abbr: '津', cls: 'rb-zj' }, '上海': { abbr: '沪', cls: 'rb-zj' }, '重庆': { abbr: '渝', cls: 'rb-amber' },
+        '河北': { abbr: '冀', cls: 'rb-indigo' }, '山西': { abbr: '晋', cls: 'rb-amber' }, '辽宁': { abbr: '辽', cls: 'rb-zj' },
+        '吉林': { abbr: '吉', cls: 'rb-fj' }, '黑龙江': { abbr: '黑', cls: 'rb-indigo' }, '江苏': { abbr: '苏', cls: 'rb-indigo' },
+        '安徽': { abbr: '皖', cls: 'rb-fj' }, '江西': { abbr: '赣', cls: 'rb-fj' }, '山东': { abbr: '鲁', cls: 'rb-indigo' },
+        '河南': { abbr: '豫', cls: 'rb-amber' }, '湖北': { abbr: '鄂', cls: 'rb-zj' }, '湖南': { abbr: '湘', cls: 'rb-gk' },
+        '广东': { abbr: '粤', cls: 'rb-amber' }, '海南': { abbr: '琼', cls: 'rb-fj' }, '四川': { abbr: '川', cls: 'rb-amber' },
+        '贵州': { abbr: '黔', cls: 'rb-fj' }, '云南': { abbr: '滇', cls: 'rb-fj' }, '陕西': { abbr: '陕', cls: 'rb-gk' },
+        '甘肃': { abbr: '甘', cls: 'rb-amber' }, '青海': { abbr: '青', cls: 'rb-zj' }, '内蒙古': { abbr: '蒙', cls: 'rb-fj' },
+        '广西': { abbr: '桂', cls: 'rb-fj' }, '西藏': { abbr: '藏', cls: 'rb-indigo' }, '宁夏': { abbr: '宁', cls: 'rb-indigo' },
+        '新疆': { abbr: '新', cls: 'rb-amber' }, '新疆兵团': { abbr: '兵', cls: 'rb-indigo' },
+        '深圳': { abbr: '深', cls: 'rb-zj' }, '广州': { abbr: '穗', cls: 'rb-amber' },
+        '公安联考': { abbr: '警', cls: 'rb-gk' }, '选调': { abbr: '选', cls: 'rb-indigo' }
     };
     return map[r] || { abbr: (r ? r.slice(0, 1) : '真'), cls: 'rb-default' };
+}
+
+const mgrGroupRenderLimits = {};
+function expandManageGroup(groupKey) {
+    const prevY = window.scrollY;
+    mgrGroupRenderLimits[groupKey] = (mgrGroupRenderLimits[groupKey] || 60) + 120;
+    renderAllPapersList();
+    if (Math.abs(window.scrollY - prevY) > 2) window.scrollTo(0, prevY);
+}
+
+function syncManageRegionFilterOptions(allPapersList) {
+    const sel = document.getElementById('filter-region');
+    if (sel) {
+        const curVal = sel.value || 'all';
+        const order = { '国考': 1, '全国': 2, '浙江': 3, '福建': 4 };
+        const regs = [...new Set(allPapersList.map(p => p && p.region).filter(Boolean))]
+            .sort((a, b) => ((order[a] || 99) - (order[b] || 99)) || a.localeCompare(b, 'zh-CN'));
+        const sig = regs.join('|');
+        if (sel.dataset.sig !== sig) {
+            sel.dataset.sig = sig;
+            sel.innerHTML = `<option value="all">全部地区 (${regs.length})</option>` +
+                regs.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+            sel.value = regs.includes(curVal) ? curVal : 'all';
+        }
+    }
+    const ySel = document.getElementById('filter-year');
+    if (ySel) {
+        const curY = ySel.value || 'all';
+        const yrs = [...new Set(allPapersList.map(p => p && p.year).filter(Boolean))].sort((a, b) => b - a);
+        const ySig = yrs.join('|');
+        if (ySel.dataset.sig !== ySig) {
+            ySel.dataset.sig = ySig;
+            ySel.innerHTML = `<option value="all">全部年份</option>` +
+                yrs.map(y => `<option value="${y}">${y}年</option>`).join('');
+            ySel.value = yrs.map(String).includes(curY) ? curY : 'all';
+        }
+    }
+}
+
+function setManageFilterValue(filterKey, val) {
+    const idMap = { region: 'filter-region', year: 'filter-year', source: 'filter-source' };
+    const el = document.getElementById(idMap[filterKey]);
+    if (el) el.value = val || 'all';
+    renderAllPapersList();
+}
+
+function renderManagePillFilters(allPapersList) {
+    const box = document.getElementById('mgr-pill-filters-box');
+    if (!box) return;
+    const fDom = document.getElementById('filter-domain')?.value || 'all';
+    const fKind = document.getElementById('filter-kind')?.value || 'all';
+    const fReg = document.getElementById('filter-region')?.value || 'all';
+    const fYear = document.getElementById('filter-year')?.value || 'all';
+    const fSrc = document.getElementById('filter-source')?.value || 'all';
+
+    // 根据当前学科与类型动态列出可选地区与年份
+    const scoped = allPapersList.filter(p => {
+        if (fDom !== 'all' && p.domain !== fDom) return false;
+        if (fKind !== 'all' && inferPaperExamKind(p) !== fKind) return false;
+        if (fSrc === 'all' && (p.isModulePool || p.hidden)) return false;
+        return true;
+    });
+
+    const regOrder = { '国考': 1, '全国': 2, '浙江': 3, '福建': 4 };
+    const regs = [...new Set(scoped.map(p => p && p.region).filter(Boolean))]
+        .sort((a, b) => ((regOrder[a] || 99) - (regOrder[b] || 99)) || a.localeCompare(b, 'zh-CN'));
+    const yrs = [...new Set(scoped.map(p => p && p.year).filter(Boolean))].sort((a, b) => b - a);
+    const srcOpts = [
+        ['all', '全部套卷'],
+        ['video', '含视频精讲'],
+        ['builtin', '内置'],
+        ['custom', '自导入'],
+        ['pools', '底层题池'],
+        ['overridden', '已覆写'],
+        ['hidden', '已隐藏']
+    ];
+
+    const regHtml = regs.length > 1 ? `
+        <div class="home-paper-region-bar">
+            <span class="home-paper-region-label">地区筛选</span>
+            <div class="home-paper-region-pills">
+                <button type="button" class="home-paper-region-pill ${fReg === 'all' ? 'active' : ''}" onclick="setManageFilterValue('region', 'all')">全部</button>
+                ${regs.map(r => `<button type="button" class="home-paper-region-pill ${fReg === r ? 'active' : ''}" onclick="setManageFilterValue('region', '${escapeHtml(r)}')">${escapeHtml(r)}</button>`).join('')}
+            </div>
+        </div>` : '';
+
+    const yearHtml = yrs.length > 1 ? `
+        <div class="home-paper-region-bar">
+            <span class="home-paper-region-label">年份筛选</span>
+            <div class="home-paper-region-pills">
+                <button type="button" class="home-paper-region-pill ${fYear === 'all' ? 'active' : ''}" onclick="setManageFilterValue('year', 'all')">全部</button>
+                ${yrs.map(y => `<button type="button" class="home-paper-region-pill ${fYear === String(y) ? 'active' : ''}" onclick="setManageFilterValue('year', '${y}')">${y}</button>`).join('')}
+            </div>
+        </div>` : '';
+
+    const srcHtml = `
+        <div class="home-paper-region-bar">
+            <span class="home-paper-region-label">来源状态</span>
+            <div class="home-paper-region-pills">
+                ${srcOpts.map(([k, lbl]) => `<button type="button" class="home-paper-region-pill ${fSrc === k ? 'active' : ''}" onclick="setManageFilterValue('source', '${k}')">${lbl}</button>`).join('')}
+            </div>
+        </div>`;
+
+    box.innerHTML = regHtml + yearHtml + srcHtml;
 }
 
 function renderAllPapersList() {
     const box = document.getElementById('mgr-papers-list');
     if (!box) return;
+    const allMerged = getAllMergedPapers();
+    syncManageRegionFilterOptions(allMerged);
+    syncManageSidebarFilterUI();
+    renderManagePillFilters(allMerged);
     const fDom = document.getElementById('filter-domain')?.value || 'all';
     const fKind = document.getElementById('filter-kind')?.value || 'all';
+    const fReg = document.getElementById('filter-region')?.value || 'all';
+    const fYear = document.getElementById('filter-year')?.value || 'all';
     const fSrc = document.getElementById('filter-source')?.value || 'all';
     const kw = (document.getElementById('filter-keyword')?.value || '').trim().toLowerCase();
 
@@ -227,10 +443,13 @@ function renderAllPapersList() {
     const userAnsMap = (GKTStore.readUserDataSnapshot().userAnswers) || {};
     syncManageExplorerControlsUI();
 
-    const papers = getAllMergedPapers().filter(p => {
+    const papers = allMerged.filter(p => {
         if (fDom !== 'all' && p.domain !== fDom) return false;
         if (fKind !== 'all' && inferPaperExamKind(p) !== fKind) return false;
+        if (fReg !== 'all' && p.region !== fReg) return false;
+        if (fYear !== 'all' && String(p.year || '') !== fYear) return false;
         if (fSrc === 'all' && (p.isModulePool || p.hidden)) return false;
+        if (fSrc === 'video' && (!p.hasVideo || p.isModulePool || p.hidden)) return false;
         if (fSrc === 'builtin' && (!p._isBuiltin || p.isModulePool || p.hidden)) return false;
         if (fSrc === 'custom' && (!p._isCustom || p.hidden)) return false;
         if (fSrc === 'pools' && !p.isModulePool) return false;
@@ -243,26 +462,54 @@ function renderAllPapersList() {
         return true;
     });
 
+    const totalQsSum = papers.reduce((acc, p) => acc + (Number(p.total) || 0), 0);
     const sumEl = document.getElementById('mgr-papers-count-summary');
-    if (sumEl) sumEl.textContent = `共 ${papers.length} 套`;
+    if (sumEl) sumEl.textContent = `命中 ${papers.length} 套 · ${totalQsSum.toLocaleString()} 题`;
+
+    // 渲染当前激活筛选条件胶囊与重置按钮
+    const chips = [];
+    const domLabels = { xingce: '行测', police: '公安', shenlun: '申论' };
+    const srcLabels = { video: '含视频精讲', builtin: '内置试卷', custom: '自导入试卷', pools: '底层题池', overridden: '已覆写', hidden: '已隐藏' };
+    if (fDom !== 'all') chips.push({ key: 'domain', text: domLabels[fDom] || fDom });
+    if (fKind !== 'all') chips.push({ key: 'kind', text: fKind === '模拟' ? '模考' : fKind });
+    if (fReg !== 'all') chips.push({ key: 'region', text: fReg });
+    if (fYear !== 'all') chips.push({ key: 'year', text: `${fYear}年` });
+    if (fSrc !== 'all') chips.push({ key: 'source', text: srcLabels[fSrc] || fSrc });
+    if (kw) chips.push({ key: 'keyword', text: `"${kw}"` });
+    const chipsEl = document.getElementById('mgr-active-chips');
+    if (chipsEl) {
+        chipsEl.innerHTML = chips.map(c => `<button type="button" class="mgr-active-chip" onclick="clearSingleManageFilter('${c.key}')" title="点击取消该筛选">${escapeHtml(c.text)} ×</button>`).join('');
+    }
+    const resetBtn = document.getElementById('btn-mgr-reset-filters');
+    if (resetBtn) resetBtn.style.display = chips.length > 0 ? 'inline-flex' : 'none';
+
+    const hiddenCnt = allMerged.filter(p => p && p.hidden).length;
+    const unhideBannerHtml = hiddenCnt > 0
+        ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:9px 14px; margin-bottom:12px; border-radius:9px; background:#fffbeb; border:1px solid #fde68a; font-size:12.5px; color:#92400e;">
+            <span>当前有 <strong>${hiddenCnt}</strong> 套试卷处于「已隐藏」状态</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="unhideAllPapers()">一键全部恢复显示</button>
+           </div>`
+        : '';
 
     if (papers.length === 0) {
-        box.innerHTML = `<div class="pm-empty-tip">未找到符合条件的试卷</div>`;
+        box.innerHTML = unhideBannerHtml + `<div class="pm-empty-tip">未找到符合条件的试卷</div>`;
         return;
     }
 
-    // 排序
+    // 排序（同年份模考按阿拉伯数字季数精确倒序：终极 > 第42季 > 第8季 > 第2季）
     const sortBy = mgrExplorerPrefs.sortBy || 'year_desc';
     papers.sort((a, b) => {
         const ya = Number(a.year) || 0;
         const yb = Number(b.year) || 0;
+        const sa = typeof extractPaperSeasonNum === 'function' ? extractPaperSeasonNum(a.name) : 0;
+        const sb = typeof extractPaperSeasonNum === 'function' ? extractPaperSeasonNum(b.name) : 0;
         const ta = Number(a.total) || 0;
         const tb = Number(b.total) || 0;
-        if (sortBy === 'year_asc') return (ya - yb) || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
-        if (sortBy === 'total_desc') return (tb - ta) || (yb - ya);
+        if (sortBy === 'year_asc') return (ya - yb) || (sa - sb) || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+        if (sortBy === 'total_desc') return (tb - ta) || (yb - ya) || (sb - sa);
         if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
         // default year_desc
-        return (yb - ya) || String(a.region || '').localeCompare(String(b.region || ''), 'zh-CN') || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+        return (yb - ya) || (sb - sa) || String(a.region || '').localeCompare(String(b.region || ''), 'zh-CN') || String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
     });
 
     // 分组
@@ -290,8 +537,8 @@ function renderAllPapersList() {
         const ord = { '行测': 1, '公安': 2, '申论': 3 };
         groupEntries.sort((a, b) => (ord[a[0]] || 9) - (ord[b[0]] || 9));
     } else if (groupBy === 'region') {
-        const ord = { '浙江': 1, '国考': 2, '福建': 3, '全国': 4 };
-        groupEntries.sort((a, b) => (ord[a[0]] || 99) - (ord[b[0]] || 99));
+        const ord = { '国考': 1, '全国': 2, '浙江': 3, '福建': 4 };
+        groupEntries.sort((a, b) => ((ord[a[0]] || 99) - (ord[b[0]] || 99)) || a[0].localeCompare(b[0], 'zh-CN'));
     } else if (groupBy === 'year') {
         groupEntries.sort((a, b) => (parseInt(b[0], 10) || 0) - (parseInt(a[0], 10) || 0));
     }
@@ -379,24 +626,36 @@ function renderAllPapersList() {
                 ? `<button type="button" class="btn btn-sm" style="color:#16a34a;" onclick="toggleHidePaper('${p.id}')">恢复</button>`
                 : `<button type="button" class="btn btn-sm" style="color:#dc2626;" onclick="${p._isCustom ? `deleteCustomPaperFromManage('${p.id}')` : `toggleHidePaper('${p.id}')`}">删除</button>`}`;
 
+        const smart = typeof formatSmartPaperDisplay === 'function'
+            ? formatSmartPaperDisplay(p)
+            : { title: p.name, levelBadge: null };
+        const lvlPillHtml = smart.levelBadge
+            ? `<span class="paper-lvl-pill ${smart.levelBadge.cls}">${escapeHtml(smart.levelBadge.text)}</span>`
+            : '';
+
         const statusBadges = [
             p._isCustom ? `<span class="pm-badge green">自导入</span>` : '',
             p.isModulePool ? `<span class="pm-badge">题池</span>` : '',
             p.hidden ? `<span class="pm-badge" style="background:#fee2e2; color:#dc2626;">已隐藏</span>` : ''
         ].filter(Boolean).join('');
 
+        const isRealKind = (kind === '真题');
+        const regionBadgeHtml = isRealKind
+            ? `<span class="region-circle-badge ${circle.cls}" aria-hidden="true">${escapeHtml(circle.abbr)}</span>`
+            : '';
+
         if (viewMode === 'detail') {
             const regionOrg = orgObj ? orgObj.name : (p.region || '-');
-            const yrLvl = [p.year || '', p.paperLevel || ''].filter(Boolean).join(' · ') || '-';
+            const yrLvl = [p.year || '', smart.levelBadge ? smart.levelBadge.text : (p.paperLevel || '')].filter(Boolean).join(' · ') || '-';
             return `
             <div class="mgr-detail-row ${p.hidden ? 'is-hidden' : ''} ${isEditing ? 'is-editing' : ''}">
                 <div class="mgr-detail-main">
-                    <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                        <span class="mgr-row-circle ${circle.cls}" style="width:24px; height:24px; font-size:11px; margin-top:0;">${escapeHtml(circle.abbr)}</span>
-                        <span class="mgr-row-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
-                        ${statusBadges}
+                    <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+                        ${regionBadgeHtml}
+                        <span class="mgr-row-title mgr-row-title-link" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(p.name)}" onclick="location.href='practice.html?paper=${encodeURIComponent(p.id)}'">${escapeHtml(smart.title)}</span>
+                        ${lvlPillHtml}${statusBadges}
                     </div>
-                    <div><span class="pm-badge blue">${dMeta.shortName}</span></div>
+                    <div><span class="pm-badge">${dMeta.shortName}</span></div>
                     <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(regionOrg)}</div>
                     <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(yrLvl)}</div>
                     <div style="font-weight:700; color:#0f172a; font-variant-numeric:tabular-nums;">${p.total || 0}题${doneCnt > 0 ? `<span class="mgr-done-pill" style="margin-left:3px;">(${doneCnt})</span>` : ''}</div>
@@ -406,20 +665,31 @@ function renderAllPapersList() {
             </div>`;
         }
 
-        const metaParts = [dMeta.shortName, orgObj ? orgObj.name : '', `${p.total || 0}题`].filter(Boolean).join(' · ');
+        const kindPrefix = (groupBy !== 'kind' && kind === '模拟') ? '模考' : (groupBy !== 'kind' && kind === '专题' ? '专题' : '');
+        const metaParts = [kindPrefix, orgObj ? orgObj.name : '', `${p.total || 0}题`].filter(Boolean).join(' · ');
+        const cardActionsHtml = `
+            <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); toggleEditPaper('${p.id}')">${isEditing ? '收起' : '编辑'}</button>
+            <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); openPaperQuestionsManager('${p.id}')">题目</button>
+            ${p.hidden
+                ? `<button type="button" class="btn btn-sm" style="color:#15803d;" onclick="event.stopPropagation(); toggleHidePaper('${p.id}')">恢复</button>`
+                : (p._isCustom
+                    ? `<button type="button" class="btn btn-sm" style="color:#dc2626;" onclick="event.stopPropagation(); deleteCustomPaperFromManage('${p.id}')">删除</button>`
+                    : `<button type="button" class="btn btn-sm" style="color:#dc2626;" onclick="event.stopPropagation(); toggleHidePaper('${p.id}')">隐藏</button>`)}
+        `;
         return `
         <div class="mgr-paper-row ${p.hidden ? 'is-hidden' : ''} ${isEditing ? 'is-editing' : ''}">
             <div class="mgr-card-top">
-                <span class="mgr-row-circle ${circle.cls}">${escapeHtml(circle.abbr)}</span>
+                ${regionBadgeHtml}
                 <div class="mgr-card-info">
-                    <div class="mgr-row-title" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+                    <div class="mgr-row-title mgr-row-title-link" title="${escapeHtml(p.name)}（点击直接开刷）" onclick="location.href='practice.html?paper=${encodeURIComponent(p.id)}'">${escapeHtml(smart.title)}</div>
                     <div class="mgr-card-meta-slot">
                         <div class="mgr-card-meta">
+                            ${lvlPillHtml}
                             <span>${escapeHtml(metaParts)}</span>
                             ${doneCnt > 0 ? `<span class="mgr-done-pill">已做${doneCnt}</span>` : ''}
                             ${statusBadges}
                         </div>
-                        <div class="mgr-col-actions">${actionsHtml}</div>
+                        <div class="mgr-col-actions">${cardActionsHtml}</div>
                     </div>
                 </div>
             </div>
@@ -428,19 +698,29 @@ function renderAllPapersList() {
     };
 
     if (groupBy === 'none') {
-        const inner = papers.map(renderSingleItem).join('');
-        box.innerHTML = viewMode === 'detail'
+        const lim = mgrGroupRenderLimits['__all__'] || 80;
+        const sliced = papers.slice(0, lim);
+        const inner = sliced.map(renderSingleItem).join('');
+        const moreBtn = papers.length > sliced.length
+            ? `<div style="margin-top:10px; text-align:center;"><button type="button" class="btn btn-sm" onclick="expandManageGroup('__all__')">展开更多（已显示 ${sliced.length} / 共 ${papers.length} 套）▾</button></div>`
+            : '';
+        box.innerHTML = unhideBannerHtml + (viewMode === 'detail'
             ? `<div class="mgr-detail-list">${inner}</div>`
-            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`;
+            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`) + moreBtn;
         return;
     }
 
-    box.innerHTML = groupEntries.map(([gName, gList]) => {
+    box.innerHTML = unhideBannerHtml + groupEntries.map(([gName, gList]) => {
         const collapsed = !!mgrCollapsedGroups[gName];
-        const inner = gList.map(renderSingleItem).join('');
-        const bodyHtml = viewMode === 'detail'
+        const lim = mgrGroupRenderLimits[gName] || 60;
+        const sliced = gList.slice(0, lim);
+        const inner = sliced.map(renderSingleItem).join('');
+        const moreBtn = gList.length > sliced.length
+            ? `<div style="margin-top:8px; text-align:center;"><button type="button" class="btn btn-sm" onclick="expandManageGroup('${escapeHtml(gName)}')">展开更多（已显示 ${sliced.length} / 共 ${gList.length} 套）▾</button></div>`
+            : '';
+        const bodyHtml = (viewMode === 'detail'
             ? `<div class="mgr-detail-list">${inner}</div>`
-            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`;
+            : `<div class="mgr-papers-grid view-${viewMode}">${inner}</div>`) + moreBtn;
         return `
         <div class="mgr-group-block ${collapsed ? 'collapsed' : ''}" data-gkey="${escapeHtml(gName)}">
             <div class="mgr-group-head" onclick="toggleManageGroupCollapse('${escapeHtml(gName)}')">
@@ -524,6 +804,27 @@ function toggleHidePaper(pid) {
     persistManageState();
     renderAllPapersList();
     showToast('✓ 首页显示状态已更新');
+}
+
+function unhideAllPapers() {
+    let restored = 0;
+    Object.keys(paperOverrides || {}).forEach(pid => {
+        if (paperOverrides[pid] && paperOverrides[pid].hidden) {
+            paperOverrides[pid] = { ...paperOverrides[pid], hidden: false, updatedAt: Date.now() };
+            restored++;
+        }
+    });
+    Object.keys(customPapers || {}).forEach(pid => {
+        if (customPapers[pid] && customPapers[pid].hidden) {
+            customPapers[pid].hidden = false;
+            restored++;
+        }
+    });
+    persistManageState();
+    const sSel = document.getElementById('filter-source');
+    if (sSel && sSel.value === 'hidden') sSel.value = 'all';
+    renderAllPapersList();
+    showToast(`✓ 已一键恢复 ${restored} 套隐藏试卷`);
 }
 
 function resetBuiltinOverride(pid) {
@@ -751,7 +1052,7 @@ function renderQuestionsManagerList() {
         </div>`;
     }).join('');
     if (typeof GKTUI !== 'undefined' && typeof GKTUI.renderMath === 'function') {
-        GKTUI.renderMath(listBox);
+        GKTUI.renderMath(listEl);
     }
 }
 

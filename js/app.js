@@ -84,6 +84,10 @@ function renderMarkdownImagesInEscapedHtml(escapedHtml, opts = {}) {
         const rawCheckUrl = cleanUrl.replace(/&amp;/g, '&');
         if (!isSafeImageUrl(rawCheckUrl)) return match;
         const altText = alt || '配图';
+        const isInlineFormula = (altText === '公式') || /planet\/accessories\/formulas/i.test(rawCheckUrl);
+        if (isInlineFormula) {
+            return `<img src="${cleanUrl}" class="formula-inline-img" alt="公式" loading="lazy" referrerpolicy="no-referrer">`;
+        }
         return `<div class="${wrapClass}" data-lightbox-src="${cleanUrl}"><img src="${cleanUrl}" class="${imgClass}" alt="${altText}" loading="lazy" referrerpolicy="no-referrer"></div>`;
     });
 }
@@ -140,7 +144,10 @@ let currentSyncKey = DEFAULT_SYNC_KEY;
 // 运行时变量
 let allPapers = {};
 let currentPaperId = 'paper_29';
-let currentMode = 'browse'; // 'browse' | 'exam' | 'practice' | 'wrong'
+let currentMode = 'practice'; // 'browse' | 'exam' | 'practice' | 'wrong' | 'answer_sheet' | 'quant_drill'
+function getSafePaperMode(m, fallback = 'practice') {
+    return (m === 'browse' || m === 'practice' || m === 'exam') ? m : fallback;
+}
 let browseShowAnswers = true;
 let userAnswers = {}; // { paperId: { serialNumber: ['A'] } }
 let answerTimestamps = {}; // { paperId: { serialNumber: timestampMs } }
@@ -216,11 +223,13 @@ function getQuestionMaterial(q) {
     if (q.material && typeof q.material === 'object') {
         const text = (q.material.text || '').trim();
         const images = Array.isArray(q.material.images) ? q.material.images.filter(Boolean) : [];
-        if (text || images.length > 0) {
+        const tables = Array.isArray(q.material.tables) ? q.material.tables.filter(Boolean) : [];
+        if (text || images.length > 0 || tables.length > 0) {
             return {
                 passageId: q.material.passageId || '',
                 text,
-                images
+                images,
+                tables
             };
         }
     }
@@ -239,10 +248,45 @@ function getQuestionMaterial(q) {
     return null;
 }
 
+function renderMaterialTablesHtml(tables) {
+    if (!Array.isArray(tables) || tables.length === 0) return '';
+    return tables.map(tbl => {
+        if (!tbl || !Array.isArray(tbl.rows)) return '';
+        const titleHtml = tbl.title ? `<div class="mat-table-title">${escapeHtml(String(tbl.title))}</div>` : '';
+        const unitHtml = tbl.unit ? `<div class="mat-table-unit">${escapeHtml(String(tbl.unit))}</div>` : '';
+        const headerRows = Array.isArray(tbl.headerRows)
+            ? tbl.headerRows
+            : (Array.isArray(tbl.headers) ? [tbl.headers] : []);
+        const theadHtml = headerRows.length > 0
+            ? `<thead>${headerRows.map(hRow => `<tr>${(Array.isArray(hRow) ? hRow : []).map(cell => {
+                const isObj = cell && typeof cell === 'object';
+                const txt = escapeHtml(String(isObj ? (cell.text || '') : cell)).replace(/\n/g, '<br>');
+                const rs = (isObj && Number(cell.rowspan) > 1) ? ` rowspan="${Math.floor(Number(cell.rowspan))}"` : '';
+                const cs = (isObj && Number(cell.colspan) > 1) ? ` colspan="${Math.floor(Number(cell.colspan))}"` : '';
+                return `<th${rs}${cs}>${txt}</th>`;
+            }).join('')}</tr>`).join('')}</thead>`
+            : '';
+        const tbodyHtml = `<tbody>${tbl.rows.map(row => `<tr>${(Array.isArray(row) ? row : []).map((cell, cIdx) => {
+            const isObj = cell && typeof cell === 'object';
+            const txt = escapeHtml(String(isObj ? (cell.text || '') : cell));
+            const rs = (isObj && Number(cell.rowspan) > 1) ? ` rowspan="${Math.floor(Number(cell.rowspan))}"` : '';
+            const cs = (isObj && Number(cell.colspan) > 1) ? ` colspan="${Math.floor(Number(cell.colspan))}"` : '';
+            const alignCls = cIdx === 0 ? ' class="mat-td-label"' : '';
+            return `<td${alignCls}${rs}${cs}>${txt}</td>`;
+        }).join('')}</tr>`).join('')}</tbody>`;
+        const noteHtml = tbl.note ? `<div class="mat-table-note">${escapeHtml(String(tbl.note))}</div>` : '';
+        return `<div class="mat-table-block">
+            ${titleHtml}${unitHtml}
+            <div class="mat-table-scroll"><table class="mat-vector-table">${theadHtml}${tbodyHtml}</table></div>
+            ${noteHtml}
+        </div>`;
+    }).join('');
+}
+
 function getQuestionMaterialGroupKey(q) {
     const mat = getQuestionMaterial(q);
     if (!mat) return '';
-    return mat.passageId || mat.text || (mat.images && mat.images.join('|')) || '';
+    return mat.passageId || mat.text || (mat.images && mat.images.join('|')) || (mat.tables && mat.tables.length ? `tbl:${mat.tables[0].title || mat.tables.length}` : '') || '';
 }
 
 function getQuestionAnswer(q) {
@@ -789,7 +833,7 @@ function loadStorageData() {
                 currentPaperId = parsed.lastPaperId;
             }
             if (parsed.lastMode) {
-                currentMode = parsed.lastMode;
+                currentMode = getSafePaperMode(parsed.lastMode, 'practice');
             }
         }
 
@@ -897,7 +941,7 @@ function triggerAutoCloudSync() {
             const resData = await GKTStore.pushCloudProgress({
                 globalWrongBank: slimWrongs,
                 lastPaperId: currentPaperId,
-                lastMode: currentMode
+                lastMode: getSafePaperMode(currentMode, 'practice')
             }, currentSyncKey);
             if (resData && resData._localOnlyBlocked) {
                 updateSyncIndicator('offline', '仅本地');
@@ -931,7 +975,7 @@ async function manualTriggerCloudSync() {
         const resData = await GKTStore.pushCloudProgress({
             globalWrongBank: slimWrongs,
             lastPaperId: currentPaperId,
-            lastMode: currentMode
+            lastMode: getSafePaperMode(currentMode, 'practice')
         }, currentSyncKey);
         if (resData && resData.success !== false && resData.kvBound !== false) {
             isCloudKvBound = true;
@@ -1213,7 +1257,7 @@ async function fetchCloudProgressOnBoot(preservePosition = false) {
             let switchedPaperFromCloud = false;
             if (!preservePosition && !localHadData && result.lastPaperId && allPapers[result.lastPaperId]) {
                 currentPaperId = result.lastPaperId;
-                if (result.lastMode) currentMode = result.lastMode;
+                if (result.lastMode) currentMode = getSafePaperMode(result.lastMode, 'practice');
                 switchedPaperFromCloud = true;
                 merged = true;
             }
@@ -1242,7 +1286,7 @@ async function fetchCloudProgressOnBoot(preservePosition = false) {
                         questionPatches,
                         aiReviewReports,
                         lastPaperId: currentPaperId,
-                        lastMode: currentMode
+                        lastMode: getSafePaperMode(currentMode, 'practice')
                     });
                     customTeachers = mergedFull.customTeachers;
                     globalWrongBank = GKTStore.mergeWrongsIntoStorage(globalWrongBank);
@@ -1328,7 +1372,7 @@ function persistUserData() {
                 questionPatches,
                 aiReviewReports,
                 lastPaperId: currentPaperId,
-                lastMode: currentMode
+                lastMode: getSafePaperMode(currentMode, 'practice')
             };
         });
         if (saved && Array.isArray(saved.customTeachers)) {
@@ -1828,12 +1872,13 @@ function recordCurrentQuestionPace() {
     // 实时计时器已在内存中实时记录，无需额外重复调用
 }
 
-// 更新错题徽章数量
+// 更新错题徽章数量（为 0 时自动隐藏红点，减少视觉噪音）
 function updateWrongBadge() {
     const badge = document.getElementById('wrong-count-badge');
     if (!badge) return;
     const activeWrongs = getActiveWrongsList();
     badge.innerText = activeWrongs.length;
+    badge.style.display = activeWrongs.length > 0 ? '' : 'none';
 }
 
 // 试卷选择器（兼容公安、政治、行测、申论与自定义试卷）
@@ -2065,6 +2110,10 @@ function getQuestions() {
 }
 
 function closeTopmostOverlayOnEscape() {
+    if (typeof qVideoModalState !== 'undefined' && qVideoModalState.open && typeof closeQuestionVideoModal === 'function') {
+        closeQuestionVideoModal();
+        return true;
+    }
     if (typeof scratchpadState !== 'undefined' && scratchpadState.open && typeof toggleScratchpad === 'function') {
         toggleScratchpad(false);
         return true;
@@ -2554,15 +2603,8 @@ async function switchMode(mode) {
 // 快捷键提示条控制
 let shortcutBarTimer = null;
 function showShortcutBarBriefly() {
-    const bar = document.getElementById('bottom-shortcut-bar');
-    if (!bar) return;
-    if (localStorage.getItem('hide_shortcuts_bar') === '1') return;
-
-    bar.classList.remove('hidden');
-    if (shortcutBarTimer) clearTimeout(shortcutBarTimer);
-    shortcutBarTimer = setTimeout(() => {
-        bar.classList.add('hidden');
-    }, 5000);
+    // 默认不再自动弹出遮挡底部柱状图与选项的快捷键浮条；用户可随时点击设置中的快捷键开关手动唤起
+    return;
 }
 
 function hideShortcutBar() {
@@ -2723,8 +2765,17 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
     }
 
     const showCardTimer = isTimerAllowedMode() && practiceCountupEnabled;
+    const videoMeta = extractQuestionVideoMeta(q);
+    const canShowVideoBtn = Boolean(videoMeta && !(currentMode === 'exam' && !examSubmitted));
+    const videoBtnHtml = canShowVideoBtn
+        ? `<button type="button" class="btn-q-video" onclick="event.stopPropagation(); openQuestionVideoModal(${s})" title="观看${escapeHtml(videoMeta.creatorName || '博主')}视频解析（直达 ${escapeHtml(videoMeta.timeLabel || '00:00')}）">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <span>视频解析${videoMeta.timeLabel ? ' ' + escapeHtml(videoMeta.timeLabel) : ''}</span>
+                        </button>`
+        : '';
+    const cardNumLabel = (isFullExamPaper(allPapers[currentPaperId]) && q.serialNumber) ? q.serialNumber : displayIdx;
     cardHtml += `  <div class="q-header-bar">
-                     <span class="q-num-badge">${displayIdx}. ${q.type_label}</span>
+                     <span class="q-num-badge">${cardNumLabel}. ${q.type_label}</span>
                      <div class="q-tools">
                         ${showCardTimer ? `<div class="q-timer-wrapper">
                             <div class="q-circle-timer">
@@ -2751,6 +2802,7 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                                 </svg>
                             </button>
                         </div>` : ''}
+                        ${videoBtnHtml}
                         <button type="button" class="btn-q-ai" onclick="event.stopPropagation(); openAiTutorDrawer(${s})" title="问名师 · 调用学习中心方法卡辅助讲题">问名师</button>
                         <button type="button" class="btn-q-copy" onclick="event.stopPropagation(); copyQuestionForAI(${s}, this)" title="复制题目给AI解析">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2949,24 +3001,30 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
                     </div>`;
             }
 
-            if (rawAnalysis) {
-                const isHtmlAnalysis = /<(?:p|div|br|strong|span|ul|ol|li|table)\b/i.test(rawAnalysis);
+            const statsRateRaw = q.correctRate || (rawAnalysis && (rawAnalysis.match(/全站正确率\s*([\d.]+%?)/) || [])[1]) || '';
+            const statsErrRaw = q.errorProne || (rawAnalysis && (rawAnalysis.match(/易错项\s*([A-D])/i) || [])[1]) || '';
+            const displayAnalysisText = (statsRateRaw || statsErrRaw)
+                ? String(rawAnalysis || '').replace(/\n*【模考统计】[^\n]*$/m, '').trim()
+                : rawAnalysis;
+
+            if (displayAnalysisText) {
+                const isHtmlAnalysis = /<(?:p|div|br|strong|span|ul|ol|li|table)\b/i.test(displayAnalysisText);
                 if (isHtmlAnalysis) {
                     const safeAnalysisHtml = (typeof GKTStore !== 'undefined' && GKTStore.sanitizeSafeHtml)
-                        ? GKTStore.sanitizeSafeHtml(rawAnalysis)
-                        : escapeHtml(rawAnalysis);
+                        ? GKTStore.sanitizeSafeHtml(displayAnalysisText)
+                        : escapeHtml(displayAnalysisText);
                     bodyHtml += `<div class="explanation-text">${safeAnalysisHtml}</div>`;
-                } else if (rawAnalysis.includes('【解题思维') || rawAnalysis.includes('【各选项剖析') || q.teacherId) {
+                } else if (displayAnalysisText.includes('【解题思维') || displayAnalysisText.includes('【各选项剖析') || q.teacherId) {
                     bodyHtml += `
                         <div class="video-transcript-box">
                             <div class="video-transcript-header">
                                 <span style="font-size:15px;">🎙️</span>
                                 <span class="video-transcript-title">名师原声精讲与考点拆解</span>
                             </div>
-                            <div class="video-transcript-content">${formatTranscriptHtml(rawAnalysis)}</div>
+                            <div class="video-transcript-content">${formatTranscriptHtml(displayAnalysisText)}</div>
                         </div>`;
                 } else {
-                    bodyHtml += `<div class="explanation-text">${formatTranscriptHtml(rawAnalysis)}</div>`;
+                    bodyHtml += `<div class="explanation-text">${formatTranscriptHtml(displayAnalysisText)}</div>`;
                 }
             } else if (!legacyTranscript) {
                 bodyHtml += '<div class="explanation-text text-muted">暂无文字解析</div>';
@@ -2984,17 +3042,58 @@ function renderSingleQuestionCard(q, displayIdx, curPaperAns, isSubmitted, curFl
             });
         }
 
+        // 粉笔式全站统计条（全站正确率 · 易错项 · 难度 · 考点）
+        const statRateStr = String(q.correctRate || (!isShenlunOrMultiVer && rawAnalysis && (rawAnalysis.match(/全站正确率\s*([\d.]+%?)/) || [])[1]) || '').trim();
+        const statErrStr = String(q.errorProne || (!isShenlunOrMultiVer && rawAnalysis && (rawAnalysis.match(/易错项\s*([A-D])/i) || [])[1]) || '').trim().toUpperCase();
+        const statDiffStr = String(q.difficulty || '').trim().toUpperCase();
+        const statKeypoints = Array.isArray(q.keypoints) ? q.keypoints.filter(Boolean).slice(0, 3) : [];
+        let analysisStatsStripHtml = '';
+        if (statRateStr || statErrStr || statDiffStr || statKeypoints.length > 0) {
+            const chips = [];
+            if (statRateStr) {
+                const rateNum = parseFloat(statRateStr.replace('%', ''));
+                const rateFormatted = statRateStr.endsWith('%') ? statRateStr : `${statRateStr}%`;
+                const rateCls = !isNaN(rateNum)
+                    ? (rateNum < 45 ? 'stat-rate-hard' : (rateNum < 70 ? 'stat-rate-mid' : 'stat-rate-easy'))
+                    : '';
+                chips.push(`<span class="analysis-stat-item"><span class="analysis-stat-label">全站正确率</span><strong class="analysis-stat-val ${rateCls}">${escapeHtml(rateFormatted)}</strong></span>`);
+            }
+            if (statErrStr) {
+                chips.push(`<span class="analysis-stat-item"><span class="analysis-stat-label">易错项</span><strong class="analysis-stat-val stat-err-val">${escapeHtml(statErrStr)}</strong></span>`);
+            }
+            if (statDiffStr) {
+                const diffMap = { S: 'S · 极难', A: 'A · 较难', B: 'B · 中等', C: 'C · 简单' };
+                const diffText = diffMap[statDiffStr] || statDiffStr;
+                const diffCls = `stat-diff-${statDiffStr.toLowerCase()}`;
+                chips.push(`<span class="analysis-stat-item"><span class="analysis-stat-label">难度</span><span class="analysis-diff-badge ${diffCls}">${escapeHtml(diffText)}</span></span>`);
+            }
+            if (statKeypoints.length > 0) {
+                const kpHtml = statKeypoints.map(k => `<span class="analysis-kp-chip">${escapeHtml(k)}</span>`).join('');
+                chips.push(`<span class="analysis-stat-item analysis-stat-kps"><span class="analysis-stat-label">考点</span>${kpHtml}</span>`);
+            }
+            analysisStatsStripHtml = `<div class="analysis-stats-strip">${chips.join('')}</div>`;
+        }
+
+        const analysisVideoBtnHtml = videoMeta
+            ? `<button type="button" class="analysis-video-btn" onclick="event.stopPropagation(); openQuestionVideoModal(${s})" title="打开博主视频解析弹窗，精准定位至 ${escapeHtml(videoMeta.timeLabel || '00:00')}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span>${escapeHtml(videoMeta.creatorName || '博主')}视频精讲${videoMeta.timeLabel ? ' · ' + escapeHtml(videoMeta.timeLabel) : ''}</span>
+               </button>`
+            : '';
+
         cardHtml += `<div class="analysis-box">
                         <div class="analysis-header-fenbi">
                             <div class="analysis-title-group">
                                 <span class="bulb-icon">💡</span>
                                 <strong>${isShenlunOrMultiVer ? '多版本参考答案与解析' : '试题深度解析'}</strong>
+                                ${analysisVideoBtnHtml}
                             </div>
                             ${stdAns ? `<div class="analysis-std-ans">
                                 <span>标准答案</span>
                                 <strong>${stdAns}</strong>
                             </div>` : ''}
                         </div>
+                        ${analysisStatsStripHtml}
                         <div class="explanation-body">
                             ${bodyHtml}
                         </div>
@@ -3236,10 +3335,10 @@ function renderQuestions() {
         const q = item.q;
         const displayIdx = item.displayIdx;
 
-        // 动态分段标题（仅整套试卷且非移动端单题模式下展示）
-        if (!isMobileSingleRender && isFullPaper && sectionStartMap[i]) {
+        // 动态分段标题（仅整套多模块试卷展示，单模块套卷不重复打印大横幅以释放首屏视野）
+        if (!isMobileSingleRender && isFullPaper && sectionStartMap[i] && sectionStartMap[i].totalParts > 1) {
             const sec = sectionStartMap[i];
-            const partPrefix = sec.totalParts > 1 ? `第${cnNums[sec.partNum - 1] || sec.partNum}部分：` : '';
+            const partPrefix = `第${cnNums[sec.partNum - 1] || sec.partNum}部分：`;
             const multiHint = sec.secKey.includes('多选') ? '，多选、少选、错选均不得分' : '';
             html += `<div class="section-header">${partPrefix}${sec.secKey}（共${sec.count}题${multiHint}）</div>`;
         }
@@ -3271,6 +3370,7 @@ function renderQuestions() {
             const groupHasActive = groupItems.some(gi => gi.displayIdx === currentQuestionIndex);
             const activeSubIdx = groupHasActive ? currentQuestionIndex : groupItems[0].displayIdx;
 
+            const matTablesHtml = renderMaterialTablesHtml(curMat.tables || []);
             const matImgsHtml = matImgs.length > 0 ? `
                 <div class="material-imgs-gallery">
                     ${matImgs.map((imgSrc, idx) => `
@@ -3295,7 +3395,8 @@ function renderQuestions() {
                                 </div>
                             </div>
                             <div class="material-col-body" id="${matId}" style="font-size:${materialFontSize}px;">
-                                ${curMat.text ? `<div class="material-text-content">${formatMaterialTextHtml(curMat.text, matImgs.length > 0)}</div>` : ''}
+                                ${curMat.text ? `<div class="material-text-content">${formatMaterialTextHtml(curMat.text, matImgs.length > 0 || Boolean(matTablesHtml))}</div>` : ''}
+                                ${matTablesHtml}
                                 ${matImgsHtml}
                             </div>
                         </div>
@@ -5194,19 +5295,16 @@ function updateMobileUI() {
     const curPaper = allPapers[currentPaperId];
     if (mPaperEl && curPaper) {
         let cleanName = curPaper.name.replace(/2027年度?|2027年?|必刷100题|全量题库与答案/g, '').trim();
-        let icon = '🏛️ ';
-        if (curPaper.isCardDraw) icon = '🎲 ';
-        else if ((currentPaperId.includes('29') || currentPaperId.includes('30')) || (curPaper.category && curPaper.category.includes('公安'))) icon = '🛡️ ';
-        mPaperEl.innerText = icon + cleanName;
+        mPaperEl.innerText = cleanName;
     }
     if (mModeEl) {
         const modeMap = {
-            'browse': '-背题',
-            'exam': '-模考',
-            'practice': '-刷题',
-            'wrong': '-错题'
+            'browse': '· 背题',
+            'exam': '· 模考',
+            'practice': '· 刷题',
+            'wrong': '· 错题'
         };
-        mModeEl.innerText = modeMap[currentMode] || '-刷题';
+        mModeEl.innerText = modeMap[currentMode] || '· 刷题';
     }
 
     // 更新收藏/存疑高亮 (Star SVG)
@@ -5709,4 +5807,436 @@ function clearScratchpadCanvas() {
     scratchpadState.strokes = [];
     scratchpadState.currentStroke = null;
     redrawScratchpadCanvas();
+}
+
+// =========================================================================
+// 博主视频解析弹窗与广场联动（支持本地伴侣 1080P 秒跳倍速 + B站内嵌兜底）
+// =========================================================================
+const qVideoModalState = {
+    open: false,
+    serialNumber: null,
+    meta: null,
+    mode: 'auto', // 'companion' | 'iframe'
+    playbackRate: Number(localStorage.getItem('gkt_qvm_rate')) || 1.25,
+    spoilerRevealed: false,
+    companionOnline: null, // null | true | false
+    companionCheckedAt: 0
+};
+
+function _qvmParseTimeToSec(str) {
+    const parts = String(str || '').trim().split(':').map(n => parseInt(n, 10));
+    if (parts.some(Number.isNaN)) return 0;
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return 0;
+}
+
+function _qvmFormatSec(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+}
+
+function extractQuestionVideoMeta(q) {
+    if (!q || typeof q !== 'object') return null;
+    // 1. 显式结构化字段优先
+    if (q.video && (q.video.url || q.video.bvid)) {
+        const rawUrl = String(q.video.url || (q.video.bvid ? `https://www.bilibili.com/video/${q.video.bvid}` : '')).trim();
+        const bvm = rawUrl.match(/(BV[0-9A-Za-z]{8,14})/i);
+        const startSec = Number.isFinite(Number(q.video.startSec))
+            ? Math.max(0, Math.floor(Number(q.video.startSec)))
+            : _qvmParseTimeToSec(q.video.timeLabel || '');
+        return {
+            url: rawUrl,
+            bvid: (q.video.bvid || (bvm ? bvm[1] : '')),
+            platform: q.video.platform || (bvm ? 'bilibili' : 'web'),
+            startSec,
+            timeLabel: q.video.timeLabel || (startSec > 0 ? _qvmFormatSec(startSec) : ''),
+            creatorName: String(q.video.creatorName || '拥抱昔日温度').trim()
+        };
+    }
+
+    // 2. 自动从解析文本提取「视频原片 URL / BVID + 视频 MM:SS 时间戳 + 博主名」
+    const text = String(q.analysis || '');
+    if (!text) return null;
+    const urlM = text.match(/视频原片[：:]\s*(https?:\/\/[^\s<>"'）)]+)/i);
+    const bvM = (urlM ? urlM[1] : text).match(/(BV[0-9A-Za-z]{8,14})/i);
+    if (!urlM && !bvM) return null;
+
+    const url = urlM ? urlM[1].replace(/[。，；,.]+$/, '') : `https://www.bilibili.com/video/${bvM[1]}`;
+    const bvid = bvM ? bvM[1] : '';
+    const timeM = text.match(/(?:视频|原片|时间轴)\s*(\d{1,2}:\d{2}(?::\d{2})?)/);
+    const timeLabel = timeM ? timeM[1] : '';
+    const startSec = timeLabel ? _qvmParseTimeToSec(timeLabel) : 0;
+
+    let creatorName = '';
+    const cM1 = text.match(/💡\s*([^\s（(0-9]{2,12}?)(?:\s*\d+\s*分钟)?\s*(?:速刷思路|精讲|秒杀)/);
+    if (cM1) creatorName = cM1[1].trim();
+    if (!creatorName && typeof allPapers !== 'undefined' && q.paperId && allPapers[q.paperId]) {
+        const pName = String(allPapers[q.paperId].name || '');
+        const cM2 = pName.match(/[（(]([^）()]{2,14}?)精讲[）)]/);
+        if (cM2) creatorName = cM2[1].trim();
+    }
+    if (!creatorName && bvid) creatorName = '博主精讲';
+
+    return {
+        url,
+        bvid,
+        platform: bvid ? 'bilibili' : 'web',
+        startSec,
+        timeLabel,
+        creatorName
+    };
+}
+
+function _qvmResolveCompanionUrl() {
+    let raw = 'http://127.0.0.1:8787';
+    try {
+        const snap = (typeof GKTStore !== 'undefined' && GKTStore.readUserDataSnapshot)
+            ? GKTStore.readUserDataSnapshot()
+            : null;
+        if (snap && snap.radar && snap.radar.companionUrl) {
+            raw = String(snap.radar.companionUrl).trim();
+        }
+    } catch (e) {}
+    const clean = (raw || 'http://127.0.0.1:8787').replace(/\/+$/, '');
+    try {
+        const host = window.location && window.location.hostname;
+        const isLan = host && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+        if (isLan && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(clean)) {
+            const pm = clean.match(/:(\d+)$/);
+            return `http://${host}:${pm ? pm[1] : '8787'}`;
+        }
+    } catch (e) {}
+    return clean;
+}
+
+function _qvmReadBiliCookie() {
+    try {
+        const raw = localStorage.getItem('gongkaotong_local_radar_cookies');
+        if (!raw) return '';
+        const obj = JSON.parse(raw);
+        return String((obj && obj.bilibili) || '').trim();
+    } catch (e) {
+        return '';
+    }
+}
+
+async function _qvmCheckCompanionOnline() {
+    const now = Date.now();
+    if (qVideoModalState.companionOnline !== null && (now - qVideoModalState.companionCheckedAt) < 45000) {
+        return qVideoModalState.companionOnline;
+    }
+    const base = _qvmResolveCompanionUrl();
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 1100);
+        const resp = await fetch(`${base}/api/health`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        qVideoModalState.companionOnline = resp.ok;
+    } catch (e) {
+        qVideoModalState.companionOnline = false;
+    }
+    qVideoModalState.companionCheckedAt = Date.now();
+    return qVideoModalState.companionOnline;
+}
+
+function _qvmFindQuestionBySerial(serialNumber) {
+    if (typeof getQuestionBySerialInCurrentView === 'function') {
+        const found = getQuestionBySerialInCurrentView(Number(serialNumber));
+        if (found) return found;
+    }
+    const list = (typeof getQuestions === 'function') ? getQuestions() : [];
+    return list.find(q => Number(q.serialNumber) === Number(serialNumber)) || null;
+}
+
+function _qvmIsQuestionAnswered(q) {
+    if (!q) return false;
+    if (currentMode === 'study' || currentMode === 'wrong' || examSubmitted) return true;
+    const ans = (typeof getEffectiveAnsForQuestion === 'function') ? getEffectiveAnsForQuestion(q) : [];
+    return Array.isArray(ans) ? ans.length > 0 : Boolean(ans);
+}
+
+function _qvmGetSiblingVideoQuestions(bvid) {
+    const list = (typeof getQuestions === 'function') ? getQuestions() : [];
+    const out = [];
+    for (const q of list) {
+        const m = extractQuestionVideoMeta(q);
+        if (m && (!bvid || m.bvid === bvid)) {
+            out.push({ q, meta: m });
+        }
+    }
+    return out;
+}
+
+async function openQuestionVideoModal(serialNumber) {
+    const q = _qvmFindQuestionBySerial(serialNumber);
+    if (!q) return;
+    const meta = extractQuestionVideoMeta(q);
+    if (!meta) {
+        if (typeof showToast === 'function') showToast('本题暂无关联视频解析', 'info');
+        return;
+    }
+
+    const modal = document.getElementById('q-video-modal');
+    if (!modal) return;
+
+    const alreadyEvaluated = _qvmIsQuestionAnswered(q);
+    const isSameVideo = qVideoModalState.open && qVideoModalState.meta && qVideoModalState.meta.bvid === meta.bvid;
+
+    qVideoModalState.open = true;
+    qVideoModalState.serialNumber = Number(serialNumber);
+    qVideoModalState.meta = meta;
+    qVideoModalState.spoilerRevealed = alreadyEvaluated;
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+
+    if (isSameVideo) {
+        seekQuestionVideoTo(meta.startSec, Number(serialNumber));
+        return;
+    }
+
+    // 立即渲染右侧框架，消除点击等待感，再根据伴侣探测结果加载左侧视频
+    _renderQuestionVideoModal(false);
+    const leftEl = document.getElementById('qvm-left');
+    if (leftEl && !leftEl.innerHTML.trim()) {
+        leftEl.innerHTML = `<div class="qvm-stage"><div class="qvm-empty-stage">正在连接高清视频解析流...</div></div>`;
+    }
+
+    const online = await _qvmCheckCompanionOnline();
+    if (!qVideoModalState.open) return;
+    qVideoModalState.mode = online ? 'companion' : 'iframe';
+    _renderQuestionVideoModal(true);
+}
+
+function closeQuestionVideoModal() {
+    const modal = document.getElementById('q-video-modal');
+    if (modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+    const leftEl = document.getElementById('qvm-left');
+    if (leftEl) {
+        const v = leftEl.querySelector('video');
+        if (v) {
+            try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
+        }
+        leftEl.replaceChildren();
+    }
+    qVideoModalState.open = false;
+}
+
+function switchQuestionVideoSource(mode) {
+    if (!qVideoModalState.open || !qVideoModalState.meta) return;
+    qVideoModalState.mode = (mode === 'companion') ? 'companion' : 'iframe';
+    _renderQuestionVideoModal(true);
+}
+
+function setQuestionVideoRate(rate) {
+    const r = Number(rate) || 1.25;
+    qVideoModalState.playbackRate = r;
+    try { localStorage.setItem('gkt_qvm_rate', String(r)); } catch (e) {}
+    const v = document.getElementById('qvm-video');
+    if (v) v.playbackRate = r;
+    document.querySelectorAll('#qvm-left .qvm-speed-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-rate')) === r);
+    });
+}
+
+function seekQuestionVideoTo(sec, targetSerial = null) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    if (targetSerial !== null && targetSerial !== undefined) {
+        const q = _qvmFindQuestionBySerial(targetSerial);
+        const m = q ? extractQuestionVideoMeta(q) : null;
+        if (q && m) {
+            qVideoModalState.serialNumber = Number(targetSerial);
+            qVideoModalState.meta = m;
+            qVideoModalState.spoilerRevealed = _qvmIsQuestionAnswered(q);
+        }
+    }
+    const v = document.getElementById('qvm-video');
+    if (v && qVideoModalState.mode === 'companion') {
+        try {
+            v.currentTime = s;
+            v.play().catch(() => {});
+        } catch (e) {}
+        _renderQuestionVideoModal(false);
+    } else {
+        _renderQuestionVideoModal(true);
+    }
+}
+
+function toggleQuestionVideoTextSpoiler() {
+    qVideoModalState.spoilerRevealed = !qVideoModalState.spoilerRevealed;
+    _renderQuestionVideoModal(false);
+}
+
+function _qvmHandleVideoError() {
+    if (qVideoModalState.open && qVideoModalState.mode === 'companion' && qVideoModalState.meta && qVideoModalState.meta.bvid) {
+        qVideoModalState.companionOnline = false;
+        qVideoModalState.mode = 'iframe';
+        _renderQuestionVideoModal(true);
+    }
+}
+
+function _renderQuestionVideoModal(rerenderVideo = true) {
+    const leftEl = document.getElementById('qvm-left');
+    const rightEl = document.getElementById('qvm-right');
+    if (!leftEl || !rightEl || !qVideoModalState.meta) return;
+
+    const q = _qvmFindQuestionBySerial(qVideoModalState.serialNumber);
+    const meta = qVideoModalState.meta;
+    const startSec = Number(meta.startSec || 0);
+    const timeLabel = meta.timeLabel || _qvmFormatSec(startSec);
+    const curRate = qVideoModalState.playbackRate || 1.25;
+    const extBiliUrl = meta.bvid
+        ? `https://www.bilibili.com/video/${encodeURIComponent(meta.bvid)}${startSec > 0 ? `?t=${startSec}` : ''}`
+        : meta.url;
+
+    // 1. 左侧播放器区
+    if (rerenderVideo || !leftEl.innerHTML.trim()) {
+        let mediaHtml = '';
+        let showSpeed = false;
+        if (qVideoModalState.mode === 'companion' && meta.url) {
+            const compBase = _qvmResolveCompanionUrl();
+            const ck = _qvmReadBiliCookie();
+            const ckParam = ck ? `&cookie=${encodeURIComponent(ck)}` : '';
+            const streamUrl = `${compBase}/api/stream?platform=${encodeURIComponent(meta.platform || 'bilibili')}&url=${encodeURIComponent(meta.url)}${ckParam}`;
+            const onLoaded = `this.playbackRate=${curRate};${startSec > 0 ? `if(${startSec}<(this.duration||99999)-2){this.currentTime=${startSec};}` : ''}`;
+            mediaHtml = `<video id="qvm-video" class="qvm-video" controls autoplay playsinline src="${escapeHtml(streamUrl)}" onloadedmetadata="${onLoaded}" onerror="_qvmHandleVideoError()"></video>`;
+            showSpeed = true;
+        } else if (meta.bvid) {
+            const iframeSrc = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(meta.bvid)}&t=${startSec}&high_quality=1&danmaku=0&autoplay=1`;
+            mediaHtml = `<iframe class="qvm-iframe" src="${escapeHtml(iframeSrc)}" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>`;
+        } else {
+            mediaHtml = `<div class="qvm-empty-stage">
+                <p>当前视频不支持页内嵌入，请前往原页观看</p>
+                <a href="${escapeHtml(extBiliUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="text-decoration:none;">前往原片观看 ↗</a>
+            </div>`;
+        }
+
+        const speedBtns = showSpeed
+            ? `<div class="qvm-speeds">${[1, 1.25, 1.5, 1.75, 2].map(r => `<button type="button" class="qvm-speed-pill ${curRate === r ? 'active' : ''}" data-rate="${r}" onclick="setQuestionVideoRate(${r})">${r}x</button>`).join('')}</div>`
+            : `<span class="qvm-bar-hint">B站内嵌播放器 · 已定位 ${escapeHtml(timeLabel)}</span>`;
+
+        const srcSwitchBtn = meta.bvid
+            ? (qVideoModalState.mode === 'companion'
+                ? `<button type="button" class="qvm-bar-btn" onclick="switchQuestionVideoSource('iframe')" title="切换为 B站官方内嵌播放器">切B站内嵌</button>`
+                : `<button type="button" class="qvm-bar-btn" onclick="switchQuestionVideoSource('companion')" title="开启本机伴侣时可用 1080P 原画与自由倍速">切伴侣高清</button>`)
+            : '';
+
+        leftEl.innerHTML = `
+            <div class="qvm-stage">${mediaHtml}</div>
+            <div class="qvm-bar">
+                <div class="qvm-bar-left">
+                    ${speedBtns}
+                    <button type="button" class="qvm-bar-btn is-jump" onclick="seekQuestionVideoTo(${startSec})" title="重新跳回本题讲解起点">↺ 回到 ${escapeHtml(timeLabel)}</button>
+                </div>
+                <div class="qvm-bar-right">
+                    ${srcSwitchBtn}
+                    <a href="${escapeHtml(extBiliUrl)}" target="_blank" rel="noopener noreferrer" class="qvm-bar-link">去B站原片 ↗</a>
+                </div>
+            </div>`;
+    } else {
+        // 仅更新「回到 MM:SS」按钮文案
+        const jumpBtn = leftEl.querySelector('.qvm-bar-btn.is-jump');
+        if (jumpBtn) {
+            jumpBtn.setAttribute('onclick', `seekQuestionVideoTo(${startSec})`);
+            jumpBtn.textContent = `↺ 回到 ${timeLabel}`;
+        }
+    }
+
+    // 2. 右侧博主联动 + 本题速刷要点 + 同卷时间轴快切
+    const paperTitle = (typeof allPapers !== 'undefined' && q && q.paperId && allPapers[q.paperId])
+        ? allPapers[q.paperId].name
+        : '视频精讲';
+    const creatorName = meta.creatorName || '拥抱昔日温度';
+    const creatorInitial = creatorName.slice(0, 1);
+    const radarItemUrl = meta.bvid
+        ? `radar.html?bvid=${encodeURIComponent(meta.bvid)}${startSec > 0 ? `&t=${startSec}` : ''}`
+        : `radar.html?creatorName=${encodeURIComponent(creatorName)}`;
+    const radarCreatorUrl = `radar.html?creatorName=${encodeURIComponent(creatorName)}`;
+
+    const siblings = _qvmGetSiblingVideoQuestions(meta.bvid);
+    const siblingPillsHtml = siblings.length > 1
+        ? `<div class="qvm-siblings">
+                <div class="qvm-sec-label">本套卷视频时间轴（点击秒跳）</div>
+                <div class="qvm-sibling-grid">
+                    ${siblings.map(item => {
+                        const sn = Number(item.q.serialNumber);
+                        const isCur = sn === Number(qVideoModalState.serialNumber);
+                        return `<button type="button" class="qvm-q-pill ${isCur ? 'active' : ''}" onclick="seekQuestionVideoTo(${item.meta.startSec}, ${sn})" title="第 ${sn} 题 · ${escapeHtml(item.meta.timeLabel || '')}">
+                            <strong>${sn}</strong><span>${escapeHtml(item.meta.timeLabel || '00:00')}</span>
+                        </button>`;
+                    }).join('')}
+                </div>
+           </div>`
+        : '';
+
+    let recapHtml = '';
+    if (q) {
+        const rawAna = String(q.analysis || '').replace(/\n?视频原片[：:]\s*\S+/g, '').trim();
+        const stdAns = Array.isArray(q.answer) ? q.answer.join('') : String(q.answer || '');
+        if (qVideoModalState.spoilerRevealed) {
+            const bodyHtml = typeof formatTranscriptHtml === 'function' ? formatTranscriptHtml(rawAna) : escapeHtml(rawAna).replace(/\n/g, '<br>');
+            recapHtml = `
+                <div class="qvm-recap-head">
+                    <span>第 ${q.serialNumber} 题 · 速刷文字对照</span>
+                    ${stdAns ? `<span class="qvm-ans-pill">答案 ${escapeHtml(stdAns)}</span>` : ''}
+                </div>
+                <div class="qvm-recap-body" id="qvm-recap-body">${bodyHtml}</div>`;
+        } else {
+            recapHtml = `
+                <div class="qvm-spoiler-guard">
+                    <div>本题尚未作答，已先隐藏文字答案与解析，可直接看视频听切入思路。</div>
+                    <button type="button" class="btn btn-sm" onclick="toggleQuestionVideoTextSpoiler()">展开文字速刷思路</button>
+                </div>`;
+        }
+    }
+
+    rightEl.innerHTML = `
+        <div class="qvm-head">
+            <div class="qvm-head-title-wrap">
+                <span class="qvm-q-badge">第 ${q ? q.serialNumber : ''} 题</span>
+                <h3 class="qvm-title" id="qvm-title">${escapeHtml(paperTitle)}</h3>
+            </div>
+            <button type="button" class="qvm-close" onclick="closeQuestionVideoModal()" title="关闭 (Esc)">✕</button>
+        </div>
+        <div class="qvm-creator-card">
+            <div class="qvm-creator-info">
+                <div class="qvm-avatar">${escapeHtml(creatorInitial)}</div>
+                <div class="qvm-creator-meta">
+                    <div class="qvm-creator-name">${escapeHtml(creatorName)}</div>
+                    <div class="qvm-creator-sub">B站原声复盘 · 本题定位 ${escapeHtml(timeLabel)}</div>
+                </div>
+            </div>
+            <div class="qvm-creator-actions">
+                <a href="${escapeHtml(radarItemUrl)}" class="qvm-link-primary">去广场看完整期 + 逐字稿 →</a>
+                <a href="${escapeHtml(radarCreatorUrl)}" class="qvm-link-ghost">博主主页</a>
+            </div>
+        </div>
+        <div class="qvm-scroll-body">
+            ${recapHtml}
+            ${siblingPillsHtml}
+        </div>`;
+
+    // 渲染弹窗内 KaTeX 公式
+    const recapBodyEl = document.getElementById('qvm-recap-body');
+    if (recapBodyEl && typeof renderMathInElement === 'function') {
+        try {
+            renderMathInElement(recapBodyEl, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false },
+                    { left: '\\(', right: '\\)', display: false },
+                    { left: '\\[', right: '\\]', display: true }
+                ],
+                throwOnError: false
+            });
+        } catch (e) {}
+    }
 }

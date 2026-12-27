@@ -37,14 +37,15 @@
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "特殊规律-功能元素",
-        "平面图推"
+        "数量规律-线",
+        "数量规律-点",
+        "数量规律-面"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -73,7 +74,14 @@
       "answer": "C",
       "analysis": "本题为分组分类题目。题干每幅图形中均有黑点，考虑功能元素的标记作用。观察发现，图①②④中黑点的位置在两个图形相交的外部，图③⑤⑥中黑点的位置在两个图形相交的内部，因此图①②④为一组，图③⑤⑥为一组。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q001"
+      "id": "zj_2018_q001",
+      "correctRate": "81\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数量规律-线",
+        "数量规律-点",
+        "数量规律-面"
+      ]
     },
     "zj_2018_q002": {
       "domain": "xingce",
@@ -81,13 +89,14 @@
       "subModule": "平面图推",
       "tags": [
         "数量规律-线",
-        "笔画数"
+        "数量规律-点",
+        "数量规律-面"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -116,21 +125,29 @@
       "answer": "A",
       "analysis": "元素组成不同，且无属性规律，考虑数量规律。观察发现，图②是由很多相交圆组成，且图⑤和图⑥是明显的“田”字变形图，因此考虑笔画数。①②③均为一笔画图形，④⑤⑥均为两笔画图形。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q002"
+      "id": "zj_2018_q002",
+      "correctRate": "81\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数量规律-线",
+        "数量规律-点",
+        "数量规律-面"
+      ]
     },
     "zj_2018_q003": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "属性规律-曲直性",
-        "平面图推"
+        "数量规律-线",
+        "数量规律-点",
+        "数量规律-面"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -159,7 +176,14 @@
       "answer": "D",
       "analysis": "元素组成不同，优先考虑属性规律。观察发现①③⑤图形中既包含直线又包含曲线，而②④⑥图形都是全直线图形，故图①③⑤为一组，图②④⑥为一组。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q003"
+      "id": "zj_2018_q003",
+      "correctRate": "81\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数量规律-线",
+        "数量规律-点",
+        "数量规律-面"
+      ]
     },
     "zj_2018_q004": {
       "domain": "xingce",
@@ -173,7 +197,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -204,13 +228,19 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/058f64b98049d81ada382ac71594d50abf6243f45c236f6f69d0171aef67c42c.png"
       ],
-      "id": "zj_2018_q004"
+      "id": "zj_2018_q004",
+      "correctRate": "67\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "空间类-空间重构-六面体"
+      ]
     },
     "zj_2018_q005": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "空间图推",
       "tags": [
+        "空间类-空间重构-六面体",
         "空间类-空间重构-四面体",
         "六面体"
       ],
@@ -218,7 +248,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -249,21 +279,27 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/bd9548f215862f7ba8022884973183e40f7fbd18d1025c17ed098cb688a85c22.png"
       ],
-      "id": "zj_2018_q005"
+      "id": "zj_2018_q005",
+      "correctRate": "67\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "空间类-空间重构-六面体"
+      ]
     },
     "zj_2018_q006": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "数量规律-复合",
-        "位置规律"
+        "数量规律-素",
+        "黑白块类",
+        "数量规律-复合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -292,7 +328,13 @@
       "answer": "B",
       "analysis": "整体观察图形发现规律不明显，对比图一和图二发现，图1顺时针旋转$90^\\circ$且增加一条线变成图2，同理，题干图形均是后一幅图在前一幅图的基础上顺时针旋转$90^\\circ$且每次增加一条线，因此？处图形应在前一个图形基础上顺时针旋转$90^\\circ$且增加一条线，只有B项满足。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q006"
+      "id": "zj_2018_q006",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "数量规律-素",
+        "黑白块类"
+      ]
     },
     "zj_2018_q007": {
       "domain": "xingce",
@@ -305,7 +347,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -336,21 +378,24 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/37f0d1746c5fe8408ccfd7b3b4347c677eba1b75f74b304cdc1ff8b9c136bfac.png"
       ],
-      "id": "zj_2018_q007"
+      "id": "zj_2018_q007",
+      "correctRate": "46\n%",
+      "errorProne": "A"
     },
     "zj_2018_q008": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "位置规律-综合",
-        "位置规律"
+        "数量规律-素",
+        "黑白块类",
+        "数量规律-复合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -379,21 +424,28 @@
       "answer": "D",
       "analysis": "元素组成相同，优先考虑位置规律。九宫格横着看没有明显规律，考虑竖着看。\n\n第一列中，图1整体旋转$180^\\circ$得到图2，图2整体上下翻转得到图3；经验证，第三列满足此规律；第二列应用此规律，将图1整体旋转$180^\\circ$或图3整体进行上下翻转均可，只有D项满足。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q008"
+      "id": "zj_2018_q008",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "数量规律-素",
+        "黑白块类"
+      ]
     },
     "zj_2018_q009": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "数量规律-面",
-        "面数量"
+        "数量规律-素",
+        "黑白块类",
+        "数量规律-复合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -422,21 +474,28 @@
       "answer": "C",
       "analysis": "元素组成不同，属性没有明显规律，考虑数量规律。题干每幅图均由直线和曲线组成，交点和面明显，观察九宫格每幅图交点数并没有规律，考虑面数量。第一行每幅图面数量分别为0、1、2个，第二行每幅图面数量分别为2、3、4个，均构成等差数列；第三行每幅图面数量分别为4、5个，问号处图形的面数量应为6个。A项5个，B项0个，C项6个，D项3个，只有C项符合。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q009"
+      "id": "zj_2018_q009",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "数量规律-素",
+        "黑白块类"
+      ]
     },
     "zj_2018_q010": {
       "domain": "xingce",
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "属性规律-对称性",
-        "对称性"
+        "数量规律-素",
+        "黑白块类",
+        "数量规律-复合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -465,7 +524,13 @@
       "answer": "A",
       "analysis": "元素组成不同，优先考虑属性规律。题干图形对称性明显，九宫格第一行图形对称轴都为0条、第二行图形对称轴都为1条、第三行前两幅图形对称轴都为2条，因此？处也应填入对称轴为2条的图形，只有A项符合。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q010"
+      "id": "zj_2018_q010",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "数量规律-素",
+        "黑白块类"
+      ]
     },
     "zj_2018_q011": {
       "domain": "xingce",
@@ -479,7 +544,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -506,7 +571,12 @@
       "answer": "A",
       "analysis": "第一步：找出定义关键词。\n\n“合同订立过程中”、“一方因违背其依据诚实信用原则所产生的义务，而致另一方的信赖利益受损”、“另一方因信赖合同的成立和有效，但由于合同不成立或无效而蒙受不利益” 。\n\n第二步：逐一分析选项。\n\nA项：因为“甲方发现乙方制药技术存在问题”解除了合同，没有体现违背诚实信用原则，且也没有体现出“因信赖合同的成立和有效，但由于合同不成立或无效而蒙受不利益”，不符合定义，当选；\n\nB项：“甲方欲出售的紫檀木是假冒的”，属于定义中的“一方因违背其依据诚实信用原则所产生的义务”，符合定义，排除；\n\nC项：甲方欲以50万元将自己的房子卖给乙方，要求乙方在10天内现金购买，乙方信任了甲方的话，为了买房子，将新买的汽车以极低的价格卖掉，第9天去购房时，甲方已将房子卖与丙方，乙方产生的损失即是“另一方因信赖合同的成立和有效，但由于合同不成立或无效而蒙受不利益”，符合定义，排除；\n\nD项：甲方为了报复乙方，声称欲以高价购买乙方的一批水果，结果甲方在签约前反悔，导致乙造成了损失，符合定义中的“一方因违背其依据诚实信用原则所产生的义务”，符合定义，排除。\n\n本题为选非题，故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q011"
+      "id": "zj_2018_q011",
+      "correctRate": "71\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "原因结果"
+      ]
     },
     "zj_2018_q012": {
       "domain": "xingce",
@@ -520,7 +590,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -547,7 +617,12 @@
       "answer": "C",
       "analysis": "第一步：找出定义关键词。\n\n“对一事物持某种态度时”、“不管该事物是有形的还是无形的” 。\n\n第二步：逐一分析选项。\n\nA项：小李对刚买的一件首饰持不满意的态度，所以小李的态度标的物是首饰，符合定义，排除；\n\nB项：老刘感觉酒不好喝，对酒持不满意的态度，所以老刘的态度标的物是酒，符合定义，排除；\n\nC项：小王对导游的服务持不满意的态度，小王的态度标的物是导游的服务，而不是导游，不符合定义，当选；\n\nD项：老张厌恶儿子的“啃老”行为，对“啃老”行为持不满的态度，老张的态度标的物是“啃老”行为，符合定义，排除。\n\n本题为选非题，故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q012"
+      "id": "zj_2018_q012",
+      "correctRate": "87\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "单定义-其他句式"
+      ]
     },
     "zj_2018_q013": {
       "domain": "xingce",
@@ -561,7 +636,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -588,12 +663,17 @@
       "answer": "C",
       "analysis": "第一步：找出定义关键词。\n\n“新出现的具有对立意义的刺激”、“把人们心目中已有的印象反转为对立的印象”。\n\n第二步：逐一分析选项。\n\nA项：老王到养老院做志愿者后同事们对他刮目相看，没有出现具有对立意义的刺激，同事心目中的印象发生变化，而非反转为对立的印象，不符合定义，排除；\n\nB项：小林学习成绩不太好，但是羽毛球水平很高，没有出现新的刺激，同学们很羡慕小林，印象也没有发生变化，不符合定义，排除；\n\nC项：企业偷税漏税的丑闻被曝光，属于新出现的具有对立意义的刺激，人们对企业的印象从“口碑良好”转变成“无良企业”，属于把人们心目中已有的印象反转为对立的印象，符合定义，当选；\n\nD项：医疗事故发生后，家属谅解了医院，表明家属心目中对医院原有的印象没有反转为对立的印象，不符合定义，排除。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q013"
+      "id": "zj_2018_q013",
+      "correctRate": "93\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "单定义-其他句式"
+      ]
     },
     "zj_2018_q014": {
       "domain": "xingce",
       "module": "判断推理",
-      "subModule": "定义判断",
+      "subModule": "逻辑判断",
       "tags": [
         "大前提",
         "定义判断"
@@ -602,7 +682,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -629,7 +709,12 @@
       "answer": "A",
       "analysis": "第一步：找出定义关键词。\n\n“统计学意义上的极端情况一反常态地经常出现的现象” 。\n\n第二步：逐一分析选项。\n\nA项：福利彩票中一等奖是低概率的随机事件，属于极端情况，幸福小区彩票投注站接连5期出了一等奖，属于统计学意义上的极端情况一反常态地经常出现的现象，符合定义，当选；\n\nB项：J省高考的文理科状元都是女生，不属于极端情况，不符合定义，排除；\n\nC项：南方地区出现百年一遇的大暴雨，属于极端情况，但并没有一反常态地经常出现，不符合定义，排除；\n\nD项：上届冠军老王发挥失常，不属于极端情况，不符合定义，排除。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q014"
+      "id": "zj_2018_q014",
+      "correctRate": "91\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "大前提"
+      ]
     },
     "zj_2018_q015": {
       "domain": "xingce",
@@ -643,7 +728,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -670,7 +755,12 @@
       "answer": "C",
       "analysis": "第一步：找出定义关键词。\n\n“一个交通网络上增加一条路段”、“没有减少交通延滞”、“整个交通网络上所有出行者的出行时间都增加”。\n\n第二步：逐一分析选项。\n\nA项：H市拆除了一条高速路，修建一座公园，没有增加一条路段，不符合定义，排除；\n\nB项：G市将市内主干道相连的几条单行线改为双向通行，没有增加一条路段，不符合定义，排除；\n\nC项：N市修建了一条地下隧道，属于增加一条路段，隧道建成后交通反较之前更为拥堵，属于没有减少交通延滞，反而使所有出行者的出行时间都增加，符合定义，当选；\n\nD项：W市新建了两条4车道柏油马路后，市内交通不再像以前那么拥堵了，减少了交通延滞，不符合定义，排除。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q015"
+      "id": "zj_2018_q015",
+      "correctRate": "89\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "原因结果"
+      ]
     },
     "zj_2018_q016": {
       "domain": "xingce",
@@ -684,7 +774,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -711,12 +801,17 @@
       "answer": "D",
       "analysis": "第一步：找出定义关键词。\n\n“给报酬”、“做自己喜欢做的事”、“削弱自我知觉”。\n\n第二步：逐一分析选项。\n\nA项：小李抢救落水儿童后被奖励1万元，属于事后的奖励，而非事先给的报酬让他去做，不符合定义，排除；\n\nB项：该节目收视率低说明爱看的人少，观众是冲着大奖观看电视节目，而非自己原本喜欢看这个电视节目，不符合定义，排除；\n\nC项：员工因奖金没有相应提高而多有怨言，不符合给报酬做自己喜欢的事情，不符合定义，排除；\n\nD项：小明原本就爱画画，妈妈每幅画给小明10元作为报酬，但最后原本爱画画的小明画的更多却潦草了，说明之后小明画更多的画作是为了多拿钱，削弱了小明本身对画画的兴趣，符合定义，当选。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q016"
+      "id": "zj_2018_q016",
+      "correctRate": "95\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "原因结果"
+      ]
     },
     "zj_2018_q017": {
       "domain": "xingce",
       "module": "判断推理",
-      "subModule": "定义判断",
+      "subModule": "逻辑判断",
       "tags": [
         "大前提",
         "定义判断"
@@ -725,7 +820,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -752,12 +847,17 @@
       "answer": "D",
       "analysis": "第一步：找出定义关键词。\n\n“在有利的时机和态势下”、“防御部队”、“采取进攻性行动”。\n\n第二步：逐一分析选项。\n\nA项：对突入阵地之敌冲击，并且能够消灭敌人，是在有利的时机和态势下进攻，改善或恢复防御态势，也体现了是防御部队的进攻，符合定义，排除；\n\nB项：敌军是小股进攻，说明是在有利的时机和态势下，且防御军队进行了主动的进攻性行动，符合定义，排除；\n\nC项：敌人已经遭受冲击受挫，属于有利的时机和态势，并且是为了稳定防御态势主动攻击，符合定义，排除；\n\nD项：部队处于被包围的情况，不符合有利的时机和态势，同时，该部队组织及其组织的精干小分队是否为防御部队也不明确，不符合定义，当选。\n\n本题为选非题，故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q017"
+      "id": "zj_2018_q017",
+      "correctRate": "58\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "大前提"
+      ]
     },
     "zj_2018_q018": {
       "domain": "xingce",
       "module": "判断推理",
-      "subModule": "定义判断",
+      "subModule": "逻辑判断",
       "tags": [
         "大前提",
         "定义判断"
@@ -766,7 +866,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -793,12 +893,17 @@
       "answer": "C",
       "analysis": "第一步：找出定义关键词。\n\n“偶然获得”、“不需要的物品”、“继续添加与之相关而不需要的东西”。\n\n第二步：逐一分析选项。\n\nA项：雯雯为了参与活动多买了好几件商品，不符合题干所说的偶然获得一个不需要的物品然后继续添置不需要的东西，不符合定义，排除；\n\nB项：刘阿姨发现清洁商品打折买了一堆，不符合题干所说的偶然获得一个不需要的物品然后继续添置不需要的东西，不符合定义，排除；\n\nC项：丽丽买裙子送了条毛衣链，说明毛衣链是偶然所得，然后因为这个毛衣链丽丽又买了件毛衣却从没穿过，说明在偶然所得后又继续添置了不需要的东西，符合定义，当选；\n\nD项：小玲的男朋友送了一束花，她很开心，并专门买了漂亮花瓶，说明花和花瓶并不是她不喜欢不需要的东西，不符合定义，排除。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q018"
+      "id": "zj_2018_q018",
+      "correctRate": "91\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "大前提"
+      ]
     },
     "zj_2018_q019": {
       "domain": "xingce",
       "module": "判断推理",
-      "subModule": "定义判断",
+      "subModule": "逻辑判断",
       "tags": [
         "大前提",
         "定义判断"
@@ -807,7 +912,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -834,7 +939,12 @@
       "answer": "A",
       "analysis": "第一步：找出定义关键词。\n\n“以某类中每一对象(或子类)都具有或不具有某一属性为前提”、“推出该类对象全部具有或不具有该属性为结论”。\n\n第二步：逐一分析选项。\n\nA项：全部情况的结论为美国居民的祖先都是从国外迁徙来的，其前提包括了美国早期的居民和后来的居民是从国外迁徙来的，早期居民和后来居民构成了美国居民中的所有子类，符合定义，当选；\n\nB项：前提是很早的时候中国就有了四大发明，结论是中国是世界文明发展最早的国家之一，而中国并不能构成世界所有国家的所有子类，其他国家的发明时间未知，不符合定义，排除；\n\nC项：全部情况的结论为凡有所学，皆成性格，其前提包括了读书、讨论、笔记、读史等能够使人形成不同的性格，而读书、讨论、笔记、读史并不是凡有所学的全部对象，不符合定义，排除；\n\nD项：全部情况的结论为世界各国人民互相引进，其前提包括了西方国家引进“四大发明”、日本明治维新引进欧洲技术、许多国家引进印第安人培育的玉米等例子，而后者并不是互相引进的全部对象，不符合定义，排除。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q019"
+      "id": "zj_2018_q019",
+      "correctRate": "31\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "大前提"
+      ]
     },
     "zj_2018_q020": {
       "domain": "xingce",
@@ -848,7 +958,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -875,7 +985,12 @@
       "answer": "D",
       "analysis": "第一步：找出定义关键词。\n\n“通过创造实际的情境和机会”、“呈现或再现、还原教学内容”、“使学生在亲历的过程中理解并建构知识、发展能力、产生情感、生成意义”。\n\n第二步：逐一分析选项。\n\nA项：让小李坐上驾驶位是创造实际的情境和机会的做法，可以使小李在亲历的过程中理解教练讲解的内容，符合定义，排除；\n\nB项：要求学生开设股票账户，让学生真实地进行交易是创造实际的情境和机会的做法，可以使学生在亲历的过程中对《股票原理》课程内容进行理解，符合定义，排除；\n\nC项：组织学生重走当年红军长征的雪山和草地，通过创造实际的情境再现当年红军长征的艰辛，使学生产生爱国主义情怀，符合定义，排除；\n\nD项：为学生提供反映英国人日常生活交际的视频观摩，而观看视频并没有创造实际的情境和机会让学生亲历，不符合定义，当选。\n\n本题为选非题，故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q020"
+      "id": "zj_2018_q020",
+      "correctRate": "88\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "方式目的"
+      ]
     },
     "zj_2018_q021": {
       "domain": "xingce",
@@ -1251,7 +1366,7 @@
     "zj_2018_q030": {
       "domain": "xingce",
       "module": "判断推理",
-      "subModule": "逻辑判断",
+      "subModule": "类比推理",
       "tags": [
         "逻辑关系-对应关系",
         "日常结论"
@@ -1301,7 +1416,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1328,7 +1443,12 @@
       "answer": "D",
       "analysis": "第一步：找出论点和论据。\n\n论点：节目达到了当前同类节目的最高水准。\n\n论据：该节目收视率比同类节目高2%。\n\n第二步：逐一分析选项。\n\nA项：嘉宾的评价与节目的水准无必然联系，无法削弱，排除；\n\nB项：只是表明观众喜欢看电视综艺节目，但并未说明观众是否对于该节目的喜欢程度超过同类型的其他节目，而且观众是否喜欢这个节目和节目的水准无必然的联系，无法削弱，排除；\n\nC项：微博评论与节目的水准无必然联系，无法削弱，排除；\n\nD项：表明节目的水准和收视率无必然关联，那就说明由论据推不出论点，削弱论证，当选。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q031"
+      "id": "zj_2018_q031",
+      "correctRate": "96\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "拆桥"
+      ]
     },
     "zj_2018_q032": {
       "domain": "xingce",
@@ -1383,7 +1503,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1410,7 +1530,12 @@
       "answer": "D",
       "analysis": "第一步：找出论点和论据。\n\n论点：他们拒绝承担费用。\n\n论据：总有一些人认为即使他们不出钱也能享受到绿化的好处。\n\n第二步：逐一分析选项。\n\nA项：这些人喜欢占小便宜，因此拒绝承担绿化费用，补充论据加强，保留；\n\nB项：这些人认为绿化应该由政府出资，因此拒绝承担绿化费用，补充论据加强，保留；\n\nC项：为绿化方案出钱具有强制性，那这些人就无法拒绝承担费用，不能加强，排除；\n\nD项：这些人认为总有人会付费，因此拒绝承担绿化费用，补充论据加强，保留。\n\n比较A、B、D项，D项为论点成立的必要条件，因为如果所有人都不付费，那这些人就不能拒绝承担费用了。而A、B项均不是论点成立的必要条件，即使这些人不喜欢占小便宜，也可以拒绝承担绿化费用；同理，即使绿化不由政府出资，由其他市民买单，这些人也能不出钱就享受绿化的好处。前提假设的题目正确选项只有两种，一个是搭桥，一个是必要条件。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q033"
+      "id": "zj_2018_q033",
+      "correctRate": "78\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "必要条件"
+      ]
     },
     "zj_2018_q034": {
       "domain": "xingce",
@@ -1424,7 +1549,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1451,7 +1576,12 @@
       "answer": "D",
       "analysis": "第一步：找出论点和论据。\n\n论点：减速伞技术可以克服航天器“热障”，使其安全返回地球。\n\n论据：EGG在下降过程中张开由二氧化碳充气扩张而成的半球形隔热减速伞，之后其受到的大气阻力显著增加，开始缓慢进入大气层并顺利落向地球。\n\n第二步：逐一分析选项。\n\nA项：指出航天器表层材料需具备耐受超高温的性能，与题干中的技术尝试无关，属于无关项，排除；\n\nB项：指出耐热材料与减速伞的成本差异，但论点讨论的是减速伞技术可以克服航天器“热障”问题，二者讨论的话题不一致，属于无关选项，排除；\n\nC项：指出航天器过热是下降过程中的难题，但论点讨论的是减速伞技术可以克服航天器“热障”问题，二者讨论的话题不一致，属于无关选项，排除；\n\nD项：指出航天器以慢速进入地球会减少摩擦生热情况，而减速伞技术可以使航天器降低下降速度，也就是可以起到保护作用，即在慢速与减热之间进行搭桥，当选。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q034"
+      "id": "zj_2018_q034",
+      "correctRate": "80\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "搭桥"
+      ]
     },
     "zj_2018_q035": {
       "domain": "xingce",
@@ -1465,7 +1595,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1492,7 +1622,12 @@
       "answer": "A",
       "analysis": "第一步：找出论点和论据。\n\n论点：判断名优白酒的真伪有简单的办法：价格低得离谱的名优白酒肯定是假的，凡是打着某一名优白酒旗号在外公开销售的定制酒都是假的。在正规渠道购买的就能买到真的好酒。\n\n论据：无。\n\n第二步：逐一分析选项。\n\nA项：指出有些大卖场对进场商品把关不严格，会出现假冒伪劣商品，那就是在正规渠道购买的名优白酒，也会出现假酒的情况，否定论点，当选；\n\nB项：指出假冒名优白酒企业官网销售的白酒是假酒，但没办法证明专家说的三种判断白酒真假的方法是不对的，不能削弱，排除；\n\nC项：某电视促销节目主持人声称，价格低于市价一半的名优白酒绝对不是假酒，只是主持人说是真酒，但是并不能保证这种酒的真假，属于不明确选项，排除；\n\nD项：指出某名优白酒企业生产的定制酒只用于企业内部接待，但它是真的，表明这种酒并没有在外公开销售，说明打着该企业旗号在外公开销售的定制酒都是假的，有加强的力度，排除。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q035"
+      "id": "zj_2018_q035",
+      "correctRate": "70\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "削弱论点"
+      ]
     },
     "zj_2018_q036": {
       "domain": "xingce",
@@ -1506,7 +1641,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1533,7 +1668,12 @@
       "answer": "B",
       "analysis": "第一步：找出论点和论据。\n\n论点：图灵测试能够测试某机器是否能表现出与人相同或无法区分的智能。\n\n论据：如果经过若干询问以后，C不能分辨A与B的实质区别，则此机器A通过图灵测试。\n\n第二步：逐一分析选项。\n\nA项：说明对于机器的测试是不可信的，可以削弱，排除；\n\nB项：该项说的是得到结果后，我们还是会用一套人类的标准去判断一个机器是否具备智能，那图灵测试的结果是否有效，不确定，所以该项不能削弱，当选；\n\nC项：该项说明图灵测试不能感知或者掌握人类的隐藏情绪，说明结果可能不靠谱，可以削弱，排除；\n\nD项：该项说明人类智能要素由多方面能力组成，而图灵测试的机器只具备基于正确逻辑和策略做判断的能力，说明根据结果不能判断机器是否能表现出与人相同或无法区分的智能，可以削弱，排除。\n\n本题为选非题，故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q036"
+      "id": "zj_2018_q036",
+      "correctRate": "62\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "削弱选非题"
+      ]
     },
     "zj_2018_q037": {
       "domain": "xingce",
@@ -1547,7 +1687,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1574,7 +1714,12 @@
       "answer": "D",
       "analysis": "第一步：找出论点和论据。\n\n论点：在深海中，确实有不为人知的海底巨型生物。\n\n论据：希腊、挪威等国的许多有关人类探索海域的神话中，随处可见海蛇、大乌贼、巨鲨的存在。\n\n第二步：逐一分析选项。\n\nA项：深海是传说中动物的最佳住所，“传说中”并不能说明在深海中是否真的有这些动物，不能加强，排除；\n\nB项：神话有很多是虚构的，并不可信，说明不能由论据中的神话传说推出论点中的真实情况，可以削弱，无法加强，排除；\n\nC项：深海相机确实拍摄到了生活在深海中的生物，这些生物是否是“不为人知的海底巨型生物”不确定，不能加强，排除；\n\nD项：不同地域神话中的相似内容往往是现实的真实反映，也就是说由希腊、挪威等国的神话中都有海蛇、大乌贼、巨鲨，可以推出现实深海中很可能有这些不为人知的海底巨型生物，将论点和论据进行了搭桥，可以加强，当选。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q037"
+      "id": "zj_2018_q037",
+      "correctRate": "73\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "搭桥"
+      ]
     },
     "zj_2018_q038": {
       "domain": "xingce",
@@ -1588,7 +1733,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1615,7 +1760,12 @@
       "answer": "A",
       "analysis": "第一步：翻译题干。\n\n①有效应对大面积疫情出现的情况→今后五年的时间里增加5%的财政投入用于疫苗研制和卫生防疫工作\n\n②增加5%的财政投入→我国疫苗研制就能达到世界先进水平\n\n第二步：逐一分析选项。\n\nA项翻译：- 未来五年内增加5%的财政投入用于疫苗研制和卫生防疫工作→ - 我国有效应对大面积疫情的出现，否定了翻译①的箭头后，推出否定翻译①的箭头前，可以推出，当选；\n\nB项翻译：未来五年内疫苗研制达到世界先进水平 → - 我国爆发大面积疫情，题干说的是能不能有效应对大面积疫情出现的情况，没有涉及是否会爆发大面积疫情，无关项，排除；\n\nC项翻译：-世界各国爆发传染病疫情 → - 我国需要增加医疗投入以应对大面积疫情，世界各国爆发传染病疫情与我国是否需要增加医疗投入以应对大面积疫情，是因果关系，不存在推出关系，排除；\n\nD项翻译：未来五年内增加5%的财政投入 → 可有效改善我国的医疗科研水平，题干没有涉及有效改善我国的医疗科研水平，无关项，排除。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q038"
+      "id": "zj_2018_q038",
+      "correctRate": "72\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "常规翻译"
+      ]
     },
     "zj_2018_q039": {
       "domain": "xingce",
@@ -1629,7 +1779,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1656,7 +1806,12 @@
       "answer": "B",
       "analysis": "第一步：翻译题干。\n\n①-电吉他→主唱；\n\n②乐器→电吉他；\n\n③-乐器→主唱。\n\n将①逆否可得“主唱→电吉他”，结合③可递推出：④-乐器→主唱→电吉他。\n\n第二步：根据题干条件进行推理。\n\n结合②和④，根据二难推理“如果A→B，-A→B，那么B一定为真”，可推出“电吉他”一定为真，即阿健一定学习电吉他，对应B项。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q039"
+      "id": "zj_2018_q039",
+      "correctRate": "66\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "常规翻译"
+      ]
     },
     "zj_2018_q040": {
       "domain": "xingce",
@@ -1670,7 +1825,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -1697,7 +1852,12 @@
       "answer": "D",
       "analysis": "第一步：分析题干。\n\n①2人硕士、3人博士\n\n②3人男性、2人女性\n\n③张三、王五性别相同，赵六、钱七性别不同\n\n④李四、钱七学历相同，王五、赵六学历不同\n\n⑤女硕士应聘成功\n\n第二步：根据题干条件分析选项。\n\n根据③，张三、王五性别相同，赵六、钱七性别不同，那么赵六和钱七中必定有一人与张三、王五性别相同，根据②可知，3人男性，那么张三和王五一定是男性，根据⑤，成功者为女性，那么张三王五一定不是成功者，排除A、C两项；\n\n根据④，李四、钱七学历相同，王五、赵六学历不同，那么王五和赵六中必定有一人与李四、钱七学历相同，根据①可知，3人博士，那么李四和钱七一定是博士，根据⑤，成功者为硕士，那么李四和钱七一定不是成功者，排除B项。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q040"
+      "id": "zj_2018_q040",
+      "correctRate": "76\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "框架题"
+      ]
     },
     "zj_2018_q041": {
       "domain": "xingce",
@@ -1787,7 +1947,8 @@
       "subModule": "数字推理",
       "tags": [
         "分数数列",
-        "数字推理"
+        "数字推理",
+        "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1834,7 +1995,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1861,7 +2022,9 @@
       "answer": "C",
       "analysis": "【答案】C\n【常规解法】作差得2、1、9、3、10无规律，考虑隔项递推。观察前四项发现10+12=22，验证后续：12+13=25、13+22=35，规律为“第一项+第二项=第四项”，故所求项为22+25=47。\n【考场速解】尾数+大小估算：确认所求为22+25后，尾数为7且大于40，直接锁定C（47）。",
       "analysisImages": [],
-      "id": "zj_2018_q044"
+      "id": "zj_2018_q044",
+      "correctRate": "81\n%",
+      "errorProne": "B"
     },
     "zj_2018_q045": {
       "domain": "xingce",
@@ -1907,7 +2070,7 @@
     "zj_2018_q046": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -1949,7 +2112,7 @@
     "zj_2018_q047": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -1991,7 +2154,7 @@
     "zj_2018_q048": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -2033,7 +2196,7 @@
     "zj_2018_q049": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -2075,7 +2238,7 @@
     "zj_2018_q050": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -2117,16 +2280,15 @@
     "zj_2018_q051": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2153,21 +2315,25 @@
       "answer": "B",
       "analysis": "【答案】B\n【常规解法】射击与格斗是不同项目（有区分），每组2人。分两步：先从8人中选2人参加射击，有C(8,2)=28种；再从余下6人中选2人参加格斗，有C(6,2)=15种。总方案数为28×15=420种。\n【考场速解】先选后分法：先从8人中选4人有C(8,4)=70种，再从中选2人去射击（余下2人去格斗）有C(4,2)=6种，共70×6=420种。注意两项目不同属“定向分组”，切勿除以A(2,2)错选A。",
       "analysisImages": [],
-      "id": "zj_2018_q051"
+      "id": "zj_2018_q051",
+      "correctRate": "53\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     "zj_2018_q052": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2194,21 +2360,26 @@
       "answer": "C",
       "analysis": "【答案】C\n【常规解法】设丙的工资为x元，则三人平均工资为(x-400)元。由总工资相等列方程：8000+7200+x=3(x-400)，即15200+x=3x-1200，解得x=8200元。\n【考场速解】移多补少法：丙比三人均值高400元，把这400元平分给甲、乙两人（每人+200元）即达三人均值。甲、乙平均为(8000+7200)÷2=7600元，故三人均值为7600+200=7800元，丙为7800+400=8200元。",
       "analysisImages": [],
-      "id": "zj_2018_q052"
+      "id": "zj_2018_q052",
+      "correctRate": "79\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     "zj_2018_q053": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "星期日期问题",
-        "周期日期"
+        "周期问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2235,12 +2406,17 @@
       "answer": "D",
       "analysis": "【答案】D\n【常规解法】每周工作时长为5×8+5=45小时。500÷45=11周余5小时，说明连续工作11个完整周后还多出5小时，而仅周六工作5小时，故上班第一天（及最后一天）必为周六。7月1日为周六，6月共30天，往前推7天即6月24日。\n【考场提示】周期问题紧盯余数：500÷45余5直接锁定周六；注意6月为小月（30天），30+1-7=24，切勿按31天错算成25日。",
       "analysisImages": [],
-      "id": "zj_2018_q053"
+      "id": "zj_2018_q053",
+      "correctRate": "42\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "星期日期问题"
+      ]
     },
     "zj_2018_q054": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "非典型最值问题",
         "最值问题"
@@ -2249,7 +2425,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2276,21 +2452,26 @@
       "answer": "A",
       "analysis": "【答案】A\n【常规解法】设答对x题、答错y题（x+y≤10），得分3x-y。最高30分（全对）、最低-10分（全错），区间[-10,30]共41个整数。检查无法凑出的高分：29分需x=10,y=1（总题11超限）；28分需x=10,y=2（超限）；25分需x=9,y=2（超限）；其余38个分数均可实现，故最多38人。\n【考场速解】边界截断法：找出29、28、25三个不可能得分后，即知总种数≤41-3=38。因选项最小为38，无需再验低分段，直接秒选A。",
       "analysisImages": [],
-      "id": "zj_2018_q054"
+      "id": "zj_2018_q054",
+      "correctRate": "17\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "非典型最值问题"
+      ]
     },
     "zj_2018_q055": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "经济利润",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
+        "和差倍比",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2317,12 +2498,17 @@
       "answer": "D",
       "analysis": "【答案】D\n【常规解法】设混动车x辆，则燃油车(2x-3)辆，纯电车36-x-(2x-3)=39-3x辆。由燃油=纯电×3+1得2x-3=3(39-3x)+1，解得x=11，则纯电车为39-33=6辆。总补贴为11×3+6×9=33+54=87万元。\n【考场速解】余数特性：设纯电z辆，由2x-3=3z+1得2x=3z+4，可知x除以3余2。总补贴=3x+9z=3(x+3z)，因x+3z除以3余2，故总补贴除以9必余6。选项中72、81为9的倍数，75余3，仅D（87）余6，直接秒选。",
       "analysisImages": [],
-      "id": "zj_2018_q055"
+      "id": "zj_2018_q055",
+      "correctRate": "55\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     "zj_2018_q056": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "年龄问题"
       ],
@@ -2330,7 +2516,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2357,12 +2543,17 @@
       "answer": "A",
       "analysis": "【答案】A\n【常规解法】设3年后小明x岁、弟弟y岁，则母3x岁、父4y岁。3年后两人年龄和各增6岁，故x+y=18+6=24，3x+4y=76+6=82。用4(x+y)-(3x+4y)=96-82得x=14，故小明今年14-3=11岁。\n【考场速解】假设法（鸡兔同笼）：3年后兄弟年龄和24岁、父母和82岁。若父母皆为对应儿子的4倍，和应为24×4=96岁，实际少96-82=14岁，正好是母亲少1倍即3年后小明年龄，故小明今年14-3=11岁。",
       "analysisImages": [],
-      "id": "zj_2018_q056"
+      "id": "zj_2018_q056",
+      "correctRate": "59\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "年龄问题"
+      ]
     },
     "zj_2018_q057": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "和差倍比"
       ],
@@ -2370,7 +2561,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2397,21 +2588,22 @@
       "answer": "B",
       "analysis": "【答案】B\n【常规解法】实际参赛人数除以8余7、除以7余6，均差1满整除，由“差同减差”可设为56n-1（56为7、8最小公倍数）。因不足200，n可取1、2、3（对应55、111、167）；再验“除以5余2”，仅167满足。未参赛213-167=46人，占比46÷213≈21.6%，在20%~25%之间。\n【考场提示】由56n-1除以5余2看尾数：6n-1尾数须为2或7，即6n尾数为8，直接锁定n=3得167，无需逐个试算。",
       "analysisImages": [],
-      "id": "zj_2018_q057"
+      "id": "zj_2018_q057",
+      "correctRate": "60\n%",
+      "errorProne": "C"
     },
     "zj_2018_q058": {
       "domain": "xingce",
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2440,12 +2632,17 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83088/6ba832719fadfd8da85b401aafefd34cd353bd17fcc89cb1c76213cd8425baa6.png"
       ],
-      "id": "zj_2018_q058"
+      "id": "zj_2018_q058",
+      "correctRate": "65\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     "zj_2018_q059": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "几何问题",
       "tags": [
         "几何其他题型",
         "和差倍比"
@@ -2454,7 +2651,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2483,7 +2680,12 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/8ad06270a64912d482efc94af11505ee3df45282b3b8a4838a5ee0b276317443.png"
       ],
-      "id": "zj_2018_q059"
+      "id": "zj_2018_q059",
+      "correctRate": "21\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何其他题型"
+      ]
     },
     "zj_2018_q060": {
       "domain": "xingce",
@@ -2497,7 +2699,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2524,7 +2726,12 @@
       "answer": "A",
       "analysis": "【答案】A\n【常规解法】赋值三道工序工作量分别为3、2、4，则1个工件总量为9。甲1小时完成1个工件加前两道工序，共9+3+2=14，即甲效率为14。由甲乙效率比7:9得乙效率为14×($\\frac{9}{7}$)=18，故乙完成1个工件用时9÷18=0.5小时=30分钟。\n【考场速解】比例法：甲60分钟做14份，乙效率为甲的$\\frac{9}{7}$，故乙60分钟可做14×($\\frac{9}{7}$)=18份，恰好是2个工件（2×9），因此乙做1个工件仅需60÷2=30分钟。",
       "analysisImages": [],
-      "id": "zj_2018_q060"
+      "id": "zj_2018_q060",
+      "correctRate": "47\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给效率比例型"
+      ]
     },
     "zj_2018_q061": {
       "domain": "xingce",
@@ -2537,7 +2744,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2566,12 +2773,17 @@
       "analysisImages": [
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/2f4c6e44f5e90f863d56930cf92264ab93196c9977cb25a5ac73b786d7efdaf2.jpg"
       ],
-      "id": "zj_2018_q061"
+      "id": "zj_2018_q061",
+      "correctRate": "70\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "相遇追及"
+      ]
     },
     "zj_2018_q062": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "数列与杂题",
       "tags": [
         "数列问题",
         "最不利构造"
@@ -2580,7 +2792,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2607,12 +2819,17 @@
       "answer": "C",
       "analysis": "【答案】C\n【常规解法】5月1日至15日共15天。每日供水量构成首项7、公差2的等差数列，中项（第8天）为7+7×2=21万，15天总供水量=21×15=315万立方米；15天总来水量=10×15=150万立方米，故至少需库存315-150=165万立方米。\n【考场速解】净消耗中项法：每日净消耗（供水-来水）构成公差为2的等差数列，首日为7-10=-3，中项（第8天）为-3+7×2=11，15天总净消耗=11×15=165万（前2日微增不影响期末缺口），一步即得165。",
       "analysisImages": [],
-      "id": "zj_2018_q062"
+      "id": "zj_2018_q062",
+      "correctRate": "62\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "数列问题"
+      ]
     },
     "zj_2018_q063": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "工程问题",
       "tags": [
         "给具体单位型",
         "和差倍比"
@@ -2621,7 +2838,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2648,21 +2865,25 @@
       "answer": "A",
       "analysis": "【答案】A\n【常规解法】设一共花了t天。老板周末外出2天、小红请假8天，则老板工作(t-2)天、小红工作(t-8)天。列方程：30(t-2)+10(t-8)=300，化简得40t=440，解得t=11天。\n【考场速解】补齐工作量法：假设两人全程未请假，则多做蛋糕30×2+10×8=140个，等效总量变为300+140=440个。两人合效率为30+10=40个/天，总天数=440÷40=11天。",
       "analysisImages": [],
-      "id": "zj_2018_q063"
+      "id": "zj_2018_q063",
+      "correctRate": "58\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "给具体单位型"
+      ]
     },
     "zj_2018_q064": {
       "domain": "xingce",
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2689,12 +2910,17 @@
       "answer": "D",
       "analysis": "【答案】D\n【常规解法】甲原价52÷0.8=65元，每件省13元；乙原价34÷0.85=40元，每件省6元。设买甲x件、乙y件，有13x+6y=83。由奇偶性知x为奇数，试算仅x=5、y=3满足正整数解。总支出=52×5+34×3=260+102=362元。\n【考场速解】奇偶特性+范围估算：总支出=52x+34y必为偶数，排除B、C。甲支出是节省额的52÷13=4倍，乙是34÷6≈5.67倍，故总支出必介于83×4=332与83×5.67≈470之间，排除A（544），直接秒选D（362）。",
       "analysisImages": [],
-      "id": "zj_2018_q064"
+      "id": "zj_2018_q064",
+      "correctRate": "45\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     "zj_2018_q065": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
         "统筹规划问题",
         "排列组合"
@@ -2822,7 +3048,7 @@
     "zj_2018_q068": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "人文历史",
+      "subModule": "科技与生活",
       "tags": [
         "科技理论与成就",
         "历史人文"
@@ -2831,7 +3057,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2858,12 +3084,17 @@
       "answer": "A",
       "analysis": "本题考查科技常识，主要涉及可燃冰的相关知识。可燃冰，是分布于深海沉积物或陆域的永久冻土中，由天然气与水在高压低温条件下形成的类冰状的结晶物质。\n\nA项正确，可燃冰是一种白色固体物质，有极强的燃烧力，主要由水分子和烃类气体分子（主要是甲烷）组成。\n\nB项错误，乙炔，俗称风煤或电石气，在室温下是一种无色、极易燃的气体，主要用于工业用途，特别是烧焊金属方面。\n\nC项错误，甲醇是结构最为简单的饱和一元醇，是无色有酒精气味易挥发的液体。用于制造甲醛和农药等，并用作有机物的萃取剂和酒精的变性剂等。\n\nD项错误，乙醇俗称酒精，是一种有机物，在常温常压下是一种易燃、易挥发的无色透明液体，可用于制造醋酸、饮料、香精、染料、燃料等。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q068"
+      "id": "zj_2018_q068",
+      "correctRate": "81\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "科技理论与成就"
+      ]
     },
     "zj_2018_q069": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "地理国情",
       "tags": [
         "中国地理",
         "自然地理"
@@ -2904,7 +3135,7 @@
     "zj_2018_q070": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "人文历史",
       "tags": [
         "文学常识",
         "地理国情"
@@ -2954,7 +3185,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -2981,7 +3212,12 @@
       "answer": "D",
       "analysis": "本题考查诗词中历史事件时间的排序。\n\n①“开辟荆榛，千秋功业，驱逐荷虏，一代英雄”是郭沫若为郑成功写的一幅挽联。“开辟荆榛”意为开拓荒凉之地，指台湾；而“驱逐荷虏”，指驱逐荷兰殖民者，该对联涉及到的历史事件为清初1662年郑成功从荷兰殖民者手中收复台湾。\n\n②“渔阳鼙鼓动地来，惊破霓裳羽衣曲”出自唐代诗人白居易的古诗作品《长恨歌》。“渔阳鼙鼓”亦作“渔阳鞞鼓”，指安禄山的军事叛乱，“霓裳羽衣曲”，是当时宫中最流行的舞曲。该诗句涉及到的历史事件为公元755年安禄山于范阳举兵叛唐。\n\n③“明修栈道欺秦楚，暗度陈仓惊鬼神”出自《史记·高祖本纪》，指正面迷惑敌人，而从侧翼进行突然袭击，亦比喻暗中进行活动。该计涉及到的历史事件为楚汉之争，刘邦听从谋臣张良的计策，从关中回汉中时，烧毁栈道，表明自己不再进关中。后来，刘邦拜韩信为将军，他命士兵修复栈道，装作从栈道出击进军关中，实际上却和刘邦率主力部队暗中抄小路袭击陈仓，趁守将不备，占领陈仓，进而攻入咸阳，占领关中。\n\n④“羽扇纶巾，谈笑间，樯橹灰飞烟灭”出自宋代苏轼的作品《念奴娇赤壁怀古》。“羽扇纶巾”是三国时期魏晋文人流行的装束，该诗句涉及到的历史事件为三国时期赤壁之战。\n\n根据时间的先后顺序排列，应为③④②①，选择D项。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q071"
+      "id": "zj_2018_q071",
+      "correctRate": "54\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文学常识"
+      ]
     },
     "zj_2018_q072": {
       "domain": "xingce",
@@ -2995,7 +3231,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3022,7 +3258,12 @@
       "answer": "A",
       "analysis": "本题考查古代行政文书有关知识。\n\nA项正确，“钟鼎”是中国古铜器的总称，上面多铭刻记事表功的文字，鼎在古代还被视为立国的重器，是权力的象征；“竹简”起源于古代用以书写、记事的竹片，《后汉书·宦者传·蔡伦》中提到“自古书契多编以竹简，其用缣帛者谓之为纸”。钟鼎、竹简均曾经作为公文的载体。\n\nB项错误，上行文是指现代公文传递中下级机关或业务部门向所属上级领导机关或业务主管部门的一种行文。而在古代的行政文书中，“誓”的内容偏重于出兵打仗前的盟誓，主要是发布军令或宣布军纪；“命”是指王针对具体事情发布的命令，二者均属于上对下发布的指令，不属于上行文。\n\nC项错误，一般来说，“奏”是古代大臣对政事有所陈述、批评、建议以及对某官进行弹劾时所用的一种陈述文书。而“章”是受封赠的大臣向皇帝谢恩的公文。\n\nD项错误，楷书作为正式公文用字始于两晋，盛于唐代，而不是开始于宋代。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q072"
+      "id": "zj_2018_q072",
+      "correctRate": "53\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "文化常识"
+      ]
     },
     "zj_2018_q073": {
       "domain": "xingce",
@@ -3036,7 +3277,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3063,12 +3304,17 @@
       "answer": "A",
       "analysis": "本题考查与道家思想有关的知识。道家崇尚自然，主张清静无为，提倡道法自然，自然无为，与自然和谐相处。\n\nA项正确，“上善若水”出自老子的《道德经》：“上善若水，水善利万物而不争，处众人之所恶，故几于道”。“上善若水”意为最高境界的善行，就像水的品性一样，泽被万物而不争名利。体现了道家的思想。\n\nB项错误，“兼爱”“非攻”出自《墨子》，“兼爱”强调人间相爱的整体性、普遍性、穷尽性、交互性和平等性。即“所有人应该爱所有人”；“非攻”意为反对战争，这都是墨家思想的主要观点。\n\nC项错误，“简礼从俗”出自《史记》，“太公至国，修政，因其俗，简其礼，通商工之业，便鱼盐之利，而人民多归齐，齐为大国”。意思是太公到齐国后，修明政事，顺其风俗，简化礼仪，开放工商之业，发展渔业盐业优势，因而人民多归附齐国，齐成为大国。这与道家的思想无关。\n\nD项错误，“六根”指眼、耳、鼻、舌、身、意。“六根清净”是佛家用语，意在限制欲望和妄想，达到超凡入圣的境界。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q073"
+      "id": "zj_2018_q073",
+      "correctRate": "71\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文化常识"
+      ]
     },
     "zj_2018_q074": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "人文历史",
       "tags": [
         "文学常识",
         "天文地理"
@@ -3109,7 +3355,7 @@
     "zj_2018_q075": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "科技与生活",
       "tags": [
         "物理常识",
         "天文地理"
@@ -3118,7 +3364,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3145,12 +3391,17 @@
       "answer": "A",
       "analysis": "本题主要考查物理常识，涉及到彩虹相关知识。\n\nA项正确，一般冬天的气温较低，在空中不容易存在小水滴，下阵雨的机会也少，所以冬天一般不容易有彩虹出现。\n\nB项错误，在阳光强度一定的条件下，彩虹的明显程度，取决于空气中小水滴的大小。小水滴体积越大，形成的彩虹越鲜亮，小水滴体积越小，形成的彩虹就不明显。\n\nC项错误，水对阳光有色散作用，不同波长的光的折射率有所不同。因为蓝光的折射率比红光大，致使蓝光的偏折程度大。所以红光在最上方，其它颜色在下。\n\nD项错误，彩虹的明显与否，一主要取决于在各色光的宽度上，宽度大就明显，宽度小则各色光重叠不明显；二与太阳光的强度有一定关系，因为太阳光强可以影响各色光的亮度。因此彩虹明显度与太阳光强有关。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q075"
+      "id": "zj_2018_q075",
+      "correctRate": "53\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "物理常识"
+      ]
     },
     "zj_2018_q076": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "地理国情",
       "tags": [
         "自然地理",
         "天文地理"
@@ -3159,7 +3410,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3186,7 +3437,12 @@
       "answer": "D",
       "analysis": "本题主要考查地理常识，主要涉及天文知识。\n\nA项错误，太阳系有八大行星，包括水星、金星、地球、火星、木星、土星、天王星和海王星，其中体积最小的行星是水星。\n\nB项错误，最早进入太空的是苏联航天员加加林，他于1961年乘坐东方1号宇宙飞船进入太空。美国宇航员阿姆斯特朗是第一个踏上月球的人，登月时间为1969年。\n\nC项错误，目前世界上公认最早记录太阳黑子的是东汉班固所写的《汉书•五行志》，记录了发生在公元前28年的太阳黑子现象。\n\nD项正确，地球公转轨道是一个近似正圆的椭圆形轨道，太阳位于椭圆的一个焦点上。每年的7月初，地球距离太阳最远，这个位置叫远日点。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q076"
+      "id": "zj_2018_q076",
+      "correctRate": "20\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "自然地理"
+      ]
     },
     "zj_2018_q077": {
       "domain": "xingce",
@@ -3200,7 +3456,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3227,12 +3483,17 @@
       "answer": "C",
       "analysis": "本题考查生活常识，主要涉及接种预防的相关知识。\n\n接种预防，是利用人工制备的疫苗通过适宜的途径注入人体，使机体获得对疾病的特异免疫力。\n\nA项错误，注射外源性胰岛素是用来治疗糖尿病，而不是用来预防糖尿病。\n\nB项错误，黄体酮，又称孕酮激素，是女性卵巢分泌的具有生物活性的主要孕激素。在女性怀孕后，如果自身孕酮激素过低，会导致胎儿不稳定，可能引起流产。这时可以通过注射黄体酮给胎儿的早期生长及发育提供保障，不属于接种预防。\n\nC项正确，脊髓灰质炎是由脊髓灰质炎病毒引起的一种急性传染病。脊灰糖丸，属于脊髓灰质炎疫苗，给幼儿喂食脊灰糖丸可以预防脊髓灰质炎，属于接种预防。\n\nD项错误，青霉素属于抗菌素（抗生素属于抗菌素），具有杀菌作用。注射青霉素主要用来杀菌，治疗疾病，不属于接种预防。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q077"
+      "id": "zj_2018_q077",
+      "correctRate": "73\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "生活常识"
+      ]
     },
     "zj_2018_q078": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "人文历史",
+      "subModule": "科技与生活",
       "tags": [
         "生物常识",
         "历史人文"
@@ -3241,7 +3502,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3268,7 +3529,12 @@
       "answer": "C",
       "analysis": "本题考查生物学常识，主要涉及人体细胞及其组成的相关知识点。\n\nA项错误，癌变是指细胞在致癌因子的作用下，遗传物质发生变化，变成不受机体控制的、连续进行分裂的恶性增殖细胞。在适宜的条件下，癌细胞能够无限增殖。\n\nB项错误，人体细胞不能合成蔗糖和葡萄糖。葡萄糖、蔗糖是靠进食摄入，人体内可以把蛋白质等非糖物质转化为葡萄糖，也可以将淀粉等多糖物质分解为葡萄糖，而不能自行合成。蔗糖是普遍存在于植物中的二糖，不存在于人体细胞内。\n\nC项正确，细胞质是细胞中细胞质膜包围的除核区外的一切半透明、胶状、颗粒状物质的总称。它包括细胞器、细胞质基质和包含物，是生命活动的主要场所。细胞器分布在呈溶胶状的细胞质基质中，在细胞生理活动中起重要作用。\n\nD项错误，23对染色体共同构成了人类的基因组，这些基因是DNA分子上具有遗传效应的特定核苷酸序列的总称，是具有遗传效应的DNA分子片段。对同一个体来说，细胞都含有相同的基因组。但由于基因的选择性表达不同，从而使得其具有不同的功能。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q078"
+      "id": "zj_2018_q078",
+      "correctRate": "57\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "生物常识"
+      ]
     },
     "zj_2018_q079": {
       "domain": "xingce",
@@ -3282,7 +3548,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3309,12 +3575,17 @@
       "answer": "A",
       "analysis": "本题考查生物学常识，主要涉及动物特征的相关知识点。\n\nA项正确，根据动物是否由脊椎骨组成脊柱，可分为脊椎动物和无脊椎动物。鲫鱼、麻雀、牛都具有脊椎骨，属于脊椎动物；而蜗牛、虾、蝴蝶都没有脊椎骨，属于无脊椎动物。\n\nB项错误，第一组，麻雀和牛属于恒温动物，能在环境温度变化的情况下保持体温的相对稳定。但是第一组中的鲫鱼和第二组的动物都属于变温动物，它们需要寻找凉爽或温暖的环境来改变自身体温，而不能直接地控制自身体温。\n\nC项错误，题干中只有牛是哺乳类动物，属于胎生；其他动物繁殖方式都为卵生。\n\nD项错误，题干中各种动物的呼吸方式多种多样，鲫鱼和虾用鳃呼吸，牛和麻雀用肺呼吸，蝴蝶用气管呼吸，蜗牛用呼吸孔呼吸。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q079"
+      "id": "zj_2018_q079",
+      "correctRate": "86\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "生物常识"
+      ]
     },
     "zj_2018_q080": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "地理国情与天文",
+      "subModule": "地理国情",
       "tags": [
         "世界地理",
         "地理国情"
@@ -3364,7 +3635,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3397,12 +3668,17 @@
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/41097043eed51879eecec1a74fc84cab60a4e252030ba40906f3f1d098c4c261.png",
         "https://cdn.jsdelivr.net/gh/ProfessorZhi/gwy-zhenti@main/%E7%9C%81%E8%80%83/%E6%B5%99%E6%B1%9F/2018/%E5%9B%BE%E7%89%87/assets-fenbi-83100/428157b943c5c78a6a33454b5410c78cd1f268660655d64b3108f686ee47f4e7.jpg"
       ],
-      "id": "zj_2018_q081"
+      "id": "zj_2018_q081",
+      "correctRate": "46\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "文化常识"
+      ]
     },
     "zj_2018_q082": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "人文历史",
+      "subModule": "科技与生活",
       "tags": [
         "科技理论与成就",
         "近现代史"
@@ -3443,7 +3719,7 @@
     "zj_2018_q083": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "经济与管理",
+      "subModule": "经济管理",
       "tags": [
         "微观经济",
         "宏观经济"
@@ -3452,7 +3728,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3479,12 +3755,17 @@
       "answer": "D",
       "analysis": "本题考查经济常识中股票的相关知识。\n\n股票投资收入包括两部分，一部分是股息收入或者红利收入，也就是股票持有人作为股东享有的，从股份公司取得的利润分配收入。它来源于企业利润。公司有盈利才能分配股息或者红利。另外一部分收入来源于股票价格上升带来的差价，股票的价格会受到公司经营状况、供求关系、银行利率、大众心理等多种因素的影响。\n A项错误，股息是股票投资人定期从股份公司取得的一定收益，是股票投资收益的来源之一，但股票投资收益与银行存款利息无直接关系。\n B项错误，股票的票面金额有账面浮动并且完成差价交易才形成收益，仅票面金额本身并不是股票投资收益的来源，且股票投资收益与银行贷款利息无直接关系。\n C项错误，股息收入是股票投资收益的来源之一，股票的金额有账面浮动并且完成买卖才形成收益，仅是股票的金额本身并不是股票投资收益的来源。\n D项正确，股利分配和股价上涨带来的差价二者构成了购买股票后带来的投资收益。\n 故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q083"
+      "id": "zj_2018_q083",
+      "correctRate": "89\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "微观经济"
+      ]
     },
     "zj_2018_q084": {
       "domain": "xingce",
       "module": "常识判断",
-      "subModule": "科技与生活",
+      "subModule": "人文历史",
       "tags": [
         "文化常识",
         "综合常识"
@@ -3493,7 +3774,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3520,7 +3801,12 @@
       "answer": "A",
       "analysis": "本题考查奥运会的相关知识。\nA项正确，现代五项是由“现代奥林匹克之父”法国人顾拜旦先生发起创立的项目，现代五项是一种包含射击、击剑、游泳、马术和越野跑的多项目运动。\nB项错误，田径比赛是径赛、田赛和全能比赛的统称，由田赛、径赛、公路跑、竞走和越野跑组成。以高度和距离长度计算成绩的跳跃、投掷项目叫“田赛”；以时间计算成绩的竞走和跑的项目叫“径赛”。故不是所有的田径赛事都在体育场内进行。\nC项错误，击剑比赛分花剑、重剑、佩剑，个人赛和团体赛等类别，并不按参赛者体重进行分级。按参赛者体重进行分级的有举重、拳击等赛事。\nD项错误，1908年，在英国伦敦奥运会上足球成为正式比赛项目。1988年国际足联规定，奥运会足球运动员年龄限制在23岁以下，每队允许有3名超龄球员。1996年夏季奥林匹克运动会加入女子足球项目，由于当时女子足球运动发展仍未成熟，因此国际足联没有对女子足球作出限制。\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q084"
+      "id": "zj_2018_q084",
+      "correctRate": "55\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "文化常识"
+      ]
     },
     "zj_2018_q085": {
       "domain": "xingce",
@@ -3534,7 +3820,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3561,12 +3847,17 @@
       "answer": "A",
       "analysis": "本题考查世界著名建筑的有关知识。\nA项正确，凡尔赛宫位于法国巴黎西南郊外伊夫林省省会凡尔赛镇，是巴黎著名的宫殿之一，也是世界五大宫殿（北京故宫、法国凡尔赛宫、英国白金汉宫、美国白宫、俄罗斯克里姆林宫）之一。凡尔赛宫是以地名命名的。\nB项错误，泰姬陵是印度知名度最高的古迹之一，有“印度明珠”的美誉，被评选为“世界新七大奇迹”。是一座白色大理石建成的巨大陵墓，是伊斯兰教建筑中的代表作，而不是佛教建筑。\nC项错误，巴黎圣母院大教堂约建造于1163年到1250年间，属哥特式建筑形式。法国大革命爆发于1789年7月14日，故时间错误。\nD项错误，比萨斜塔是意大利比萨城大教堂的独立式钟楼，与大教堂和洗礼堂交相呼应，并非天文研究院。\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q085"
+      "id": "zj_2018_q085",
+      "correctRate": "32\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "文化常识"
+      ]
     },
     "zj_2018_q086": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "实词填空",
@@ -3576,7 +3867,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3603,12 +3894,19 @@
       "answer": "A",
       "analysis": "第一空，文段将“暗物质粒子”撞“原子核”比喻成“兔子”撞“大片森林中的树”，故所填词语需体现“不确定”的意思，A项“碰巧”、D项“偶然”均符合文意，保留。B项“突然”指表示发生得很急促，事先没有准备，与“等待”语义矛盾，排除；C项“随机”指不设任何条件，随意性，填入文段随机撞上表示结果是确定的撞上的，只不过撞上的不知道哪棵树，但是文段兔子撞大树不是一定的事情，故与文意相悖，排除。\n\n第二空，根据文意，为了排除干扰，科学家将暗物质探测器埋在地下，让厚厚的岩层挡住不会隐身的其他粒子，A项“屏蔽”是指遮蔽、阻挡的意思，语义合适，当选；D项“封闭”指严密和彻底地封口，常与表达内部空间的词搭配，如“封闭在里面”，与“外面”搭配不当，排除。\n\n故正确答案为A。\n\n【文段出处】《回顾“悟空”太空寻“妖”记 | 中国首颗暗物质探测卫星运行一周年》",
       "analysisImages": [],
-      "id": "zj_2018_q086"
+      "id": "zj_2018_q086",
+      "correctRate": "31\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "实词填空",
+        "对应关系-形象表达"
+      ]
     },
     "zj_2018_q087": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "词的辨析-词义侧重",
@@ -3618,7 +3916,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3645,12 +3943,19 @@
       "answer": "A",
       "analysis": "第一空，根据“拿起一本书来，竟然一读就······”，所填词语形容人们“正在”阅读时的状态，且对应“超然物外，沉浸书中，数小时流逝而不觉”，体现阅读时忘我、不能自拔的状态。A项“欲罢不能”形容正在做某事，想要停止却不能停止下来，B项“手不释卷”意思是书本不离手，形容勤奋好学或看书入迷，D项“爱不释手”指喜爱得舍不得放手，三项均可形容沉浸阅读中的状态，语义合适，保留。C项“乐此不疲”指因酷爱干某事而不感觉厌烦，形容对某事特别爱好而沉浸其中，与文段语境“阅读的一次经历”不符，程度过重，排除。\n\n第二空，所填词语与“心气”搭配，且与“浮躁”语义相反，与“静谧”语义相近，A项“沉静”常形容人的性格、心情、神色等安静、平静、镇静，不慌张，符合文意，当选。B项“沉稳”特指人的性格深沉而稳重，无法形容“心气”，排除；D项“安定”指生活、形势、社会秩序等平静正常，与“心气”无法搭配，排除。\n\n故正确答案为A。\n\n【文段出处】《阅读是一种定力》",
       "analysisImages": [],
-      "id": "zj_2018_q087"
+      "id": "zj_2018_q087",
+      "correctRate": "57\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "词的辨析-词义侧重",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q088": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "成语填空",
@@ -3660,7 +3965,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3687,22 +3992,29 @@
       "answer": "D",
       "analysis": "根据“严复将······《原富》，献给光绪皇帝，但并没有引起足够重视”可知，清政府没有重视市场经济学著作《原富》，即失去深入了解“市场经济”的机会，是近代中国经济落后的重要原因，故横线处所填词语应体现错失市场经济良机的遗憾。D项“失之交臂”指擦肩而过，形容当面错过，文段“献给光绪皇帝，但没有引起足够重视”契合“擦肩而过、当面错过”的遗憾，当选。\n\nA项“若即若离”指好像接近，又好像不接近，形容对事物保持一定距离，文段并非表达近代中国与市场经济保持距离，而是错过发展市场经济的机会，故排除；B项“分道扬镳”比喻目标不同，各走各的路或各干各的事，主体通常为同一类对象，无法用来形容“近代中国”和“市场经济”的关系，排除；C项“南辕北辙”比喻行动与目的正好相反，根据文意，近代中国并未以“市场经济”为目的，故与文意不符，排除。\n\n故正确答案为D。\n\n【文段出处】《中国经济学的时代使命》",
       "analysisImages": [],
-      "id": "zj_2018_q088"
+      "id": "zj_2018_q088",
+      "correctRate": "83\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q089": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "成语填空",
         "对应关系-前后呼应",
-        "实词成语辨析"
+        "逻辑填空"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3729,12 +4041,18 @@
       "answer": "B",
       "analysis": "第一空，根据“远离了战火硝烟，有些人就会逐渐淡忘为国捐躯的······”可知，横线处体现的是为国捐躯、不怕牺牲的精神，B项“大义凛然”指由于胸怀正义而神态庄严，令人敬畏，能够体现不怕牺牲的精神，符合文意，保留；D项“视死如归”形容不怕牺牲生命，符合文意，保留。A项“刚正不阿”指刚强正直不逢迎，侧重强调“正直”，不符合文意，排除；C项“永垂不朽”指光辉的事迹和伟大的精神永远流传，不会磨灭，侧重强调人死之后，后人对他们的纪念缅怀，不符合文意，排除。\n\n第二空，根据“少数人曲解历史、恶搞先烈的行为”可知，横线处应体现有些人衣食无忧之后，做出了一些不好的行为，扭曲历史，B项“忘乎所以”指由于过度兴奋或骄傲自满而忘记了言行应该把握的分寸，符合文意，当选。D项“不思进取”形容不想努力上进，无所作为，与文段强调的扭曲历史的行为不符，排除。\n\n故正确答案为B。\n\n【文段出处】《抹黑英雄的做法不得人心》",
       "analysisImages": [],
-      "id": "zj_2018_q089"
+      "id": "zj_2018_q089",
+      "correctRate": "38\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q090": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-感情色彩",
         "成语填空",
@@ -3744,7 +4062,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3771,12 +4089,19 @@
       "answer": "C",
       "analysis": "第一空，根据“共享单车炙手可热”，“大肆在各大城市投放共享单车”可知，投资者和商家纷纷采取行动涌入共享单车领域，A项“一哄而上”强调一下子都行动起来，C项“蜂拥而至”形容很多人乱哄哄地朝一个地方聚拢，D项“争先恐后”形容争着向前，唯恐落后，三项均符合文意。而B项“跃跃欲试”强调的是想去试一试，只是一个想法而已，与后文“大肆在各大城市投放”的语境不符，排除。\n\n第二空，根据文段“大肆在各大城市投放共享单车”，“居民生活都受到影响”可知，由于投放的共享单车太多，导致城市无法承受，感情色彩消极，C项“不堪重负”强调受不了繁重的负荷，无法承受，符合文意，当选。A项“捉襟见肘”比喻顾此失彼，穷于应付，强调的是“不足”、“不够”，与文段表意相悖，排除；D项“应接不暇”原形容景物繁多，来不及观赏，后多形容来人或事情太多，应付不过来，无法体现文段的消极感情色彩，排除。\n\n故正确答案为C。\n\n【文段出处】《共享之墓：从6家共享单车企业倒闭，看共享经济该何去何从？》",
       "analysisImages": [],
-      "id": "zj_2018_q090"
+      "id": "zj_2018_q090",
+      "correctRate": "87\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "词的辨析-感情色彩",
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q091": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "成语填空",
@@ -3786,7 +4111,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3813,12 +4138,19 @@
       "answer": "C",
       "analysis": "根据“中国的东北是湖沼成群、草水茫茫的绝佳驿站”、“候鸟纷纷飞向安静凉爽的地球北端求偶育雏”可知，在候鸟们看来，中国东北是他们的绝佳驿站，因此他们会“纷纷飞向”地球北端，所以横线处体现候鸟们并没有事先经过商量，而都会采取共同的行动，C项“不约而同”指事先没有约定而互相一致，符合文意，当选。\n\nA项“千里迢迢”形容路途非常遥远，置于文段与后文“经过”搭配不当，正确表述应为“千里迢迢从远方赶来”而非“千里迢迢从东北湿地经过”，排除；B项“拖家带口”指带着一家老小，受家属拖累，根据“候鸟纷纷飞向安静凉爽的地球北端求偶育雏”可知，迁徙前并无“家属”，排除；D项“隔三差五”比喻时常发生，根据“每年春季”可知，一年仅此一次，排除。\n\n故正确答案为C。\n\n【文段出处】《东北湿地：候鸟加油站》",
       "analysisImages": [],
-      "id": "zj_2018_q091"
+      "id": "zj_2018_q091",
+      "correctRate": "79\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q092": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "词的辨析-程度轻重",
@@ -3828,7 +4160,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3855,12 +4187,19 @@
       "answer": "D",
       "analysis": "第一空，搭配“身体毛病”，且根据前文“不治将恐深”可知，横线处表达身体毛病已十分明显、十分严重之意，D项“显露”指明显表露，语义恰当，B项“发作”指起作用，语义尚可，均保留。A项“出现”指产生，文段并非强调身体毛病刚刚产生，而是已经程度加深，十分明显，排除；C项“暴露”指露在外边，无所遮蔽，与“身体毛病”搭配不当，排除。\n\n第二空，根据后文蔡桓公之死可知，横线处表达疾病已经十分严重，无法挽救，D项“无力回天”比喻局势或病情严重，已无法挽救，语义恰当，当选。B项“无从下手”指某件事没有任何门径或找不到头绪，没法着手去办，无法体现结果的严重性，排除。\n\n故正确答案为D。\n\n【文段出处】《匿病者不得良医》",
       "analysisImages": [],
-      "id": "zj_2018_q092"
+      "id": "zj_2018_q092",
+      "correctRate": "72\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "词的辨析-程度轻重",
+        "对应关系-解释说明"
+      ]
     },
     "zj_2018_q093": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "对应关系-解释说明",
         "对应关系-前后呼应",
@@ -3870,7 +4209,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3897,22 +4236,29 @@
       "answer": "A",
       "analysis": "第一空，根据“只追求利益的人生同样苍白无力”可知，横线处与“苍白无力”意思接近，“苍白无力”意为贫弱无力，置于此处表达只追求利益的人生没有意义，不可能幸福，故横线处应体现出“唯意志论”者也是艰难、无力的。\n\nA项“举步维艰”形容处境或行动十分艰难，语义恰当。B项“踌躇满志”形容对自己取得的成就非常得意，与文意不符，排除；C项“进退维谷”虽可形容处境艰难，但更侧重于“陷于两难”的境地，相对于“举步维艰”来说，后者与“苍白无力”的对应更恰当，排除；D项“瞻前顾后”形容顾虑太多，犹豫不决，文段并非强调“唯意志论”者自身有顾虑，而是客观处境比较艰难，排除。\n\n第二空，代入“留存”验证，“留存理想的底色”搭配合适，且语义恰当，当选。\n\n故正确答案为A。\n\n【文段出处】《有利益考量，也要有理想情怀》",
       "analysisImages": [],
-      "id": "zj_2018_q093"
+      "id": "zj_2018_q093",
+      "correctRate": "50\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "对应关系-解释说明",
+        "对应关系-前后呼应",
+        "混搭填空"
+      ]
     },
     "zj_2018_q094": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "对应关系-前后呼应",
         "混搭填空",
-        "实词成语辨析"
+        "逻辑填空"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3939,22 +4285,28 @@
       "answer": "A",
       "analysis": "本题可从第二空入手，根据文段“想当领头羊的很多”“热闹不断”可知，横线处表达各路观点接连不断地出现，A项“层出不穷”指接连不断地出现，没有穷尽，符合文意。B项“参差错落”指各种不同的事物错综复杂地交织在一起，C项“此起彼伏”指这里起来，那里下去，形容接连不断，两者均与“观点”搭配不当，排除B、C两项；D项“良莠不齐”指好的、坏的都有，混杂在一起，文段并非强调好坏都有，而是各种观点接连不断地出现，排除。\n\n第一空，代入“裹挟”验证，“裹挟”指把人卷进去，迫使其采取某种态度，填入文段表达不是随便一个“大V”发表的观点都可以让大众跟从，语义恰当，当选。\n\n故正确答案为A。\n\n【文段出处】《“中年危机”不要“预言自动实现”》",
       "analysisImages": [],
-      "id": "zj_2018_q094"
+      "id": "zj_2018_q094",
+      "correctRate": "77\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "对应关系-前后呼应",
+        "混搭填空"
+      ]
     },
     "zj_2018_q095": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "成语填空",
         "对应关系-前后呼应",
-        "实词成语辨析"
+        "逻辑填空"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3981,12 +4333,18 @@
       "answer": "C",
       "analysis": "第一空，横线处表示梁实秋与鲁迅对垒的结果，根据后文“到1964年······还有些忐忑不安”可知，横线处应该表达梁实秋在对垒中失败了。B项“如坐针毡”形容心神不定，坐立不安，描述的是一种心理状态，可与后文“忐忑不安”对应；C项“心有余悸”指危险的事情虽然过去了，回想起来还感到害怕，因为失败而心有余悸符合逻辑，两项均符合文意，保留。根据后文“始终保持在当日论战时的态度”可知，说明梁实秋是有态度，不卑不亢的，D项“落荒而逃”形容吃了败仗慌张逃跑，“而逃”语义过重，不太恰当(也可从第二空排除) ；A项“不欢而散”指的是很不愉快地分手，并无失败之意，且文段亦没有体现梁实秋与鲁迅的对垒是不愉快的，排除。\n\n第二空，根据“始终保持在当日论战时的态度”“从这一点来说，梁不失为一位君子”可知，横线处应该表示梁的言辞除了当时的评价，再没有其他过分的、不当的评价了。C项“变本加厉”指情况变得比本来更加严重，符合文意，当选。B项“剑拔弩张”形容书法笔力遒劲，也比喻对方摆开了阵势，形势紧张，一触即发，与文段“评价鲁迅先生”的语义不符；D项“大而无当”表示大得不切合实际、不合用，与文意无关，排除。\n\n故正确答案为C。\n\n【文段出处】《从梁实秋、苏雪林攻讦鲁迅的一条“罪证”谈起》",
       "analysisImages": [],
-      "id": "zj_2018_q095"
+      "id": "zj_2018_q095",
+      "correctRate": "29\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q096": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "成语填空",
@@ -3996,7 +4354,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4023,12 +4381,19 @@
       "answer": "D",
       "analysis": "第一空，用来形容“真实信息”，且根据“谣言的扩散也便利”可知，横线处表示真实的信息传播便利，B项“畅通无阻”指流畅通达，没有阻碍，C项“无所不在”指到处都有，到处都存在，D项“无远弗届”指不管多远的地方都能到达，三项均符合文意，保留。A项“无孔不入”比喻做坏事时不放过任何一个机会，为贬义词，无法形容真实信息的传递，排除。\n\n第二空，横线处搭配“便利”，且对应前文的“真实信息的传递早已······”，说明谣言的扩散也是非常广泛的。D项“前所未有”指从来没有发生过的，填入横线中表示谣言的扩散也极为便利和广泛，符合文意，当选。B项“左右逢源”比喻做事得心应手，非常顺利，主语一般为人，不能用来形容“谣言”，排除；C项“始料未及”指没有想到的，意料之外的，与文意不符，排除。\n\n故正确答案为D。\n\n【文段出处】《“悬疑新闻”当休矣》",
       "analysisImages": [],
-      "id": "zj_2018_q096"
+      "id": "zj_2018_q096",
+      "correctRate": "60\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q097": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "关联关系-转折关系",
         "成语填空",
@@ -4038,7 +4403,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4065,12 +4430,19 @@
       "answer": "A",
       "analysis": "第一空，根据“科层制作为一种组织内部的关系准则，如果扩大到外部，就与政府治理现代化的初衷······”可知，科层制只是作为内部的关系准则，对于外部并不适用，故如果扩大到外部，这种做法就会与其服务于内部的初衷相背离。A项“背道而驰”比喻方向和目的完全相反，符合文意，保留。B项“大相径庭”比喻相差很远，大不相同，D项“相去甚远”指互相之间存在很大差异和距离，两项均侧重说明“差距大”而非“完全背离”，排除。C项“格格不入”形容彼此不协调，不相容，亦无法体现“背离”之意，排除。\n\n第二空，代入验证，A项“指手画脚”形容轻率地指点，批评，用在此处表示“县长”无权对“普通市民”的生活进行干扰，符合文意，当选。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q097"
+      "id": "zj_2018_q097",
+      "correctRate": "87\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "关联关系-转折关系",
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q098": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "实词填空",
@@ -4080,7 +4452,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4107,22 +4479,29 @@
       "answer": "C",
       "analysis": "从第二空入手，对应后文“由他人整理成《徐霞客游记》”，说明前面遗留下来的只是一些游记的材料，D项“著述”指著作和编撰的成品，排除。\n\n第三空，搭配“记录”，对应“地理、水文、地质、植物等现象”，表示记录得全面细致，C项“详细”搭配恰当，符合语境，保留。A项“审慎”表示周密而谨慎，B项“周密”表示周到缜密、严密无缝，这二者常搭配“思考、考虑”，用在此处搭配不当，排除。\n\n第一空，代入验证，C项“散佚”表示散失，符合文意，当选。\n\n故正确答案为C。\n\n【文段出处】《游太华山记》",
       "analysisImages": [],
-      "id": "zj_2018_q098"
+      "id": "zj_2018_q098",
+      "correctRate": "60\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "实词填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q099": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "对应关系-前后呼应",
         "混搭填空",
-        "实词成语辨析"
+        "逻辑填空"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4149,22 +4528,28 @@
       "answer": "A",
       "analysis": "第一空，对应后文“有阳春，也有金秋；有酷夏，也有寒冬”和“走运和倒霉都不可能持续很久”，表示生活是多变的，不是一直不改变。A项“一成不变”形容一点变化都没有，D项“千篇一律”泛指事物只有一种形式，毫无变化，均符合文意，保留。B项“循规蹈矩”指遵守规矩、准则，也指拘守旧准则，不敢稍作变动，强调的是守规矩，与文意不符，排除；C项“按部就班”指按照一定的步骤、顺序进行，也指缺乏创新精神，强调的是按步骤顺序做事，文段并非强调顺序，与文意不符，排除。\n\n第二空，对应后文“没有充分的思想准备”，体现事情的突然性、出乎意料，A项“突发”表示突然发生，不可预见，符合语境，当选。D项“临时”表示临到事情发生的时候，体现不出突然性，与文意不符，排除。\n\n故正确答案为A。\n\n【文段出处】《永恒的变化》",
       "analysisImages": [],
-      "id": "zj_2018_q099"
+      "id": "zj_2018_q099",
+      "correctRate": "97\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "对应关系-前后呼应",
+        "混搭填空"
+      ]
     },
     "zj_2018_q100": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "成语填空",
         "对应关系-前后呼应",
-        "实词成语辨析"
+        "逻辑填空"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4191,12 +4576,18 @@
       "answer": "B",
       "analysis": "文段首先强调时下的大数据具有多元、多源、异构的特点，面对这样的海量数据，统计科学和数据科学在处理大数据时感到不能胜任，横线处强调因力量不足而感到不能完成之意，B项“望洋兴叹”比喻要做一件事情因力量不够而感到无可奈何，符合语境，当选；A项“望其项背”表示能够赶得上、比得上，与文段意思相反，并且文段也没有强调统计科学和数据科学要与大数据相比之意，排除；C项“可见一斑”比喻见到事物的一小部分也能推知事物的整体，D项“浅尝辄止”表示略微尝试一下就停下来，指不深入钻研，均与文意不符，排除。\n\n故正确答案为B。\n\n【文段出处】《大科学开启大数据、大发现新时代》",
       "analysisImages": [],
-      "id": "zj_2018_q100"
+      "id": "zj_2018_q100",
+      "correctRate": "60\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "成语填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q101": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "词的辨析-程度轻重",
@@ -4206,7 +4597,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4233,12 +4624,19 @@
       "answer": "B",
       "analysis": "第一空，根据“内容推送不能少了‘总编辑’”“再好的传播渠道也要有‘看门人’”以及“完全”可知，横线处表示不能让算法起主导和决定作用，B项“决定”、D项“代替”均符合文意。A项“干预”指干涉、过问别人的事，C项“影响”指起作用，两者均程度过轻，与文段无法对应，排除。\n\n第二空，横线处表示“完善的法律法规”“理性健康的舆论空间”保护信息传播，对应B项“保驾护航”泛指保护，当选。D项“披荆斩棘”比喻在前进道路上清除障碍，克服困难，通常搭配人或团队，与“法律法规”“舆论空间”搭配不当，排除。\n\n故正确答案为B。\n\n【文段出处】《人民网评：不能让算法决定内容》",
       "analysisImages": [],
-      "id": "zj_2018_q101"
+      "id": "zj_2018_q101",
+      "correctRate": "93\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "词的辨析-程度轻重",
+        "对应关系-主题词"
+      ]
     },
     "zj_2018_q102": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "词语填空",
+      "subModule": "逻辑填空",
       "tags": [
         "词的辨析-搭配对象",
         "实词填空",
@@ -4248,7 +4646,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4275,7 +4673,14 @@
       "answer": "B",
       "analysis": "第一空，横线处搭配“资本力量”，且根据“利用舆论制造全民的娱乐狂欢”可知，横线处表示“资本力量”对偶像级人物及舆论起到支配、摆布的作用，A项“操纵”指把持、支配；B项“操控”形容掌握运用或驾驭得心应手，均符合文意，保留。C项“挟制”指依仗权势或抓住对方缺点强使顺从，D项“辖制”指管束，两者均强调管理、使顺从，两者通常搭配人或组织，与“资本”搭配不当，排除。\n\n第二空，根据“多一些思考和冷静”及“不会轻易陷入狂热与沉迷”可知，横线处表示没有思考，一味狂热和沉迷，B项“盲从”比喻自己没有主见，没有原则，随着别人说话做事，符合文意，当选。A项“迷失”指迷惑弄错、分辨不清，强调的是找不到方向，而不是跟随别人，与文意不符，排除。\n\n故正确答案为B。\n\n【文段出处】《别太羡慕偶像 想要的生活自己去争取》",
       "analysisImages": [],
-      "id": "zj_2018_q102"
+      "id": "zj_2018_q102",
+      "correctRate": "69\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "词的辨析-搭配对象",
+        "实词填空",
+        "对应关系-前后呼应"
+      ]
     },
     "zj_2018_q103": {
       "domain": "xingce",
@@ -4290,7 +4695,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4317,7 +4722,13 @@
       "answer": "A",
       "analysis": "首先对比选项，确定首句。②针对问题提出解决问题的对策，即“永葆进取之姿、奋斗之态”；③指出玄宗丧失进取心导致“安史之乱”，即提出问题，根据逻辑顺序，先提出问题然后提出对策，故③更适合做首句，排除B、C两项。接下来寻找捆绑，⑤出现“不是”，⑥出现“而恰恰是”，前后语义相反，根据关联词捆绑，⑤⑥相连，排除D项。\n\n验证A项，文段为提出问题+解决问题的结构，逻辑通顺，当选。\n\n故正确答案为A。\n\n【文段出处】《中年况味是奋斗》",
       "analysisImages": [],
-      "id": "zj_2018_q103"
+      "id": "zj_2018_q103",
+      "correctRate": "74\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "确定顺序",
+        "确定捆绑"
+      ]
     },
     "zj_2018_q104": {
       "domain": "xingce",
@@ -4332,7 +4743,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4359,7 +4770,13 @@
       "answer": "D",
       "analysis": "对比选项判断首句，②中含指代词“这样”，②之前应该有“这样”所指代的内容，故②不适合做首句。⑤说明“每个人梦寐以求的事情”，适合引出下文的话题，适合做首句，排除A、B、C三项。\n\n验证D项，⑤中“永葆青春、返老还童”与②中“腮腺激素”的“魅力”对应得当，④中“这种激素”指②中“腮腺激素”，①和③进一步说明“腮腺激素”的作用，⑥通过结论词“所以”总结前文，得出结论，D项逻辑通顺，当选。\n\n故正确答案为D。\n\n【出处】《唾液的神奇新角色》",
       "analysisImages": [],
-      "id": "zj_2018_q104"
+      "id": "zj_2018_q104",
+      "correctRate": "80\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "确定首句-非首句特征",
+        "确定尾句"
+      ]
     },
     "zj_2018_q105": {
       "domain": "xingce",
@@ -4373,7 +4790,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4400,21 +4817,27 @@
       "answer": "B",
       "analysis": "观察选项，首句不好确定，但是⑤句出现“固然”，根据关联词⑤⑥捆绑，排除C项。对比A、B、D三项，发现区别点在于①与④的关系，分析语义发现，①④均是围绕“生活的河流”这一话题展开论述，应该捆绑，且①是对④的解释说明，故④在①前面，对应B项。\n\n验证B项，逻辑通顺，当选。\n\n故正确答案为B。\n\n【文段出处】《勇敢的宣言》",
       "analysisImages": [],
-      "id": "zj_2018_q105"
+      "id": "zj_2018_q105",
+      "correctRate": "63\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "确定捆绑"
+      ]
     },
     "zj_2018_q106": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "中心理解",
+      "subModule": "语句填空与接语",
       "tags": [
-        "接语选择题",
-        "片段阅读"
+        "接语选择",
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4441,7 +4864,12 @@
       "answer": "A",
       "analysis": "文段作为文章的结尾，是对整篇文章内容的总结。文段通过古今对比提出对策，即在当今的汽车社会，要让国人的观念和素养追上时代的车轮。因为前文内容重点阐述的应该是“国人的观念和素养”还没有追上时代的车轮，即阐述的应该是行车中的不道德行为，整篇文章为“提出问题+解决问题”的结构，对应A项。\n\nB项：“中国古代”非文段的重点，排除。\n\nC、D两项：均与“行车之德”无关。偏离文段的中心，排除。\n\n故正确答案为A。\n\n【文段出处】《别让心灵驶入“路怒”的歧途》",
       "analysisImages": [],
-      "id": "zj_2018_q106"
+      "id": "zj_2018_q106",
+      "correctRate": "84\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "接语选择题"
+      ]
     },
     "zj_2018_q107": {
       "domain": "xingce",
@@ -4456,7 +4884,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4483,7 +4911,13 @@
       "answer": "A",
       "analysis": "文段开篇引用陶行知先生的名言强调“没有仁心耐心公心的教育是没有温度的”，随后通过教育界人士的呼吁指出现存的问题是许多教师缺乏爱心缺乏责任心，最后进一步提出对策要回到人本身、关注人的成长。根据文段最后的对策可知，当前教育中存在的主要问题是没有关注人本身，对应A项。\n\nB项“因材施教”指针对学习的人的志趣、能力等具体情况进行不同的教育，强调针对性，文段没有提及，排除；\n\nC项“方法简单粗暴”表述错误，文段明确说了“不缺方法”，说明现存的问题不是方法，排除；\n\nD项“公平”无中生有，文段没有提及，排除。\n\n故正确答案为A。\n\n【文段出处】《立德树人成就最美》",
       "analysisImages": [],
-      "id": "zj_2018_q107"
+      "id": "zj_2018_q107",
+      "correctRate": "97\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "主题词",
+        "关联词-对策"
+      ]
     },
     "zj_2018_q108": {
       "domain": "xingce",
@@ -4498,7 +4932,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4525,7 +4959,13 @@
       "answer": "B",
       "analysis": "文段开篇指出我国是世界上最早而又最广泛利用鱼类的国家之一，随后从殷、先秦、南朝、清末等不同时期具体展开论述，详细介绍鱼在我国的历史，所以文段重在强调鱼在我国的历史悠久，对应B项。\n\nA项“古代文献”非重点，通过古代文献重在介绍鱼在我国的历史，文献本身非重点，排除；\n\nC项“利用鱼的方式”无中生有，文段没有提及，排除；\n\nD项“‘鱼’字的演变”属于解释说明的内容，非重点，且表述片面，排除。\n\n故正确答案为B。\n\n【文段出处】《中国的鱼文化》",
       "analysisImages": [],
-      "id": "zj_2018_q108"
+      "id": "zj_2018_q108",
+      "correctRate": "75\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "分述句特征-举例子",
+        "分述句特征-多角度论述"
+      ]
     },
     "zj_2018_q109": {
       "domain": "xingce",
@@ -4533,13 +4973,14 @@
       "subModule": "中心理解",
       "tags": [
         "主题词",
-        "片段阅读"
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4566,12 +5007,17 @@
       "answer": "D",
       "analysis": "文段开篇指出员工家庭福利政策缺失给企业带来短期优势，接着通过转折关联词“但”强调家庭福利政策缺失对员工职业规划的不合理性，随后借经济学家观点，揭示其反映的美国企业与员工权利不平衡状态，最后说明家庭福利政策缺失带来的不平衡会导致美国陷入人才流失困境。故文段围绕美国“家庭福利政策缺失”的话题展开论述，指出其带来的不良后果，对应D项。\n\nA项，“个人职业规划和现状之间的矛盾”文段并未提及，无中生有，且缺少核心话题“美国”及“家庭福利政策缺失”，偏离文段核心，排除；\n\nB项，缺少核心话题“家庭福利政策缺失”，偏离文段核心，排除；\n\nC项，“人才流失”并非确定已经发生，与尾句“必然会导致美国陷入人才流失”时态不契合，且核心话题“家庭福利政策缺失”，偏离文段核心，排除。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q109"
+      "id": "zj_2018_q109",
+      "correctRate": "45\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "主题词"
+      ]
     },
     "zj_2018_q110": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "",
+      "subModule": "语句填空与接语",
       "tags": [
         "横线在中间",
         "语句填空"
@@ -4580,7 +5026,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4607,7 +5053,12 @@
       "answer": "B",
       "analysis": "横线在文段中间，需结合上下文综合考虑。文段首句指出，“古籍借阅的保护与利用如何做到既可以满足个人需求又不会损坏古籍”这一问题，后又进一步指出“借阅古籍”和“保护古籍”并不矛盾，横线处是对前文“并不矛盾”的进一步阐述，且根据后文“这些足以让古籍分身有术······不再冲突”可知，古籍在现代信息技术下，可以通过其他方式“分身有术”供人们阅读，故横线应含有核心话题“古籍”，且承上启下引出后文“分身有术”，对应B项。\n\nA项，“需要开拓思路”表述不明确，未体现出“分身”之意，故排除。\n\nC项，“需求在日益增长”并非后文讨论的主要内容，与后文衔接不当，故排除。\n\nD项，“电子资源”对应“比如”后面的例子，表述片面，例子中还包括“影印”和“复制”，故排除。\n\n故正确答案为B。\n\n【文段出处】《古籍借阅与保护可求取“最大公约数”》",
       "analysisImages": [],
-      "id": "zj_2018_q110"
+      "id": "zj_2018_q110",
+      "correctRate": "45\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "横线在中间"
+      ]
     },
     "zj_2018_q111": {
       "domain": "xingce",
@@ -4621,7 +5072,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4648,7 +5099,12 @@
       "answer": "B",
       "analysis": "文段首句指出“任何国家的文化都具有民族性和世界性”，并且通过冒号“：”后的句子进一步解释了民族性与世界性的关系。随后指出一个国家的文化想要有地位不能离开“民族性”，接着通过“但”表明，“并非民族性的任何坚守都会导致世界性”以及一种文化具备世界性的条件，故文段重在阐述“民族性”与“世界性”的关系，对应B项。\n\nA项，根据后文“并非民族性的任何坚守都会导致世界性”可知，“越是民族的，越是世界的”表述错误，排除；\n\nC项，仅对应文段尾句内容，未提及“民族性”这一话题，偏离文段中心，故排除；\n\nD项，侧重表明“民族性”的必不可少，而文段重在论述“世界性”与“民族性”两者之间的关系，故与文段中心不符，排除。\n\n故正确答案为B。\n\n【文段出处】《增强文化发展的时代意识》",
       "analysisImages": [],
-      "id": "zj_2018_q111"
+      "id": "zj_2018_q111",
+      "correctRate": "64\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "主题词"
+      ]
     },
     "zj_2018_q112": {
       "domain": "xingce",
@@ -4662,7 +5118,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4689,7 +5145,12 @@
       "answer": "B",
       "analysis": "文段首先阐述了面对“熟悉”事物时，大脑会采用“自上而下”的加工方式，后又指出，面对“新鲜”事物时，大脑会采用“自下而上”的加工方式，并且在尾句点明大脑会将新事物存储到“登记处”，以便下次可以进行省时省力的“自上而下”加工。故整个文段为并列结构，主要介绍了大脑加工信息的两种方式，对应B项。\n\nA项，根据文段“当面对新的事物时，大脑无法对照既有的模板进行识别”可知，表述错误，排除；\n\nC项，“自上而下”对应首句的加工方式，表述片面，排除；\n\nD项，文段重点强调的是“大脑的加工方式”，而非“对视觉感知的影响”，偏离文段中心，故排除。\n\n故正确答案为B。\n\n【文段出处】《大脑：凹进去的脸？不存在的》",
       "analysisImages": [],
-      "id": "zj_2018_q112"
+      "id": "zj_2018_q112",
+      "correctRate": "73\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "关联词-并列"
+      ]
     },
     "zj_2018_q113": {
       "domain": "xingce",
@@ -4697,13 +5158,14 @@
       "subModule": "中心理解",
       "tags": [
         "关联词-转折",
-        "片段阅读"
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4730,7 +5192,12 @@
       "answer": "B",
       "analysis": "文段首先阐述了“在齐桓公、管仲那个时代”以及“汉代”人们对“侠”的认识，随后指出现代社会，“一些武侠小说和影视剧的流行”使我们远离了“侠”，尾句通过“其实”引出作者的观点，即现实生活中的人只要符合一定的标准也可以成为“侠”，故文段重在说明“侠”离我们其实并不远，现代社会中的人也可以成为“侠”，B项符合文段中心意思。\n\nA项，对应文段前两句，在文中的作用是引出现代社会“侠”的含义，其本身非文段重点，排除；\n\nC项，为转折前的内容，作者意在通过该现象，引出“侠”距离我们并不遥远的观点，非重点，排除；\n\nD项，文段没有将今天和古代的“侠”进行对比，无中生有，排除。\n\n故正确答案为B。\n\n【文段出处】《“侠”离我们其实并不远》",
       "analysisImages": [],
-      "id": "zj_2018_q113"
+      "id": "zj_2018_q113",
+      "correctRate": "64\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "关联词-转折"
+      ]
     },
     "zj_2018_q114": {
       "domain": "xingce",
@@ -4744,7 +5211,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4771,7 +5238,12 @@
       "answer": "A",
       "analysis": "文段开篇提出问题，即古代先哲对爱因斯坦等科学家如何产生影响，接着指出表面上看这些先哲对科学几乎什么都不懂，后文通过转折关联词“但是”指出古代先哲对科学的根本性的问题进行了严肃讨论，后文进行具体的解释说明，故文段重在强调古代先哲对于科学根本性问题的讨论对后世具有启发，对应A项。\n\nB项，未出现文段主题词“古代先哲”，且文段没有体现出当代科学研究是在“前人成就”之上进行探索，无中生有，排除；\n\nC项，“扬弃”指发扬积极因素、抛弃消极因素，文段中没有体现出要“抛弃消极因素”，排除；\n\nD项，表述不明确，并未说明古代先哲是如何影响的，而文段明确提到古代先哲对于科学本质问题的讨论影响了后世，排除。\n\n故正确答案为A。\n\n【文段出处】《先哲们的时间观》",
       "analysisImages": [],
-      "id": "zj_2018_q114"
+      "id": "zj_2018_q114",
+      "correctRate": "58\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "关联词-转折"
+      ]
     },
     "zj_2018_q115": {
       "domain": "xingce",
@@ -4785,7 +5257,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4812,7 +5284,12 @@
       "answer": "D",
       "analysis": "文段首先通过费孝通及梁漱溟的观点指出，中国传统社会伦理结构存在“私”的弊病但也存在优点，随后通过分析表明，“私”并非儒家所倡“仁”的本义，而是由于存在历史局限或认识局限所造成的。接着指出，在现代社会，要克服“私”的弊病，需要将儒家仁爱精神进行创造性的诠释和发展。故文段重在指出当代社会如何传承儒家的仁爱精神，D项符合文段中心，当选。\n\nA项，为文段中问题的表述，非重点，排除；\n\nB项，为中国传统伦理存在“私”的弊病的原因，非重点，文段重在通过对问题的分析给出对策，即现代应如何继承儒家仁爱精神，排除；\n\nC项，根据文段中“并非儒家所倡‘仁’的本义”可知，表述错误，传统社会的伦理结构并不是“仁”的本义，排除。\n\n故正确答案为D。\n\n【文段出处】《儒家仁爱精神历久弥新》",
       "analysisImages": [],
-      "id": "zj_2018_q115"
+      "id": "zj_2018_q115",
+      "correctRate": "76\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "关联词-对策"
+      ]
     },
     "zj_2018_q116": {
       "domain": "xingce",
@@ -4820,13 +5297,14 @@
       "subModule": "中心理解",
       "tags": [
         "关联词-对策",
-        "片段阅读"
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4853,21 +5331,27 @@
       "answer": "A",
       "analysis": "文段开篇指出，慈善应该从内心，从近处出发，接着引用《孝经》、西方谚语进行详细阐述，随后通过“······才”的必要条件句式强调了，“从身边的人开始理解慈善······把慈心善行落实到日常生活当中······这才是慈善的意义所在”，即慈善应落实在身边、日常生活中，尾句通过“最可贵”、“更”这两个程度词再次强调了慈善的价值在于从身边的小事做起。因此，文段重在强调慈善应从身边，从生活中的小事出发，对应A项。\n\nB项，偏离中心，未能体现“慈善应从身边的小事做起”之意，且“生活方式”对应“使之成为公民的一种爱心表达、一种社会责任、一种生活方式，这才是慈善的意义所在”，表述片面，排除；\n\nC项，“中西方的慈善理念”是引用的解释说明部分，非重点，排除；\n\nD项，“中外经典”非重点，排除。\n\n故正确答案为A。\n\n【文段出处】《从身边的事开始践行慈善》",
       "analysisImages": [],
-      "id": "zj_2018_q116"
+      "id": "zj_2018_q116",
+      "correctRate": "96\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "关联词-对策"
+      ]
     },
     "zj_2018_q117": {
       "domain": "xingce",
       "module": "言语理解与表达",
-      "subModule": "中心理解",
+      "subModule": "语句填空与接语",
       "tags": [
-        "接语选择题",
-        "片段阅读"
+        "接语选择",
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4894,20 +5378,26 @@
       "answer": "C",
       "analysis": "根据提问方式可知，本题为接语选择题，应在阅读全文基础上，重点关注文段最后谈论的核心话题。文段开篇提出蚯蚓在生态系统中的作用，接着强调了蚯蚓对土壤的重要影响，最后指出蚯蚓的活动是对土壤的“改造”，蚯蚓对土壤必不可少，故文段最后围绕“蚯蚓”和“土壤”展开论述，因此接下来应继续论述蚯蚓对土壤的具体改造情况，对应C项。\n\nA项，“生态系统”范围扩大，尾句重在论述“蚯蚓”对“土壤”的作用，排除；\n\nB项，未出现“蚯蚓”这一话题，且“土壤肥力”为前文论述过的内容，排除；\n\nD项，未提及“土壤”，文段围绕蚯蚓对土壤的作用展开论述，并非单纯介绍蚯蚓的生活习性，排除。\n\n故正确答案为C。\n\n【文段出处】《土壤中的“生态系统工程师”——蚯蚓》",
       "analysisImages": [],
-      "id": "zj_2018_q117"
+      "id": "zj_2018_q117",
+      "correctRate": "79\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "接语选择题"
+      ]
     },
     "zj_2018_q118": {
       "domain": "xingce",
       "module": "言语理解与表达",
       "subModule": "中心理解",
       "tags": [
-        "片段阅读"
+        "片段阅读",
+        "中心理解"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4934,7 +5424,9 @@
       "answer": "B",
       "analysis": "文段开篇介绍《虚拟社区》提出了我们人类可能活在线上世界，接着指出在“网络的社交属性”方面，人们有所疑虑，即线上交往会不会对线下交往造成不良影响。对这个问题，作者明确表态“我反对数字二元论”，作者的态度即为文段中心，其后，进行了解释说明，即线上和线下的界线已模糊，无论是线上交往还是线下交往都是人们的交往方式，没必要进行区分。故文段为分总分结构，重点强调不需要区分线上交往和线下交往，对应B项。\n\nA项，“两个不同的世界”与作者反对数字二元论的观点相悖，排除；\n\nC项，“造成人们彼此隔绝”，属于人们在探讨“线上线下交往”时的担忧，并非客观事实，排除；\n\nD项，“关联愈发紧密”对应“我们会模糊线上线下的界限”属于解释说明的部分，并非文段重点，且文段重点论述的核心话题是“线上交往”和“线下交往”，并非谈论“线上世界”“线下世界”，排除。\n\n故正确答案为B。\n\n【文段出处】《要时刻审视互联网的隐喻》",
       "analysisImages": [],
-      "id": "zj_2018_q118"
+      "id": "zj_2018_q118",
+      "correctRate": "29\n%",
+      "errorProne": "D"
     },
     "zj_2018_q119": {
       "domain": "xingce",
@@ -4948,7 +5440,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4975,7 +5467,12 @@
       "answer": "B",
       "analysis": "文段首先说明政府对慈善组织的资助大幅下降，表明慈善组织面临的问题。接着指出慈善组织应对的对策，即改变管理模式，用更加企业化的管理模式应对，并从开源与节流两个角度进行详细解释说明。最后文段通过“因此”引出结果，说明改变管理模式后，英国慈善组织收入没有受到大环境影响。故文段重在强调，慈善组织应改变管理模式来应对不好的经济大环境，对应B项。\n\nA项，“减少对政府的依赖”表述不明确，文段已表明对策为改变管理模式，排除；\n\nC项，“开源和节流”，为解释说明部分的内容，非文段论述重点，且“缺一不可”表述无中生有，排除；\n\nD项，“影响较大”表述错误，文段意为改变模式后，慈善组织没有受到经济大环境影响，排除。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q119"
+      "id": "zj_2018_q119",
+      "correctRate": "63\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "关联词-对策"
+      ]
     },
     "zj_2018_q120": {
       "domain": "xingce",
@@ -4990,7 +5487,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5017,22 +5514,27 @@
       "answer": "D",
       "analysis": "文段首先指出，范仲淹、苏颂等人反对高考的密封试卷，并解释反对的原因为密封试卷没有关注考生平时的德才。接着通过“但是”转折后强调人的德行很难核实、考官对人德行的评判也可能不公，即表明反对密封试卷的理由是不充分的。最后文段指出，密封试卷对维护高考的公平性是势在必行的。故文段重在探讨密封试卷是否公平合理，并最终得出了肯定的答案，对应D项。\n\nA项，感情倾向与文段不符，文段重在肯定“高考”试卷密封的公平性，排除；\n\nB项，未提及文段主题词“高考试卷密封”，偏离文段中心，排除；\n\nC项，“科举考官难以做到公平公正”为问题表述，文段已表明对策，即要想达到“至公”，“密封试卷”是有必要的，故非文段论述重点，排除。\n\n故正确答案为D。\n\n【文段出处】《古代“高考”试卷密封不易》",
       "analysisImages": [],
-      "id": "zj_2018_q120"
+      "id": "zj_2018_q120",
+      "correctRate": "96\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "主题词",
+        "关联词-转折"
+      ]
     },
     "zj_2018_q121": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "文字资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5059,7 +5561,13 @@
       "answer": "B",
       "analysis": "问题求“京津冀区域平均重度污染天数比······多多少天”，根据常识可知7月总天数为31天，定位文字材料第1段：“与全国74个城市相比，京津冀区域平均重度污染天数占比高4.4个百分点”，即已知总体量和部分比重的差值，求部分量的差值。可得，2015年7月，京津冀区域平均重度污染天数比全国74个城市约多31×4.4%≈1.4天。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q121"
+      "id": "zj_2018_q121",
+      "correctRate": "89\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "文字资料"
+      ]
     },
     "zj_2018_q122": {
       "domain": "xingce",
@@ -5067,14 +5575,13 @@
       "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "文字资料",
         "两期比重"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5101,22 +5608,27 @@
       "answer": "C",
       "analysis": "根据材料已知时间为2015年7月，求“2014年7月······比重比······高几个百分点”，可知本题为基期比重问题。定位文字材料第1段：“2015年7月，京津冀区域13个城市空气质量超标天数平均占当月总天数的57.4%，平均达标天数比上年同期下降6个百分点”，可得，2015年7月，京津冀区域13个城市空气质量超标天数比上年同期上升6个百分点，故2014年7月，京津冀区域13个城市空气质量超标天数占当月总天数的比重=57.4%－6%=51.4%；定位文字材料第1段：“而与上年同期相比，74个城市平均达标天数占比也由80.5%下降到73.1%”，可得，2014年7月，74个城市空气质量超标天数占当月总天数的比重=100%－80.5%=19.5%，故2014年7月，京津冀区域13个城市空气质量超标天数占当月总天数的比重约比全国74个城市高51.4%－19.5%=31.9%，即高31.9个百分点。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q122"
+      "id": "zj_2018_q122",
+      "correctRate": "69\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基期比重",
+        "文字资料"
+      ]
     },
     "zj_2018_q123": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "平均数与倍数",
+      "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "文字资料",
         "平均数"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5143,22 +5655,27 @@
       "answer": "A",
       "analysis": "题干中出现比重，时间是2015年7月，可知本题为现期比重问题。根据题干：要5年后京津冀区域13个城市实现7月空气质量超标天数平均占当月总天数50%以下的目标，又根据文字材料第一段可知：“2015年7月，京津冀区域13个城市空气质量超标天数平均占当月总天数的57.4%”，则5年后京津冀区域13个城市7月一共需要减少的超标天数为31×（57.4%-50%）×13，由题干“如京津冀区域13个城市中，有5个城市大力投入改善本市空气质量，另外8个城市空气质量超标天数与2015年7月相同”，即13个城市7月一共需要减少的超标天数与5个城市总的减少超标天数相同，即31×（57.4%-50%）×13=5个城市平均每个城市减少的超标天数×5，则5个城市平均每个城市减少的超标天数=31×（57.4%-50%）×13÷5= 31 ÷ 5 × 7.4%×13=6.2×96.2%≈6天。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q123"
+      "id": "zj_2018_q123",
+      "correctRate": "44\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期比重",
+        "文字资料"
+      ]
     },
     "zj_2018_q124": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "增长量",
       "tags": [
         "增长量比较",
-        "文字资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5185,22 +5702,26 @@
       "answer": "D",
       "analysis": "由题干可知：每个项目均可以实现特定污染物浓度增速减半的效果。为了“最有效地延缓空气质量的恶化”，则需要综合考虑减少量的大小，减少量=现有浓度×减少率×城市数量= 现有浓度 × r/2 × 城市数量，因“各地PM2.5和PM10（初始状态）浓度相同，且在空气质量评估中拥有相同的权重”，则现有浓度各地是相同的，只需要比较“(r/2) × 城市数量”大小即可，定位文字材料第二段，可知长三角区域25个城市平均PM2.5浓度增速为31.4%，长三角区域其城市数量最多且PM2.5的增速最大，则其减少量是最大的，排除A、C两项。结合B、D两项，只需要比较长三角区域PM10污染物的减少量和京津冀区域PM2.5污染物的减少量大小即可，依然是只需比较“(r/2) × 城市数量”，长三角区域PM10相应数值为“9.4%/2 × 25”，京津冀区域PM2.5相应数值为“22.6%/2×13”，前者小于后者，排除B项。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q124"
+      "id": "zj_2018_q124",
+      "correctRate": "80\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "增长量比较",
+        "文字资料"
+      ]
     },
     "zj_2018_q125": {
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合分析",
-        "文字资料",
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5227,16 +5748,21 @@
       "answer": "B",
       "analysis": "A项：定位文字材料第一段，“而与上年同期相比，74个城市平均达标天数占比也由80.5%下降到73.1%”，则2015年7月达标天数有31×73.1%≈22.66天<25天，错误；\n\nB项：定位文字材料第一段，74个城市平均达标天数占比为73.1%，则不达标占比为1-73.1%=26.9%，意味着74个城市重度污染天数占比一定小于26.9%。则京津冀区域平均重度污染天数占比一定小于26.9%+4.4%=31.3%，则当月重度污染天数小于31×31.3%≈9.7天，正确；\n\nC项：定位文字材料第二段，2015年7月京津冀区域PM2.5浓度同比上升22.6%，则2017年7月与2015年7月相比，间隔增速为r_1 + r_2 + r_1 × r_2=22.6%+22.6%+22.6%×22.6%≈50.3%，间隔倍数=间隔增速+1=50.3%+1=1.503<2，错误；\n\nD项：定位文字材料第二段，“长三角区域25个城市平均PM2.5和PM10浓度分别上升31.4%和9.4%”，但材料中没有PM2.5和PM10浓度当月或者去年同期具体数值，无法计算，错误。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q125"
+      "id": "zj_2018_q125",
+      "correctRate": "46\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "综合分析",
+        "文字资料"
+      ]
     },
     "zj_2018_q126": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "简单计算",
       "tags": [
-        "综合资料",
         "简单加减计算",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -5274,17 +5800,16 @@
     "zj_2018_q127": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "增长率",
       "tags": [
         "一般增长率",
-        "综合资料",
         "基期量"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5311,7 +5836,13 @@
       "answer": "C",
       "analysis": "由题意“2016年该市上划中央收入同比约增长了”且选项为百分数，判定此题为一般增长率问题，增长率公式为增长率 = 增长量/基期量 = 增长量/(现期量-增长量)。定位表1，可知2016年该市上划中央收入金额为47.57亿元，同比增收为16.02亿元，则增长率 = $\\frac{16.02}{47.57 - 16.02}$ = $\\frac{16.02}{31.55}$ ≈ 51%。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q127"
+      "id": "zj_2018_q127",
+      "correctRate": "82\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     "zj_2018_q128": {
       "domain": "xingce",
@@ -5319,14 +5850,13 @@
       "subModule": "比重问题",
       "tags": [
         "两期比重",
-        "综合资料",
         "现期比重"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5353,7 +5883,13 @@
       "answer": "D",
       "analysis": "由题意“2016年······比重较上年有所提高的项目个数有几个”，判定此题为两期比重问题。若部分增长率a＞整体增长率b，则现期比重上升。定位文字材料可知，2016年该市本级完成财政一般预算支出49.86亿元，比上年增支16.79亿元，增长50.8%（这个地方一定要注意，材料中提到总的预算支出的只有这个位置，表1为收入并非支出，因此可以判定题干中的“总预算支出”只有可能是“财政一般预算支出”，否则本题将无法求解），即b=50.8%。定位表2可知部分增长率大于整体增长率b（50.8%）的项目有教育（51.7%）、科学技术（181.0%）、节能环保（567.0%）、资源勘探电力信息等事务（67.8%），共4个。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q128"
+      "id": "zj_2018_q128",
+      "correctRate": "85\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "两期比重",
+        "综合资料"
+      ]
     },
     "zj_2018_q129": {
       "domain": "xingce",
@@ -5361,14 +5897,13 @@
       "subModule": "平均数与倍数",
       "tags": [
         "现期倍数",
-        "综合资料",
         "倍数计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5395,22 +5930,26 @@
       "answer": "B",
       "analysis": "根据“2016年······是······的多少倍”，判定本题是现期倍数问题。定位表2，教育支出6.03亿元，同比增速为51.7%；医疗卫生支出2.28亿元，同比增速为14.4%。根据增长量公式，所求倍数 = $\\frac{6.03}{1+51.7\\%}$×51.7%÷ ($\\frac{2.28}{1 + 14.4\\%}$ × 14.4%)≈ 6.03/(1+$\\frac{1}{2}$)×$\\frac{1}{2}$÷ (2.28/(1+$\\frac{1}{7}$) × $\\frac{1}{7}$)= ($\\frac{6.03}{3}$) ÷ ($\\frac{2.28}{8}$)= $\\frac{6.03 \\times  8}{3 \\times  2.28}$ = $\\frac{2.01 \\times  8}{2.28}$，略小于8，B项最接近。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q129"
+      "id": "zj_2018_q129",
+      "correctRate": "73\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "现期倍数",
+        "综合资料"
+      ]
     },
     "zj_2018_q130": {
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合分析",
-        "综合资料",
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5437,22 +5976,27 @@
       "answer": "C",
       "analysis": "A项：预算完成率=收入金额÷预算收入金额，定位表1，财政总收入金额是109.16亿元，预算完成率是99.2%。根据公式，财政预算收入金额=财政总收入金额/预算完成率=$\\frac{109.16}{99.2}$%≈110.04亿元，差额=110.04-109.16=0.88亿元，因此财政总收入金额比预算总收入低不足1亿元，A项错误；\n\nB项：定位表1，基金收入金额是35.33亿元，预算完成率是95.1%。基金收入预算额=基金收入金额/预算完成率=$\\frac{35.33}{95.1}$%，首位商3，因此没有超过40亿元，B项错误；\n\nC项：定位表2，节能环保支出6.68亿元，同比增速为567%。增长量=$\\frac{6.68}{1+567\\%}$×567%= $\\frac{6.68}{667}$% × 567% ≈ 1 × 567% = 5.67亿元，C项正确；\n\nD项：定位表2最后一列，科学技术项目支出增速是181%，而一般公共服务(31%)、公共安全(37.3%)、教育(51.7%)等项目支出增速都小于科学技术项目，D项错误。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q130"
+      "id": "zj_2018_q130",
+      "correctRate": "82\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "综合分析",
+        "综合资料"
+      ]
     },
     "zj_2018_q131": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5479,7 +6023,13 @@
       "answer": "C",
       "analysis": "根据题干所求“2007年非网民人数…”，定位柱形图“截止2007年我国网民数为21000万人，互联网普及率为16%”，故判定本题为现期比重问题。根据现期比重公式：总量 = 部分量/占比，因此2007年末我国总人口=$\\frac{21000}{16}$%≈131000万人=13.1亿人，故2007年末我国非网民人数约为13.1－2.1=11.0亿人。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q131"
+      "id": "zj_2018_q131",
+      "correctRate": "77\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     "zj_2018_q132": {
       "domain": "xingce",
@@ -5487,14 +6037,13 @@
       "subModule": "增长量",
       "tags": [
         "增长量比较",
-        "综合资料",
         "一般增长量"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5521,22 +6070,27 @@
       "answer": "D",
       "analysis": "由题目要求将同比增量进行排序，可判定本题为增长量比较问题。根据公式增长量=现期量-基期量，定位柱形图可得：\n\n2006年网民人数同比增量=13700-11100=2600万人；\n\n2007年网民人数同比增量=21000-13700=7300万人；\n\n2008年网民人数同比增量=29800-21000=8800万人；\n\n2009年网民人数同比增量=38400-29800=8600万人。\n\n因此按增长量大小排序为：2008年>2009年>2007年>2006年。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q132"
+      "id": "zj_2018_q132",
+      "correctRate": "79\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "增长量比较",
+        "综合资料"
+      ]
     },
     "zj_2018_q133": {
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "简单计算",
       "tags": [
-        "综合资料",
         "简单加减计算",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5563,22 +6117,27 @@
       "answer": "A",
       "analysis": "定位图表，年末互联网普及率比前一年提升超过5个百分点的有：\n\n2007年：16%-10.5%=5.5个百分点；\n\n2008年：22.6%-16%=6.6个百分点；\n\n2009年：28.9%-22.6%=6.3个百分点；\n\n2010年：34.3%-28.9%=5.4个百分点。\n\n满足条件的年份共4个。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q133"
+      "id": "zj_2018_q133",
+      "correctRate": "91\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合资料",
+        "简单加减计算"
+      ]
     },
     "zj_2018_q134": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5605,22 +6164,26 @@
       "answer": "A",
       "analysis": "根据题干所求“2015年新增…19岁以上的网民人数”，结合文字材料第二段给出“2015年新增网民中，19岁以下的占比为46.1%”，可判断本题为现期比重问题。定位柱形图，可知2015年新增网民人数=2015年末全国网民人数-2014年末全国网民人数=68826-64875=3951万人。定位文字材料第二段，可知2015年新增网民中低龄（19岁以下）占比46.1%，因此19岁以上的占比为1-46.1%=53.9%。根据比重公式：部分量=总量×占比，因此2015年新增网民中19岁以上的人数为3951×53.9%≈4000×0.54=2160万人，与A项最为接近。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q134"
+      "id": "zj_2018_q134",
+      "correctRate": "69\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     "zj_2018_q135": {
       "domain": "xingce",
       "module": "资料分析",
       "subModule": "综合分析",
       "tags": [
-        "综合分析",
-        "综合资料",
-        "综合判断"
+        "综合分析"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5647,22 +6210,27 @@
       "answer": "B",
       "analysis": "A项：定位柱形图，2005年末全国网民数为11100万人，2015年末全国网民数为68826万人，$\\frac{68826}{11100}$ ＜ 8，不到3番，错误；\n\nB项：定位柱形图，2010年末全国网民数为45730万人，2015年末全国网民数为68826万人，则“十二五”（2011~2015年）共增长68826-45730=23096万人，新增2亿多人，正确；\n\nC项：定位文字材料第二段“2015年新增网民中，71.5%的人使用手机上网，占比较2014年末提升了7.4个百分点”可知，2014年新增网民中使用手机上网的人数占比为71.5%-7.4%=64.1%，错误；\n\nD项：定位文字材料第二段“39.2%的人使用台式电脑上网，较2014年有所下降”可知，2014年使用台式电脑上网的人数占比应大于39.2%。由柱形图可知2014年新增网民数=2014年末全国网民人数-2013年末全国网民人数=64875-61758=3117万人。其中使用台式电脑上网人数＞3117×39.2%＞ 3117 × $\\frac{1}{3}$ ＞ 1000万人，错误。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q135"
+      "id": "zj_2018_q135",
+      "correctRate": "72\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "综合分析",
+        "统计表"
+      ]
     },
     "zj_2018_q136": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "简单计算",
+      "subModule": "增长率",
       "tags": [
         "一般增长率",
-        "综合资料",
-        "简单计算与比较"
+        "简单计算"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5689,22 +6257,27 @@
       "answer": "B",
       "analysis": "由题干“增长幅度最大的是”，可判定本题为增长率比较问题。定位统计图，根据公式增长率 = (现期-基期)/基期代入数据，则有：\n\n2012年同比增幅 =(12.50−12.46)/12.46=$\\frac{0.04}{12.46}$≈0.3%；\n\n2013年同比增幅 =$\\frac{12.59-12.50}{12.50}$ = $\\frac{0.09}{12.5}$ ≈ 0.7%；\n\n2014年同比增幅=(12.63 − 12.59)/12.59 = $\\frac{0.04}{12.59}$ ≈ 0.3%；\n\n2015年同比增幅 =(12.70 − 12.63)/12.63 = $\\frac{0.07}{12.63}$ ≈ 0.6%。\n\n故比较可知2013年全国内河航道通航里程增长幅度最大。\n\n故正确答案为B。",
       "analysisImages": [],
-      "id": "zj_2018_q136"
+      "id": "zj_2018_q136",
+      "correctRate": "91\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     "zj_2018_q137": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "比重问题",
       "tags": [
         "基期比重",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5731,22 +6304,27 @@
       "answer": "C",
       "analysis": "由题干“2015年末，……”及材料“2016年末，……”可判定本题为基期问题。结合文字材料第一段“三级及以上航道1.21万公里，占总里程的9.5%，比上年提高0.4个百分点”可以计算出2015年三级及以上航道占总里程的比重为9.5%-0.4%=9.1%。定位统计图，2015年总里程为12.70万公里。则基期部分量=基期总量×基期比重= 12.7×9.1%≈1.16万公里。\n\n故正确答案为C。",
       "analysisImages": [],
-      "id": "zj_2018_q137"
+      "id": "zj_2018_q137",
+      "correctRate": "87\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基期比重",
+        "综合资料"
+      ]
     },
     "zj_2018_q138": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "比重问题",
       "tags": [
         "现期比重",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5773,22 +6351,27 @@
       "answer": "A",
       "analysis": "根据题干“2016年末，…占…”且选项为百分数，可判定本题为现期比重问题。长江水系内河航道通航里程为部分量，各水系内河航道通航总里程为总量，根据公式比重 = 部分量/总量，结合文字材料第一段所给数据代入，则所求 = 64883/(64883 + 16450 + 3533 + 8211 + 1438 + 1973 + 17507) ≈64900/(64900+16500+3500+8200+1400+2000+17500)=64900/114000，首位商5，仅A项符合。\n\n故正确答案为A。",
       "analysisImages": [],
-      "id": "zj_2018_q138"
+      "id": "zj_2018_q138",
+      "correctRate": "81\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "现期比重",
+        "综合资料"
+      ]
     },
     "zj_2018_q139": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "增长率",
       "tags": [
         "一般增长率",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5815,16 +6398,21 @@
       "answer": "D",
       "analysis": "由题干“同比增长最快”，可判定本题为增长率比较问题。定位表格材料，根据公式增长率 = 增长量/(现期 − 增长量)代入数据，则有：\n\nA.全国港口万吨级及以上泊位增长率 = $\\frac{96}{2317 - 96}$ = $\\frac{96}{2221}$；\n\nB.沿海港口万吨级及以上泊位增长率 = 87/(1894−87) = $\\frac{87}{1807}$；\n\nC.全国港口10万吨级及以上泊位增长率 = $\\frac{31}{362-31}$ = $\\frac{31}{331}$；\n\nD.内河港口10万吨级及以上泊位增长率=3/(12−3)=$\\frac{1}{3}$。\n\n故比较可知，A、B、C项所求明显小于$\\frac{1}{3}$，D项所求等于$\\frac{1}{3}$，D项符合，即内河港口10万吨级及以上泊位数同比增长最快。\n\n故正确答案为D。",
       "analysisImages": [],
-      "id": "zj_2018_q139"
+      "id": "zj_2018_q139",
+      "correctRate": "69\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "一般增长率",
+        "综合资料"
+      ]
     },
     "zj_2018_q140": {
       "domain": "xingce",
       "module": "资料分析",
-      "subModule": "现期与基期",
+      "subModule": "综合分析",
       "tags": [
         "综合分析",
-        "综合资料",
-        "现期与基期"
+        "基期与现期"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -5864,14 +6452,13 @@
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -5898,21 +6485,25 @@
       "answer": "A",
       "analysis": "【答案】A\n【常规解法】设商品定价为x元，则成本为(x-60)元。每个减价30元时单利为60-30=30元，卖15个总利为15×30=450元。打8折卖10个总利也为450元，故打8折单利为45元，比原定价少赚60-45=15元，即降价20%对应15元，解得定价x=15÷0.2=75元。\n【考场速解】比例法：两种方式总利相同、销量比10:15=2:3，故单利比为3:2。减价30元单利30元，则打8折单利为45元，比原单利少15元（恰为定价20%），定价=15×5=75元。",
       "analysisImages": [],
-      "id": "zj_2018_q141"
+      "id": "zj_2018_q141",
+      "correctRate": "65\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     "zj_2018_q142": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -5939,21 +6530,25 @@
       "answer": "C",
       "analysis": "【答案】C\n【常规解法】逆向倒推法：第3月付完剩10元，故第3月付前有(10+30)×2=80元；第2月付前有(80+20)×2=200元；第1月付前（原价）有(200+10)×2=420元。\n【考场速解】余数特性+代入法：设原价x，三次折半后余x/8-42.5=10，即x/8=52.5，说明x除以8余4（排除400、410）。在420、460中代入420：剩200→剩80→剩10，一步命中C。",
       "analysisImages": [],
-      "id": "zj_2018_q142"
+      "id": "zj_2018_q142",
+      "correctRate": "69\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     "zj_2018_q143": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给概率求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -5980,21 +6575,25 @@
       "answer": "B",
       "analysis": "【答案】B\n【常规解法】淘汰即全输或只胜1场：①全输0.3×0.5×0.6=9%；②只胜乙0.7×0.5×0.6=21%；③只胜丙0.3×0.5×0.6=9%；④只胜丁0.3×0.5×0.4=6%。淘汰总概率=9%+21%+9%+6%=45%。\n【考场速解】固定中立项（丙50%）速算：先看乙、丁两场，全胜0.7×0.4=28%（必晋级），全输0.3×0.6=18%（必淘汰），一胜一负占1-28%-18%=54%（胜负全看对丙，淘汰占一半即27%）。故总淘汰概率=18%+27%=45%。",
       "analysisImages": [],
-      "id": "zj_2018_q143"
+      "id": "zj_2018_q143",
+      "correctRate": "59\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给概率求概率"
+      ]
     },
     "zj_2018_q144": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -6021,12 +6620,17 @@
       "answer": "D",
       "analysis": "【答案】D\n【常规解法】甲是乙的1.5倍，人数比3:2，共10人，故甲6人、乙4人。总抽法C(10,2)=45种，来自同一办公室的抽法为C(6,2)+C(4,2)=15+6=21种，故所求概率=$\\frac{21}{45}$=$\\frac{7}{15}$。\n【考场速解】逆向法：来自不同办公室的抽法为6×4=24种，概率为$\\frac{24}{45}$=$\\frac{8}{15}$，故来自同一办公室的概率=1-$\\frac{8}{15}$=$\\frac{7}{15}$，计算更简洁。",
       "analysisImages": [],
-      "id": "zj_2018_q144"
+      "id": "zj_2018_q144",
+      "correctRate": "62\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     "zj_2018_q145": {
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "构造数列",
         "平均数问题",
@@ -6036,7 +6640,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2018,
-      "difficulty": null,
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -6063,7 +6667,12 @@
       "answer": "B",
       "analysis": "【答案】B\n【常规解法】30人总分80×30=2400分。要使低于60分人数n最多，需所有人得分尽量高：低分n人取59,58,…,60-n；其余(30-n)人取100,99,…,71+n。n=9时最大总分=9×$\\frac{51+59}{2}$+21×$\\frac{80+100}{2}$=495+1890=2385<2400（不可行）；n=8时最大总分=444+1969=2413≥2400（可行），故最多8人。\n【考场速解】盈亏法（以80分为基准）：高分段100~81分最多提供正盈余1+2+…+20=210分；低分n人（59分往下）至少亏空21+22+…+(20+n)分。n=9时亏空9×25=225>210（不行）；n=8时亏空8×24.5=196，且高分段22人（100~79）净盈余210-1=209≥196（可行），直接秒选B。",
       "analysisImages": [],
-      "id": "zj_2018_q145"
+      "id": "zj_2018_q145",
+      "correctRate": "35\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "构造数列"
+      ]
     }
   },
   "paperDefs": {

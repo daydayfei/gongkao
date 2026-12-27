@@ -16,16 +16,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
+        "和差倍比",
         "行程问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -53,7 +53,12 @@
       "analysis": "【答案】A\n【常规解法】设t小时后两水池水深相同，依题意8-0.2t=5+0.3t，解得0.5t=3，即t=6小时。8:30过6小时为14:30。\n【考场速解】\n方法一（相对变化量追及法）：初始水深差8-5=3米，甲每小时降0.2米、乙升0.3米，水深差每小时缩小0.2+0.3=0.5米，需3÷0.5=6小时，8:30+6h=14:30，10秒口算。\n【考场提示】审清起点为8:30，勿算成8:00。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "71\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2026-Q50",
@@ -61,16 +66,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -100,7 +104,12 @@
         "images/xingce/quant/2026-Q50_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "68\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2026-Q52",
@@ -108,16 +117,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -145,7 +153,12 @@
       "analysis": "【答案】A\n【常规解法】设甲项目投资x万元，乙投资(160-x)万元。总利润=200-160=40万元，列式0.4x+0.16(160-x)=40，解得0.24x=14.4，即x=60万元。\n【考场速解】\n方法一（线段法/十字交叉法）：总收益率=$\\frac{40}{160}$=25%。16%—25%—40%距离比为9%:15%=3:5，量与距离成反比得甲:乙=3:5（共8份），甲=160×$\\frac{3}{8}$=60万元。\n方法二（居中偏近排除）：总收益率25%更靠近乙的16%，说明乙投资大于甲（甲<80），可先秒排C、D。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "69\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2026-Q53",
@@ -153,16 +166,17 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
-        "牛吃草"
+        "和差倍比",
+        "牛吃草问题",
+        "周期问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -190,7 +204,12 @@
       "analysis": "【答案】C\n【常规解法】设第n天首次售空，前n天累计拥有花篮51+⌊n/2⌋个，卖出2n个，令51+⌊n/2⌋≤2n。从最小项代入：n=32时67>64；n=33时67>66；n=34时51+17=68=2×34，首次售空，选C。\n【考场速解】\n方法一（牛吃草净消耗法）：每2天做1个即均日做0.5个，日卖2个，日净消耗2-0.5=1.5个，售空需51÷1.5=34天；因34为偶数无半个花篮取整误差（34天恰做17个），直接选C。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "78\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2025-Q56",
@@ -198,16 +217,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -235,7 +253,12 @@
       "analysis": "【答案】A\n【常规解法】设甲有效样本为x份，则乙有效为(36-x)份，乙无效为30-(36-x)=(x-6)份。故甲有效比乙无效多x-(x-6)=6份。\n【考场速解】\n方法一（极端特值法）：题干未限定乙有效样本数且选项为定值，说明答案与该量无关。直接令乙有效=0份，则甲有效=36份、乙无效=30份，多36-30=6份，10秒秒杀且防减反符号。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "59\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2025-Q60",
@@ -243,7 +266,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
         "普通不定方程",
         "和差倍比"
@@ -280,7 +303,9 @@
       "analysis": "【答案】B\n【常规解法】2分球命中率62.5%=$\\frac{5}{8}$，命中数为5x；3分球命中率44.4%≈$\\frac{4}{9}$，命中数为4y；罚球进z个（0≤z≤7）。列不定方程2×5x+3×4y+z=25，即10x+12y+z=25。正整数解仅x=1、y=1、z=3，罚球命中率=$\\frac{3}{7}$≈42.9%，选B。\n【考场速解】\n方法一（分数整除+唯一解）：秒认62.5%=$\\frac{5}{8}$、44.4%≈$\\frac{4}{9}$，2分至少进5个(10分)、3分至少进4个(12分)，合计22分；任一翻倍均超25分，立锁余3分为罚球，$\\frac{3}{7}$≈42.9%锁定B。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "50\n%",
+      "errorProne": "C"
     },
     {
       "id": "2024-Q61",
@@ -288,16 +313,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -325,7 +349,12 @@
       "analysis": "【答案】C\n【常规解法】录取280人按3:4分得男120人、女160人。设应聘男18x人、女17x人，由未录取男女比6:5列式$\\frac{18x-120}{17x-160}$=$\\frac{6}{5}$，解得x=30，应聘总人数=35×30=1050人。\n【考场速解】\n方法一（倍数特性两步秒杀）：①应聘男:女=18:17⇒总数是35的倍数，排B(720)；②未录取男:女=6:5⇒(总数-280)是11的倍数，代入剩余项仅1050-280=770满足，15秒秒杀。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "69\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2023-Q49",
@@ -333,16 +362,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -370,7 +398,12 @@
       "analysis": "【答案】A\n【常规解法】赋初始总股份100股（甲10股）。两次投资后甲占比降至8%、5%，故总股数分别增至$\\frac{10}{8}$%=125股、$\\frac{10}{5}$%=200股。设两次投前每股估值x、y，由二次投资额是首次10倍得10×(125-100)x=(200-125)y⇒x/y=$\\frac{3}{10}$，故投前估值比=$\\frac{100x}{125y}$=24%。\n【考场速解】\n方法一（稀释比例直算法）：首次甲从10%→8%，老股占投后$\\frac{4}{5}$、新股占$\\frac{1}{5}$⇒首次投前估值:首次投资=4:1；二次甲从8%→5%，老股占投后$\\frac{5}{8}$、新股占$\\frac{3}{8}$⇒二次投前估值:二次投资=5:3。赋首次投资=1、二次=10，估值比=4÷($\\frac{50}{3}$)=24%。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "16\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2023-A63",
@@ -378,16 +411,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "容斥原理",
       "tags": [
         "两集合",
-        "容斥问题"
+        "容斥原理"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -415,7 +448,12 @@
       "analysis": "【答案】D\n【常规解法】设总人数x，两科都不及格12%x，英语及格($\\frac{2}{3}$)x，数学及格($\\frac{2}{3}$)x+10。由两集合容斥：($\\frac{2}{3}$)x+($\\frac{2}{3}$)x+10-A∩B=x-12%x，得A∩B=($\\frac{34}{75}$)x+10。因x为70多且是75倍数，只能x=75，故A∩B=34+10=44人。\n【考场速解】\n方法一（整除锁总数+容斥口算）：12%=$\\frac{3}{25}$且英语及格占$\\frac{2}{3}$，总人数必为25和3的公倍数即75的倍数，70多人只能是75人！立算都不及格9人、英语50人、数学60人，两科及格=50+60-(75-9)=44人。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "57\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "两集合"
+      ]
     },
     {
       "id": "2022-Q7",
@@ -423,16 +461,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -460,7 +497,12 @@
       "analysis": "【答案】A\n【常规解法】50多名医生均分到13个诊所，总数必为13倍数即52人。男比女多4人⇒男28、女24，派出男=28×25%=7人。任意6人必有男⇒女≤5；4个医疗点必有一点女>1⇒女≥5，故女=5人，共7+5=12人。\n【考场速解】\n方法一（整除+不等式上限秒杀）：总数只能52人⇒男28人⇒派出男7人；由“任意6人必有男”立推派出女<6，故总派出<7+6=13人！看选项唯一小于13的只有A(12)，后半句医疗点条件无需再算。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "41\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2022-Q13",
@@ -468,16 +510,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -505,7 +546,12 @@
       "analysis": "【答案】B\n【常规解法】最初200名患者按0.6:1配护士200×0.6=120名；又收治700名后共900名患者，按0.2:1需配护士900×0.2=180名，故还需增加180-120=60名。\n【考场提示】本题直接计算已是10秒最优解。避坑两点：①“1000张床位”为干扰项，实际按患者人数配比；②“又收治700名”后总患者为900名而非700名。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "67\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2022-Q17",
@@ -513,16 +559,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "和差倍比与方程",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -552,7 +597,12 @@
         "images/xingce/quant/2022-Q17_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "56\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "和差倍比问题"
+      ]
     },
     {
       "id": "2026-Q48",
@@ -597,7 +647,12 @@
       "analysis": "【答案】B\n【常规解法】设乙速度为x千米/小时，则甲为(x+1)千米/小时。至12点甲走3小时、乙走4小时，路程相等：3(x+1)=4x，解得x=3，故乙走了4×3=12千米。\n【考场速解】\n方法一（路程差追及口算）：8点至11点共3小时，甲每小时多走1千米⇒领先3千米；11点至12点甲休息，乙用1小时追完这3千米⇒乙速=3千米/小时，乙走4小时共12千米，10秒出答案。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "普通行程"
+      ]
     },
     {
       "id": "2026-Q55",
@@ -614,7 +669,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -644,7 +699,13 @@
         "images/xingce/quant/2026-Q55_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "38\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "相遇追及",
+        "流水行船"
+      ]
     },
     {
       "id": "2025-Q59",
@@ -661,7 +722,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -689,7 +750,12 @@
       "analysis": "【答案】A\n【常规解法】设匀速速度为v千米/小时。前10分钟从静止匀加速到v，平均速度为v/2。依题意两次匀加速总距离等于匀速20分钟距离：($\\frac{10}{60}$)×(v/2)+13.5=($\\frac{20}{60}$)v，化简得($\\frac{15}{60}$)v=13.5，解得v=54千米/小时。\n【考场速解】\n方法一（等效时间转化法）：从静止匀加速10分钟（均速v/2）等价于以速度v匀速跑5分钟；要与匀速20分钟路程相等，第二次匀加速13.5千米必等价于以速度v跑20-5=15分钟（$\\frac{1}{4}$小时），故v=13.5×4=54千米/小时。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "41\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "平均速度"
+      ]
     },
     {
       "id": "2024-Q60",
@@ -734,7 +800,12 @@
       "analysis": "【答案】C\n【常规解法】赋骑车速度1、开车速度5。乙原速返A用60分，此时甲已骑120分。设乙开车t分到B，则甲骑(120+t+12)分，由路程相等得1×(132+t)=5t，解得t=33分。甲全程用时=132+33+20=185分。\n【考场速解】\n方法一（同程比例法）：乙返A并重跑相当于耽误60+60=120分，最终还早到12分，说明跑完A→B全程开车比骑车少用132分；速度比骑:开=1:5⇒时间比5:1，差4份=132分⇒1份=33分，甲纯骑行5份=165分，加休息20分=185分。\n【考场提示】防踩A项165的坑（漏加共同休息的20分钟）。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "51\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "普通行程"
+      ]
     },
     {
       "id": "2023-Q44",
@@ -744,15 +815,15 @@
       "module": "数量关系",
       "subModule": "行程问题",
       "tags": [
-        "植树问题",
         "流水行船",
+        "植树问题",
         "相遇追及"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -780,7 +851,12 @@
       "analysis": "【答案】C\n【常规解法】赋水速1、静水船速5，则小张逆水速4、小刘顺水速6。相遇时小张采第16份，行驶了15个1.31千米，用时t=15×$\\frac{1.31}{4}$；小刘行驶6t=22.5个1.31千米，全程37.5个1.31千米。每人采样37+1=38份，两人共38×2=76份。\n【考场速解】\n方法一（段数+比例法）：把1.31千米直接看作1段（忽略小数）！速度比逆:顺=4:6=2:3，相遇时小张走15段占2份⇒全程5份=37.5段；植树采样向下取整+1得每人38份，两人共76份。\n【考场提示】防错选A(38，漏乘2)和D(78，误将37.5进位)。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "36\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "流水行船"
+      ]
     },
     {
       "id": "2023-A67",
@@ -796,7 +872,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -826,7 +902,12 @@
         "images/xingce/quant/2023-A67_ans_1.png"
       ],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "58\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "相遇追及"
+      ]
     },
     {
       "id": "2026-Q56",
@@ -836,14 +917,13 @@
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -871,7 +951,12 @@
       "analysis": "【答案】D\n【常规解法】设1份盒饭成本x元、1杯奶茶成本y元。由题意：(2×40+10)×0.9-(2x+y)=20，得2x+y=61；(4×40+3×10)×0.8-(4x+3y)=24，得4x+3y=128。联立解得x=27.5，y=6。按原价出售，1份盒饭比1杯奶茶多获利(40-27.5)-(10-6)=8.5元。\n【考场速解】方法一（直接设原价利润）：设原价单利为a、b元，利用“打折少收的钱=少赚的利润”，套餐一原价90元打9折少收9元，故2a+b=20+9=29；套餐二原价190元打8折少收38元，故4a+3b=24+38=62。②-2×①得b=4，a=12.5，a-b=8.5元，跳过成本计算。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "50\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     {
       "id": "2024-Q59",
@@ -881,14 +966,13 @@
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -918,7 +1002,12 @@
         "images/xingce/quant/2024-Q59_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "57\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     {
       "id": "2023-Q43",
@@ -928,14 +1017,13 @@
       "module": "数量关系",
       "subModule": "经济利润",
       "tags": [
-        "经济利润问题",
         "经济利润"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -963,7 +1051,12 @@
       "analysis": "【答案】C\n【常规解法】赋值上月进价为10元，则售价14元，单件利润4元，上月总利润4m元。本月进价下降20%为8元，售价不变仍为14元，单件利润6元。本月总利润为上月的1.8倍即7.2m元，故本月销量=7.2m÷6=1.2m件。\n【考场速解】方法一（比例口算）：进价降0.2倍全部转为单利，单利由0.4升至0.6，变为原来的1.5倍；总利润变为1.8倍，故销量为原来的1.8÷1.5=1.2倍，即1.2m。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "78\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "经济利润问题"
+      ]
     },
     {
       "id": "2022-Q9",
@@ -971,7 +1064,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "经济利润",
+      "subModule": "最值问题",
       "tags": [
         "函数最值问题",
         "经济利润"
@@ -980,7 +1073,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1008,7 +1101,12 @@
       "analysis": "【答案】D\n【常规解法】设提价x元，总利润y=(44-40+x)(300-10x)=10(4+x)(30-x)。令y=0得两根x₁=-4、x₂=30，由二次函数对称性，当x=$\\frac{-4+30}{2}$=13时利润最大，此时售价为44+13=57元。\n【考场速解】方法一（和定平分口诀）：每涨1元少卖10个，将当前销量300除以10折合为30个“涨价阶梯”，与当前单利4元的和为34。和定积最大时对半分，单利达34÷2=17元时利润最大，售价=40+17=57元。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "41\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "函数最值问题"
+      ]
     },
     {
       "id": "2026-A56",
@@ -1025,7 +1123,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1053,7 +1151,12 @@
       "analysis": "【答案】B\n【常规解法】甲每小时加工(120-48)÷2=36个，乙每小时加工(120-12)÷2=54个，丙用时2-$\\frac{20}{60}$=$\\frac{5}{3}$小时，每小时加工120÷($\\frac{5}{3}$)=72个。三车间合作加工270个用时270÷(36+54+72)=$\\frac{5}{3}$小时，丙比甲多分配(72-36)×$\\frac{5}{3}$=60个。\n【考场速解】方法一（比例法）：效率比甲:乙:丙=36:54:72=2:3:4（共9份）。同时开始同时结束即时间相同，工作量比等于效率比，每份270÷9=30个，丙比甲多4-2=2份，即60个。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "67\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给具体单位型"
+      ]
     },
     {
       "id": "2025-Q58",
@@ -1070,7 +1173,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1102,7 +1205,12 @@
       "analysis": "【答案】C\n【常规解法】甲先机器（效率6）后手工（效率2），乙先手工（效率2）后机器（效率6），故初始阶段实线（甲）斜率大于虚线（乙），排除A、B。甲前后两段工作量相同，效率比3:1则用时比1:3，后半段水平跨度为前半段的3倍，排除D，选C。\n【考场速解】方法一（平均效率结论）：乙等时间分配，平均效率为算术平均$\\frac{2+6}{2}$=4；甲等工作量分配，平均效率为调和平均2×2×$\\frac{6}{2+6}$=3<4，故甲总用时更长（实线终点在虚线右侧），直接锁定C。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "63\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "给效率比例型"
+      ]
     },
     {
       "id": "2025-A59",
@@ -1112,6 +1220,7 @@
       "module": "数量关系",
       "subModule": "工程问题",
       "tags": [
+        "工程问题-其他",
         "工程问题 · 效率比二次方程 & 范围代入",
         "工程问题"
       ],
@@ -1119,7 +1228,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1147,7 +1256,12 @@
       "analysis": "【答案】A\n【常规解法】赋值总量为1，设甲、乙效率为x、y（x>y）。由1/x+1/y=$\\frac{4.5}{x+y}$，整理得2$x^2$-5xy+2$y^2$=0，解得x=2y。又12(x+y)+12y=1，代入x=2y得24x=1，故甲单独完成需24天。\n【考场速解】方法一（范围+代入排除）：甲干12天+乙干24天完工，因甲比乙快，甲单干必小于12+24=36天，排C、D。代入A(24)，得乙24天量=甲12天量即甲=2乙，合作需16天，验算(24+48)÷16=4.5，符合。方法二（比例结论）：单干时间和是合作时间的k倍满足(a+b)²/(ab)=k=$\\frac{9}{2}$，一眼看出效率比2:1。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "28\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "工程问题-其他"
+      ]
     },
     {
       "id": "2024-Q57",
@@ -1165,7 +1279,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1193,7 +1307,13 @@
       "analysis": "【答案】A\n【常规解法】赋值工作总量为20、15、12的最小公倍数60，得效率和：甲+乙=3，甲+丙=4，乙+丙=5，解得甲=1、乙=2、丙=3。时薪和：甲+乙=60，甲+丙=90，乙+丙=110，解得甲=20、乙=40、丙=70元/时。单位工作量费用：甲20、乙20、丙$\\frac{70}{3}$≈23.3，故让甲乙干满13小时完成39份（780元），剩余21份由丙干7小时（490元），共1270元。\n【考场速解】方法一（整包单价法）：不求各自时薪，甲+乙完成60份花1200元（20元/份）最低，甲+丙22.5元/份、乙+丙22元/份，故直接让甲+乙干满13小时花13×60=780元，仅算丙时薪$\\frac{90+110-60}{2}$=70元，余21份丙干7小时花490元，共1270元。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "28\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "统筹规划问题",
+        "给完工时间型"
+      ]
     },
     {
       "id": "2024-A60",
@@ -1210,7 +1330,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1238,7 +1358,12 @@
       "analysis": "【答案】D\n【常规解法】由题意4(甲+乙)+6甲=0.4×20(甲+乙)，化简得甲:乙=2:1。赋值甲=2、乙=1，总量为20×3=60。后10天三队完成60×60%=36，则甲+乙+丙=3.6，丙=0.6，效率比为2:1:0.6=10:5:3。\n【考场速解】方法一（占比直算法）：甲+乙每天干$\\frac{1}{20}$=5%，前4天完20%，乙退出6天甲独干20%→甲每天$\\frac{1}{30}$、乙$\\frac{1}{60}$，甲:乙=2:1（排A、B）；后10天甲+乙完50%，丙完10%→丙每天$\\frac{1}{100}$，比值$\\frac{1}{30}$:$\\frac{1}{60}$:$\\frac{1}{100}$=10:5:3。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "60\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给效率比例型"
+      ]
     },
     {
       "id": "2023-A64",
@@ -1255,7 +1380,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1283,7 +1408,12 @@
       "analysis": "【答案】C\n【常规解法】设丙用时t小时，则甲用时t+4、乙用时t-2。由工作总量相同：5(t+4)=9(t-2)，解得t=9.5小时，稻田面积=5×13.5=67.5亩，丙速=67.5÷9.5≈7.1亩/小时，在7~8范围内。\n【考场速解】方法一（比例反比+乘法夹逼）：甲比乙多用4+2=6小时，速度比5:9则用时比9:5，差4份=6小时→1份=1.5小时，乙用7.5小时、总量67.5亩，丙用9.5小时；9.5×7=66.5<67.5<9.5×8=76，直接锁定C。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "56\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "给具体单位型"
+      ]
     },
     {
       "id": "2022-Q8",
@@ -1300,7 +1430,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1328,7 +1458,12 @@
       "analysis": "【答案】B\n【常规解法】赋值传统模式下鸡蛋、桃子效率均为1，则总量分别为20、25，直播效率分别为2、3。设直播x天，因两种产品同时售完且直播天数相同，非直播天数必相等：20-2x=25-3x，解得x=5天。\n【考场速解】方法一（净省天数追及）：传统模式桃子比鸡蛋多需25-20=5天。每直播1天，鸡蛋效率翻倍（省1天）、桃子效率3倍（省2天），桃子比鸡蛋多省1天，追平5天差距需5÷1=5天。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "60\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给效率比例型"
+      ]
     },
     {
       "id": "2026-Q47",
@@ -1336,7 +1471,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "数列与杂题",
       "tags": [
         "未标注",
         "溶液问题"
@@ -1345,7 +1480,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1373,7 +1508,9 @@
       "analysis": "【答案】A\n【常规解法】设原溶液浓度为x，蒸发水不改变溶质质量，列式：$\\frac{200x+100\\times 30\\%}{200+100-150}$=40%，即$\\frac{200x+30}{150}$=0.4，解得200x=30，x=15%。\n【考场速解】方法一（溶质守恒倒推）：终态溶液重200+100-150=150克，含溶质150×40%=60克；减去加入的溶质100×30%=30克，得原溶质30克，原浓度=30÷200=15%，口算即得。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "70\n%",
+      "errorProne": "C"
     },
     {
       "id": "2026-Q49",
@@ -1381,7 +1518,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "周期余数问题",
         "和差倍比"
@@ -1390,7 +1527,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1420,7 +1557,12 @@
         "images/xingce/quant/2026-Q49_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "54\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "周期余数问题"
+      ]
     },
     {
       "id": "2026-A65",
@@ -1428,7 +1570,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "星期日期问题",
         "非典型最值问题",
@@ -1438,7 +1580,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1468,7 +1610,13 @@
         "images/xingce/quant/2026-A65_ans_1.png"
       ],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "11\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "星期日期问题",
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2025-Q64",
@@ -1476,16 +1624,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "星期日期问题",
-        "周期日期"
+        "周期问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1515,7 +1663,12 @@
         "images/xingce/quant/2025-Q64_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "38\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "星期日期问题"
+      ]
     },
     {
       "id": "2025-A60",
@@ -1523,16 +1676,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
-        "年龄平均数 · 平移归零特值法",
-        "年龄问题"
+        "年龄问题",
+        "年龄平均数 · 平移归零特值法"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1560,7 +1713,12 @@
       "analysis": "【答案】B\n【常规解法】设乙处室原平均年龄为x岁、老张y岁，则甲原均龄x+1.5、小张y-20。新进后甲7人、乙5人，列式：[6(x+1.5)+(y-20)]/7+2=$\\frac{4x+y}{5}$，去分母整理得30x+5y-55+70=28x+7y，即2(y-x)=15，y-x=7.5岁。\n【考场速解】方法一（基准归零特值法）：题目只求差值，令乙原均龄=0，则甲原均龄=1.5（总和9），设所求差值老张=d、小张=d-20，列单方程$\\frac{9+d-20}{7}$+2=d/5，得5(d-11)+70=7d，解得d=7.5。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "50\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "年龄问题"
+      ]
     },
     {
       "id": "2024-A63",
@@ -1568,7 +1726,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "数列与杂题",
       "tags": [
         "数列问题",
         "和差倍比"
@@ -1577,7 +1735,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1605,7 +1763,12 @@
       "analysis": "【答案】B\n【常规解法】算式加号前按“1,2,3,4”循环，加号后为第n个奇数2n-1。和2021为奇数，而加号后为奇数，故加号前必为偶数2或4。若前为2，则后为2019=2n-1，得n=1010；验算1010÷4=252余2，前项恰为2，符合。\n【考场速解】方法一（奇偶性+代入排除）：加号前必为偶数，故项数n必为偶数，排除A(507)；代入B(1010)，余2对应前项2，后项2×1010-1=2019，2+2019=2021，秒选B。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "60\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数列问题"
+      ]
     },
     {
       "id": "2024-A66",
@@ -1613,7 +1776,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "和差倍比",
       "tags": [
         "公倍数与公约数问题",
         "和差倍比"
@@ -1622,7 +1785,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1650,7 +1813,12 @@
       "analysis": "【答案】C\n【常规解法】每轮拿掉奇数位，余下偶数除以2重新编号，故某数能坚持k轮等价于能被2^k整除。最后留下的零件必是1~100中含质因数2最多的数，即2^6=64。\n【考场速解】方法一（结论秒杀）：每次淘汰奇数位并重编，最终留下的永远是不超过总数N的最大2的整数次幂，≤100最大为64。方法二（代入排除）：分解因数2的个数，32=2^5、50含2^1、64=2^6、100含2^2，64最多。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "59\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "公倍数与公约数问题"
+      ]
     },
     {
       "id": "2022-Q14",
@@ -1658,16 +1826,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "数列与杂题",
       "tags": [
         "数列问题",
-        "平面几何"
+        "几何公式类-平面图形"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -1695,7 +1863,12 @@
       "analysis": "【答案】B\n【常规解法】组成近似等边三角形，最后一次为顶点1架，每次数量构成首项n、末项1、公差-1的等差数列。由求和公式n(n+1)/2=105，得n(n+1)=210，解得n=14。第10次数量为14-(10-1)=5架。\n【考场提示】解n(n+1)=210时无需配方法，直接估算相邻整数乘积14×15=210；求第10次注意减(10-1)=9而非减10。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "59\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数列问题"
+      ]
     },
     {
       "id": "2022-Q20",
@@ -1703,7 +1876,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "周期日期与其他",
+      "subModule": "年龄与周期",
       "tags": [
         "年龄问题"
       ],
@@ -1747,11 +1920,11 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 窗口排队（2020 浙江真题原型",
         "标准追及型）",
-        "牛吃草"
+        "牛吃草问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1793,10 +1966,11 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 抽水机涌水（标准追及型）",
-        "牛吃草"
+        "牛吃草问题",
+        "工程问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1838,7 +2012,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 极值可持续型（2013 国考真题）",
         "行程问题"
@@ -1883,10 +2057,11 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 牧草枯萎（反向相遇型）",
-        "牛吃草"
+        "牛吃草问题",
+        "行程问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -1928,7 +2103,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 不同面积草场（统一单位面积型）",
         "和差倍比"
@@ -1973,7 +2148,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "牛吃草问题",
+      "subModule": "数列与杂题",
       "tags": [
         "牛吃草问题 · 中途增减牛数（两阶段分段消耗型）",
         "行程问题"
@@ -2068,14 +2243,13 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何公式类-立体图形",
-        "立体几何"
+        "几何公式类-立体图形"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2103,7 +2277,12 @@
       "analysis": "【答案】A\n【常规解法】长方体棱长a、b、c与面对角线共6组长度，要缩减至仅3种且最短为1，须有两棱相等，设b=c=1，此时已有长度1、$\\sqrt{2}$、a、$\\sqrt{a^2+1}$共4种。为不再增加种类，只能令a=$\\sqrt{2}$（此时$\\sqrt{a^2+1}$=$\\sqrt{3}$为第3种），体积=$\\sqrt{2}$×1×1=$\\sqrt{2}$立方分米。\n【考场提示】易错点在于排掉正方体a=b=c=1，因正方体只有1和$\\sqrt{2}$两种长度，不满足“用了3种不同长度”。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "28\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-立体图形"
+      ]
     },
     {
       "id": "2026-A59",
@@ -2113,14 +2292,13 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何公式类-平面图形",
-        "平面几何"
+        "几何公式类-平面图形"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "B",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2150,7 +2328,12 @@
       "analysis": "【答案】B\n【常规解法】设半圆半径为r，两半圆面积和为π$r^2$，矩形宽为2r，长为$\\frac{500-4r}{2}$=250-2r。由π$r^2$/[2r(250-2r)]=π/6，解得r=50，矩形长150。外轮廓长度=2×150+$2\\pi$×50=300+$100\\pi$米。\n【考场速解】方法一（比例约分法）：设矩形长a，由π$r^2$/(2ra)=π/6直接约去πr得a=3r；矩形半周长a+2r=5r=250，得r=50、a=150，外轮廓2a+$2\\pir$=300+$100\\pi$。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "73\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形"
+      ]
     },
     {
       "id": "2025-Q65",
@@ -2160,9 +2343,9 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
-        "几何结论类-相似图形"
+        "几何结论类-相似图形",
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2200,7 +2383,14 @@
         "images/xingce/quant/2025-Q65_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "58\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-相似图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2025-A66",
@@ -2258,14 +2448,14 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "钟表问题",
-        "几何公式类-平面图形"
+        "几何公式类-平面图形",
+        "钟表问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2293,7 +2483,12 @@
       "analysis": "【答案】B\n【常规解法】7:30至8:00之间时针与分针成1次直角，8:00至9:00之间成2次直角，其中第2次（即累计第3次）恰好在9:00整。7:30到9:00经过1.5小时，分针转1.5圈，顶点走过1.5×$2\\pi$×5=$15\\pi$厘米。\n【考场速解】方法一（整点定位+排除）：判定第3次直角落在整点9:00后，无需套用追及公式，结果必不含分母11或3，秒排A、C，口算1.5×$10\\pi$=$15\\pi$。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "46\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形"
+      ]
     },
     {
       "id": "2024-Q62",
@@ -2303,15 +2498,14 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
-        "平面几何"
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2341,7 +2535,13 @@
       "analysis": "【答案】A\n【常规解法】设AG=DE=CF=x，则DC=DF-CF=80-x，EC=DE+DC=80。因△ACD为等腰直角三角形，AD=DC=80-x，GD=AD-AG=80-2x。阴影面积=S△GEC+S△BCF=$\\frac{1}{2}$×80×(80-2x)+$\\frac{1}{2}$×160×x=3200-80x+80x=3200平方米。\n【考场速解】方法一（极限特值法）：题目未给x具体值且答案为定值，令x=0，则△BCF面积为0，△GEC退化为边长80的等腰直角△ACD，面积=80×80÷2=3200。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "38\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2024-Q63",
@@ -2351,8 +2551,8 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
+        "几何结论类-三角形相关",
         "排列组合"
       ],
       "paperType": "real",
@@ -2393,7 +2593,13 @@
         "images/xingce/quant/2024-Q63_ans_3.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "17\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2023-Q46",
@@ -2403,15 +2609,14 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
-        "平面几何"
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2443,7 +2648,13 @@
         "images/xingce/quant/2023-Q46_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "33\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2023-Q48",
@@ -2453,15 +2664,15 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "钟表问题",
+        "几何公式类-平面图形",
         "几何其他题型",
-        "几何公式类-平面图形"
+        "钟表问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2489,7 +2700,13 @@
       "analysis": "【答案】B\n【常规解法】秒针长4厘米，转1圈（1分钟）顶点移动$2\\pi$×4=$8\\pi$厘米，移动$40\\pi$厘米用时$40\\pi$÷$8\\pi$=5分钟。分针60分钟转1圈，5分钟转$\\frac{5}{60}$=$\\frac{1}{12}$圈，半径3厘米，扫过扇形面积=$\\frac{1}{12}$×π×$3^2$=$0.75\\pi$平方厘米。\n【考场提示】注意秒针1圈为1分钟、分针1圈为60分钟，5分钟对应$\\frac{1}{12}$圆周，口算$9\\pi$/12=$0.75\\pi$即可。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "62\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何其他题型"
+      ]
     },
     {
       "id": "2022-Q6",
@@ -2499,15 +2716,14 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
-        "平面几何"
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2539,7 +2755,13 @@
         "images/xingce/quant/2022-Q6_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "47\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2022-Q11",
@@ -2549,15 +2771,14 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
-        "平面几何"
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2589,7 +2810,13 @@
         "images/xingce/quant/2022-Q11_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "32\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2022-Q18",
@@ -2599,15 +2826,15 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
         "几何公式类-平面图形",
+        "几何结论类-三角形相关",
         "和差倍比"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2639,7 +2866,13 @@
         "images/xingce/quant/2022-Q18_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "50\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "几何公式类-平面图形",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2022-Q19",
@@ -2649,9 +2882,9 @@
       "module": "数量关系",
       "subModule": "几何问题",
       "tags": [
-        "几何结论类-三角形相关",
+        "几何公式类-立体图形",
         "非典型最值问题",
-        "几何公式类-立体图形"
+        "几何结论类-三角形相关"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -2687,7 +2920,14 @@
         "images/xingce/quant/2022-Q19_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "40\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "几何公式类-立体图形",
+        "非典型最值问题",
+        "几何结论类-三角形相关"
+      ]
     },
     {
       "id": "2026-Q51",
@@ -2695,7 +2935,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "非典型最值问题",
         "和差倍比"
@@ -2704,7 +2944,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2732,7 +2972,12 @@
       "analysis": "【答案】C\n【常规解法】要使做5道的天数最多，其余天数应尽量少；因任意两天差不超过2，故其余天最少做3道。设5道x天、4道y天、3道(10-x-y)天，列式5x+4y+3(10-x-y)=41，化简得2x+y=11。y为奇数最小取1，此时x最大=5天。\n【考场速解】方法一（鸡兔同笼垫底法）：10天全按最低3道算共30道，多出41-30=11道；每天从3升至5耗2道，11÷2=5余1（余1道给另一天成4道），最多5天。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "63\n%",
+      "errorProne": "D",
+      "keypoints": [
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2026-Q57",
@@ -2740,7 +2985,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "构造数列",
         "最值问题"
@@ -2749,7 +2994,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2781,7 +3026,12 @@
         "images/xingce/quant/2026-Q57_ans_3.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "38\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "构造数列"
+      ]
     },
     {
       "id": "2025-Q57",
@@ -2789,17 +3039,17 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "数列与杂题",
       "tags": [
-        "非典型最值问题",
         "数列问题",
+        "非典型最值问题",
         "最值问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2829,7 +3079,13 @@
         "images/xingce/quant/2025-Q57_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "55\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "数列问题",
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2025-A63",
@@ -2837,9 +3093,9 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "和差倍比",
       "tags": [
-        "和差倍比问题",
+        "和差倍比",
         "非典型最值问题",
         "最值问题"
       ],
@@ -2883,17 +3139,17 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "年龄与周期",
       "tags": [
-        "非典型最值问题",
         "年龄问题",
+        "非典型最值问题",
         "最值问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2921,7 +3177,13 @@
       "analysis": "【答案】A\n【常规解法】设小张今年x岁，5年后小李3(x+5)-16=3x-1岁；再过5年（共10年后），张、王年龄和为45+20=65岁，小李3x+4岁，3人平均年龄=$\\frac{65+3x+4}{3}$=x+23岁。因张<王且和45，x最大取22，故最大平均年龄=22+23=45岁。\n【考场速解】方法一（极值直接代入）：直接取今年张22岁、王23岁；5年后张27岁、李27×3-16=65岁；共10年后张32、王33、李70，平均=(32+33+70)÷3=45岁。注意“再过5年”即共10年后。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "42\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "年龄问题",
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2023-Q41",
@@ -2929,7 +3191,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "最不利构造"
       ],
@@ -2937,7 +3199,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -2965,7 +3227,12 @@
       "analysis": "【答案】A\n【常规解法】问“最少…才能保证…”属最不利构造问题。20个不同数字对应20种礼品，最不利情形为每种礼品先各被2人领走，共20×2=40人；再增加1人必有3人礼品相同，故最少40+1=41人。\n【考场提示】直接套公式“种类数×(n-1)+1=20×2+1=41”，80张奖券、每数字出现4次均为干扰数据。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "最不利构造"
+      ]
     },
     {
       "id": "2023-Q42",
@@ -2973,7 +3240,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "最值问题",
       "tags": [
         "非典型最值问题",
         "最值问题"
@@ -2982,7 +3249,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3010,7 +3277,12 @@
       "analysis": "【答案】D\n【常规解法】设共n组（10n份文件），通知占60%即6n份。要使n最大，其余(n-2)组均取上限5份，列式6n=18+5(n-2)，解得n=8组，共80份。\n【考场速解】方法一（盈亏平衡法）：目标均值为每组6份通知，前2组18份多出6份；其余每组最多5份亏1份，最多配6÷1=6组，共2+6=8组即80份。方法二（线段法）：前2组占比90%，其余占比50%，混合60%，组数比=(60%-50%):(90%-60%)=1:3，2组配6组共80份。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "45\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2023-Q47",
@@ -3018,17 +3290,17 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "年龄与周期",
       "tags": [
-        "非典型最值问题",
         "年龄问题",
+        "非典型最值问题",
         "最值问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3056,7 +3328,13 @@
       "analysis": "【答案】C\n【常规解法】设某年5人年龄a>b>c>d>e。2年后除c外4人和125，故某年a+b+d+e=125-8=117。又(a+b):(d+e)=1.25:1=5:4（共9份），得a+b=65、d+e=52。因b<a，b最大32（a=33），c最大31（验算e=33-10=23、d=29，满足互异）。再过2年即4年后，c最大为31+4=35岁。\n【考场提示】理清时间跨度“某年→2年后→再过2年”共过4年，切忌只加2年误选A(33)。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "47\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "年龄问题",
+        "非典型最值问题"
+      ]
     },
     {
       "id": "2023-A69",
@@ -3064,7 +3342,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "最值与构造",
+      "subModule": "和差倍比",
       "tags": [
         "统筹规划问题",
         "和差倍比"
@@ -3073,7 +3351,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3101,7 +3379,12 @@
       "analysis": "【答案】D\n【常规解法】砝码总重=30×2+8×5=100克。用2克和5克无法称出1克、3克；4=2+2、5=5、6=2+2+2、7=5+2，此后不断加2可覆盖至96克。由对称性，取走称不出的1克、3克对应余下的99克、97克也无法称出。故2~100克中不能称出的有3、97、99共3个。\n【考场速解】方法一（对称性+选项上限）：找出3、97、99共3个后，选项最大即为3，无需逐一验证其余重量，直接选D（注意区间从2克起不含1克）。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "27\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "统筹规划问题"
+      ]
     },
     {
       "id": "2026-Q59",
@@ -3109,17 +3392,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
         "不相邻问题",
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3147,7 +3429,13 @@
       "analysis": "【答案】D\n【常规解法】将三本书各自捆绑为1个整体（3个主体），全排列有A(3,3)=6种；加上4个空天共7个位置，选4个空天有C(7,4)=35种，总方案6×35。4个空天互不相连需插入3本书形成的4个空隙，仅1种放法，满足方案6×1，概率=$\\frac{6}{6\\times 35}$=$\\frac{1}{35}$。\n【考场速解】方法一（约去对称排列）：分子分母同乘A(3,3)直接约去，只看7个位置选4个空天共C(7,4)=35种，其中仅1种互不相邻，秒得$\\frac{1}{35}$。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "30\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "不相邻问题",
+        "给情况求概率"
+      ]
     },
     {
       "id": "2026-A63",
@@ -3155,16 +3443,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3192,7 +3479,12 @@
       "analysis": "【答案】B\n【常规解法】总选法C(10,2)=45种。正难则反，求最大公约数>1（不互质）：均为2的倍数（2,4,6,8,10）有C(5,2)=10种；均为3的倍数（3,6,9）有C(3,2)=3种；均为5的倍数（5,10）有1种。10以内无两数同时含多个公质因子，反面共10+3+1=14种，故所求概率=1-$\\frac{14}{45}$=$\\frac{31}{45}$。\n【考场提示】本题上限10刚好不含6与12的公倍数重复，三类直接相加；若范围扩大至12以上需用容斥扣重。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "55\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2025-Q61",
@@ -3200,16 +3492,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3237,7 +3528,12 @@
       "analysis": "【答案】B\n【常规解法】总情况：第1周8选1、第2周7选1、第3周不能同第2周有7选1，共8×7×7=392种。同宿舍情况：选宿舍2种，第1周4选1、第2周3选1、第3周3选1，共2×4×3×3=72种。概率=$\\frac{72}{392}$=$\\frac{9}{49}$≈18.4%，选B。\n【考场速解】方法一（分步概率直乘）：第1周必属某宿舍（概率1），第2周从余7人中抽同宿舍另3人（$\\frac{3}{7}$），第3周同上（$\\frac{3}{7}$，第1周者可复任），概率=1×$\\frac{3}{7}$×$\\frac{3}{7}$=$\\frac{9}{49}$≈18.4%。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "49\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2025-Q62",
@@ -3245,16 +3541,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3284,7 +3579,12 @@
         "images/xingce/quant/2025-Q62_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "36\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2025-Q63",
@@ -3292,9 +3592,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题",
         "经济利润"
       ],
@@ -3332,7 +3631,12 @@
         "images/xingce/quant/2025-Q63_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "14\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2025-A70",
@@ -3340,16 +3644,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率 · 圆内同半圆模型",
-        "概率问题"
+        "概率问题",
+        "给情况求概率 · 圆内同半圆模型"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2025,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3380,7 +3684,12 @@
         "images/xingce/quant/2025-A70_ans_2.png"
       ],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "21\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2024-Q64",
@@ -3388,7 +3697,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
         "概率问题-其他",
         "概率问题"
@@ -3397,7 +3706,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3427,7 +3736,12 @@
         "images/xingce/quant/2024-Q64_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "39\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "概率问题-其他"
+      ]
     },
     {
       "id": "2024-A62",
@@ -3435,16 +3749,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3472,7 +3785,12 @@
       "analysis": "【答案】A\n【常规解法】古典概型。总情况数：小张固定2题，剩3题全排有A(3,3)=6种；小王固定1题，剩4题全排有A(4,4)=24种，共6×24=144种。顺序完全相同需第2甲、第3乙、第4丁同时固定，仅第1、5题两人取同一排列，有A(2,2)=2种。故概率=$\\frac{2}{144}$=$\\frac{1}{72}$。\n【考场速解】分步条件概率法：小张须将乙排第3位，概率$\\frac{1}{3}$；小王须将甲排第2（$\\frac{1}{4}$）、丁排第4（$\\frac{1}{3}$），余下2题顺序与小张一致（$\\frac{1}{2}$）。连乘得($\\frac{1}{3}$)×($\\frac{1}{4}$)×($\\frac{1}{3}$)×($\\frac{1}{2}$)=$\\frac{1}{72}$。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "36\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2023-A60",
@@ -3480,17 +3798,16 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
         "不相邻问题",
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3518,7 +3835,13 @@
       "analysis": "【答案】B\n【常规解法】排列插空法。7个车位停3辆不同车，总情况数A(7,3)=7×6×5=210种。任意两车不相邻，先排其余4个空车位形成5个空隙，再插入3辆车，有A(5,3)=5×4×3=60种。故所求概率=$\\frac{60}{210}$=$\\frac{2}{7}$。\n【考场速解】组合约简法：求概率时3辆车的顺序A(3,3)分子分母直接约去，只需选车位。总选法C(7,3)=35，插空选法C(5,3)=10，概率=$\\frac{10}{35}$=$\\frac{2}{7}$。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "44\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "不相邻问题",
+        "给情况求概率"
+      ]
     },
     {
       "id": "2022-Q10",
@@ -3526,16 +3849,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3563,7 +3885,12 @@
       "analysis": "【答案】C\n【常规解法】逆向概率法。4人分到3点且每点至少1人，人数必为(2,1,1)结构。总情况：先选2人捆绑再全排到3点，有C(4,2)×A(3,3)=36种。反面为甲乙同点，直接捆绑甲乙再全排，有A(3,3)=6种。故所求概率=1-$\\frac{6}{36}$=$\\frac{5}{6}$。\n【考场速解】对称性秒杀：2-1-1结构中恰有1对两人同点，各组去哪个勘探点完全对称无关。4人任选2人成对共C(4,2)=6种，恰为甲乙的概率为$\\frac{1}{6}$，故不同点概率=1-$\\frac{1}{6}$=$\\frac{5}{6}$。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "47\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2022-Q15",
@@ -3571,16 +3898,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "概率问题",
       "tags": [
-        "给情况求概率",
         "概率问题"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3608,7 +3934,12 @@
       "analysis": "【答案】D\n【常规解法】古典概型。三位回文数形如ABA，百位A可取1~9（9种），十位B可取0~9（10种），共9×10=90个。回文数为奇数则个位（即百位A）只能取1、3、5、7、9（5种），共5×10=50个。故概率=$\\frac{50}{90}$=$\\frac{5}{9}$。\n【考场速解】独立数位法：回文数ABA的奇偶性只由A决定，与十位B完全无关。首位A不能为0，在1~9共9个数中奇数占5个，概率直接为$\\frac{5}{9}$（避坑：分母是9而非10）。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "50\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "给情况求概率"
+      ]
     },
     {
       "id": "2026-Q58",
@@ -3616,16 +3947,15 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3653,7 +3983,12 @@
       "analysis": "【答案】D\n【常规解法】由题意甲占总人数$\\frac{1}{1+2}$=$\\frac{1}{3}$，乙占20%=$\\frac{1}{5}$，则丙占1-$\\frac{1}{3}$-$\\frac{1}{5}$=$\\frac{7}{15}$。丙比甲多$\\frac{7}{15}$-$\\frac{1}{3}$=$\\frac{2}{15}$，对应2人，故总人数15人（甲5、乙3、丙7）。选8人每门2~3人必为(3,3,2)分配：①甲2乙3丙3：C(5,2)C(3,3)C(7,3)=350；②甲3乙2丙3：C(5,3)C(3,2)C(7,3)=1050；③甲3乙3丙2：C(5,3)C(3,3)C(7,2)=210。合计350+1050+210=1610种。\n【考场速解】最大类估值秒杀：求出各部门人数(5,3,7)后，先算最大的一类“甲3乙2丙3”=10×3×35=1050种，单这一类已超选项C（920），无需算其余两类，直接秒选D。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "40\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2026-A51",
@@ -3661,7 +3996,7 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
         "相邻问题",
         "排列组合",
@@ -3671,7 +4006,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3701,7 +4036,12 @@
         "images/xingce/quant/2026-A51_ans_1.png"
       ],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "43\n%",
+      "errorProne": "A",
+      "keypoints": [
+        "相邻问题"
+      ]
     },
     {
       "id": "2024-Q65",
@@ -3709,9 +4049,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合",
         "最值问题"
       ],
@@ -3719,7 +4058,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3749,7 +4088,12 @@
         "images/xingce/quant/2024-Q65_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "22\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2024-A69",
@@ -3757,9 +4101,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合",
         "和差倍比"
       ],
@@ -3767,7 +4110,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3795,7 +4138,12 @@
       "analysis": "【答案】B\n【常规解法】分类枚举。记座位依次为a-b-c-d-e-f，条件等价于：1对相邻互换，余下4人中选2个不相邻的互换（另2人坐原位）。①ab互换，剩cdef不相邻2人有ce、cf、df（3种）；②bc互换，剩adef有ad、ae、af、df（4种）；③cd互换，剩abef有ae、af、be、bf（4种）；④de互换同②（4种）；⑤ef互换同①（3种）。合计18种。\n【考场速解】对称性简化：ab与ef对称、bc与de对称，只算前3类即可：3×2+4×2+4=18种。注意跨过已选相邻对的两人（如bc互换后的a与d）属于不相邻，切勿漏数。",
       "analysisImages": [],
       "paperLevel": "A卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "37\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2023-Q45",
@@ -3803,9 +4151,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合",
         "最值问题"
       ],
@@ -3813,7 +4160,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3841,7 +4188,12 @@
       "analysis": "【答案】D\n【常规解法】主体分类法。5门课分4学期且每学期至少1门，恰有1学期开2门。以限制最严的乙、丙（仅能去第2、3学期）分类：①乙丙同学期（第2或第3学期，2种）：剩3学期各1门，丁必在第4学期，甲戊全排A(2,2)=2种，共2×2=4种；②乙丙分占第2、3学期（A(2,2)=2种）：甲须独自开课且在丁前，故甲必在第1学期、丁必在第4学期，戊可去第2或第3学期（2种），共2×2=4种。合计4+4=8种。\n【考场提示】用“乙丙是否同学期”一刀切两类最清晰，避免按第1学期穷举而遗漏“甲独自开课”。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "26\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2023-Q50",
@@ -3849,9 +4201,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合"
       ],
       "paperType": "real",
@@ -3888,7 +4239,12 @@
         "images/xingce/quant/2023-Q50_ans_1.png"
       ],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "49\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2022-Q12",
@@ -3896,9 +4252,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合",
         "行程问题"
       ],
@@ -3906,7 +4261,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "C",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3934,7 +4289,12 @@
       "analysis": "【答案】A\n【常规解法】正面分类。滑冰3项、滑雪6项，共选6项且各大项至少1项：①滑冰1滑雪5：C(3,1)C(6,5)=18种；②滑冰2滑雪4：C(3,2)C(6,4)=45种；③滑冰3滑雪3：C(3,3)C(6,3)=20种。合计18+45+20=83种。\n【考场速解】逆向排除法：9项任选6项共C(9,6)=C(9,3)=84种。因滑冰仅3项，不可能全选滑冰，唯一不合题意的是“6项全选滑雪”C(6,6)=1种。直接84-1=83种，10秒秒杀。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "42\n%",
+      "errorProne": "B",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2022-Q16",
@@ -3942,9 +4302,8 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "排列组合与概率",
+      "subModule": "排列组合",
       "tags": [
-        "基础排列组合",
         "排列组合",
         "和差倍比"
       ],
@@ -3952,7 +4311,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2022,
-      "difficulty": "B",
+      "difficulty": "S",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -3980,7 +4339,12 @@
       "analysis": "【答案】A\n【常规解法】正面分类。①一排3车一排1车：选排给甲乙C(2,1)×另2车选1与甲乙同排C(2,1)×3车停4位A(4,3)×余1车停另排A(4,1)=384种；②两排各2车：选排给甲乙C(2,1)×甲乙停4位A(4,2)×另2车停另排A(4,2)=288种。合计384+288=672种。\n【考场速解】逆向法：先仅满足“甲乙同排”，选排C(2,1)×甲乙停4位A(4,2)×另2车任停余6位A(6,2)=2×12×30=720种；减去反面“4车全同排”C(2,1)×A(4,4)=48种，得720-48=672种，更省时且不易漏乘。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "20\n%",
+      "errorProne": "C",
+      "keypoints": [
+        "基础排列组合"
+      ]
     },
     {
       "id": "2025-Q51",
@@ -4223,7 +4587,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2024,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -4251,7 +4615,9 @@
       "analysis": "【答案】D\n【常规解法】倍递推数列。数列增速接近3倍，圈三数验证：6×3-3=15，15×3-6=39，39×3-15=102，102×3-39=267，规律为“第二项×3-第一项=第三项”。故所求项=267×3-102=801-102=699。\n【考场速解】估算+尾数法：267×3-102≈800-100=700，且尾数7×3-2→1-2→9，秒选699（D）。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "51\n%",
+      "errorProne": "C"
     },
     {
       "id": "2023-Q38",
@@ -4439,10 +4805,11 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "数字推理",
+      "subModule": "和差倍比",
       "tags": [
         "作商数列",
-        "和差倍比"
+        "和差倍比",
+        "数列问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4476,7 +4843,9 @@
       "analysis": "【答案】C\n【常规解法】作商数列。相邻两项倍数明显，后项除以前项依次为：3，5，7，9，为连续奇数数列，下一项商为11。故所求项=1323×11=14553。\n【考场速解】尾数+11倍速算：1323×11尾数必为3（排除B、D）；用11乘法口诀“错位相加”13230+1323=14553，快速锁C。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "84\n%",
+      "errorProne": "B"
     },
     {
       "id": "2022-Q1",
@@ -4484,10 +4853,11 @@
       "paperId": "zj_quant",
       "domain": "xingce",
       "module": "数量关系",
-      "subModule": "数字推理",
+      "subModule": "和差倍比",
       "tags": [
         "作商数列",
-        "和差倍比"
+        "和差倍比",
+        "数列问题"
       ],
       "paperType": "real",
       "teacherId": null,
@@ -4521,7 +4891,9 @@
       "analysis": "【答案】A\n【常规解法】作商数列。后项除以前项依次为：2，3，4，5，为连续自然数，下一项商为6。故所求项=168×6=1008。\n【考场速解】量级秒杀：168×6>1000，四选项中仅A（1008）超过1000，且尾数8×6→8，直接秒选A。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "85\n%",
+      "errorProne": "B"
     },
     {
       "id": "2025-Q55",
@@ -4611,7 +4983,9 @@
       "analysis": "【答案】B\n【常规解法】交叉多重数列。正负交替且项数多，所求为第9项（奇数项）。单独看奇数项：3，6，11，18，（ ），作差得3，5，7，下差为9，故所求项=18+9=27。（偶数项-5,-9,-15,-23作差为-4,-6,-8，相互印证。）\n【考场速解】幂次修正法：奇数项3,6,11,18恰为$1^2$+2、$2^2$+2、$3^2$+2、$4^2$+2，下一项为$5^2$+2=27，直接锁B。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "92\n%",
+      "errorProne": "C"
     },
     {
       "id": "2023-Q40",
@@ -4628,7 +5002,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2023,
-      "difficulty": "A",
+      "difficulty": "S",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4656,7 +5030,9 @@
       "analysis": "【答案】D\n【常规解法】交叉多重+幂次修正。所求为第9项（奇数项），只看奇数项：-2，0，26，124，（ ）。均为立方数减1：(-1)³-1=-2，$1^3$-1=0，$3^3$-1=26，$5^3$-1=124，底数为连续奇数，故下一项=$7^3$-1=343-1=342。\n【考场提示】看到26、124立刻联想27-1、125-1（立方修正），无需计算偶数项，直接锁定$7^3$-1=342。",
       "analysisImages": [],
       "paperLevel": "C卷",
-      "examKind": "真题"
+      "examKind": "真题",
+      "correctRate": "34\n%",
+      "errorProne": "C"
     },
     {
       "id": "2023-Q37",

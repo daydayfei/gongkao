@@ -269,6 +269,97 @@ function getMergedTeachersFrom(builtinTeachers, customTeachersList, papersSource
     });
 }
 
+// 汉字数字转阿拉伯数字（如：第八季 -> 第8季，第四十二季 -> 第42季）
+function cnNumToArabic(cnStr) {
+    const map = { '零': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+    const s = String(cnStr || '').trim();
+    if (!s) return s;
+    if (/^\d+$/.test(s)) return String(parseInt(s, 10));
+    if (s === '十') return '10';
+    if (s.includes('十')) {
+        const [a, b] = s.split('十');
+        const tens = a ? (map[a] || 1) : 1;
+        const ones = b ? (map[b] || 0) : 0;
+        return String(tens * 10 + ones);
+    }
+    let out = '';
+    for (const ch of s) {
+        if (map[ch] !== undefined) out += map[ch];
+    }
+    return out || s;
+}
+
+function normalizeArabicSeasons(text) {
+    return String(text || '').replace(/第([零一二两三四五六七八九十]+)季/g, (_, cn) => `第${cnNumToArabic(cn)}季`);
+}
+
+function extractPaperSeasonNum(name) {
+    const s = normalizeArabicSeasons(name || '');
+    if (/终极/.test(s)) return 999;
+    const m = s.match(/第(\d+)季/);
+    return m ? parseInt(m[1], 10) : 0;
+}
+
+// 统一精简试卷标题 + 抽出卷别小标签（副省/地市/执法/A类/B类/C类/县级/乡镇等）
+function formatSmartPaperDisplay(paper) {
+    const rawName = normalizeArabicSeasons((paper && paper.name) || '');
+    let levelBadge = null;
+    const lvlPatterns = [
+        [/[（(]?\s*副省级?(?:卷|类)?\s*[）)]?/, '副省', 'lvl-fusheng'],
+        [/[（(]?\s*地市级?(?:卷|类)?\s*[）)]?/, '地市', 'lvl-dishi'],
+        [/[（(]?\s*行政执法(?:类|卷)?\s*[）)]?/, '执法', 'lvl-zhifa'],
+        [/[（(]?\s*([ABC])\s*(?:[类卷]|(?=\s*$))\s*[）)]?/i, null, null],
+        [/[（(]?\s*省市(?:卷|类)?\s*[）)]?/, '省市', 'lvl-fusheng'],
+        [/[（(]?\s*县乡(?:卷|类)?\s*[）)]?/, '县乡', 'lvl-xian'],
+        [/[（(]?\s*县级(?:及以上)?(?:卷|类)?\s*[）)]?/, '县级', 'lvl-xian'],
+        [/[（(]?\s*乡镇(?:卷|类)?\s*[）)]?/, '乡镇', 'lvl-xiang'],
+        [/[（(]?\s*区级(?:及以上)?(?:卷|类)?\s*[）)]?/, '区级', 'lvl-dishi'],
+        [/[（(]?\s*统考(?:卷|类)?\s*[）)]?/, '统考', 'lvl-tongkao'],
+        [/[（(]?\s*联考(?:卷|类)?\s*[）)]?/, '统考', 'lvl-tongkao'],
+        [/[（(]?\s*通用(?:卷|类)?\s*[）)]?/, '通用', 'lvl-dishi']
+    ];
+
+    let title = rawName
+        .replace(/[（(]?\s*网友回忆版\s*[）)]?/g, '')
+        .replace(/全量题库与答案/g, '')
+        .replace(/公务员录用考试《行测》[试]?题/g, '真题')
+        .replace(/行测模考大赛/g, '模考')
+        .replace(/粉笔模考/g, '模考');
+
+    for (const [re, text, cls] of lvlPatterns) {
+        const m = title.match(re);
+        if (m) {
+            if (text) {
+                levelBadge = { text, cls };
+            } else {
+                const letter = (m[1] || '').toUpperCase();
+                levelBadge = {
+                    text: `${letter}类`,
+                    cls: letter === 'A' ? 'lvl-a' : (letter === 'B' ? 'lvl-b' : 'lvl-c')
+                };
+            }
+            title = title.replace(re, ' ');
+            break;
+        }
+    }
+
+    // 整理多余空白、年份“年”与空括号，确保「第XX季」核心信息绝不被截断
+    title = title
+        .replace(/[（(]\s*[）)]/g, '')
+        .replace(/(20\d{2})年\s*/g, '$1 ')
+        .replace(/国考第(\d+)季模考/g, '国考 第$1季')
+        .replace(/国考模考\s*第(\d+)季/g, '国考 第$1季')
+        .replace(/国考终极模考/g, '国考 终极模考')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    return {
+        title: title || rawName,
+        levelBadge,
+        seasonNum: extractPaperSeasonNum(rawName)
+    };
+}
+
 // =========================================================================
 // 公共 Store 对象：跨页面安全读写、防覆盖合并、分片加载器、云同步与 AI 打包
 // =========================================================================

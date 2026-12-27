@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="icons/favicon.png?v=3">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>公考通 · 沉浸式刷题</title>
-    <link rel="stylesheet" href="css/desktop.css?v=60">
+    <link rel="stylesheet" href="css/desktop.css?v=64">
     <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/unified-v2.css?v=39">
+    <link rel="stylesheet" href="css/unified-v2.css?v=58">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
@@ -24,7 +24,7 @@
 <nav class="top-navbar">
     <div class="navbar-content">
         <div class="navbar-left">
-            <div class="brand-title" style="cursor:pointer;" onclick="returnToHomeHub()">
+            <div class="brand-title" role="button" tabindex="0" style="cursor:pointer;" onclick="returnToHomeHub()" onkeydown="if(event.key==='Enter'||event.key===' ') returnToHomeHub()">
                 <img class="brand-logo-svg" src="icons/logo.png?v=3" width="28" height="28" alt="公考通" style="object-fit:contain;">
                 <span class="brand-text">公考通</span>
             </div>
@@ -69,7 +69,7 @@
                 <button class="mode-tab" id="tab-wrong" onclick="switchMode('wrong')" title="错题与诊断中心">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                     <span>错题</span>
-                    <span class="tab-badge" id="wrong-count-badge">0</span>
+                    <span class="tab-badge" id="wrong-count-badge" style="display:none;">0</span>
                 </button>
                 <button class="mode-tab mode-tab-draw" id="tab-draw" onclick="openCardDrawModal()" title="跨科/按模块/按难度极速抽卡">
                     <span>极速抽卡</span>
@@ -207,9 +207,9 @@
             </div>
         </div>
         <div class="m-header-right">
-            <!-- 0. 透明草稿纸 -->
-            <button class="m-icon-btn" id="m-btn-scratchpad" onclick="toggleScratchpad()" title="草稿纸">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            <!-- 0. 透明草稿纸（画板图标，区分于笔记铅笔） -->
+            <button class="m-icon-btn" id="m-btn-scratchpad" onclick="toggleScratchpad()" title="透明草稿纸" aria-label="透明草稿纸">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 14c1.5-3 3-3 4.5 0s3 3 5.5-4"/></svg>
             </button>
             <!-- 0. 问名师 / AI 助教 -->
             <button class="m-icon-btn" id="m-btn-ai-tutor" onclick="openAiTutorDrawerForCurrent()" title="问名师 · AI 助教">
@@ -249,7 +249,7 @@
     <div class="m-header-row2">
         <div class="m-paper-info">
             <span class="m-paper-title" id="m-paper-title">专项智能练习（政治理论）</span>
-            <span class="m-mode-badge" id="m-mode-badge">-背题</span>
+            <span class="m-mode-badge" id="m-mode-badge">· 背题</span>
         </div>
         <div class="m-progress-badge">
             <strong id="m-progress-cur">1</strong>/<span id="m-progress-total">100</span>
@@ -364,7 +364,7 @@
     <span>选选项：<span class="shortcut-badge">A</span><span class="shortcut-badge">B</span><span class="shortcut-badge">C</span><span class="shortcut-badge">D</span></span>
     <span>存疑：<span class="shortcut-badge">F</span></span>
     <span>切题：<span class="shortcut-badge">⬅</span> / <span class="shortcut-badge">➡</span> 或 <span class="shortcut-badge">空格</span></span>
-    <span class="shortcut-close-btn" onclick="dismissShortcutBar()">✕</span>
+    <button type="button" class="shortcut-close-btn" onclick="dismissShortcutBar()" aria-label="关闭快捷键提示">✕</button>
 </div>
 
 <!-- 交卷成绩与节奏诊断弹窗 -->
@@ -535,7 +535,7 @@
 <!-- 高清板书图片灯箱全屏预览弹窗 -->
 <div id="image-lightbox-modal" class="image-lightbox-modal" onclick="closeImageLightbox()">
     <button class="lightbox-close-btn" onclick="closeImageLightbox()">&times;</button>
-    <img id="lightbox-modal-img" src="" alt="大图预览" onclick="event.stopPropagation()">
+    <img id="lightbox-modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="大图预览" onclick="event.stopPropagation()">
 </div>
 
 
@@ -614,9 +614,9 @@
         <!-- 返回首页大厅 -->
         <div style="margin-bottom:12px;">
             <div class="drawer-item-list">
-                <div class="drawer-item" style="background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8; font-weight:700;" onclick="closeMobileDrawer(); returnToHomeHub();">
-                    <span class="drawer-item-title">🏠 返回首页大厅</span>
-                </div>
+                <button type="button" class="drawer-item" style="background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8; font-weight:700; width:100%; text-align:left;" onclick="closeMobileDrawer(); returnToHomeHub();">
+                    <span class="drawer-item-title">返回首页大厅</span>
+                </button>
                 <a class="drawer-item" href="study.html" style="text-decoration:none; color:#334155; font-weight:600;">
                     <span class="drawer-item-title">学习中心（网盘课表与方法卡）</span>
                 </a>
@@ -764,13 +764,21 @@
     </div>
 </aside>
 
+<!-- 博主视频解析联动弹窗（透明无黑底浮层，支持本地伴侣1080P倍速秒跳 + B站内嵌 + 广场联动） -->
+<div id="q-video-modal" class="q-video-modal" aria-hidden="true" onclick="if(event.target===this) closeQuestionVideoModal()">
+    <div class="qvm-shell" role="dialog" aria-modal="true" aria-labelledby="qvm-title">
+        <div class="qvm-left" id="qvm-left"></div>
+        <div class="qvm-right" id="qvm-right"></div>
+    </div>
+</div>
+
 <script src="js/ui-common.js?v=13"></script>
-<script src="js/store.js?v=15"></script>
-<script src="js/app.js?v=19"></script>
+<script src="js/store.js?v=18"></script>
+<script src="js/app.js?v=26"></script>
 <script src="js/print-export.js?v=5"></script>
 <script src="js/answer-sheet.js?v=7"></script>
 <script src="js/ai-tutor.js?v=9"></script>
 <script src="js/quant-drill.js?v=1"></script>
-<script src="js/hub.js?v=25"></script>
+<script src="js/hub.js?v=43"></script>
 </body>
 </html>
