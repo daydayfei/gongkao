@@ -20,6 +20,8 @@ tools/pdf_ocr_studio/static/vditor/
 scripts/fenbi_mock_pipeline/.edge_profile/
 scripts/fenbi_mock_pipeline/raw_json/
 scripts/fenbi_zhenti_pipeline/raw_json/
+scripts/fenbi_police_pipeline/raw_json/
+scripts/fenbi_formula_cache/
 gongkaotong_full_backup_*.json
 *.apk
 .mineru-service.lock

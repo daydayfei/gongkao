@@ -1468,9 +1468,19 @@ function renderCardHtml(paperId, qNum) {
     const yearCls = paperId === 'paper_zj2025' ? 'y2025' : 'y2026';
 
     const formatSafeField = (val) => {
-        const str = String(val || '');
+        let str = String(val || '');
+        if (str.includes('![')) {
+            str = str.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
+                const cleanUrl = String(url || '').trim();
+                if (!/^(?:https?:\/\/|\/|images\/|\.\/|data:image\/)/i.test(cleanUrl)) return match;
+                const altText = alt || '配图';
+                const isFormula = (altText === '公式') || /planet\/accessories\/formulas/i.test(cleanUrl);
+                const styleAttr = isFormula ? 'style="height:1.35em; vertical-align:-0.25em; display:inline-block;"' : 'style="max-width:100%; border-radius:6px; border:1px solid #e2e8f0; display:block; margin:6px 0;"';
+                return `<img src="${escapeHtml(cleanUrl)}" alt="${escapeHtml(altText)}" ${styleAttr} loading="lazy" referrerpolicy="no-referrer">`;
+            });
+        }
         if (/<(?:p|div|br|strong|span|ul|ol|li|table|img)\b/i.test(str) && typeof GKTStore !== 'undefined' && GKTStore.sanitizeSafeHtml) {
-            return GKTStore.sanitizeSafeHtml(str);
+            return GKTStore.sanitizeSafeHtml(str.replace(/\n/g, '<br>'));
         }
         return escapeHtml(str).replace(/\n/g, '<br>');
     };

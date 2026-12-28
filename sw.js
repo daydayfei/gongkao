@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gongkaotong-cache-v185';
+const CACHE_NAME = 'gongkaotong-cache-v187';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const ASSETS_TO_CACHE = [
   './manage.html',
   './profile.html',
   './review.html',
-  './css/desktop.css?v=64',
+  './css/desktop.css?v=65',
   './css/mobile.css',
   './css/unified-v2.css?v=58',
   './js/ui-common.js?v=13',
@@ -18,7 +18,7 @@ const ASSETS_TO_CACHE = [
   './js/print-export.js?v=5',
   './js/answer-sheet.js?v=7',
   './js/ai-tutor.js?v=9',
-  './js/quant-drill.js?v=1',
+  './js/quant-drill.js?v=2',
   './js/radar.js?v=46',
   './js/hub.js?v=43',
   './js/manage.js?v=22',

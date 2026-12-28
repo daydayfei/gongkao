@@ -829,7 +829,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2026,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
@@ -865,11 +865,11 @@
       },
       "paperLevel": "C卷",
       "examKind": "真题",
-      "correctRate": "73\n%",
-      "errorProne": "C",
+      "correctRate": "61\n%",
+      "errorProne": "A",
       "keypoints": [
         "综合分析",
-        "综合资料"
+        "文字资料"
       ]
     },
     {

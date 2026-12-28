@@ -2991,7 +2991,7 @@
       "region": "浙江",
       "year": 2027,
       "difficulty": "S",
-      "hasTip": false,
+      "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
       "stem": "某酒店电梯间铺设地毯并每日更换，在红、黄、蓝、绿、紫5块地毯中随机选择，且每日地毯的颜色与之前两日均不相同。如果1月1日铺设红色地毯，那么1月6日铺设红色地毯的概率是多少？",
@@ -3015,13 +3015,14 @@
         }
       ],
       "answer": "A",
-      "analysis": "【答案】A\n【常规解法】设第n天铺红的概率为Pₙ，已知P₁=1，P₂=0，P₃=0。当n≥4时，第n天铺红的前提是第n-1天与第n-2天均不为红（两事件互斥，概率为1-Pₙ₋₁-Pₙ₋₂），在此条件下从余下3色中选红的概率为$\\frac{1}{3}$，故Pₙ=(1-Pₙ₋₁-Pₙ₋₂)/3。递推得：P₄=$\\frac{1}{3}$，P₅=(1-$\\frac{1}{3}$)/3=$\\frac{2}{9}$，P₆=(1-$\\frac{2}{9}$-$\\frac{1}{3}$)/3=$\\frac{4}{27}$，对应A项。\n【考场提示】此类“与前两天不同色”概率题切忌盲目画树状图，直接列概率递推式Pₙ=(1-Pₙ₋₁-Pₙ₋₂)/3，3步口算即得$\\frac{4}{27}$，且注意“前两天不能同色”保证了两事件互斥可直接相加。",
+      "analysis": "【考场速解（状态逆推法）】1月2、3日均不为红，要使6日为红则4、5日也均不能为红，每次3种可选色中非红各占2/3、6日选红占1/3，连乘(2/3)²×(1/3)=4/27。\n\n【答案】A\n【常规解法】设第n天铺红的概率为Pₙ，已知P₁=1，P₂=0，P₃=0。当n≥4时，第n天铺红的前提是第n-1天与第n-2天均不为红（两事件互斥，概率为1-Pₙ₋₁-Pₙ₋₂），在此条件下从余下3色中选红的概率为$\\frac{1}{3}$，故Pₙ=(1-Pₙ₋₁-Pₙ₋₂)/3。递推得：P₄=$\\frac{1}{3}$，P₅=(1-$\\frac{1}{3}$)/3=$\\frac{2}{9}$，P₆=(1-$\\frac{2}{9}$-$\\frac{1}{3}$)/3=$\\frac{4}{27}$，对应A项。\n【考场提示】此类“与前两天不同色”概率题切忌盲目画树状图，直接列概率递推式Pₙ=(1-Pₙ₋₁-Pₙ₋₂)/3，3步口算即得$\\frac{4}{27}$，且注意“前两天不能同色”保证了两事件互斥可直接相加。",
       "analysisImages": [],
       "correctRate": "14\n%",
       "errorProne": "C",
       "keypoints": [
         "给情况求概率"
-      ]
+      ],
+      "tip": "状态逆推法：1月2、3日均不为红，要使6日为红则4、5日也均不能为红，每次3种可选色中非红各占2/3、6日选红占1/3，连乘(2/3)²×(1/3)=4/27。"
     },
     "zj_2027_u0066": {
       "id": "zj_2027_u0066",
@@ -4041,7 +4042,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2027,
-      "difficulty": "B",
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -4068,8 +4069,8 @@
       "answer": "A",
       "analysis": "【答案】A\n【解析】本题为网友回忆版暂缺题，粉笔默认选A得分，待补全题干后更新。",
       "analysisImages": [],
-      "correctRate": "72\n%",
-      "errorProne": "B"
+      "correctRate": "88\n%",
+      "errorProne": "C"
     },
     "zj_2027_u0089": {
       "id": "zj_2027_u0089",
@@ -5628,7 +5629,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2027,
-      "difficulty": "B",
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5655,8 +5656,8 @@
       "answer": "",
       "analysis": "",
       "analysisImages": [],
-      "correctRate": "72\n%",
-      "errorProne": "B"
+      "correctRate": "88\n%",
+      "errorProne": "C"
     },
     "zj_2027_u0123": {
       "id": "zj_2027_u0123",
@@ -5716,7 +5717,7 @@
       "region": "浙江",
       "year": 2027,
       "difficulty": "S",
-      "hasTip": false,
+      "hasTip": true,
       "type_label": "单选题",
       "is_multi": false,
       "stem": "某酒店电梯间铺设地毯并每日更换，在红、黄、蓝、绿、紫5块地毯中随机选择，且每日地毯的颜色与之前两日均不相同。如果1月1日铺设红色地毯，那么1月6日铺设红色地毯的概率是多少？",
@@ -5740,13 +5741,14 @@
         }
       ],
       "answer": "",
-      "analysis": "",
+      "analysis": "【考场速解（状态逆推法）】1月2、3日均不为红，要使6日为红则4、5日也均不能为红，每次3种可选色中非红各占2/3、6日选红占1/3，连乘(2/3)²×(1/3)=4/27。",
       "analysisImages": [],
       "correctRate": "14\n%",
       "errorProne": "C",
       "keypoints": [
         "给情况求概率"
-      ]
+      ],
+      "tip": "状态逆推法：1月2、3日均不为红，要使6日为红则4、5日也均不能为红，每次3种可选色中非红各占2/3、6日选红占1/3，连乘(2/3)²×(1/3)=4/27。"
     },
     "zj_2027_u0125": {
       "id": "zj_2027_u0125",
@@ -5760,7 +5762,7 @@
       "teacherId": null,
       "region": "浙江",
       "year": 2027,
-      "difficulty": "B",
+      "difficulty": "C",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -5787,8 +5789,8 @@
       "answer": "",
       "analysis": "",
       "analysisImages": [],
-      "correctRate": "72\n%",
-      "errorProne": "B"
+      "correctRate": "88\n%",
+      "errorProne": "C"
     }
   },
   "paperDefs": {

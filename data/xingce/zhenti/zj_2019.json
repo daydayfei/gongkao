@@ -3663,15 +3663,15 @@
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "数量规律-线",
-        "特殊规律-功能元素",
-        "平面图推"
+        "数量规律-素",
+        "样式规律-遍历",
+        "数量规律-线"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2019,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3701,10 +3701,11 @@
       "analysis": "本题为分组分类题目。观察发现，题干图形均由一个小白圆和另一个图形组成，故考虑功能元素。图①②⑤中小白圆均标记直角，图③④⑥中的小白圆均标记锐角。即①②⑤一组，③④⑥一组。\n\n故正确答案为B。",
       "analysisImages": [],
       "id": "zj_2019_q086",
-      "correctRate": "70\n%",
+      "correctRate": "54\n%",
       "errorProne": "D",
       "keypoints": [
-        "数量规律-线"
+        "数量规律-素",
+        "样式规律-遍历"
       ]
     },
     "zj_2019_q087": {
@@ -3712,15 +3713,15 @@
       "module": "判断推理",
       "subModule": "平面图推",
       "tags": [
-        "数量规律-线",
-        "特殊规律-功能元素",
-        "数量规律-复合"
+        "数量规律-素",
+        "样式规律-遍历",
+        "数量规律-线"
       ],
       "paperType": "real",
       "teacherId": null,
       "region": "浙江",
       "year": 2019,
-      "difficulty": "B",
+      "difficulty": "A",
       "hasTip": false,
       "type_label": "单选题",
       "is_multi": false,
@@ -3750,10 +3751,11 @@
       "analysis": "元素组成不同，且无明显属性规律，优先考虑数量规律，图②只有一条曲线，其他图形有曲有直，分别数出直线条数与曲线条数，图①③④中直线条数-曲线条数=1，图②⑤⑥中曲线条数-直线条数=1。则图①③④一组，图②⑤⑥一组。\n\n故正确答案为A。",
       "analysisImages": [],
       "id": "zj_2019_q087",
-      "correctRate": "70\n%",
+      "correctRate": "54\n%",
       "errorProne": "D",
       "keypoints": [
-        "数量规律-线"
+        "数量规律-素",
+        "样式规律-遍历"
       ]
     },
     "zj_2019_q088": {

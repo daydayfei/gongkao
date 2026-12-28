@@ -218,8 +218,18 @@ def build_indices():
         }
         out_path = os.path.join(ROOT, "data", dom, "filter_index.json")
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        tmp_path = out_path + ".tmp"
+        import time
+        for attempt in range(5):
+            try:
+                with open(tmp_path, "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+                os.replace(tmp_path, out_path)
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.15 * (attempt + 1))
         sz_kb = os.path.getsize(out_path) / 1024.0
         print(f"[OK] data/{dom}/filter_index.json: {len(compact_rows)} items ({sz_kb:.1f} KB)")
 

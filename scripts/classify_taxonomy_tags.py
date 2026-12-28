@@ -381,6 +381,24 @@ def process_question(q):
     return mod, new_sub
 
 
+def safe_write_json(fp, data, pretty=False):
+    import time
+    tmp = fp + ".tmp"
+    for attempt in range(5):
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                if pretty:
+                    json.dump(data, f, ensure_ascii=False, indent=2)
+                else:
+                    json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            os.replace(tmp, fp)
+            return
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(0.15 * (attempt + 1))
+
+
 def main():
     stats = Counter()
     total = 0
@@ -400,8 +418,7 @@ def main():
             mod, sub = process_question(q)
             stats[(mod, sub)] += 1
             total += 1
-        with open(fp, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, indent=2)
+        safe_write_json(fp, d, pretty=True)
 
     # 2. 真题年度池 data/xingce/zhenti/*.json
     pool_files = sorted(glob.glob(os.path.join(ROOT, "data", "xingce", "zhenti", "*.json")))
@@ -414,11 +431,7 @@ def main():
             mod, sub = process_question(q)
             stats[(mod, sub)] += 1
             total += 1
-        with open(fp, "w", encoding="utf-8") as f:
-            if curated_re.match(bn):
-                json.dump(d, f, ensure_ascii=False, indent=2)
-            else:
-                json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+        safe_write_json(fp, d, pretty=bool(curated_re.match(bn)))
 
     # 3. 粉笔模考卷 data/xingce/mocks/*.json（同步对齐新二级模块并去重标签）
     mock_files = sorted(glob.glob(os.path.join(ROOT, "data", "xingce", "mocks", "*.json")))
@@ -429,8 +442,7 @@ def main():
             mod, sub = process_question(q)
             stats[(mod, sub)] += 1
             total += 1
-        with open(fp, "w", encoding="utf-8") as f:
-            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+        safe_write_json(fp, d, pretty=False)
 
     print(f"Aligned {total} Xingce questions across {len(single_files) + len(pool_files) + len(mock_files)} files.\n")
     by_mod = {}

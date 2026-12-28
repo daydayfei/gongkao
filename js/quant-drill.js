@@ -584,11 +584,22 @@ function _splitQuantAnalysisSections(q) {
 
 function _renderRichMathHtml(rawText) {
     if (!rawText) return '';
-    const html = String(rawText).replace(/\n/g, '<br>');
+    let src = String(rawText);
+    if (src.includes('![')) {
+        src = src.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
+            const cleanUrl = String(url || '').trim();
+            if (!/^(?:https?:\/\/|\/|images\/|\.\/|data:image\/)/i.test(cleanUrl)) return match;
+            const altText = alt || '配图';
+            const isFormula = (altText === '公式') || /planet\/accessories\/formulas/i.test(cleanUrl);
+            const cls = isFormula ? 'formula-inline-img' : 'q-pic zoomable-img';
+            return `<img src="${_qdEscape(cleanUrl)}" class="${cls}" alt="${_qdEscape(altText)}" loading="lazy" referrerpolicy="no-referrer">`;
+        });
+    }
+    const html = src.replace(/\n/g, '<br>');
     if (typeof GKTStore !== 'undefined' && typeof GKTStore.sanitizeSafeHtml === 'function') {
         return GKTStore.sanitizeSafeHtml(html);
     }
-    return _qdEscape(rawText).replace(/\n/g, '<br>');
+    return html;
 }
 
 function _triggerMathRender(el) {

@@ -185,10 +185,10 @@ EXTRACT_SOLUTION_JS = r"""(metaHint) => {
     const stemEl = el.querySelector('app-question-choice app-format-html, .question-title app-format-html, .question-content app-format-html');
     const stemRich = extractRichBlock(stemEl);
 
-    // 选项
-    const optNodes = el.querySelectorAll('app-choice-radio ul.choice-radios li.choice-radio, ul.choice-radios li.choice-radio');
+    // 选项（同时兼容单选题 app-choice-radio 与多选题 app-choice-checkbox）
+    const optNodes = el.querySelectorAll('app-choice-radio ul.choice-radios li.choice-radio, ul.choice-radios li.choice-radio, app-choice-checkbox ul.choice-checkboxs li.choice-checkbox, ul.choice-checkboxs li.choice-checkbox');
     const options = Array.from(optNodes).map((li, oi) => {
-      const keyEl = li.querySelector('.input-radio, .choice-label, .radio-label');
+      const keyEl = li.querySelector('.input-radio, .input-checkbox, .choice-label, .radio-label');
       let key = (keyEl?.innerText || '').trim().replace(/[^A-F]/gi, '').toUpperCase();
       if (!key) key = String.fromCharCode(65 + oi);
       const textEl = li.querySelector('p.input-text, .input-text, app-format-html');

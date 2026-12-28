@@ -4354,3 +4354,8 @@ body.ai-tutor-resizing .practice-float-tools {
     background: #f1f5f9;
     font-weight: 700;
 }
+
+/* 卷尾参考答案速查表仅在 @media print（body.print-version-1）时显示，屏幕阅读态默认隐藏 */
+.print-answer-key-page {
+    display: none;
+}
